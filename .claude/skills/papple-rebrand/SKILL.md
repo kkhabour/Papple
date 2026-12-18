@@ -16,17 +16,20 @@ Read `papple-process` first.
 | `@heroui/standard`, `@heroui/testing`, `@heroui/storybook`, `@heroui/docs` | `@papple/…` | Workspace packages |
 | `HeroUI` (brand in prose, titles, meta) | `Papple` | |
 | `heroui` (lowercase brand word in prose, slugs, ids) | `papple` | |
-| `HeroUI v3` / `HeroUI React` | `Papple` / `Papple React` | Papple starts at its own version, no "v3" in prose |
-| `https://heroui.com` | `https://github.com/kkhabour/Papple` until Papple has a domain | |
+| `HeroUI v3` / `HeroUI React` | `Papple v3` / `Papple React` | Papple keeps the upstream version numbers (3.2.9) for now |
+| `https://heroui.com/<path>` (a docs page) | `/<path>` (relative link to our own page) | Our site has the same paths |
+| `https://heroui.com` (site root, in prose) | `https://github.com/kkhabour/Papple` until Papple has a domain | |
+| `github.com/heroui-inc/heroui/(tree\|blob)/v3/<path>` | `github.com/kkhabour/Papple/$1/main/<path>` | Same file paths in our repo |
+| `heroui-assets.nyc3.cdn.digitaloceanspaces.com` | keep for now | Temporary. A later task moves assets into the repo |
 | `github.com/heroui-inc/heroui` | `github.com/kkhabour/Papple` | Except attribution lines |
 
 ## Do not rename
 
 - `LICENSE` text and the `Copyright 2025 NextUI Inc.` line.
 - `NOTICE` and any "based on HeroUI" credit line.
-- Changelog / release-note history that describes what HeroUI shipped:
-  keep the facts, but do not present them as Papple releases. If a release
-  page only exists to show HeroUI history, remove it from navigation.
+- Release notes: keep the pages, but the releases index starts with one
+  short note: "Papple is based on HeroUI. Releases up to 3.2.9 are HeroUI
+  releases." Do not invent Papple release history.
 - CSS class names, `data-slot` and `data-*` attributes and CSS variables that
   do not contain the word `heroui`. They define the look. Changing them
   changes nothing visible, so leave them alone.
@@ -40,8 +43,8 @@ Read `papple-process` first.
   PostHog analytics keys, the HeroUI hosted agent chat. Keep the code path
   disabled when the env var is absent; delete UI that has no working target.
 - Sponsor / funding entries that point to HeroUI (`.github/FUNDING.yml`).
-- HeroUI Native docs pages (Papple does not ship a React Native package yet).
-  Remove them from navigation and routes in one clean step.
+- Nothing in the Native docs. HeroUI Native is also Apache-2.0 and will be
+  forked into this repo, so the Native docs stay, renamed to Papple Native.
 
 ## Logo
 

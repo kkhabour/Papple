@@ -19,6 +19,7 @@
  *   --width=<px>      Viewport width      (default 1440)
  *   --json=<file>     Also write the full report as JSON
  *   --max=<n>         Max differences printed per page (default 40)
+ *   --motion=<m>      no-preference | reduce (default no-preference, so animations are measured)
  *
  * Exit code: 0 when every page has 0 differences, 1 otherwise.
  *
@@ -51,6 +52,7 @@ const THEME = opt("theme", "light");
 const WIDTH = Number(opt("width", "1440"));
 const MAX = Number(opt("max", "40"));
 const JSON_OUT = opt("json", "");
+const MOTION = opt("motion", "no-preference");
 
 const PROPS = [
   "font-family",
@@ -158,7 +160,7 @@ async function measure(browser, url) {
   const ctx = await browser.newContext({
     colorScheme: THEME,
     deviceScaleFactor: 1,
-    reducedMotion: "reduce",
+    reducedMotion: MOTION,
     viewport: {height: 900, width: WIDTH},
   });
   const page = await ctx.newPage();
