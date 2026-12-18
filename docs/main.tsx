@@ -6,6 +6,7 @@ import catalog from '../catalog.json'
 import raw from './manifest.json'
 import {Button,type ButtonProps} from '../src/base'
 import '../src/styles.css'
+import '../src/modules.css'
 import './docs.css'
 import sizes from './sizes.json'
 const {useState,useEffect,useRef}=React

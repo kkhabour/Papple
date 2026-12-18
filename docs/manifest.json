@@ -18,5 +18,335 @@
     "module": "base",
     "desc": "Give an icon-only action a name that screen readers can announce.",
     "api": ""
+  },
+  "Badge": {
+    "module": "foundation",
+    "desc": "Label a status without interrupting the text around it.",
+    "api": ""
+  },
+  "Card": {
+    "module": "foundation",
+    "desc": "Group a title and related content in a standalone surface.",
+    "api": ""
+  },
+  "Stack": {
+    "module": "foundation",
+    "desc": "Arrange related elements vertically with equal spacing.",
+    "api": ""
+  },
+  "Grid": {
+    "module": "foundation",
+    "desc": "Let items wrap into as many columns as the container allows.",
+    "api": ""
+  },
+  "Container": {
+    "module": "foundation",
+    "desc": "Center a block and limit the width of long lines.",
+    "api": ""
+  },
+  "Panel": {
+    "module": "foundation",
+    "desc": "Separate supporting details from the main task.",
+    "api": ""
+  },
+  "Heading": {
+    "module": "foundation",
+    "desc": "Start a section with a second-level heading.",
+    "api": ""
+  },
+  "Text": {
+    "module": "foundation",
+    "desc": "Apply the secondary text color to a short explanation.",
+    "api": ""
+  },
+  "Kbd": {
+    "module": "foundation",
+    "desc": "Show the key a reader can press.",
+    "api": ""
+  },
+  "Code": {
+    "module": "foundation",
+    "desc": "Format a command or property name inline.",
+    "api": ""
+  },
+  "Quote": {
+    "module": "foundation",
+    "desc": "Set a longer quotation apart from the surrounding text.",
+    "api": ""
+  },
+  "Banner": {
+    "module": "foundation",
+    "desc": "Give visitors a persistent update at the top of a section.",
+    "api": ""
+  },
+  "Link": {
+    "module": "foundation",
+    "desc": "Navigate to another page with a descriptive label.",
+    "api": ""
+  },
+  "Chip": {
+    "module": "foundation",
+    "desc": "Show a removable filter or category.",
+    "api": ""
+  },
+  "Avatar": {
+    "module": "foundation",
+    "desc": "Display a profile image with initials as a fallback.",
+    "api": ""
+  },
+  "AvatarGroup": {
+    "module": "foundation",
+    "desc": "Show who belongs to a group and count the remaining people.",
+    "api": ""
+  },
+  "Divider": {
+    "module": "foundation",
+    "desc": "Mark a break between related sections.",
+    "api": ""
+  },
+  "Spacer": {
+    "module": "foundation",
+    "desc": "Reserve a fixed amount of space in a row or column.",
+    "api": ""
+  },
+  "Alert": {
+    "module": "foundation",
+    "desc": "Announce an important problem as soon as it appears.",
+    "api": ""
+  },
+  "EmptyState": {
+    "module": "foundation",
+    "desc": "Explain why a view is empty and offer a next step.",
+    "api": ""
+  },
+  "Skeleton": {
+    "module": "foundation",
+    "desc": "Reserve the shape of content while it loads.",
+    "api": ""
+  },
+  "Spinner": {
+    "module": "foundation",
+    "desc": "Indicate a short wait with a labeled activity indicator.",
+    "api": ""
+  },
+  "Progress": {
+    "module": "foundation",
+    "desc": "Show how much of a task has finished.",
+    "api": ""
+  },
+  "Meter": {
+    "module": "foundation",
+    "desc": "Show a reading within a known range.",
+    "api": ""
+  },
+  "Tooltip": {
+    "module": "foundation",
+    "desc": "Reveal a short hint on focus or hover.",
+    "api": ""
+  },
+  "Disclosure": {
+    "module": "foundation",
+    "desc": "Let readers open a short section in place.",
+    "api": ""
+  },
+  "Accordion": {
+    "module": "foundation",
+    "desc": "Reveal one answer at a time in a list of questions.",
+    "api": ""
+  },
+  "Toast": {
+    "module": "foundation",
+    "desc": "Show a temporary status after a user action.",
+    "api": ""
+  },
+  "Dialog": {
+    "module": "foundation",
+    "desc": "Open a focused task and return focus to the trigger on close.",
+    "api": ""
+  },
+  "Popover": {
+    "module": "foundation",
+    "desc": "Show related details next to the control that opened them.",
+    "api": ""
+  },
+  "Drawer": {
+    "module": "foundation",
+    "desc": "Slide in a panel to keep the current task in view.",
+    "api": ""
+  },
+  "TextField": {
+    "module": "fields",
+    "desc": "Enter a short line of text.",
+    "api": "Use label for the visible name. Pass standard input attributes such as name, required, disabled or onChange."
+  },
+  "SearchField": {
+    "module": "fields",
+    "desc": "Search from a field with a native clear action.",
+    "api": "Use label for the visible name. Pass standard input attributes such as name, required, disabled or onChange."
+  },
+  "NumberField": {
+    "module": "fields",
+    "desc": "Collect a numeric value with optional limits.",
+    "api": "Use label for the visible name. Pass standard input attributes such as name, required, disabled or onChange."
+  },
+  "PasswordField": {
+    "module": "fields",
+    "desc": "Hide sensitive text while someone types.",
+    "api": "Use label for the visible name. Pass standard input attributes such as name, required, disabled or onChange."
+  },
+  "FileInput": {
+    "module": "fields",
+    "desc": "Choose a local file without uploading it.",
+    "api": "Use label for the visible name. Pass standard input attributes such as name, required, disabled or onChange."
+  },
+  "ColorPicker": {
+    "module": "fields",
+    "desc": "Choose a color using the system picker.",
+    "api": "Use label for the visible name. Pass standard input attributes such as name, required, disabled or onChange."
+  },
+  "DatePicker": {
+    "module": "fields",
+    "desc": "Pick a calendar date without a time zone.",
+    "api": "Use label for the visible name. Pass standard input attributes such as name, required, disabled or onChange."
+  },
+  "TimePicker": {
+    "module": "fields",
+    "desc": "Enter a local time of day.",
+    "api": "Use label for the visible name. Pass standard input attributes such as name, required, disabled or onChange."
+  },
+  "Slider": {
+    "module": "fields",
+    "desc": "Adjust a number within a range.",
+    "api": "Use label for the visible name. Pass standard input attributes such as name, required, disabled or onChange."
+  },
+  "Switch": {
+    "module": "fields",
+    "desc": "Toggle a preference immediately.",
+    "api": "Use label for the visible name. Pass standard input attributes such as name, required, disabled or onChange."
+  },
+  "Checkbox": {
+    "module": "fields",
+    "desc": "Include an option when a form is submitted.",
+    "api": "Use label for the visible name. Pass standard input attributes such as name, required, disabled or onChange."
+  },
+  "PhoneField": {
+    "module": "fields",
+    "desc": "Open a telephone keypad on supported devices.",
+    "api": "Use label for the visible name. Pass standard input attributes such as name, required, disabled or onChange."
+  },
+  "EmailField": {
+    "module": "fields",
+    "desc": "Check that an address follows the browser’s email format.",
+    "api": "Use label for the visible name. Pass standard input attributes such as name, required, disabled or onChange."
+  },
+  "URLField": {
+    "module": "fields",
+    "desc": "Collect a full address including its protocol.",
+    "api": "Use label for the visible name. Pass standard input attributes such as name, required, disabled or onChange."
+  },
+  "CurrencyField": {
+    "module": "fields",
+    "desc": "Enter an amount with two decimal places.",
+    "api": "Use label for the visible name. Pass standard input attributes such as name, required, disabled or onChange."
+  },
+  "OTPInput": {
+    "module": "fields",
+    "desc": "Enter a one-time code as a single string to preserve leading zeros.",
+    "api": "Use label for the visible name. Pass standard input attributes such as name, required, disabled or onChange."
+  },
+  "ConsentField": {
+    "module": "fields",
+    "desc": "Require an explicit choice before form submission.",
+    "api": "Use label for the visible name. Pass standard input attributes such as name, required, disabled or onChange."
+  },
+  "Form": {
+    "module": "fields",
+    "desc": "Wrap related fields in a form with native validation.",
+    "api": ""
+  },
+  "Fieldset": {
+    "module": "fields",
+    "desc": "Give a group of controls a shared label.",
+    "api": ""
+  },
+  "FormField": {
+    "module": "fields",
+    "desc": "Associate a control with its label and hint.",
+    "api": ""
+  },
+  "RequiredMark": {
+    "module": "fields",
+    "desc": "Mark a required control in its visible label.",
+    "api": ""
+  },
+  "FieldError": {
+    "module": "fields",
+    "desc": "Announce how to correct an invalid entry.",
+    "api": ""
+  },
+  "HelpText": {
+    "module": "fields",
+    "desc": "Add a short hint below a field.",
+    "api": ""
+  },
+  "TextArea": {
+    "module": "fields",
+    "desc": "Write a message across several lines.",
+    "api": ""
+  },
+  "RadioGroup": {
+    "module": "fields",
+    "desc": "Choose one option from a short list.",
+    "api": ""
+  },
+  "Select": {
+    "module": "fields",
+    "desc": "Choose a value from a native menu.",
+    "api": ""
+  },
+  "MultiSelect": {
+    "module": "fields",
+    "desc": "Choose several items using the native multiple selection list.",
+    "api": ""
+  },
+  "RangeSlider": {
+    "module": "fields",
+    "desc": "Set lower and upper limits without letting them cross.",
+    "api": ""
+  },
+  "CharacterCount": {
+    "module": "fields",
+    "desc": "Count characters against a text limit.",
+    "api": ""
+  },
+  "TagInput": {
+    "module": "fields",
+    "desc": "Press Enter to add a tag. Select a tag to remove it.",
+    "api": ""
+  },
+  "DropZone": {
+    "module": "fields",
+    "desc": "Drop files on the panel or browse for them locally.",
+    "api": ""
+  },
+  "Rating": {
+    "module": "fields",
+    "desc": "Let someone rate an experience from one to five.",
+    "api": ""
+  },
+  "Autocomplete": {
+    "module": "fields",
+    "desc": "Show matching suggestions while allowing a custom entry.",
+    "api": ""
+  },
+  "DateRangePicker": {
+    "module": "fields",
+    "desc": "Select a start date and an end date in order.",
+    "api": ""
+  },
+  "SubmitButton": {
+    "module": "fields",
+    "desc": "Submit a form and prevent a second click while it saves.",
+    "api": ""
   }
 }

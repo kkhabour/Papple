@@ -18,56 +18,56 @@ One row is one public component. The 250 entries include 220 web components and 
 
 Respond to a click, keyboard or touch input. Keep focus visible and labels readable in both themes.
 
-- [ ] Button
-- [ ] IconButton
-- [ ] ButtonGroup
-- [ ] ToggleButton
-- [ ] Link
-- [ ] Badge
-- [ ] Chip
-- [ ] Avatar
-- [ ] AvatarGroup
-- [ ] Card
-- [ ] Divider
-- [ ] Spacer
-- [ ] Stack
-- [ ] Grid
-- [ ] Container
-- [ ] Panel
-- [ ] Heading
-- [ ] Text
-- [ ] Kbd
-- [ ] Code
-- [ ] Quote
-- [ ] Alert
-- [ ] Banner
-- [ ] EmptyState
-- [ ] Skeleton
-- [ ] Spinner
-- [ ] Progress
-- [ ] Meter
-- [ ] Tooltip
-- [ ] Popover
-- [ ] Dialog
-- [ ] Drawer
-- [ ] Disclosure
-- [ ] Accordion
-- [ ] Checkbox
-- [ ] Switch
-- [ ] RadioGroup
-- [ ] Slider
-- [ ] TextField
-- [ ] TextArea
-- [ ] Select
-- [ ] SearchField
-- [ ] NumberField
-- [ ] PasswordField
-- [ ] FileInput
-- [ ] ColorPicker
-- [ ] DatePicker
-- [ ] TimePicker
-- [ ] RangeSlider
-- [ ] Toast
+- [x] Button
+- [x] IconButton
+- [x] ButtonGroup
+- [x] ToggleButton
+- [x] Link
+- [x] Badge
+- [x] Chip
+- [x] Avatar
+- [x] AvatarGroup
+- [x] Card
+- [x] Divider
+- [x] Spacer
+- [x] Stack
+- [x] Grid
+- [x] Container
+- [x] Panel
+- [x] Heading
+- [x] Text
+- [x] Kbd
+- [x] Code
+- [x] Quote
+- [x] Alert
+- [x] Banner
+- [x] EmptyState
+- [x] Skeleton
+- [x] Spinner
+- [x] Progress
+- [x] Meter
+- [x] Tooltip
+- [x] Popover
+- [x] Dialog
+- [x] Drawer
+- [x] Disclosure
+- [x] Accordion
+- [x] Checkbox
+- [x] Switch
+- [x] RadioGroup
+- [x] Slider
+- [x] TextField
+- [x] TextArea
+- [x] Select
+- [x] SearchField
+- [x] NumberField
+- [x] PasswordField
+- [x] FileInput
+- [x] ColorPicker
+- [x] DatePicker
+- [x] TimePicker
+- [x] RangeSlider
+- [x] Toast
 
 ## Data display (25)
 
@@ -148,26 +148,26 @@ Keep the active destination visible and make each destination reachable by keybo
 
 Submit typed values and show errors next to the field that needs attention.
 
-- [ ] Form
-- [ ] Fieldset
-- [ ] FormField
-- [ ] RequiredMark
-- [ ] FieldError
-- [ ] HelpText
-- [ ] CharacterCount
-- [ ] EmailField
-- [ ] PhoneField
-- [ ] URLField
-- [ ] CurrencyField
-- [ ] OTPInput
-- [ ] TagInput
-- [ ] DropZone
-- [ ] Rating
-- [ ] Autocomplete
-- [ ] MultiSelect
-- [ ] DateRangePicker
-- [ ] ConsentField
-- [ ] SubmitButton
+- [x] Form
+- [x] Fieldset
+- [x] FormField
+- [x] RequiredMark
+- [x] FieldError
+- [x] HelpText
+- [x] CharacterCount
+- [x] EmailField
+- [x] PhoneField
+- [x] URLField
+- [x] CurrencyField
+- [x] OTPInput
+- [x] TagInput
+- [x] DropZone
+- [x] Rating
+- [x] Autocomplete
+- [x] MultiSelect
+- [x] DateRangePicker
+- [x] ConsentField
+- [x] SubmitButton
 
 ## AI & chat (35)
 
