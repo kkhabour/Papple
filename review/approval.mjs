@@ -1,3 +1,4 @@
+import { compareMotion } from "./motion.mjs";
 import { compareAudits } from "./accessibility.mjs";
 import { createHash } from "node:crypto";
 import { contracts, inventory, matrix } from "./contracts.mjs";
@@ -103,7 +104,13 @@ export function assess({
                   .length > 0,
             ) ||
             !Array.isArray(a.ref.motion) ||
-            !Array.isArray(a.test.motion),
+            !Array.isArray(a.test.motion) ||
+            (matchOnly &&
+              compareMotion(a.ref.motion, a.test.motion).length > 0) ||
+            (!matchOnly &&
+              !m.self &&
+              a.action.includes("-reduced/") &&
+              compareMotion([], a.test.motion, true).length > 0),
         )
       )
         problems.push(role + " has incomplete or failed actions");

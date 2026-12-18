@@ -57,6 +57,7 @@ const meta = {
   threshold,
   required,
   repeatMinimum,
+  motionBaseline: "hero",
 };
 console.log("Evidence:", dir);
 const server = await serve();
@@ -127,8 +128,12 @@ try {
             result.errors.push(action + " reference " + ref.issues.join(", "));
           const issues = [
             ...test.issues,
-            ...compareMotion(ref.motion, test.motion, spec.reduced && !self),
+            ...compareMotion(ref.motion, test.motion),
           ];
+          if (spec.reduced && !self) {
+            test.reducedMotionIssues = compareMotion([], test.motion, true);
+            ref.reducedMotionIssues = compareMotion([], ref.motion, true);
+          }
           // Every viewport pixel must match, even outside the tight crops.
           const [a, b] = await together((p) => p.shoot());
           const [a2, b2] = await together((p) => p.shoot());

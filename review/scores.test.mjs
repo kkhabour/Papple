@@ -72,3 +72,30 @@ test("static actions do not inflate animation scores and reduced motion is check
   actions.pop();
   expect(animationScore(result)).toBeNull();
 });
+
+test("the comparison checks actual HeroUI motion in reduced mode, including missing effects", () => {
+  const actions = matrix("Button").flatMap((s) =>
+    s.states.map((state) => ({
+      action: s.id + "/" + state,
+      ref: { motion: [] },
+      test: { motion: [] },
+    })),
+  );
+  const result = { name: "Button", actions };
+  const a = actions.find((a) => a.action === "desktop-light-reduced/activated");
+  const draw = {
+    properties: ["strokeDashoffset"],
+    duration: 150,
+    iterations: 1,
+    delay: 15,
+    keyframes: [],
+  };
+  a.ref.motion.push(draw);
+  assertScore(5);
+  a.test.motion.push(draw);
+  assertScore(10);
+  expect(animationScore(result, false).score).toBe(5);
+  function assertScore(expected) {
+    expect(animationScore(result).score).toBe(expected);
+  }
+});

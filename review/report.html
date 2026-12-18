@@ -107,7 +107,7 @@
         <p id="method"></p>
         <p id="rules"></p>
         <p>JavaScript costs cover a single minified, gzipped export. Shared CSS, React and React DOM are excluded. These measurements do not establish interaction latency or release readiness.</p>
-        <p>Animation scores each interaction that moved on either side and its reduced-motion check once. The score is ten times the fraction that passed. Timing, easing, keyframes and sampled progress use the motion tests’ tolerances. Reduced motion allows at most 1 ms.</p>
+        <p>Animation scores each interaction that moved on either side and its reduced-motion check once. The score is ten times the fraction that passed. Timing, easing, keyframes and sampled progress use the motion tests’ tolerances. New runs compare both motion preferences against HeroUI. Production allows at most 1 ms under reduced motion.</p>
         <p>Performance measures budget compliance. Each metric earns 10 within budget, otherwise 10 times its budget divided by the measured value. The lowest score wins. Targets are the component’s JS limit, 100 ms for the 95th percentile of response times and 1% estimated missed refreshes.</p>
         <p>We use the slower result across both motion preferences for each metric. Response time includes screenshot capture in desktop Chrome. Refresh estimates use frame intervals measured separately. These lab scores don’t predict field INP. A missing or incompatible test stays unscored.</p>
         <p id="hardware"></p>
@@ -182,6 +182,13 @@
         const contrast = issues.filter(msg => msg.includes("axe color-contrast")).length;
         text("shared", result.sharedFindings ? "Release blocked · Both libraries have the same text contrast issue in " +
           result.sharedFindings + " findings. See accessibility results below." : "");
+        const moving = (result.actions || []).filter(a => a.test.reducedMotionIssues?.length);
+        if (moving.length) {
+          const matched = animation?.score === 10;
+          text("shared", [id("shared").textContent, "Release blocked · " +
+            (matched ? "Both libraries animate" : "Papple animates") +
+            " in " + moving.length + " reduced-motion cases. " + moving[0].test.reducedMotionIssues[0]].filter(Boolean).join(" "));
+        }
         const reasons = [];
         if (performance && performance.score < 10) reasons.push("Performance budget missed");
         if (contrast) {
@@ -300,7 +307,7 @@
         }));
         text("motion", "Recorded animations · HeroUI " + ref.motion.length + " · " + candidate + " " + test.motion.length +
           (issues.length ? "" : ". No action issues recorded."));
-        list("issues", issues);
+        list("issues", [...issues,...(test.reducedMotionIssues || []).map(m => "Release check · " + m)]);
         text("trace", JSON.stringify({reference: ref.motion, comparison: test.motion}, null, 2));
       }
       for (const key of ["scenario","state","part"]) {

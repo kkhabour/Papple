@@ -255,3 +255,25 @@ test("match decisions distinguish identical contrast from production approval", 
   assert.ok(check([], [issue]).length);
   assert.ok(check(undefined, []).length);
 });
+
+test("shared reduced-motion effects still block a production approval", () => {
+  const input = mock();
+  const report = JSON.parse(input.candidate);
+  const action = report.results[0].actions.find((a) =>
+    a.action.includes("-reduced/"),
+  );
+  action.ref.motion = action.test.motion = [
+    {
+      properties: ["strokeDashoffset"],
+      duration: 150,
+      delay: 15,
+      iterations: 1,
+      keyframes: [],
+    },
+  ];
+  input.candidate = JSON.stringify(report);
+  input.approval.candidate = hash(input.candidate);
+  assert.ok(assess(input).some((s) => s.includes("failed actions")));
+  input.approval.decision = "match";
+  assert.deepEqual(assess({ ...input, matchOnly: true }), []);
+});

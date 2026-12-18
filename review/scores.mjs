@@ -5,7 +5,10 @@ import { compareMotion } from "./motion.mjs";
 
 // Count each action once regardless of how many crops it produced.
 // Pair every animated action with its reduced-motion check.
-export function animationScore({ name, actions = [], errors = [] }) {
+export function animationScore(
+  { name, actions = [], errors = [] },
+  heroMotion = true,
+) {
   if (!Object.hasOwn(contracts, name) || errors.length) return null;
   const records = new Map(actions.map((a) => [a.action, a]));
   const specs = matrix(name);
@@ -32,7 +35,10 @@ export function animationScore({ name, actions = [], errors = [] }) {
         continue;
       for (const [i, { ref, test }] of pair.entries()) {
         total++;
-        if (!compareMotion(ref.motion, test.motion, i === 1).length) passed++;
+        if (
+          !compareMotion(ref.motion, test.motion, i === 1 && !heroMotion).length
+        )
+          passed++;
       }
     }
   }
@@ -96,7 +102,10 @@ export function performanceScore({ name, bytes, budget }, meta, data) {
 }
 
 export function scores(result, meta, directory) {
-  const animation = meta.self || meta.quick ? null : animationScore(result);
+  const animation =
+    meta.self || meta.quick
+      ? null
+      : animationScore(result, meta.motionBaseline === "hero");
   let performance = null;
   if (/^[a-z0-9_-]+$/i.test(result.name)) {
     const file = join(directory, result.name.toLowerCase() + "-perf.json");

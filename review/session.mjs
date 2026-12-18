@@ -211,7 +211,9 @@ export async function session(browser, url, side, name, spec) {
           boxes.whole = box(find("label"));
           // Compare the painted control, not a visually hidden form input.
           // The full viewport and the label stay independently verified.
-          const painted = find("[data-slot=" + name.toLowerCase() + "-control]");
+          const painted = find(
+            "[data-slot=" + name.toLowerCase() + "-control]",
+          );
           boxes.control = box(painted ?? find("input"), false);
         } else if (name === "TextField") boxes.control = box(find("input"));
         else boxes.whole = box(find("button"));
