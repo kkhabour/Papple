@@ -70,6 +70,11 @@ export function assess({ name, head, candidate, calibration, approval }) {
             !actions.delete(a.action) ||
             a.viewportMatch !== true ||
             a.issues?.length !== 0 ||
+            (!m.self &&
+              /-motion\/(rest|activated)$/.test(a.action) &&
+              (!Array.isArray(a.ref?.accessibility) ||
+                !Array.isArray(a.test?.accessibility) ||
+                a.test.accessibility.length !== 0)) ||
             [a.ref, a.test].some((side) =>
               partsFor(name, a.action.split("/")[1]).some((part) => {
                 const b = side?.boxes?.[part];

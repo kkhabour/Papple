@@ -92,6 +92,13 @@
             </div>
           </details>
         </div>
+        <details id="audits">
+          <summary id="audit-title"></summary>
+          <div class="scroll"><table>
+            <thead><tr><th>Accessibility check</th><th>HeroUI</th><th>Papple</th></tr></thead>
+            <tbody id="audit-list"></tbody>
+          </table></div>
+        </details>
         <details id="more"><summary id="findingCount"></summary><ul id="findings"></ul></details>
       </section>
       <footer>
@@ -156,6 +163,16 @@
       let current, position, lowest;
       function showScores(result) {
         const { animation, performance, rows, issues, errors, bytes, budget } = result;
+        const audits = (result.actions || []).filter(a => /-motion\/(rest|activated)$/.test(a.action));
+        id("audits").hidden = !audits.length || meta.self;
+        const findings = side => !Array.isArray(side.accessibility) ? "No recorded audit" :
+          side.accessibility.join(" · ") || "No violations reported";
+        text("audit-title", "Accessibility findings by state · HeroUI and Papple");
+        id("audit-list").replaceChildren(...audits.map(a => {
+          const tr = element("tr", "");
+          tr.append(element("th", a.action),element("td",findings(a.ref)),element("td",findings(a.test)));
+          return tr;
+        }));
         const contrast = issues.filter(msg => msg.includes("axe color-contrast")).length;
         const reasons = [];
         if (contrast) {

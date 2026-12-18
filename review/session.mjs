@@ -284,7 +284,22 @@ export async function session(browser, url, side, name, spec) {
     const audit = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
       .analyze();
-    return audit.violations.map((v) => "axe " + v.id + " (" + v.impact + ")");
+    return audit.violations.map((v) => {
+      const nodes = v.nodes.map((node) => {
+        const data = node.any.find(
+          (check) => check.data?.contrastRatio != null,
+        )?.data;
+        const ratio = data
+          ? " " +
+            data.contrastRatio +
+            ":1 (required " +
+            data.expectedContrastRatio +
+            ")"
+          : "";
+        return node.target.join(" > ") + ratio;
+      });
+      return "axe " + v.id + " (" + v.impact + ") · " + nodes.join(", ");
+    });
   }
   return { act, verify, shoot, axe, errors, close: () => context.close() };
 }

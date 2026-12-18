@@ -118,8 +118,8 @@ function mock({ dirty = false, quick = false, empty = false } = {}) {
       action: s.id + "/" + state,
       viewportMatch: true,
       issues: [],
-      ref: { boxes: boxes(state), motion: [] },
-      test: { boxes: boxes(state), motion: [] },
+      ref: { boxes: boxes(state), motion: [], accessibility: [] },
+      test: { boxes: boxes(state), motion: [], accessibility: [] },
     })),
   );
   const run = (self) =>
@@ -198,6 +198,19 @@ test("the gate rejects missing or different colors even if the pixel score is pe
     const input = mock();
     const report = JSON.parse(input.candidate);
     report.results[0].actions[0].test.boxes.whole.background = value;
+    input.candidate = JSON.stringify(report);
+    input.approval.candidate = hash(input.candidate);
+    assert.ok(assess(input).some((msg) => msg.includes("failed actions")));
+  }
+});
+
+test("a missing audit or a shared violation blocks approval even if the summary is clean", () => {
+  for (const value of [undefined, ["axe color-contrast (serious)"]]) {
+    const input = mock();
+    const report = JSON.parse(input.candidate);
+    const action = report.results[0].actions[0];
+    action.ref.accessibility = value;
+    action.test.accessibility = value;
     input.candidate = JSON.stringify(report);
     input.approval.candidate = hash(input.candidate);
     assert.ok(assess(input).some((msg) => msg.includes("failed actions")));
