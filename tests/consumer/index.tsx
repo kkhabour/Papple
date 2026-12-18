@@ -85,13 +85,13 @@ function Probe({ name }: { name: string }) {
   );
 }
 
-function CheckboxForm() {
+function ToggleForm({ Control }: { Control: typeof Checkbox | typeof Switch }) {
   const [notify, setNotify] = React.useState(false);
   const [changes, setChanges] = React.useState(0);
   return (
     <form>
-      <Checkbox name="terms" value="accepted" required label="Accept terms" />
-      <Checkbox
+      <Control name="terms" value="accepted" required label="Accept terms" />
+      <Control
         name="notify"
         label="Email me"
         checked={notify}
@@ -101,22 +101,24 @@ function CheckboxForm() {
         }}
       />
       <output>{changes}</output>
-      <Checkbox name="locked" label="Managed by team" disabled defaultChecked />
-      <Checkbox
-        name="all"
-        label="All items"
-        ref={(node) => {
-          if (node) node.indeterminate = true;
-        }}
-      />
+      <Control name="locked" label="Managed by team" disabled defaultChecked />
+      {Control === Checkbox && (
+        <Checkbox
+          name="all"
+          label="All items"
+          ref={(node) => {
+            if (node) node.indeterminate = true;
+          }}
+        />
+      )}
     </form>
   );
 }
 
 const probe = new URLSearchParams(location.search).get("probe");
 createRoot(document.getElementById("root")!).render(
-  probe === "CheckboxForm" ? (
-    <CheckboxForm />
+  probe === "CheckboxForm" || probe === "SwitchForm" ? (
+    <ToggleForm Control={probe === "CheckboxForm" ? Checkbox : Switch} />
   ) : probe ? (
     <Probe name={probe} />
   ) : (

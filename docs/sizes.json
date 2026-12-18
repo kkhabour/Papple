@@ -43,7 +43,7 @@
   "DatePicker": 256,
   "TimePicker": 255,
   "Slider": 253,
-  "Switch": 258,
+  "Switch": 263,
   "Checkbox": 467,
   "PhoneField": 255,
   "EmailField": 255,
@@ -67,7 +67,7 @@
   "DropZone": 418,
   "Rating": 467,
   "Autocomplete": 320,
-  "DateRangePicker": 371,
+  "DateRangePicker": 370,
   "SubmitButton": 351,
   "Table": 247,
   "ReviewTable": 489,
@@ -129,5 +129,5 @@
   "Toolbar": 16998,
   "SkipLink": 291,
   "SplitPane": 372,
-  "styles": 5115
+  "styles": 5434
 }

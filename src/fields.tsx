@@ -51,8 +51,22 @@ export function TimePicker(p: FieldProps) {
 export function Slider(p: FieldProps) {
   return <Field type="range" {...p} />;
 }
-export function Switch(p: FieldProps) {
-  return <Field type="checkbox" role="switch" {...p} />;
+// Switch geometry adapted from HeroUI 3.2.9 for Papple's native input.
+// Copyright 2025 NextUI Inc. See packages/ui/THIRD_PARTY_NOTICES.md.
+export function Switch({ label, ...p }: FieldProps) {
+  return (
+    <div data-slot="switch" className="pp-sw">
+      <label data-slot="switch-content">
+        <span>
+          <input type="checkbox" role="switch" {...p} />
+        </span>
+        <span data-slot="switch-control">
+          <span data-slot="switch-thumb" />
+        </span>
+        <span data-slot="label">{label}</span>
+      </label>
+    </div>
+  );
 }
 // Indicator geometry adapted from HeroUI 3.2.9 for Papple's native input.
 // Copyright 2025 NextUI Inc. See packages/ui/THIRD_PARTY_NOTICES.md.

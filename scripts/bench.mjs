@@ -22,7 +22,10 @@ try {
   await action("Pin").click();
   assert.equal(await action("Pin").getAttribute("aria-pressed"), "true");
   assert.equal(await action("Saving").isDisabled(), true);
-  await p.getByRole("switch").click();
+  await p
+    .locator("label")
+    .filter({ has: p.getByRole("switch") })
+    .click();
   assert.equal(await p.getByRole("switch").isChecked(), true);
   assert.equal(await p.getByLabel("Order two").isDisabled(), true);
   await p.getByLabel("Order one").check();
