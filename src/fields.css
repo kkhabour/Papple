@@ -200,8 +200,10 @@ fieldset.pp-stack {
 .pp-cb:has(:checked, :indeterminate) [data-slot="checkbox-indicator"] {
   border-color: var(--pp-cb-on-accent);
 }
-.pp-cb:hover [data-slot="checkbox-control"] {
-  border-color: var(--pp-cb-hover-border);
+@media (hover: hover) {
+  .pp-cb:hover [data-slot="checkbox-control"] {
+    border-color: var(--pp-cb-hover-border);
+  }
 }
 .pp-cb:hover [data-slot="checkbox-control"]::before {
   background: var(--pp-cb-hover);
@@ -255,9 +257,11 @@ fieldset.pp-stack {
   pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .pp-cb *,
-  .pp-cb ::before {
-    transition: none !important;
+  .pp-cb [data-slot="checkbox-control"],
+  .pp-cb [data-slot="checkbox-control"]::before,
+  .pp-cb [data-slot$="indeterminate"],
+  .pp-cb:not(:has(:checked)) [data-slot$="checkmark"] {
+    transition: none;
   }
 }
 @media (forced-colors: active) {
