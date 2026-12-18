@@ -103,46 +103,46 @@ Preserve record identity, formatting and empty states when input changes.
 
 Render supplied data, name the units and supply an accessible text alternative.
 
-- [ ] LineChart
-- [ ] AreaChart
-- [ ] BarChart
-- [ ] ColumnChart
-- [ ] PieChart
-- [ ] DonutChart
-- [ ] RadarChart
-- [ ] ScatterPlot
-- [ ] Sparkline
-- [ ] GaugeChart
-- [ ] StackedBarChart
-- [ ] GroupedBarChart
-- [ ] BubbleChart
-- [ ] WaterfallChart
-- [ ] CandlestickChart
-- [ ] LollipopChart
-- [ ] SlopeChart
-- [ ] FunnelChart
-- [ ] Histogram
-- [ ] BulletChart
+- [x] LineChart
+- [x] AreaChart
+- [x] BarChart
+- [x] ColumnChart
+- [x] PieChart
+- [x] DonutChart
+- [x] RadarChart
+- [x] ScatterPlot
+- [x] Sparkline
+- [x] GaugeChart
+- [x] StackedBarChart
+- [x] GroupedBarChart
+- [x] BubbleChart
+- [x] WaterfallChart
+- [x] CandlestickChart
+- [x] LollipopChart
+- [x] SlopeChart
+- [x] FunnelChart
+- [x] Histogram
+- [x] BulletChart
 
 ## Navigation (15)
 
 Keep the active destination visible and make each destination reachable by keyboard.
 
-- [ ] Navbar
-- [ ] Sidebar
-- [ ] Breadcrumbs
-- [ ] Pagination
-- [ ] Tabs
-- [ ] Stepper
-- [ ] SegmentedControl
-- [ ] CommandMenu
-- [ ] ContextMenu
-- [ ] Dropdown
-- [ ] Toolbar
-- [ ] TableOfContents
-- [ ] BottomNav
-- [ ] SkipLink
-- [ ] SplitPane
+- [x] Navbar
+- [x] Sidebar
+- [x] Breadcrumbs
+- [x] Pagination
+- [x] Tabs
+- [x] Stepper
+- [x] SegmentedControl
+- [x] CommandMenu
+- [x] ContextMenu
+- [x] Dropdown
+- [x] Toolbar
+- [x] TableOfContents
+- [x] BottomNav
+- [x] SkipLink
+- [x] SplitPane
 
 ## Forms (20)
 

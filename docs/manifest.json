@@ -473,5 +473,180 @@
     "module": "data",
     "desc": "Present time-stamped events in a live log.",
     "api": ""
+  },
+  "LineChart": {
+    "module": "charts",
+    "desc": "Trace a trend across equally spaced observations.",
+    "api": "Pass values in display order. Use label for the chart name and labels to identify individual data points in the accessible summary."
+  },
+  "Sparkline": {
+    "module": "charts",
+    "desc": "Fit a trend into a small space next to a metric.",
+    "api": "Pass values in display order. Use label for the chart name and labels to identify individual data points in the accessible summary."
+  },
+  "AreaChart": {
+    "module": "charts",
+    "desc": "Fill the space between a trend and its zero baseline.",
+    "api": "Pass values in display order. Use label for the chart name and labels to identify individual data points in the accessible summary."
+  },
+  "BarChart": {
+    "module": "charts",
+    "desc": "Compare quantities using horizontal bars.",
+    "api": "Pass values in display order. Use label for the chart name and labels to identify individual data points in the accessible summary."
+  },
+  "ColumnChart": {
+    "module": "charts",
+    "desc": "Compare periods using vertical columns.",
+    "api": "Pass values in display order. Use label for the chart name and labels to identify individual data points in the accessible summary."
+  },
+  "PieChart": {
+    "module": "charts",
+    "desc": "Show the share of each category in a total.",
+    "api": "Pass values in display order. Use label for the chart name and labels to identify individual data points in the accessible summary."
+  },
+  "DonutChart": {
+    "module": "charts",
+    "desc": "Compare proportions in a ring.",
+    "api": "Pass values in display order. Use label for the chart name and labels to identify individual data points in the accessible summary."
+  },
+  "RadarChart": {
+    "module": "charts",
+    "desc": "Compare three or more dimensions on a shared scale.",
+    "api": "Pass values in display order. Use label for the chart name and labels to identify individual data points in the accessible summary."
+  },
+  "FunnelChart": {
+    "module": "charts",
+    "desc": "Compare counts as users move through successive steps.",
+    "api": "Pass values in display order. Use label for the chart name and labels to identify individual data points in the accessible summary."
+  },
+  "LollipopChart": {
+    "module": "charts",
+    "desc": "Compare individual values against a common baseline.",
+    "api": "Pass values in display order. Use label for the chart name and labels to identify individual data points in the accessible summary."
+  },
+  "WaterfallChart": {
+    "module": "charts",
+    "desc": "Track the cumulative effect of increases and decreases.",
+    "api": "Pass values in display order. Use label for the chart name and labels to identify individual data points in the accessible summary."
+  },
+  "Histogram": {
+    "module": "charts",
+    "desc": "Show counts for adjacent, equal-width bins.",
+    "api": "Pass values in display order. Use label for the chart name and labels to identify individual data points in the accessible summary."
+  },
+  "ScatterPlot": {
+    "module": "charts",
+    "desc": "Plot paired observations on two numeric axes.",
+    "api": ""
+  },
+  "BubbleChart": {
+    "module": "charts",
+    "desc": "Compare two coordinates and encode a third quantity by area.",
+    "api": ""
+  },
+  "StackedBarChart": {
+    "module": "charts",
+    "desc": "Compare totals and the contribution of two series.",
+    "api": ""
+  },
+  "GroupedBarChart": {
+    "module": "charts",
+    "desc": "Compare two series side by side for each period.",
+    "api": ""
+  },
+  "SlopeChart": {
+    "module": "charts",
+    "desc": "Track how each value changed between two points in time.",
+    "api": ""
+  },
+  "GaugeChart": {
+    "module": "charts",
+    "desc": "Show progress relative to a fixed maximum.",
+    "api": ""
+  },
+  "BulletChart": {
+    "module": "charts",
+    "desc": "Compare a measurement with a visible target.",
+    "api": ""
+  },
+  "CandlestickChart": {
+    "module": "charts",
+    "desc": "Show the open, high, low and close for each interval.",
+    "api": ""
+  },
+  "Navbar": {
+    "module": "navigation",
+    "desc": "Connect the main areas of a site.",
+    "api": ""
+  },
+  "Sidebar": {
+    "module": "navigation",
+    "desc": "Group destinations in a vertical navigation rail.",
+    "api": ""
+  },
+  "Breadcrumbs": {
+    "module": "navigation",
+    "desc": "Trace the path from a collection to its current item.",
+    "api": ""
+  },
+  "TableOfContents": {
+    "module": "navigation",
+    "desc": "Link to the sections of a document.",
+    "api": ""
+  },
+  "BottomNav": {
+    "module": "navigation",
+    "desc": "Place the most frequent destinations within thumb reach.",
+    "api": ""
+  },
+  "Pagination": {
+    "module": "navigation",
+    "desc": "Move between result pages without leaving the current view.",
+    "api": ""
+  },
+  "Tabs": {
+    "module": "navigation",
+    "desc": "Switch between panels using a click or the arrow keys.",
+    "api": ""
+  },
+  "Stepper": {
+    "module": "navigation",
+    "desc": "Identify the current step of a multi-step process.",
+    "api": ""
+  },
+  "SegmentedControl": {
+    "module": "navigation",
+    "desc": "Select one of several mutually exclusive modes.",
+    "api": ""
+  },
+  "CommandMenu": {
+    "module": "navigation",
+    "desc": "Find a command by typing part of its name.",
+    "api": ""
+  },
+  "Dropdown": {
+    "module": "navigation",
+    "desc": "Pick an action from a menu that supports keyboard navigation.",
+    "api": ""
+  },
+  "ContextMenu": {
+    "module": "navigation",
+    "desc": "Right-click the trigger or press it to open contextual actions.",
+    "api": ""
+  },
+  "Toolbar": {
+    "module": "navigation",
+    "desc": "Group task shortcuts with arrow-key navigation.",
+    "api": ""
+  },
+  "SkipLink": {
+    "module": "navigation",
+    "desc": "Jump straight to a page landmark using a keyboard link.",
+    "api": ""
+  },
+  "SplitPane": {
+    "module": "navigation",
+    "desc": "Adjust how much space each side of a layout uses.",
+    "api": ""
   }
 }

@@ -1,0 +1,37 @@
+.pp-links a {
+  display: inline-flex;
+  text-decoration: none;
+  padding: 5px;
+  color: var(--pp-muted);
+  border-radius: 6px;
+}
+.pp-links [aria-current],
+.pp-links a:hover {
+  color: var(--pp-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.pp-bottom {
+  padding: 12px;
+  box-shadow: 0 3px 18px #0002;
+  border-radius: 25px;
+}
+.pp-tab {
+  padding: 7px 12px;
+  cursor: pointer;
+  border-radius: 12px;
+  font: inherit;
+  color: var(--pp-ink);
+}
+.pp-tab[data-selected] {
+  background: var(--pp-accent);
+  color: white;
+}
+.pp-tab[data-focused],
+.pp-tab:hover:not([data-selected]) {
+  background: var(--pp-chip);
+  color: var(--pp-ink);
+}
+.pp-tab[data-focus-visible] {
+  outline: 2px solid var(--pp-accent);
+}

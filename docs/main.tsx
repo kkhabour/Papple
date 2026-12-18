@@ -946,14 +946,12 @@ function App() {
                 className={s === active ? "current" : ""}
                 key={s}
                 onClick={() =>
-                  document
-                    .getElementById(slug(s))
-                    ?.scrollIntoView({
-                      behavior: matchMedia("(prefers-reduced-motion:reduce)")
-                        .matches
-                        ? "instant"
-                        : "smooth",
-                    })
+                  document.getElementById(slug(s))?.scrollIntoView({
+                    behavior: matchMedia("(prefers-reduced-motion:reduce)")
+                      .matches
+                      ? "instant"
+                      : "smooth",
+                  })
                 }
               >
                 {s === "States" ? "Loading and disabled" : s}

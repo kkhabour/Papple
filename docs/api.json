@@ -3948,5 +3948,783 @@
       "type": "Record<string, string>",
       "native": false
     }
+  ],
+  "LineChart": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "values",
+      "optional": false,
+      "type": "readonly number[]",
+      "native": false
+    },
+    {
+      "key": "color",
+      "optional": true,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "labels",
+      "optional": true,
+      "type": "readonly string[]",
+      "native": false
+    }
+  ],
+  "Sparkline": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "values",
+      "optional": false,
+      "type": "readonly number[]",
+      "native": false
+    },
+    {
+      "key": "color",
+      "optional": true,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "labels",
+      "optional": true,
+      "type": "readonly string[]",
+      "native": false
+    }
+  ],
+  "AreaChart": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "values",
+      "optional": false,
+      "type": "readonly number[]",
+      "native": false
+    },
+    {
+      "key": "color",
+      "optional": true,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "labels",
+      "optional": true,
+      "type": "readonly string[]",
+      "native": false
+    }
+  ],
+  "BarChart": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "values",
+      "optional": false,
+      "type": "readonly number[]",
+      "native": false
+    },
+    {
+      "key": "color",
+      "optional": true,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "labels",
+      "optional": true,
+      "type": "readonly string[]",
+      "native": false
+    }
+  ],
+  "ColumnChart": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "values",
+      "optional": false,
+      "type": "readonly number[]",
+      "native": false
+    },
+    {
+      "key": "color",
+      "optional": true,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "labels",
+      "optional": true,
+      "type": "readonly string[]",
+      "native": false
+    }
+  ],
+  "PieChart": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "values",
+      "optional": false,
+      "type": "readonly number[]",
+      "native": false
+    },
+    {
+      "key": "color",
+      "optional": true,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "labels",
+      "optional": true,
+      "type": "readonly string[]",
+      "native": false
+    }
+  ],
+  "DonutChart": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "values",
+      "optional": false,
+      "type": "readonly number[]",
+      "native": false
+    },
+    {
+      "key": "color",
+      "optional": true,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "labels",
+      "optional": true,
+      "type": "readonly string[]",
+      "native": false
+    }
+  ],
+  "RadarChart": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "values",
+      "optional": false,
+      "type": "readonly number[]",
+      "native": false
+    },
+    {
+      "key": "color",
+      "optional": true,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "labels",
+      "optional": true,
+      "type": "readonly string[]",
+      "native": false
+    }
+  ],
+  "FunnelChart": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "values",
+      "optional": false,
+      "type": "readonly number[]",
+      "native": false
+    },
+    {
+      "key": "color",
+      "optional": true,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "labels",
+      "optional": true,
+      "type": "readonly string[]",
+      "native": false
+    }
+  ],
+  "LollipopChart": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "values",
+      "optional": false,
+      "type": "readonly number[]",
+      "native": false
+    },
+    {
+      "key": "color",
+      "optional": true,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "labels",
+      "optional": true,
+      "type": "readonly string[]",
+      "native": false
+    }
+  ],
+  "WaterfallChart": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "values",
+      "optional": false,
+      "type": "readonly number[]",
+      "native": false
+    },
+    {
+      "key": "color",
+      "optional": true,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "labels",
+      "optional": true,
+      "type": "readonly string[]",
+      "native": false
+    }
+  ],
+  "Histogram": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "values",
+      "optional": false,
+      "type": "readonly number[]",
+      "native": false
+    },
+    {
+      "key": "color",
+      "optional": true,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "labels",
+      "optional": true,
+      "type": "readonly string[]",
+      "native": false
+    }
+  ],
+  "ScatterPlot": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "points",
+      "optional": false,
+      "type": "[number, number, (number | undefined)?][]",
+      "native": false
+    },
+    {
+      "key": "color",
+      "optional": true,
+      "type": "string",
+      "native": false
+    }
+  ],
+  "BubbleChart": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "points",
+      "optional": false,
+      "type": "[number, number, (number | undefined)?][]",
+      "native": false
+    },
+    {
+      "key": "color",
+      "optional": true,
+      "type": "string",
+      "native": false
+    }
+  ],
+  "StackedBarChart": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "pairs",
+      "optional": false,
+      "type": "[number, number][]",
+      "native": false
+    },
+    {
+      "key": "color",
+      "optional": true,
+      "type": "string",
+      "native": false
+    }
+  ],
+  "GroupedBarChart": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "pairs",
+      "optional": false,
+      "type": "[number, number][]",
+      "native": false
+    },
+    {
+      "key": "color",
+      "optional": true,
+      "type": "string",
+      "native": false
+    }
+  ],
+  "SlopeChart": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "pairs",
+      "optional": false,
+      "type": "[number, number][]",
+      "native": false
+    },
+    {
+      "key": "color",
+      "optional": true,
+      "type": "string",
+      "native": false
+    }
+  ],
+  "GaugeChart": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "value",
+      "optional": false,
+      "type": "number",
+      "native": false
+    },
+    {
+      "key": "color",
+      "optional": true,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "max",
+      "optional": true,
+      "type": "number",
+      "native": false
+    }
+  ],
+  "BulletChart": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "value",
+      "optional": false,
+      "type": "number",
+      "native": false
+    },
+    {
+      "key": "target",
+      "optional": false,
+      "type": "number",
+      "native": false
+    },
+    {
+      "key": "color",
+      "optional": true,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "max",
+      "optional": true,
+      "type": "number",
+      "native": false
+    }
+  ],
+  "CandlestickChart": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "candles",
+      "optional": false,
+      "type": "[number, number, number, number][]",
+      "native": false
+    },
+    {
+      "key": "color",
+      "optional": true,
+      "type": "string",
+      "native": false
+    }
+  ],
+  "Navbar": [
+    {
+      "key": "links",
+      "optional": false,
+      "type": "Record<string, string>",
+      "native": false
+    },
+    {
+      "key": "current",
+      "optional": true,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "label",
+      "optional": true,
+      "type": "string",
+      "native": false
+    }
+  ],
+  "Sidebar": [
+    {
+      "key": "links",
+      "optional": false,
+      "type": "Record<string, string>",
+      "native": false
+    },
+    {
+      "key": "current",
+      "optional": true,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "label",
+      "optional": true,
+      "type": "string",
+      "native": false
+    }
+  ],
+  "Breadcrumbs": [
+    {
+      "key": "links",
+      "optional": false,
+      "type": "Record<string, string>",
+      "native": false
+    },
+    {
+      "key": "current",
+      "optional": true,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "label",
+      "optional": true,
+      "type": "string",
+      "native": false
+    }
+  ],
+  "TableOfContents": [
+    {
+      "key": "links",
+      "optional": false,
+      "type": "Record<string, string>",
+      "native": false
+    },
+    {
+      "key": "current",
+      "optional": true,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "label",
+      "optional": true,
+      "type": "string",
+      "native": false
+    }
+  ],
+  "BottomNav": [
+    {
+      "key": "links",
+      "optional": false,
+      "type": "Record<string, string>",
+      "native": false
+    },
+    {
+      "key": "current",
+      "optional": true,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "label",
+      "optional": true,
+      "type": "string",
+      "native": false
+    }
+  ],
+  "Pagination": [
+    {
+      "key": "pages",
+      "optional": false,
+      "type": "number",
+      "native": false
+    },
+    {
+      "key": "page",
+      "optional": true,
+      "type": "number",
+      "native": false
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "((v: number) => void)",
+      "native": false
+    }
+  ],
+  "Tabs": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "panels",
+      "optional": false,
+      "type": "Record<string, ReactNode>",
+      "native": false
+    },
+    {
+      "key": "onSelect",
+      "optional": true,
+      "type": "((id: string) => void)",
+      "native": false
+    }
+  ],
+  "Stepper": [
+    {
+      "key": "items",
+      "optional": false,
+      "type": "string[]",
+      "native": false
+    },
+    {
+      "key": "step",
+      "optional": false,
+      "type": "number",
+      "native": false
+    }
+  ],
+  "SegmentedControl": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "items",
+      "optional": false,
+      "type": "string[]",
+      "native": false
+    },
+    {
+      "key": "onSelect",
+      "optional": true,
+      "type": "((value: string) => void)",
+      "native": false
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string",
+      "native": false
+    }
+  ],
+  "CommandMenu": [
+    {
+      "key": "items",
+      "optional": false,
+      "type": "string[]",
+      "native": false
+    },
+    {
+      "key": "onSelect",
+      "optional": true,
+      "type": "((value: string) => void)",
+      "native": false
+    }
+  ],
+  "Dropdown": [
+    {
+      "key": "items",
+      "optional": false,
+      "type": "string[]",
+      "native": false
+    },
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "onSelect",
+      "optional": true,
+      "type": "((value: string) => void)",
+      "native": false
+    }
+  ],
+  "ContextMenu": [
+    {
+      "key": "items",
+      "optional": false,
+      "type": "string[]",
+      "native": false
+    },
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "onSelect",
+      "optional": true,
+      "type": "((value: string) => void)",
+      "native": false
+    }
+  ],
+  "Toolbar": [
+    {
+      "key": "items",
+      "optional": false,
+      "type": "string[]",
+      "native": false
+    },
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "onSelect",
+      "optional": true,
+      "type": "((value: string) => void)",
+      "native": false
+    }
+  ],
+  "SkipLink": [
+    {
+      "key": "children",
+      "optional": false,
+      "type": "ReactNode",
+      "native": false
+    },
+    {
+      "key": "target",
+      "optional": false,
+      "type": "string",
+      "native": false
+    }
+  ],
+  "SplitPane": [
+    {
+      "key": "first",
+      "optional": false,
+      "type": "ReactNode",
+      "native": false
+    },
+    {
+      "key": "second",
+      "optional": false,
+      "type": "ReactNode",
+      "native": false
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "((percent: number) => void)",
+      "native": false
+    }
   ]
 }
