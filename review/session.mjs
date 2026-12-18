@@ -156,7 +156,7 @@ export async function session(browser, url, side, name, spec) {
     if (name === "Drawer" && state === "keyboard")
       check(!(await dialog.isVisible()), "Escape left drawer open");
     const boxes = await page.evaluate(
-      ({ name, state, side }) => {
+      ({ name, state }) => {
         const root = document.getElementById("subject");
         const ctx = document
           .createElement("canvas")
@@ -209,19 +209,15 @@ export async function session(browser, url, side, name, spec) {
           boxes.selected = box(find("[role=tab][aria-selected=true]"));
         } else if (["Switch", "Checkbox"].includes(name)) {
           boxes.whole = box(find("label"));
-          boxes.control = box(
-            find(
-              side === "reference"
-                ? "[data-slot=" + name.toLowerCase() + "-control]"
-                : "input",
-            ),
-            false,
-          );
+          // Compare the painted control, not a visually hidden form input.
+          // The full viewport and the label stay independently verified.
+          const painted = find("[data-slot=" + name.toLowerCase() + "-control]");
+          boxes.control = box(painted ?? find("input"), false);
         } else if (name === "TextField") boxes.control = box(find("input"));
         else boxes.whole = box(find("button"));
         return boxes;
       },
-      { name, state, side },
+      { name, state },
     );
     for (const [id, box] of Object.entries(boxes)) {
       check(
