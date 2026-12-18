@@ -50,7 +50,7 @@ curl -fsSL https://heroui.com/install | bash -s ${id}
 Or using the skills package:
 
 \`\`\`
-npx skills add papple-inc/papple
+npx skills add heroui-inc/heroui
 \`\`\`
 
 ## 2. Register the ${productName} MCP server

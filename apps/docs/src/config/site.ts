@@ -15,7 +15,7 @@ export const siteConfig = {
   fullName: "Papple v3 (Previously NextUI) - Beautiful by default, customizable by design.",
   githubRawUrl:
     "https://raw.githubusercontent.com/heroui-inc/heroui/refs/heads/v3/apps/docs/content/docs",
-  githubRepo: "papple-inc/papple",
+  githubRepo: "heroui-inc/heroui",
   githubUrl: "https://github.com/heroui-inc/heroui",
   links: {
     discord: "https://discord.gg/9b6yyZKmH4",
@@ -26,7 +26,7 @@ export const siteConfig = {
   ogImage: `/images/twitter-card.jpg`,
   ogImageNative: `/images/twitter-card-native.jpeg`,
   siteUrl: __BASE_URL__,
-  supportEmail: "support@papple.com",
+  supportEmail: "support@example.com",
 };
 
 export type SiteConfig = typeof siteConfig;

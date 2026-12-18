@@ -2,7 +2,7 @@
   "name": "@papple/styles",
   "version": "3.2.9",
   "description": "Papple core styles and Tailwind plugin",
-  "author": "Papple <support@papple.com>",
+  "author": "Papple <support@example.com>",
   "homepage": "https://heroui.com",
   "repository": {
     "type": "git",

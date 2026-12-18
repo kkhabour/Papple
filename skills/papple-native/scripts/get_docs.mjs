@@ -54,7 +54,7 @@ async function fetchApi(path) {
 }
 
 /**
- * Fetch MDX directly from v3.papple.com as fallback.
+ * Fetch MDX directly from v3.heroui.com as fallback.
  */
 async function fetchFallback(path) {
   // Ensure path starts with /docs and ends with .mdx

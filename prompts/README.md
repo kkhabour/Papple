@@ -35,8 +35,8 @@ The universal `papple-system-prompt.md` works with any tool that accepts system-
 For deeper integration beyond system prompts:
 
 - **MCP Server** — The Papple MCP server provides real-time component docs, source code, and theme tokens to AI agents. See the [`@papple/react-mcp`](https://www.npmjs.com/package/@heroui/react-mcp) package.
-- **React documentation index** — [papple.com/react/llms.txt](https://heroui.com/react/llms.txt).
-- **Full React documentation** — [papple.com/react/llms-full.txt](https://heroui.com/react/llms-full.txt). The root [llms.txt](https://heroui.com/llms.txt) is a cross-platform index covering React and Native.
+- **React documentation index** — [heroui.com/react/llms.txt](https://heroui.com/react/llms.txt).
+- **Full React documentation** — [heroui.com/react/llms-full.txt](https://heroui.com/react/llms-full.txt). The root [llms.txt](https://heroui.com/llms.txt) is a cross-platform index covering React and Native.
 - **Component index** — [All React components](https://heroui.com/docs/react/components), including components omitted from these focused prompts.
 
 ## Contributing

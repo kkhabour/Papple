@@ -95,7 +95,7 @@ async function fetchApi(endpoint, method = "GET", body = null) {
 }
 
 /**
- * Fetch MDX directly from v3.papple.com as fallback.
+ * Fetch MDX directly from v3.heroui.com as fallback.
  */
 async function fetchFallback(component) {
   const kebabName = toKebabCase(component);

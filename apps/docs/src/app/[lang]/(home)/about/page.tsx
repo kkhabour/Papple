@@ -21,7 +21,7 @@ export default function AboutPage() {
           Papple provides components for React applications on the web and for React Native
           applications on mobile. The project focuses on accessible behavior, customizable
           composition, typed developer APIs, and polished defaults that teams can adapt to their own
-          products. The public documentation at <a href="/">papple.com</a> includes installation
+          products. The public documentation at <a href="/">heroui.com</a> includes installation
           guides, component references, examples, theming resources, release notes, and migration
           guidance.
         </p>

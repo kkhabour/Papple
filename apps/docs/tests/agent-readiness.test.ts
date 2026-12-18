@@ -524,7 +524,7 @@ describe("Papple agent readiness", () => {
     expect(organization.contactPoint).toEqual({
       "@type": "ContactPoint",
       contactType: "customer support",
-      email: "sales@papple.com",
+      email: "sales@example.com",
     });
     expect(organization).not.toHaveProperty("address");
   });
@@ -538,11 +538,11 @@ describe("Papple agent readiness", () => {
     const contactText = extractText(ContactPage());
     const privacyText = extractText(PrivacyPage());
 
-    expect(contactText).toContain("sales@papple.com");
-    expect(contactText).toContain("junior@papple.com");
+    expect(contactText).toContain("sales@example.com");
+    expect(contactText).toContain("junior@example.com");
     expect(contactText).not.toContain("jrgarciadev@gmail.com");
-    expect(privacyText).toContain("sales@papple.com");
-    expect(privacyText).toContain("junior@papple.com");
+    expect(privacyText).toContain("sales@example.com");
+    expect(privacyText).toContain("junior@example.com");
     expect(privacyText).not.toContain("jrgarciadev@gmail.com");
     expect(privacyText).toContain("Vercel Analytics");
     expect(privacyText).toContain("PostHog");

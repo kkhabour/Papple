@@ -98,7 +98,7 @@ jobs:
 
   continuous-release:
     name: Continuous Release
-    if: github.repository == 'papple-inc/papple'
+    if: github.repository == 'heroui-inc/heroui'
     needs: [build]
     runs-on: ubuntu-latest
     timeout-minutes: 15

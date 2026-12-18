@@ -16,7 +16,7 @@ export interface DocsLayoutProps {
   sidebarHeader?: ReactNode;
   /** Page actions pinned to the top-right corner (md and up). */
   actions?: ReactNode;
-  /** Logo for the mobile bar and drawer. Links to papple.com, so keep it a plain `<a>`. */
+  /** Logo for the mobile bar and drawer. Links to heroui.com, so keep it a plain `<a>`. */
   mobileTitle?: ReactNode;
   /** Mobile bar actions, before the menu button. */
   mobileActions?: ReactNode;

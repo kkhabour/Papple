@@ -19,9 +19,9 @@ export default function ContactPage() {
         <h2>Email contacts</h2>
         <p>
           For sales and partnership questions, email{" "}
-          <a href="mailto:sales@papple.com">sales@papple.com</a>. For general or privacy-related
-          questions, email <a href="mailto:junior@papple.com">junior@papple.com</a>. Papple does not
-          list a public street address or phone number in this repository, so this page does not
+          <a href="mailto:sales@example.com">sales@example.com</a>. For general or privacy-related
+          questions, email <a href="mailto:junior@example.com">junior@example.com</a>. Papple does
+          not list a public street address or phone number in this repository, so this page does not
           present one. These email addresses are the direct, verifiable contact options currently
           published by the project.
         </p>

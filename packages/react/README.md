@@ -37,7 +37,7 @@ Papple (previously NextUI) is a production-ready React component library that co
 
 ## Getting Started
 
-Visit [papple.com/docs/react/getting-started/quick-start](https://heroui.com/docs/react/getting-started/quick-start) to get started with Papple.
+Visit [heroui.com/docs/react/getting-started/quick-start](https://heroui.com/docs/react/getting-started/quick-start) to get started with Papple.
 
 ```bash
 npm install @papple/styles @papple/react
@@ -60,9 +60,9 @@ Papple is built for the AI-assisted development workflow.
 | Tool | What it does |
 |---|---|
 | **MCP Server** (`@papple/react-mcp`) | Components that understand your theme — install the server in Cursor, Claude Code, Windsurf, or any MCP-compatible editor |
-| **llms.txt** | Available at [papple.com/llms.txt](https://heroui.com/llms.txt) — structured context for LLMs about every component |
+| **llms.txt** | Available at [heroui.com/llms.txt](https://heroui.com/llms.txt) — structured context for LLMs about every component |
 | **AGENTS.md** | Run `npx papple-cli@latest agents-md --react` to download React v3 documentation into your project |
-| **Agent Skills** | Run `npx skills add papple-inc/papple` to install skills for supported coding agents |
+| **Agent Skills** | Run `npx skills add heroui-inc/heroui` to install skills for supported coding agents |
 
 Works with **Cursor**, **Claude Code**, **Windsurf**, **GitHub Copilot**, and any tool that supports MCP or `llms.txt`.
 
@@ -77,12 +77,12 @@ Works with **Cursor**, **Claude Code**, **Windsurf**, **GitHub Copilot**, and an
 
 ## Documentation
 
-- **Latest (v3)**: [papple.com](https://heroui.com)
-- **v2**: [v2.papple.com](https://v2.heroui.com)
+- **Latest (v3)**: [heroui.com](https://heroui.com)
+- **v2**: [v2.heroui.com](https://v2.heroui.com)
 
 ## Storybook
 
-Visit [storybook-v3.papple.com](https://storybook-v3.heroui.com/) to view the storybook for all components.
+Visit [storybook-v3.heroui.com](https://storybook-v3.heroui.com/) to view the storybook for all components.
 
 ## Roadmap
 

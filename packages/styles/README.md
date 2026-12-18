@@ -4,7 +4,7 @@ The core Papple styles package containing CSS files for components, themes, and 
 
 ## Documentation
 
-It's the [papple.com](https://heroui.com) website for the latest version of Papple.
+It's the [heroui.com](https://heroui.com) website for the latest version of Papple.
 
 - **Latest (v3)**: [https://heroui.com](https://heroui.com)
 - **v2**: [https://v2.heroui.com](https://v2.heroui.com)

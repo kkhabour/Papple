@@ -56,7 +56,7 @@ github:
 
 - **包内文档**：`@papple/react` 现在在 `node_modules/@papple/react/docs/` 下以 Markdown 形式附带文档，包括 `llms.txt` 索引以及组件和指南页面，在发布时由文档站生成。编码代理可以离线读取与项目所装版本一致的文档。在 `AGENTS.md` 或 `CLAUDE.md` 中让代理先读取 `docs/llms.txt`；参见 [LLMs.txt](/docs/react/getting-started/llms-txt)（[#7017](https://github.com/heroui-inc/heroui/pull/7017)）。
 - **papple-theming 技能**：新的代理技能，支持通过令牌、BEM 覆盖以及具名的亮色与暗色主题进行全局定制和完整主题创作，适用于 React 或任意框架。使用 `curl -fsSL https://heroui.com/install | bash -s papple-theming` 安装；参见 [使用代理定制主题](/docs/react/getting-started/theming-for-agents)（[#7017](https://github.com/heroui-inc/heroui/pull/7017)）。
-- **papple-react 技能**：当项目依赖 `@papple/react` 时，从已安装的包中读取组件文档与指南，否则回退到 papple.com（[#7017](https://github.com/heroui-inc/heroui/pull/7017)）。
+- **papple-react 技能**：当项目依赖 `@papple/react` 时，从已安装的包中读取组件文档与指南，否则回退到 heroui.com（[#7017](https://github.com/heroui-inc/heroui/pull/7017)）。
 - **ToggleButton**：新增 `fullWidth`，让按钮撑满容器宽度。适用于所有 `variant` 与 `size`，对应 `toggle-button--full-width` 修饰符（[#7012](https://github.com/heroui-inc/heroui/pull/7012)）。
 
 ## 错误修复

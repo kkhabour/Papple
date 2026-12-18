@@ -7,7 +7,7 @@ export function getOrganizationJsonLd() {
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
-      email: "sales@papple.com",
+      email: "sales@example.com",
     },
     logo: "https://heroui.com/icons/favicon.svg",
     name: "Papple",

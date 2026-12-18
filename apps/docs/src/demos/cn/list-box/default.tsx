@@ -13,7 +13,7 @@ export function Default() {
         </Avatar>
         <div className="flex flex-col">
           <Label>Bob</Label>
-          <Description>bob@papple.com</Description>
+          <Description>bob@example.com</Description>
         </div>
         <ListBox.ItemIndicator />
       </ListBox.Item>
@@ -27,7 +27,7 @@ export function Default() {
         </Avatar>
         <div className="flex flex-col">
           <Label>Fred</Label>
-          <Description>fred@papple.com</Description>
+          <Description>fred@example.com</Description>
         </div>
         <ListBox.ItemIndicator />
       </ListBox.Item>
@@ -41,7 +41,7 @@ export function Default() {
         </Avatar>
         <div className="flex flex-col">
           <Label>Martha</Label>
-          <Description>martha@papple.com</Description>
+          <Description>martha@example.com</Description>
         </div>
         <ListBox.ItemIndicator />
       </ListBox.Item>

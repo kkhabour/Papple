@@ -31,7 +31,7 @@ const DISCOUNT_CAMPAIGN = "launch_discount";
 const DEFAULT_CAMPAIGN = "pro_default";
 
 export const getProHref = (medium: string, campaign: string) =>
-  `${PRO_URL}?utm_source=papple.com&utm_medium=${medium}&utm_campaign=${campaign}`;
+  `${PRO_URL}?utm_source=heroui.com&utm_medium=${medium}&utm_campaign=${campaign}`;
 
 const withPercent = (template: string, percent: number | undefined) =>
   template.replace("{percent}", String(percent ?? 0));

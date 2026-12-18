@@ -18,7 +18,7 @@ export default function PrivacyPage() {
       <section>
         <h2>Scope of this page</h2>
         <p>
-          This page applies to the public Papple documentation website at papple.com, including the
+          This page applies to the public Papple documentation website at heroui.com, including the
           About, Contact, and Privacy pages, and to messages people choose to send to the contact
           addresses published on this site. Papple primarily uses this website to publish
           documentation and resources for its open-source React web and React Native UI libraries.
@@ -28,9 +28,9 @@ export default function PrivacyPage() {
       <section>
         <h2>Information you choose to share</h2>
         <p>
-          If you email <a href="mailto:sales@papple.com">sales@papple.com</a> or{" "}
-          <a href="mailto:junior@papple.com">junior@papple.com</a>, you control what you include in
-          the message. Do not send passwords, authentication tokens, financial account details,
+          If you email <a href="mailto:sales@example.com">sales@example.com</a> or{" "}
+          <a href="mailto:junior@example.com">junior@example.com</a>, you control what you include
+          in the message. Do not send passwords, authentication tokens, financial account details,
           government identification numbers, or other sensitive personal information by email.
         </p>
       </section>
@@ -53,9 +53,9 @@ export default function PrivacyPage() {
           Using Papple components in an application is separate from visiting this documentation
           website. Developers who build with Papple are responsible for the privacy practices of
           their own applications and for explaining those practices to their users. For a
-          privacy-related question about papple.com or email sent to the addresses above, contact{" "}
-          <a href="mailto:junior@papple.com">junior@papple.com</a>. If you need a detail that is not
-          documented here, ask directly rather than assuming a policy or practice.
+          privacy-related question about heroui.com or email sent to the addresses above, contact{" "}
+          <a href="mailto:junior@example.com">junior@example.com</a>. If you need a detail that is
+          not documented here, ask directly rather than assuming a policy or practice.
         </p>
       </section>
     </TrustPage>

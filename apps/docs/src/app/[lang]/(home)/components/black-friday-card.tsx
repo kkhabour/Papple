@@ -26,7 +26,7 @@ export interface BlackFridayOffer {
 
 const SALE_ENDS_AT = Date.UTC(2026, 11, 7);
 
-// UTC, same schedule as the papple.com home card (papple-pro apps/website). The day offer sits
+// UTC, same schedule as the heroui.com home card (papple-pro apps/website). The day offer sits
 // inside the week and wins while it runs: same code and percent as the week (so week buyers paid
 // the same price), only the gold look and label change. The Stripe promotion code is switched on by
 // hand, so keep these dates in step with it.
@@ -232,7 +232,7 @@ export function BlackFridayContent({
   const dict = useDictionary().proBanner;
   const copy = dict.blackFriday;
   const styles = TONES[offer.tone];
-  const href = `${PRO_URL}/pricing?utm_source=papple.com&utm_medium=pro_banner&utm_campaign=${offer.campaign}`;
+  const href = `${PRO_URL}/pricing?utm_source=heroui.com&utm_medium=pro_banner&utm_campaign=${offer.campaign}`;
 
   return (
     <>

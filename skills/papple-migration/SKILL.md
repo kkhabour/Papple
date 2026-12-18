@@ -137,4 +137,4 @@ When using Cursor or other MCP clients, configure the Migration MCP server for t
 
 ## Preview Mode
 
-This skill targets the staging deployment of the `docs/migration` branch. Once docs are merged to main and live on papple.com, set `PAPPLE_MIGRATION_DOCS_BASE=https://heroui.com/docs/react/migration` or update the default in scripts.
+This skill targets the staging deployment of the `docs/migration` branch. Once docs are merged to main and live on heroui.com, set `PAPPLE_MIGRATION_DOCS_BASE=https://heroui.com/docs/react/migration` or update the default in scripts.

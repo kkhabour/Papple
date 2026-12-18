@@ -5,7 +5,7 @@ import {Button, InputGroup, Label, TextField} from "@papple/react";
 
 export function WithCopySuffix() {
   return (
-    <TextField className="w-full max-w-[280px]" defaultValue="papple.com" name="website">
+    <TextField className="w-full max-w-[280px]" defaultValue="example.com" name="website">
       <Label>Website</Label>
       <InputGroup>
         <InputGroup.Input className="w-full max-w-[280px]" />

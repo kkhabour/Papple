@@ -14,7 +14,7 @@ import {ThemeCodePanel} from "./theme-code-panel";
 function getProUrl(utm: {campaign?: string; content?: string; medium: string}) {
   const url = new URL(PAPPLE_PRO_URL);
 
-  url.searchParams.set("utm_source", "papple.com");
+  url.searchParams.set("utm_source", "heroui.com");
   url.searchParams.set("utm_medium", utm.medium);
   if (utm.campaign) url.searchParams.set("utm_campaign", utm.campaign);
   if (utm.content) url.searchParams.set("utm_content", utm.content);

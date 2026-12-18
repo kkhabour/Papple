@@ -4,7 +4,7 @@ import {Input} from "@papple/react";
 import React from "react";
 
 export function Controlled() {
-  const [value, setValue] = React.useState("papple.com");
+  const [value, setValue] = React.useState("heroui.com");
 
   return (
     <div className="flex w-80 flex-col gap-2">
