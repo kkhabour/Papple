@@ -410,17 +410,17 @@ Now use it in your components:
 
 ## Variables Reference
 
-Papple defines three types of variables in [`variables.css`](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/themes/default/variables.css):
+Papple defines three types of variables in [`variables.css`](https://github.com/kkhabour/Papple/blob/main/packages/styles/themes/default/variables.css):
 
 1. **Base Variables**: Non-changing values like `--white`, `--black`, spacing, and typography
 2. **Theme Variables**: Colors that change between light/dark themes, plus scrollbar tokens (`--scrollbar-thumb`, `--scrollbar-width`, etc.)
 3. **Calculated Variables**: Hover states, soft variants, and border/separator levels (the **Calculated Colors** block in each light/dark theme, using `color-mix()`)
 
-For a complete reference, see: [Colors Documentation](/docs/react/getting-started/colors), [Default Theme Variables](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/themes/default/variables.css), [Shared Theme Utilities](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/themes/shared/theme.css)
+For a complete reference, see: [Colors Documentation](/docs/react/getting-started/colors), [Default Theme Variables](https://github.com/kkhabour/Papple/blob/main/packages/styles/themes/default/variables.css), [Shared Theme Utilities](https://github.com/kkhabour/Papple/blob/main/packages/styles/themes/shared/theme.css)
 
 **Tailwind theme bridge (`@theme inline`):**
 
-[`themes/shared/theme.css`](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/themes/shared/theme.css) maps semantic variables to Tailwind tokens (`--color-*`, `--radius-*`, `--ease-*`). Calculated colors reference underlying vars (e.g. `--surface-hover`, `--accent-soft`) from `variables.css` - they are not inlined with `color-mix()` in this file:
+[`themes/shared/theme.css`](https://github.com/kkhabour/Papple/blob/main/packages/styles/themes/shared/theme.css) maps semantic variables to Tailwind tokens (`--color-*`, `--radius-*`, `--ease-*`). Calculated colors reference underlying vars (e.g. `--surface-hover`, `--accent-soft`) from `variables.css` - they are not inlined with `color-mix()` in this file:
 <CollapsibleCode lang="css" code={`  @theme inline {
     --color-background: var(--background);
     --color-foreground: var(--foreground);
@@ -625,7 +625,7 @@ Papple applies a shared scrollbar style to component scroll areas (tables, popov
 </div>
 ```
 
-**Theme variables**: defined in light and dark theme blocks in [`variables.css`](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/themes/default/variables.css):
+**Theme variables**: defined in light and dark theme blocks in [`variables.css`](https://github.com/kkhabour/Papple/blob/main/packages/styles/themes/default/variables.css):
 
 | Variable | Description |
 |----------|-------------|

@@ -34,10 +34,8 @@ The universal `papple-system-prompt.md` works with any tool that accepts system-
 
 For deeper integration beyond system prompts:
 
-- **MCP Server** — The Papple MCP server provides real-time component docs, source code, and theme tokens to AI agents. See the [`@papple/react-mcp`](https://www.npmjs.com/package/@heroui/react-mcp) package.
-- **React documentation index** — [heroui.com/react/llms.txt](https://heroui.com/react/llms.txt).
-- **Full React documentation** — [heroui.com/react/llms-full.txt](https://heroui.com/react/llms-full.txt). The root [llms.txt](https://heroui.com/llms.txt) is a cross-platform index covering React and Native.
-- **Component index** — [All React components](https://heroui.com/docs/react/components), including components omitted from these focused prompts.
+- **Documentation source** — [React docs](https://github.com/kkhabour/Papple/tree/main/apps/docs/content/docs/en/react) in this repository.
+- **Component index** — [All React components](https://github.com/kkhabour/Papple/tree/main/apps/docs/content/docs/en/react/components), including components omitted from these focused prompts.
 
 ## Contributing
 
@@ -51,4 +49,4 @@ Keep shared guidance synchronized across all three prompts. When validating an u
 - Check component props and composition against `packages/react/src/components/`, and variants against `packages/styles/src/components/`.
 - Type-check JSX examples and complete examples against the matching Papple version. A type check does not catch invalid nested buttons, missing accessible names, or client/server boundary errors; review those separately.
 - Verify the framework's CSS integration and smoke-build the complete Vite example when setup changes.
-- Retrieve current component docs through `@papple/react-mcp` or the React documentation links when an API is not covered here. Repository contributors can also use the source and demos in `apps/docs/src/demos/en/`.
+- Retrieve current component docs through the React documentation links when an API is not covered here. Repository contributors can also use the source and demos in `apps/docs/src/demos/en/`.

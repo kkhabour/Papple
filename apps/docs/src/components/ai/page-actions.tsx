@@ -15,7 +15,7 @@ import {useCopyButton} from "fumadocs-ui/utils/use-copy-button";
 import {useMemo, useState} from "react";
 
 import {useDictionary} from "@/hooks/use-dictionary";
-import {ClaudeIcon, CursorIcon, OpenAIIcon, VSCodeIcon} from "@/icons/dev";
+import {ClaudeIcon, OpenAIIcon} from "@/icons/dev";
 import {cn} from "@/utils/cn";
 import {__DEV__} from "@/utils/env";
 
@@ -88,7 +88,7 @@ export interface PageActionsProps {
 
 /**
  * Page header split button. The main segment copies an AI prompt for the page;
- * the menu copies or opens the page as Markdown, installs the MCP server, or
+ * the menu copies or opens the page as Markdown, or
  * opens the page in ChatGPT or Claude.
  */
 export function PageActions({markdownUrl, prompt}: PageActionsProps) {
@@ -142,20 +142,6 @@ export function PageActions({markdownUrl, prompt}: PageActionsProps) {
         icon: <LogoMarkdown />,
         key: "markdown",
         title: actions.items.markdown.title,
-      },
-      {
-        description: actions.items.cursor.description,
-        href: "cursor://anysphere.cursor-deeplink/mcp/install?name=papple-react&config=eyJjb21tYW5kIjoibnB4IC15IEBoZXJvdWkvcmVhY3QtbWNwQGxhdGVzdCJ9",
-        icon: <CursorIcon size={16} />,
-        key: "cursor",
-        title: actions.items.cursor.title,
-      },
-      {
-        description: actions.items.vscode.description,
-        href: "vscode:mcp/install?%7B%22name%22%3A%22papple-react%22%2C%22type%22%3A%22stdio%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40papple%2Freact-mcp%40latest%22%5D%7D",
-        icon: <VSCodeIcon size={16} />,
-        key: "vscode",
-        title: actions.items.vscode.title,
       },
       {
         description: actions.items.chatgpt.description,

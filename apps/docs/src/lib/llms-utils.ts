@@ -86,8 +86,6 @@ export function generateIndexHeader(): string[] {
     ["Papple Agent API search", "/api/agent/search"],
     ["Papple Agent API page retrieval", "/api/agent/page"],
     ["Papple API catalog", "/.well-known/api-catalog"],
-    ["Papple MCP discovery handshake", "/.well-known/mcp"],
-    ["Papple MCP server card", "/.well-known/mcp/server-card.json"],
     ["Papple React MCP documentation", "/docs/react/getting-started/mcp-server"],
     ["Papple React default theme DESIGN.md", "/react/DESIGN.md"],
     ["Papple Native MCP documentation", "/docs/native/getting-started/mcp-server"],

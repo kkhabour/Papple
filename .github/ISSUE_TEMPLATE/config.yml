@@ -1,17 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 💡 Feature Request
-    url: https://github.com/heroui-inc/heroui/discussions/categories/feature-requests
-    about: Suggest a new component, improve an existing component and etc
-  - name: 🤔 Long question or ideas?
-    url: https://github.com/heroui-inc/heroui/discussions
-    about: Ask long-form questions and discuss ideas.
-  - name: 💬 Discord Community Chat
-    url: https://discord.gg/9b6yyZKmH4
-    about: Ask quick questions or simply chat on the `Papple` community Discord server.
-  - name: 🗞️ New Updates (X)
-    url: https://x.com/hero_ui
-    about: Link to our X account if you want to follow us and stay up to date with Papple news
-  - name: 🔒 Report a security vulnerability
-    url: https://github.com/heroui-inc/heroui/security/advisories/new
+  - name: Feature request
+    url: https://github.com/kkhabour/Papple/discussions/categories/ideas
+    about: Suggest a new component or an improvement to an existing one.
+  - name: Question or long discussion
+    url: https://github.com/kkhabour/Papple/discussions
+    about: Ask questions and discuss ideas.
+  - name: Report a security vulnerability
+    url: https://github.com/kkhabour/Papple/security/advisories/new
     about: Do not open a public issue. Report it privately here.

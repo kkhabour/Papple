@@ -16,7 +16,7 @@ This skill helps agents migrate Papple v2 applications to v3. Papple v3 introduc
 ## Installation
 
 ```bash
-curl -fsSL https://heroui.com/install | bash -s papple-migration
+npx skills add kkhabour/Papple # then pick papple-migration
 ```
 
 ---
@@ -77,20 +77,6 @@ Examples:
 
 Override base URL with `PAPPLE_MIGRATION_DOCS_BASE` when docs are merged to production.
 
-### MCP Alternative
-
-When using Cursor or other MCP clients, configure the Migration MCP server for tool-based access:
-
-```json
-{
-  "mcpServers": {
-    "papple-migration": {
-      "url": "https://migration-mcp.heroui.com"
-    }
-  }
-}
-```
-
 ---
 
 ## Migration Strategies
@@ -135,6 +121,6 @@ When using Cursor or other MCP clients, configure the Migration MCP server for t
 
 ---
 
-## Preview Mode
+## Docs location
 
-This skill targets the staging deployment of the `docs/migration` branch. Once docs are merged to main and live on heroui.com, set `PAPPLE_MIGRATION_DOCS_BASE=https://heroui.com/docs/react/migration` or update the default in scripts.
+Papple has no hosted docs site yet. Set `PAPPLE_MIGRATION_DOCS_BASE` to a base URL that serves the migration `.mdx` files, or read them from `apps/docs/content/docs/en/react/migration/` in the repository.

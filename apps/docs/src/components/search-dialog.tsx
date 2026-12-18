@@ -1,13 +1,11 @@
 "use client";
 
-import type {ProSearchItem} from "@/lib/pro-components";
 import type {Item, Node} from "fumadocs-core/page-tree";
 import type {SearchItemType, SharedProps} from "fumadocs-ui/components/dialog/search";
 import type {ComponentProps, ReactNode} from "react";
 
 import {useTranslations} from "@fuma-translate/react";
-import {Cube, FileText, Hashtag, Magnifier, Sparkles} from "@gravity-ui/icons";
-import {useAgent} from "@heroui/agent/next";
+import {Cube, FileText, Hashtag, Magnifier} from "@gravity-ui/icons";
 import {Kbd, Tabs} from "@papple/react";
 import {useDocsSearch} from "fumadocs-core/search/client";
 import {
@@ -23,17 +21,14 @@ import {useTreeContext} from "fumadocs-ui/contexts/tree";
 import {usePathname, useRouter} from "next/navigation";
 import {useCallback, useEffect, useMemo, useRef, useState} from "react";
 
-import {useProComponents} from "@/components/pro-components-provider";
 import {useDictionary} from "@/hooks/use-dictionary";
-import {PAPPLE_DOCS_AGENT_ID} from "@/lib/papple-agent";
-import {readsAsQuestion} from "@/lib/search-question";
 import {cn} from "@/utils/cn";
 import {currentVersion} from "@/utils/version";
 
 type Framework = "web" | "native";
-type Filter = "all" | "components" | "guides" | "pro";
-type GroupKey = "components" | "guides" | "pro" | "sections" | "suggested";
-type RowKind = "ai" | "page" | "section";
+type Filter = "all" | "components" | "guides";
+type GroupKey = "components" | "guides" | "sections" | "suggested";
+type RowKind = "page" | "section";
 
 interface Row {
   group?: GroupKey;
@@ -68,41 +63,11 @@ const DEFAULT_SUGGESTIONS: Record<Framework, string[]> = {
   ],
 };
 
-const FILTERS: Filter[] = ["all", "components", "guides", "pro"];
+const FILTERS: Filter[] = ["all", "components", "guides"];
 
 /** Rows per group: a short mix under "All", a longer list once a filter narrows it. */
-const ALL_LIMITS = {components: 5, guides: 4, pro: 3, sections: 5};
+const ALL_LIMITS = {components: 5, guides: 4, sections: 5};
 const FOCUSED_LIMIT = 20;
-
-/** Pro components whose name, slug or description contain every word of the query; names first. */
-function useProSearch(query: string, framework: Framework): ProSearchItem[] {
-  const items = useProComponents();
-
-  return useMemo(() => {
-    const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-
-    if (words.length === 0) return [];
-
-    const platform = framework === "native" ? "native" : "react";
-    const normalized = words.join(" ");
-    const titleRank = (item: ProSearchItem) => {
-      const title = item.title.toLowerCase();
-
-      return title.startsWith(normalized) ? 0 : title.includes(normalized) ? 1 : 2;
-    };
-
-    return items
-      .filter((item) => {
-        if (item.platform !== platform) return false;
-
-        const searchable =
-          `${item.title} ${item.name.replaceAll("-", " ")} ${item.description}`.toLowerCase();
-
-        return words.every((word) => searchable.includes(word));
-      })
-      .sort((a, b) => titleRank(a) - titleRank(b));
-  }, [framework, items, query]);
-}
 
 interface SectionHit {
   isHeading: boolean;
@@ -141,12 +106,10 @@ function Key({children, className}: {children: ReactNode; className?: string}) {
 function PageRow({
   description,
   icon,
-  isPro,
   title,
 }: {
   description?: ReactNode;
   icon: ReactNode;
-  isPro?: boolean;
   title: ReactNode;
 }) {
   return (
@@ -162,11 +125,6 @@ function PageRow({
           <span className="truncate text-xs leading-4 text-(--docs-fg-muted)">{description}</span>
         ) : null}
       </span>
-      {isPro ? (
-        <span className="inline-flex h-4.5 shrink-0 items-center rounded-full bg-accent-soft px-1.5 text-[10px] leading-none font-semibold tracking-[0.07em] text-accent-soft-foreground">
-          PRO
-        </span>
-      ) : null}
       <Key className="hidden group-aria-selected:inline-flex">↵</Key>
     </>
   );
@@ -189,13 +147,11 @@ function SectionRow({icon, page, section}: {icon: ReactNode; page: ReactNode; se
 }
 
 const ROW_CLASSES: Record<RowKind, string> = {
-  ai: "h-11 rounded-xl",
   page: "h-13 rounded-[14px]",
   section: "h-10 rounded-xl",
 };
 
 export default function CustomSearchDialog(props: SharedProps) {
-  const agent = useAgent(PAPPLE_DOCS_AGENT_ID);
   const dict = useDictionary();
   const searchDict = dict.searchDialog;
   const pathname = usePathname();
@@ -227,30 +183,6 @@ export default function CustomSearchDialog(props: SharedProps) {
   };
 
   const prompt = search.trim();
-  const isAiEnabled = locale === "en";
-
-  const askAi = useCallback(() => {
-    if (!prompt) return;
-    agent.newConversation(prompt);
-  }, [agent, prompt]);
-
-  // ⌘↵ / Ctrl+↵ asks AI. Capture phase, so the list's Enter handler never opens a result.
-  useEffect(() => {
-    if (!open || !isAiEnabled) return;
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Enter" || !(event.metaKey || event.ctrlKey) || !prompt) return;
-      event.preventDefault();
-      event.stopPropagation();
-      askAi();
-      onOpenChange?.(false);
-      setSearch("");
-    };
-
-    window.addEventListener("keydown", onKeyDown, true);
-
-    return () => window.removeEventListener("keydown", onKeyDown, true);
-  }, [askAi, isAiEnabled, onOpenChange, open, prompt, setSearch]);
 
   // fumadocs scrolls the active row only until it touches the list edge, where the scroll
   // shadow fades it out. After arrow-key moves, nudge it past the fade (`.docs-search-list`).
@@ -335,8 +267,6 @@ export default function CustomSearchDialog(props: SharedProps) {
     [docsPrefix],
   );
 
-  const proComponents = useProSearch(search, framework);
-
   const rows = useMemo<Row[]>(() => {
     const goTo = (url: string) => () => router.push(url as never);
 
@@ -359,8 +289,6 @@ export default function CustomSearchDialog(props: SharedProps) {
     };
 
     if (!prompt) {
-      if (filter === "pro") return [];
-
       return DEFAULT_SUGGESTIONS[framework].flatMap((url) => {
         const page = pageByPath.get(url);
 
@@ -445,15 +373,6 @@ export default function CustomSearchDialog(props: SharedProps) {
     const componentSections = sectionRows.filter((row) => row.isComponent);
     const guideSections = sectionRows.filter((row) => !row.isComponent);
 
-    const proRows = proComponents.map((comp): Row => ({
-      group: filter === "pro" ? "pro" : "components",
-      id: `pro-${comp.platform}-${comp.name}`,
-      kind: "page",
-      node: <PageRow isPro description={comp.description} icon={<Cube />} title={comp.title} />,
-      // Pro components live on the Pro docs, a separate site.
-      onSelect: () => window.open(comp.url, "_blank", "noopener,noreferrer"),
-    }));
-
     let out: Row[];
 
     switch (filter) {
@@ -466,73 +385,39 @@ export default function CustomSearchDialog(props: SharedProps) {
       case "guides":
         out = [...guidePages.slice(0, FOCUSED_LIMIT), ...guideSections.slice(0, FOCUSED_LIMIT / 2)];
         break;
-      case "pro":
-        out = proRows.slice(0, FOCUSED_LIMIT);
-        break;
       default:
         out = [
           ...componentPages.slice(0, ALL_LIMITS.components),
-          ...proRows.slice(0, ALL_LIMITS.pro),
           ...guidePages.slice(0, ALL_LIMITS.guides),
           ...sectionRows.slice(0, ALL_LIMITS.sections),
         ];
     }
 
-    if (isAiEnabled) {
-      const aiRow: Row = {
-        id: "ask-ai",
-        kind: "ai",
-        node: (
-          <>
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-accent-soft text-accent-soft-foreground">
-              <Sparkles className="size-4" />
-            </span>
-            <span className="min-w-0 flex-1 truncate text-[13px] leading-[18px] text-(--docs-fg)">
-              {searchDict.askAiAbout}{" "}
-              <span className="font-medium text-foreground">“{prompt}”</span>
-            </span>
-            <span className="flex shrink-0 items-center gap-1">
-              <Key>⌘</Key>
-              <Key>↵</Key>
-            </span>
-          </>
-        ),
-        onSelect: askAi,
-      };
-
-      // Questions go to Ask AI first, since keyword hits rarely answer them.
-      out = readsAsQuestion(search) ? [aiRow, ...out] : [...out, aiRow];
-    }
-
     return out;
   }, [
     allPages,
-    askAi,
     filter,
     framework,
-    isAiEnabled,
     isComponentPath,
     isListed,
     pageByPath,
-    proComponents,
     prompt,
     query.data,
     router,
     search,
-    searchDict.askAiAbout,
     stripLocale,
   ]);
 
-  // Group headings and the divider above Ask AI, keyed by row id for the item renderer.
+  // Group headings, keyed by row id for the item renderer.
   const rowMeta = useMemo(() => {
     const meta = new Map<string, RowMeta>();
     let previousGroup: GroupKey | undefined;
 
-    rows.forEach((row, index) => {
+    rows.forEach((row) => {
       const isNewGroup = row.group !== undefined && row.group !== previousGroup;
 
       meta.set(row.id, {
-        divider: row.kind === "ai" && index > 0,
+        divider: false,
         heading: isNewGroup ? row.group : undefined,
         kind: row.kind,
       });
@@ -647,12 +532,6 @@ export default function CustomSearchDialog(props: SharedProps) {
             <Key>↵</Key>
             {searchDict.hintOpen}
           </span>
-          {isAiEnabled ? (
-            <span className="flex items-center gap-1.5 max-sm:hidden">
-              <Key>⌘ ↵</Key>
-              {searchDict.hintAskAi}
-            </span>
-          ) : null}
           <button
             className="ms-auto rounded-md text-xs text-(--docs-fg-faint) transition-colors hover:text-(--docs-fg) focus-visible:outline-2 focus-visible:outline-focus"
             type="button"

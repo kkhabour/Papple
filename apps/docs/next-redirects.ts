@@ -158,39 +158,12 @@ export async function getRedirects(): Promise<Redirect[]> {
   const rootDir = join(process.cwd(), "content/docs/en/react");
   const redirects: Redirect[] = [];
 
-  // Keep the apex domain canonical. This rule is also enforced in the Vercel
-  // project domain configuration, which must route `www` to this deployment for
-  // the application-level permanent status to take effect.
-  redirects.push({
-    destination: "https://heroui.com/:path*",
-    has: [{type: "host", value: "www.heroui.com"}],
-    permanent: true,
-    source: "/:path*",
-  });
-
   // The default-locale homepage is canonical at the apex, without `/en`.
   redirects.push({
     destination: "/",
     permanent: true,
     source: "/en",
   });
-
-  // Papple Agents product page lives on heroui.pro. Docs and npm still link to
-  // heroui.com/agents, so send those legacy paths to the live product URL.
-  const agentsProductUrl = "https://heroui.pro/agents";
-
-  redirects.push(
-    {
-      destination: agentsProductUrl,
-      permanent: true,
-      source: "/agents",
-    },
-    {
-      destination: agentsProductUrl,
-      permanent: true,
-      source: "/:lang(en|cn)/agents",
-    },
-  );
 
   // Theme builder redirect - redirect /theme to /themes
   redirects.push({

@@ -19,8 +19,8 @@ import {join} from "node:path";
 
 import {findLocalDocs} from "./_local_docs.mjs";
 
-const API_BASE = process.env.PAPPLE_API_BASE || "https://mcp-api.heroui.com";
-const FALLBACK_BASE = "https://heroui.com";
+const API_BASE = process.env.PAPPLE_API_BASE || "";
+const FALLBACK_BASE = process.env.PAPPLE_DOCS_BASE || "";
 const APP_PARAM = "app=react-skills";
 
 /**
@@ -52,6 +52,8 @@ function readLocal(path) {
  * Uses v1 endpoint pattern: /v1/docs/:path
  */
 async function fetchApi(path) {
+  if (!API_BASE) return null;
+
   // The v1 API expects path without /docs/ prefix
   // Input: /docs/react/getting-started/theming
   // API expects: react/getting-started/theming (route is /v1/docs/:path(*))
@@ -85,9 +87,11 @@ async function fetchApi(path) {
 }
 
 /**
- * Fetch MDX directly from v3.heroui.com as fallback.
+ * Fetch MDX directly from PAPPLE_DOCS_BASE as fallback.
  */
 async function fetchFallback(path) {
+  if (!FALLBACK_BASE) return {error: "Set PAPPLE_DOCS_BASE (Papple has no hosted docs yet)", path};
+
   // Ensure path starts with /docs and ends with .mdx
   let cleanPath = path.replace(/^\//, "");
 

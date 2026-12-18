@@ -15,7 +15,7 @@ Use this skill to customize Papple globally or to build a full theme. For buildi
 ## Installation
 
 ```bash
-curl -fsSL https://heroui.com/install | bash -s papple-theming
+npx skills add kkhabour/Papple # then pick papple-theming
 ```
 
 ## Mental Model
@@ -214,7 +214,7 @@ Keep the preset's material and swap its palette: import the preset, then your `b
 `@papple/styles` works on plain HTML and any framework: load the CSS, put the BEM classes on real elements, set state attributes yourself.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@heroui/styles@3/dist/heroui.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@papple/styles@3/dist/papple.min.css" />
 
 <button class="button button--primary">Save</button>
 <button class="switch" role="switch" aria-checked="true">
@@ -265,4 +265,4 @@ Build the CSS first (an unknown utility in `@apply` fails the build). Then, in *
 
 Load on demand: [tokens.md](references/tokens.md) (every token, default, utility, effect), [components.md](references/components.md) (BEM conventions, states, per-component properties), [theme-recipe.md](references/theme-recipe.md) (full theme process + worked example), [any-framework.md](references/any-framework.md) (plain HTML, Vue, Svelte, CDN, selective imports).
 
-Human docs: [Theming](https://heroui.com/docs/react/getting-started/theming.mdx), [Colors](https://heroui.com/docs/react/getting-started/colors.mdx), [Styling](https://heroui.com/docs/react/getting-started/styling.mdx), [Dark Mode](https://heroui.com/docs/react/getting-started/dark-mode.mdx).
+Human docs: [Theming](https://github.com/kkhabour/Papple/blob/main/apps/docs/content/docs/en/react/getting-started/(handbook)/theming.mdx), [Colors](https://github.com/kkhabour/Papple/blob/main/apps/docs/content/docs/en/react/getting-started/(handbook)/colors.mdx), [Styling](https://github.com/kkhabour/Papple/blob/main/apps/docs/content/docs/en/react/getting-started/(handbook)/styling.mdx), [Dark Mode](https://github.com/kkhabour/Papple/blob/main/apps/docs/content/docs/en/react/getting-started/(handbook)/dark-mode.mdx).

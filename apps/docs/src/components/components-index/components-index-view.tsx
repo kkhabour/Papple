@@ -1,9 +1,8 @@
 "use client";
 
 import type {CatalogCategory, CatalogItem, ComponentsCatalog} from "@/lib/components-catalog";
-import type {Key} from "@papple/react";
 
-import {SearchField, Tabs} from "@papple/react";
+import {SearchField} from "@papple/react";
 import {useDeferredValue, useMemo, useState} from "react";
 
 import {useDictionary} from "@/hooks/use-dictionary";
@@ -11,18 +10,10 @@ import {cn} from "@/utils/cn";
 
 import {ComponentTile} from "./component-tile";
 
-type License = "all" | "free" | "pro";
-
-const LICENSES: License[] = ["all", "free", "pro"];
-
 function matchesQuery(item: CatalogItem, query: string) {
   if (!query) return true;
 
   return `${item.title} ${item.name.replaceAll("-", " ")}`.toLowerCase().includes(query);
-}
-
-function matchesLicense(item: CatalogItem, license: License) {
-  return license === "all" || (license === "pro") === item.pro;
 }
 
 function CategorySection({category, isFirst}: {category: CatalogCategory; isFirst: boolean}) {
@@ -36,7 +27,7 @@ function CategorySection({category, isFirst}: {category: CatalogCategory; isFirs
       </h2>
       <div className="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {category.items.map((item) => (
-          <ComponentTile key={`${item.pro ? "pro" : "free"}-${item.name}`} item={item} />
+          <ComponentTile key={item.name} item={item} />
         ))}
       </div>
     </section>
@@ -45,26 +36,18 @@ function CategorySection({category, isFirst}: {category: CatalogCategory; isFirs
 
 export function ComponentsIndexView({catalog}: {catalog: ComponentsCatalog}) {
   const dict = useDictionary().componentsIndex;
-  const [license, setLicense] = useState<License>("all");
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query.trim().toLowerCase());
-
-  const hasPro = useMemo(
-    () => catalog.categories.some((category) => category.items.some((item) => item.pro)),
-    [catalog],
-  );
 
   const visibleCategories = useMemo(
     () =>
       catalog.categories
         .map((category) => ({
           ...category,
-          items: category.items.filter(
-            (item) => matchesLicense(item, license) && matchesQuery(item, deferredQuery),
-          ),
+          items: category.items.filter((item) => matchesQuery(item, deferredQuery)),
         }))
         .filter((category) => category.items.length > 0),
-    [catalog, deferredQuery, license],
+    [catalog, deferredQuery],
   );
 
   // Hide TOC entries whose section is filtered out.
@@ -83,23 +66,6 @@ export function ComponentsIndexView({catalog}: {catalog: ComponentsCatalog}) {
   return (
     <div className="not-prose flex flex-col">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        {hasPro ? (
-          <Tabs
-            selectedKey={license}
-            onSelectionChange={(key: Key) => setLicense(String(key) as License)}
-          >
-            <Tabs.ListContainer>
-              <Tabs.List aria-label={dict.licenseLabel}>
-                {LICENSES.map((id) => (
-                  <Tabs.Tab key={id} className="h-7 px-3 text-[13px] whitespace-nowrap" id={id}>
-                    {dict[id]}
-                    <Tabs.Indicator />
-                  </Tabs.Tab>
-                ))}
-              </Tabs.List>
-            </Tabs.ListContainer>
-          </Tabs>
-        ) : null}
         <SearchField
           aria-label={dict.filterLabel}
           className="w-full sm:ms-auto sm:w-60"

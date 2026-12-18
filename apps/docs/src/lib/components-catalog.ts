@@ -1,21 +1,26 @@
 import "server-only";
 
 import type {StatusChipStatus} from "@/components/status-chip";
-import type {ComponentMedia, ComponentsPlatform} from "@/lib/pro-components";
 
 import {cache} from "react";
 
 import {getDictionary, hasLocale} from "@/lib/dictionaries";
-import {getProCatalog, getProComponentUrl, toComponentName} from "@/lib/pro-components";
 import {source} from "@/lib/source";
 import {CDN_URL} from "@/utils/constants";
+
+export type ComponentsPlatform = "react" | "native";
+
+export interface ComponentMedia {
+  type: "image" | "video";
+  light: string;
+  dark: string;
+}
 
 export interface CatalogItem {
   name: string;
   title: string;
   description: string;
   href: string;
-  pro: boolean;
   status?: StatusChipStatus;
   media: ComponentMedia;
 }
@@ -145,12 +150,6 @@ const CATEGORY_ORDER = [
   "utilities",
 ];
 
-/** Pro components shown under a different category than the one they have on the Pro site. */
-const PRO_CATEGORY_OVERRIDES: Record<ComponentsPlatform, Record<string, string>> = {
-  native: {},
-  react: {"emoji-reaction-button": "buttons"},
-};
-
 const STATUS_ICONS = new Set<string>(["new", "new-dot", "preview", "updated"]);
 const NATIVE_VIDEO_BASE_URL = `${CDN_URL}/docs/native/components/videos`;
 const NATIVE_VIDEO_NAME_OVERRIDES: Record<string, string> = {"skeleton-group": "skeleton"};
@@ -197,36 +196,11 @@ function getFreeItems(platform: ComponentsPlatform, locale: string) {
         href: page.url,
         media: getFreeMedia(platform, name, title),
         name,
-        pro: false,
         status: toStatus(page.data.icon),
         title,
       };
 
       return [{categoryId, item}];
-    }),
-  );
-}
-
-async function getProItems(platform: ComponentsPlatform) {
-  const categories = (await getProCatalog())[platform];
-
-  return categories.flatMap((category) =>
-    category.components.map((component) => {
-      const item: CatalogItem = {
-        description: component.description,
-        href: getProComponentUrl(component.href, "components_index"),
-        media: component.media,
-        name: component.name,
-        pro: true,
-        status: toStatus(component.status),
-        title: toComponentName(component.title),
-      };
-
-      return {
-        categoryId: PRO_CATEGORY_OVERRIDES[platform][component.name] ?? category.id,
-        categoryTitle: category.title,
-        item,
-      };
     }),
   );
 }
@@ -238,22 +212,17 @@ function categoryRank(id: string) {
 }
 
 /**
- * Free and Pro components for one platform, grouped into sections. Pro
- * components come from the Pro docs; a free component wins when both define
- * the same name.
+ * Components for one platform, grouped into sections.
  */
 export const getComponentsCatalog = cache(
   async (platform: ComponentsPlatform, locale: string): Promise<ComponentsCatalog> => {
     const dictionary = await getDictionary(hasLocale(locale) ? locale : "en");
     const categoryTitles: Record<string, string> = dictionary.componentsIndex.categories;
     const freeItems = getFreeItems(platform, locale);
-    const freeNames = new Set(freeItems.map(({item}) => item.name));
-    const proItems = (await getProItems(platform)).filter(({item}) => !freeNames.has(item.name));
     const categories = new Map<string, CatalogCategory>();
 
     const entries: {categoryId: string; categoryTitle?: string; item: CatalogItem}[] = [
       ...freeItems,
-      ...proItems,
     ];
 
     for (const entry of entries) {

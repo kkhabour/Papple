@@ -33,7 +33,7 @@ export function getDocsBreadcrumbItems(
   slug: string[],
   getPage: DocsPageLookup,
 ): BreadcrumbItem[] {
-  // `/` is the heroui.com landing page (served by the website app) in every locale; the locale
+  // `/` is the landing page (served by the website app) in every locale; the locale
   // roots (`/cn`) only redirect into the docs.
   const items: BreadcrumbItem[] = [{name: "Home", url: absoluteUrl("/")}];
   const crumbs = [

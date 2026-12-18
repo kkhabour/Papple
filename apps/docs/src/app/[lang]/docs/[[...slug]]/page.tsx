@@ -17,7 +17,6 @@ import {
   getComponentsIndexPlatform,
   getComponentsIndexToc,
 } from "@/components/components-index";
-import {TocProCard} from "@/components/docs-shell/toc-pro-card";
 import {
   DocsBody,
   DocsDescription,
@@ -141,12 +140,7 @@ export default async function Page(props: {params: Promise<{lang: string; slug?:
         // TODO: add github last edit
         // lastUpdate={lastEditTime}
         tableOfContent={{
-          footer: (
-            <>
-              {links ? <ComponentResources links={links} /> : null}
-              <TocProCard />
-            </>
-          ),
+          footer: links ? <ComponentResources links={links} /> : null,
           style: "normal",
         }}
       >

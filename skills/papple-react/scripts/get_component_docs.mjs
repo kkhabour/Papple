@@ -17,8 +17,8 @@ import {join} from "node:path";
 
 import {findLocalDocs} from "./_local_docs.mjs";
 
-const API_BASE = process.env.PAPPLE_API_BASE || "https://mcp-api.heroui.com";
-const FALLBACK_BASE = "https://heroui.com";
+const API_BASE = process.env.PAPPLE_API_BASE || "";
+const FALLBACK_BASE = process.env.PAPPLE_DOCS_BASE || "";
 const APP_PARAM = "app=react-skills";
 
 /**
@@ -65,6 +65,8 @@ function readLocal(components) {
  * Fetch data from Papple API with app parameter for analytics.
  */
 async function fetchApi(endpoint, method = "GET", body = null) {
+  if (!API_BASE) return null;
+
   const separator = endpoint.includes("?") ? "&" : "?";
   const url = `${API_BASE}${endpoint}${separator}${APP_PARAM}`;
 
@@ -95,9 +97,12 @@ async function fetchApi(endpoint, method = "GET", body = null) {
 }
 
 /**
- * Fetch MDX directly from v3.heroui.com as fallback.
+ * Fetch MDX directly from PAPPLE_DOCS_BASE as fallback.
  */
 async function fetchFallback(component) {
+  if (!FALLBACK_BASE)
+    return {component, error: "Set PAPPLE_DOCS_BASE (Papple has no hosted docs yet)"};
+
   const kebabName = toKebabCase(component);
   const url = `${FALLBACK_BASE}/docs/react/components/${kebabName}.mdx`;
 

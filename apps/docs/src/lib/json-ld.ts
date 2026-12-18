@@ -9,10 +9,10 @@ export function getOrganizationJsonLd() {
       contactType: "customer support",
       email: "sales@example.com",
     },
-    logo: "https://heroui.com/icons/favicon.svg",
+    logo: new URL("/icons/favicon.svg", siteConfig.siteUrl).toString(),
     name: "Papple",
     sameAs: [siteConfig.links.github, siteConfig.links.twitter, siteConfig.links.discord],
-    url: "https://heroui.com",
+    url: siteConfig.siteUrl.origin,
   };
 }
 
@@ -26,7 +26,7 @@ export function getWebSiteJsonLd() {
       "@type": "Organization",
       name: "Papple",
     },
-    url: "https://heroui.com",
+    url: siteConfig.siteUrl.origin,
   };
 }
 
@@ -36,7 +36,7 @@ export function getSoftwareApplicationJsonLd() {
     "@type": "SoftwareApplication",
     applicationCategory: "DeveloperApplication",
     description: siteConfig.description,
-    downloadUrl: "https://www.npmjs.com/package/@heroui/react",
+    downloadUrl: "https://www.npmjs.com/package/@papple/react",
     name: "Papple",
     offers: {
       "@type": "Offer",
@@ -44,7 +44,7 @@ export function getSoftwareApplicationJsonLd() {
       priceCurrency: "USD",
     },
     operatingSystem: "Any",
-    url: "https://heroui.com",
+    url: siteConfig.siteUrl.origin,
   };
 }
 
@@ -94,7 +94,7 @@ export function getTechArticleJsonLd(params: {
       "@type": "Organization",
       logo: {
         "@type": "ImageObject",
-        url: "https://heroui.com/icons/favicon.svg",
+        url: new URL("/icons/favicon.svg", siteConfig.siteUrl).toString(),
       },
       name: "Papple",
     },

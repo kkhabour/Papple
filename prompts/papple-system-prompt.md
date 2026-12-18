@@ -382,7 +382,7 @@ Customize theme tokens in CSS after the imports, using the same selector for eac
 }
 ```
 
-Check contrast for custom token pairs. Theme persistence and system preference handling are application concerns; see the [dark mode guide](https://heroui.com/docs/react/getting-started/dark-mode) for framework setup and [theming guide](https://heroui.com/docs/react/getting-started/theming) for tokens.
+Check contrast for custom token pairs. Theme persistence and system preference handling are application concerns; see the [dark mode guide](https://github.com/kkhabour/Papple/blob/main/apps/docs/content/docs/en/react/getting-started/(handbook)/dark-mode.mdx) for framework setup and [theming guide](https://github.com/kkhabour/Papple/blob/main/apps/docs/content/docs/en/react/getting-started/(handbook)/theming.mdx) for tokens.
 
 In Next.js App Router, use a client component for state, effects, event handlers, or render functions passed to Papple components. Static composition can be rendered from a server component. The `"use client"` directive in the form example is for frameworks with React Server Components; Vite does not require it.
 
@@ -397,10 +397,7 @@ These examples cover common patterns, not the entire library. For components or 
 | Data and feedback | `AvatarGroup`, `EmptyState`, `Typography`, `TagGroup`, `Meter`, `ProgressCircle`, `ScrollShadow` |
 | Dates and colors | `Calendar`, `RangeCalendar`, `DateField`, `DatePicker`, `DateRangePicker`, `TimeField`, `ColorPicker`, `ColorField`, `ColorArea`, `ColorSlider`, `ColorSwatch`, `ColorSwatchPicker` |
 
-- [Component index](https://heroui.com/docs/react/components)
-- [React documentation index](https://heroui.com/react/llms.txt)
-- [Full React documentation](https://heroui.com/react/llms-full.txt)
-- [Papple MCP setup](https://heroui.com/docs/react/getting-started/mcp-server): package `@papple/react-mcp`; use `list_components`, `get_component_docs`, and `get_docs` when available.
+- [Component index](https://github.com/kkhabour/Papple/tree/main/apps/docs/content/docs/en/react/components)
 
 Match the documentation to the project's installed version. Do not invent props or copy v2 examples when a component is missing from this prompt.
 

@@ -1,11 +1,8 @@
-import type {DocsAgentContext} from "@/components/ai/docs-agent-tools";
 import type {ReactElement, ReactNode} from "react";
 
 import {NextRequest} from "next/server";
 import {isValidElement} from "react";
 import {describe, expect, it, vi} from "vitest";
-
-import {GET as getMcpHandshake} from "@/app/.well-known/mcp/route";
 
 import AboutPage from "@/app/[lang]/(home)/about/page";
 import ContactPage from "@/app/[lang]/(home)/contact/page";
@@ -15,38 +12,13 @@ import {GET as getMarkdown} from "@/app/agent-markdown/route";
 import {GET as getUnknownAgentEndpoint} from "@/app/api/agent/[...path]/route";
 import {GET as getAgentPage} from "@/app/api/agent/page/route";
 import {GET as searchAgentDocs} from "@/app/api/agent/search/route";
-import {POST as getAgentAuthToken} from "@/app/api/papple-agent/auth-token/route";
 import {GET as getOpenApi} from "@/app/openapi.json/route";
-import {getAgentThemeOptions} from "@/components/ai/docs-agent-theme";
-import {
-  createDocsPageContext,
-  createThemeBuilderUrl,
-  docsAgentTools,
-  excerptSearchMarkdown,
-  getThemeBuilderState,
-  resolveSameOriginPath,
-  sliceMarkdownResult,
-} from "@/components/ai/docs-agent-tools";
 import {searchAgentDocs as searchDocs} from "@/lib/agent-api";
 import {getOrganizationJsonLd} from "@/lib/json-ld";
 import {generateIndexHeader, generatePlatformIndexHeader} from "@/lib/llms-utils";
-import {PAPPLE_DOCS_AGENT_ID} from "@/lib/papple-agent";
 
-const createAuthToken = vi.hoisted(() => vi.fn());
 const getPages = vi.hoisted(() => vi.fn(() => []));
-const PappleAgentAuthError = vi.hoisted(
-  () =>
-    class extends Error {
-      status: number;
 
-      constructor(message: string, status: number) {
-        super(message);
-        this.status = status;
-      }
-    },
-);
-
-vi.mock("@heroui/agent/server", () => ({PappleAgentAuthError, createAuthToken}));
 vi.mock("@/lib/get-llm-text", () => ({
   getLLMText: vi.fn(),
 }));
@@ -89,118 +61,6 @@ function collectHeadingLevels(node: ReactNode): number[] {
 }
 
 describe("Papple agent readiness", () => {
-  it("keeps the docs Agent token exchange on the server", async () => {
-    createAuthToken.mockClear();
-    const previousApiKey = process.env["PAPPLE_AGENT_API_KEY"];
-
-    process.env["PAPPLE_AGENT_API_KEY"] = "test-server-key";
-    createAuthToken.mockResolvedValue({expiresAt: 123, token: "short-lived-token"});
-
-    try {
-      const response = await getAgentAuthToken(
-        new Request("https://heroui.com/api/heroui-agent/auth-token", {
-          body: JSON.stringify({agentId: PAPPLE_DOCS_AGENT_ID, anonymousId: "visitor-1"}),
-          headers: {"Content-Type": "application/json"},
-          method: "POST",
-        }),
-      );
-
-      expect(response.status).toBe(200);
-      expect(response.headers.get("cache-control")).toBe("no-store");
-      expect(await response.json()).toEqual({expiresAt: 123, token: "short-lived-token"});
-      expect(createAuthToken).toHaveBeenCalledWith({
-        agentId: PAPPLE_DOCS_AGENT_ID,
-        anonymousId: "visitor-1",
-        apiKey: "test-server-key",
-        identity: {id: "visitor-1", type: "anonymous"},
-        metadata: {surface: "papple-docs"},
-      });
-    } finally {
-      if (previousApiKey === undefined) delete process.env["PAPPLE_AGENT_API_KEY"];
-      else process.env["PAPPLE_AGENT_API_KEY"] = previousApiKey;
-    }
-  });
-
-  it("rejects token requests for another Agent", async () => {
-    createAuthToken.mockClear();
-    const response = await getAgentAuthToken(
-      new Request("https://heroui.com/api/heroui-agent/auth-token", {
-        body: JSON.stringify({agentId: "another-agent", anonymousId: "visitor-1"}),
-        headers: {"Content-Type": "application/json"},
-        method: "POST",
-      }),
-    );
-
-    expect(response.status).toBe(400);
-    expect(createAuthToken).not.toHaveBeenCalled();
-  });
-
-  it("rejects invalid anonymous IDs before requesting an Agent token", async () => {
-    createAuthToken.mockClear();
-
-    for (const anonymousId of ["   ", "x".repeat(201)]) {
-      const response = await getAgentAuthToken(
-        new Request("https://heroui.com/api/heroui-agent/auth-token", {
-          body: JSON.stringify({agentId: PAPPLE_DOCS_AGENT_ID, anonymousId}),
-          headers: {"Content-Type": "application/json"},
-          method: "POST",
-        }),
-      );
-
-      expect(response.status).toBe(400);
-    }
-
-    expect(createAuthToken).not.toHaveBeenCalled();
-  });
-
-  it("preserves SDK validation errors from the Agent token exchange", async () => {
-    createAuthToken.mockClear();
-    const previousApiKey = process.env["PAPPLE_AGENT_API_KEY"];
-
-    process.env["PAPPLE_AGENT_API_KEY"] = "test-server-key";
-    createAuthToken.mockRejectedValue(new PappleAgentAuthError("reserved identity", 400));
-
-    try {
-      const response = await getAgentAuthToken(
-        new Request("https://heroui.com/api/heroui-agent/auth-token", {
-          body: JSON.stringify({agentId: PAPPLE_DOCS_AGENT_ID, anonymousId: "anonymous"}),
-          headers: {"Content-Type": "application/json"},
-          method: "POST",
-        }),
-      );
-
-      expect(response.status).toBe(400);
-      expect(await response.json()).toEqual({error: "Agent authentication failed"});
-    } finally {
-      if (previousApiKey === undefined) delete process.env["PAPPLE_AGENT_API_KEY"];
-      else process.env["PAPPLE_AGENT_API_KEY"] = previousApiKey;
-    }
-  });
-
-  it("exposes bounded docs tools and only approval-gates explicit navigation", () => {
-    expect(docsAgentTools.map((tool) => tool.name)).toEqual([
-      "search_papple_docs",
-      "get_papple_doc",
-      "navigate_papple",
-      "list_papple_components",
-      "get_papple_theme",
-      "set_papple_theme",
-    ]);
-    expect(docsAgentTools.find((tool) => tool.name === "navigate_papple")?.needsApproval).toBe(
-      true,
-    );
-    expect(docsAgentTools.find((tool) => tool.name === "set_papple_theme")?.needsApproval).toBe(
-      false,
-    );
-    expect(resolveSameOriginPath("/en/docs/react/releases", "https://heroui.com")).toBe(
-      "/en/docs/react/releases",
-    );
-    expect(resolveSameOriginPath("https://example.com/docs", "https://heroui.com")).toBeNull();
-    expect(
-      docsAgentTools.every((tool) => !JSON.stringify(tool.parameters).includes('"locale"')),
-    ).toBe(true);
-  });
-
   it("ranks noncontiguous documentation query terms with exact component titles first", () => {
     getPages.mockReturnValue([
       {
@@ -225,171 +85,8 @@ describe("Papple agent readiness", () => {
     }
   });
 
-  it("returns a deep API match within a bounded search excerpt", () => {
-    const markdown = `${"# Button\n\n"}${"Filler line.\n".repeat(500)}| isDisabled | boolean | Disables the button |`;
-    const excerpt = excerptSearchMarkdown(markdown, "button disabled", 500);
-
-    expect(excerpt.truncated).toBe(true);
-    expect(excerpt.excerpt).toContain("isDisabled");
-    expect(excerpt.excerpt.length).toBeLessThanOrEqual(500);
-  });
-
-  it("enriches only the top three docs search results and leaves authorization failures bounded", async () => {
-    const search = docsAgentTools.find((tool) => tool.name === "search_papple_docs")!;
-    const previousWindow = globalThis.window;
-    const fetchMock = vi.fn(async (input: string) => {
-      if (input.startsWith("/api/agent/search")) {
-        return Response.json({
-          results: [0, 1, 2, 3].map((index) => ({
-            title: `Button ${index}`,
-            url: `/docs/react/components/button-${index}`,
-          })),
-        });
-      }
-      if (input.includes("button-2")) return Response.json({error: "Forbidden"}, {status: 403});
-
-      return Response.json({markdown: `# Button\n\nUse isDisabled to disable the button.`});
-    });
-
-    vi.stubGlobal("window", {location: {origin: "https://heroui.com"}});
-    vi.stubGlobal("fetch", fetchMock);
-
-    try {
-      const result = (await search.execute(
-        {query: "button disabled"},
-        {} as DocsAgentContext,
-        {} as Parameters<typeof search.execute>[2],
-      )) as {
-        results: Array<{contentError?: string; excerpt?: string}>;
-      };
-
-      expect(fetchMock).toHaveBeenCalledTimes(4);
-      expect(result.results[0]?.excerpt).toContain("isDisabled");
-      expect(result.results[2]).toMatchObject({contentError: "Forbidden"});
-      expect(result.results[3]).not.toHaveProperty("excerpt");
-    } finally {
-      vi.unstubAllGlobals();
-      if (previousWindow) vi.stubGlobal("window", previousWindow);
-    }
-  });
-
-  it("skips page requests when docs search content is disabled", async () => {
-    const search = docsAgentTools.find((tool) => tool.name === "search_papple_docs")!;
-    const fetchMock = vi.fn(async () =>
-      Response.json({results: [{url: "/docs/react/components/button"}]}),
-    );
-
-    vi.stubGlobal("fetch", fetchMock);
-
-    try {
-      await search.execute(
-        {includeContent: false, query: "button"},
-        {} as DocsAgentContext,
-        {} as Parameters<typeof search.execute>[2],
-      );
-      expect(fetchMock).toHaveBeenCalledTimes(1);
-    } finally {
-      vi.unstubAllGlobals();
-    }
-  });
-
-  it("keeps documentation tool results below the Agent receipt limit", () => {
-    const result = sliceMarkdownResult({markdown: "a".repeat(92_000), title: "Large page"}) as {
-      markdown: string;
-      range: {end: number; start: number; totalCharacters: number};
-      title: string;
-      truncated: boolean;
-    };
-
-    expect(result.markdown).toHaveLength(40_000);
-    expect(result.range).toEqual({end: 40_000, start: 0, totalCharacters: 92_000});
-    expect(result.truncated).toBe(true);
-  });
-
-  it("builds compact English page context for the docs Agent", () => {
-    expect(
-      createDocsPageContext({
-        description: "Button component documentation",
-        hash: "#usage",
-        heading: "Button",
-        href: "https://heroui.com/en/docs/react/components/button?tab=usage",
-        title: "Button | Papple",
-      }),
-    ).toEqual({
-      locale: "en",
-      page: {
-        description: "Button component documentation",
-        heading: "Button",
-        title: "Button | Papple",
-      },
-      platform: "react",
-      route: {
-        hash: "#usage",
-        pathname: "/en/docs/react/components/button",
-        query: {tab: "usage"},
-      },
-    });
-  });
-
-  it("reads and updates shareable Papple theme builder state", () => {
-    expect(
-      getThemeBuilderState(
-        "https://heroui.com/en/themes?lightness=0.72&chroma=0.18&hue=210&vibrantPalette=true",
-        "dark",
-      ),
-    ).toMatchObject({
-      colorScheme: "dark",
-      isThemeBuilder: true,
-      preset: "custom",
-      values: {
-        chroma: 0.18,
-        hue: 210,
-        lightness: 0.72,
-        vibrantPalette: true,
-      },
-    });
-
-    const updated = new URL(
-      createThemeBuilderUrl(
-        {preset: "mint", radius: "large", vibrantPalette: true},
-        "https://heroui.com/en/docs/react/getting-started?tab=install",
-      ),
-      "https://heroui.com",
-    );
-
-    expect(updated.pathname).toBe("/en/themes");
-    expect(Object.fromEntries(updated.searchParams)).toMatchObject({
-      chroma: "0.12",
-      hue: "155",
-      lightness: "0.82",
-      radius: "large",
-      vibrantPalette: "true",
-    });
-  });
-
-  it("rejects unsafe theme builder values", () => {
-    expect(() => createThemeBuilderUrl({hue: 900}, "https://heroui.com/en/themes")).toThrow(
-      "hue must be a number between 0 and 360",
-    );
-    expect(() =>
-      createThemeBuilderUrl({fontFamily: "javascript:alert(1)"}, "https://heroui.com/en/themes"),
-    ).toThrow("fontFamily must be one of");
-  });
-
-  it("maps docs presets to the Agent theme surface", () => {
-    const sky = getAgentThemeOptions("sky", "light");
-    const lavender = getAgentThemeOptions("lavender", "dark");
-
-    expect(sky.colorScheme).toBe("light");
-    expect(lavender.colorScheme).toBe("dark");
-    expect(sky.colors?.accent).not.toEqual(lavender.colors?.accent);
-    expect(sky.colors?.background).not.toEqual(lavender.colors?.background);
-    expect(sky.radius).toBe("round");
-    expect(sky.typography?.fontFamily).toBe('"Inter", sans-serif');
-  });
-
   it("publishes a typed OpenAPI alias with unique documented operations", async () => {
-    const response = getOpenApi(new Request("https://heroui.com/openapi.json"));
+    const response = getOpenApi(new Request("https://example.com/openapi.json"));
     const document = (await response.json()) as {
       info: {title: string};
       openapi: string;
@@ -406,14 +103,15 @@ describe("Papple agent readiness", () => {
   });
 
   it.each([
-    {appEnv: "production", host: "papple-papple.vercel.app", origin: "https://heroui.com"},
+    {appEnv: "production", host: "papple-papple.vercel.app", origin: "https://example.com"},
     {
       appEnv: "preview",
       host: "papple-docs-preview.vercel.app",
-      origin: "https://heroui-docs-preview.vercel.app",
+      origin: "https://papple-docs-preview.vercel.app",
     },
   ])("publishes $appEnv discovery URLs on $origin", async ({appEnv, host, origin}) => {
     vi.stubEnv("NEXT_PUBLIC_APP_ENV", appEnv);
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://example.com");
     vi.resetModules();
 
     try {
@@ -437,8 +135,8 @@ describe("Papple agent readiness", () => {
 
   it("returns structured JSON errors from agent API routes", async () => {
     const responses = [
-      await searchAgentDocs(new NextRequest("https://heroui.com/api/agent/search")),
-      await getAgentPage(new NextRequest("https://heroui.com/api/agent/page")),
+      await searchAgentDocs(new NextRequest("https://example.com/api/agent/search")),
+      await getAgentPage(new NextRequest("https://example.com/api/agent/page")),
       getUnknownAgentEndpoint(),
     ];
 
@@ -459,10 +157,10 @@ describe("Papple agent readiness", () => {
   it("rejects unsupported docs API locales", async () => {
     const responses = [
       await searchAgentDocs(
-        new NextRequest("https://heroui.com/api/agent/search?q=button&locale=fr"),
+        new NextRequest("https://example.com/api/agent/search?q=button&locale=fr"),
       ),
       await getAgentPage(
-        new NextRequest("https://heroui.com/api/agent/page?url=/docs/react&locale=fr"),
+        new NextRequest("https://example.com/api/agent/page?url=/docs/react&locale=fr"),
       ),
     ];
 
@@ -473,7 +171,7 @@ describe("Papple agent readiness", () => {
   });
 
   it("varies negotiated markdown by Accept and Accept-Encoding", async () => {
-    const request = new NextRequest("https://heroui.com/agent-markdown?path=/", {
+    const request = new NextRequest("https://example.com/agent-markdown?path=/", {
       headers: {
         accept: "text/markdown",
         "x-papple-markdown-path": "/",
@@ -486,28 +184,11 @@ describe("Papple agent readiness", () => {
     expect(await response.text()).toContain("# Papple");
   });
 
-  it("serves the existing Papple MCP packages from the well-known handshake", async () => {
-    const response = getMcpHandshake(new Request("https://heroui.com/.well-known/mcp"));
-    const card = (await response.json()) as {
-      endpoint: string;
-      transports: {package: string; type: string}[];
-    };
-
-    expect(card.endpoint).toBe("https://heroui.com/.well-known/mcp/server-card.json");
-    expect(card.transports).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({package: "@papple/react-mcp", type: "stdio"}),
-        expect.objectContaining({package: "@papple/native-mcp", type: "stdio"}),
-      ]),
-    );
-  });
-
   it("lists predictable Papple developer resources in llms.txt", () => {
     const header = generateIndexHeader().join("\n");
 
     expect(header).toContain("Papple OpenAPI specification");
     expect(header).toContain("/openapi.json");
-    expect(header).toContain("/.well-known/mcp");
     expect(header).toContain("/react/DESIGN.md");
     expect(header).toContain("/native/DESIGN.md");
     expect(header).toContain("/docs/react/getting-started/cli");
@@ -544,8 +225,7 @@ describe("Papple agent readiness", () => {
     expect(privacyText).toContain("sales@example.com");
     expect(privacyText).toContain("junior@example.com");
     expect(privacyText).not.toContain("jrgarciadev@gmail.com");
-    expect(privacyText).toContain("Vercel Analytics");
-    expect(privacyText).toContain("PostHog");
+    expect(privacyText).toContain("sets no analytics");
     expect(privacyText).toContain("IP address");
   });
 

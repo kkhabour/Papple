@@ -9,14 +9,16 @@
  *   JSON with components array, latestVersion, and count
  */
 
-const API_BASE = process.env.PAPPLE_API_BASE || "https://mcp-api.heroui.com";
+const API_BASE = process.env.PAPPLE_API_BASE || "";
 const APP_PARAM = "app=react-skills";
-const LLMS_TXT_URL = "https://heroui.com/react/llms.txt";
+const LLMS_TXT_URL = process.env.PAPPLE_LLMS_TXT_URL || "";
 
 /**
  * Fetch data from Papple API with app parameter for analytics.
  */
 async function fetchApi(endpoint) {
+  if (!API_BASE) return null;
+
   const separator = endpoint.includes("?") ? "&" : "?";
   const url = `${API_BASE}${endpoint}${separator}${APP_PARAM}`;
 
@@ -44,6 +46,8 @@ async function fetchApi(endpoint) {
  * Fetch component list from llms.txt fallback URL.
  */
 async function fetchFallback() {
+  if (!LLMS_TXT_URL) return null;
+
   try {
     const response = await fetch(LLMS_TXT_URL, {
       headers: {"User-Agent": "Papple-Skill/1.0"},
@@ -74,7 +78,7 @@ async function fetchFallback() {
       }
 
       // Extract component name from markdown link pattern
-      // Match: - [ComponentName](https://www.heroui.com/docs/react/components/component-name)
+      // Match: - [ComponentName](<docs-base>/docs/react/components/component-name)
       // Skip "All Components" which links to /components without a specific component
       if (inComponentsSection) {
         const match = line.match(

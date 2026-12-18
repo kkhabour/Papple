@@ -1,19 +1,16 @@
 import type {Metadata, Viewport} from "next";
 import type {ReactNode} from "react";
 
-import {Analytics} from "@vercel/analytics/next";
 import {NextProvider} from "fumadocs-core/framework/next";
 import {TreeContextProvider} from "fumadocs-ui/contexts/tree";
 import {Geist_Mono, Inter} from "next/font/google";
 import {NuqsAdapter} from "nuqs/adapters/next/app";
 
 import {DesignThemeScript} from "@/components/design-theme-script";
-import {PlausibleAnalytics} from "@/components/plausible-analytics";
 import {siteConfig} from "@/config/site";
 import {getDictionary, hasLocale} from "@/lib/dictionaries";
 import {i18n} from "@/lib/i18n";
 import {getOrganizationJsonLd, getSoftwareApplicationJsonLd, getWebSiteJsonLd} from "@/lib/json-ld";
-import {getProSearchItems} from "@/lib/pro-components";
 import {getLanguageTag} from "@/lib/seo";
 import {source} from "@/lib/source";
 import {__BASE_URL__} from "@/utils/env";
@@ -41,8 +38,6 @@ export default async function Layout({
 }) {
   const {lang} = await params;
   const dict = hasLocale(lang) ? await getDictionary(lang) : await getDictionary("en");
-  // Loaded with the layout so ⌘K can filter Pro components without a request per keystroke.
-  const proComponents = await getProSearchItems();
 
   return (
     <html
@@ -69,14 +64,12 @@ export default async function Layout({
         <NuqsAdapter>
           <NextProvider>
             <TreeContextProvider tree={source.getPageTree(lang)}>
-              <CustomRootProvider dict={dict} lang={lang} proComponents={proComponents}>
+              <CustomRootProvider dict={dict} lang={lang}>
                 {children}
               </CustomRootProvider>
             </TreeContextProvider>
           </NextProvider>
         </NuqsAdapter>
-        <Analytics />
-        <PlausibleAnalytics />
       </body>
     </html>
   );

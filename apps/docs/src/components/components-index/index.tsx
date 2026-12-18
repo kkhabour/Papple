@@ -1,5 +1,4 @@
-import type {ComponentsCatalog} from "@/lib/components-catalog";
-import type {ComponentsPlatform} from "@/lib/pro-components";
+import type {ComponentsCatalog, ComponentsPlatform} from "@/lib/components-catalog";
 import type {TOCItemType} from "fumadocs-core/toc";
 
 import {getComponentsCatalog} from "@/lib/components-catalog";

@@ -9,12 +9,14 @@
  *   MDX hooks migration guide content
  */
 
-const DOCS_BASE =
-  process.env.PAPPLE_MIGRATION_DOCS_BASE ||
-  "https://heroui-git-docs-migration-heroui.vercel.app/docs/react/migration";
+const DOCS_BASE = process.env.PAPPLE_MIGRATION_DOCS_BASE || "";
 const APP_PARAM = "app=migration-skills";
 
 async function fetchDoc(filename) {
+  if (!DOCS_BASE) {
+    throw new Error("Set PAPPLE_MIGRATION_DOCS_BASE (Papple has no hosted docs yet)");
+  }
+
   const url = `${DOCS_BASE}/${filename}?${APP_PARAM}`;
 
   try {

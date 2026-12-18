@@ -11,8 +11,8 @@ import {GITHUB_API_URL, REPO_NAME, REPO_NAME_NATIVE} from "@/utils/constants";
 const CACHE_DURATION = 86400000; // 1 day in milliseconds
 const CACHE_KEY_PREFIX = "github-stars-";
 const STATIC_STARS = {
-  native: 2300,
-  web: 27700,
+  native: 0,
+  web: 0,
 };
 
 interface CachedStarsData {

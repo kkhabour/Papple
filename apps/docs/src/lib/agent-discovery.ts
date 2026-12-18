@@ -1,4 +1,5 @@
-import {__BASE_URL__, __PROD__} from "@/utils/env";
+import {siteConfig} from "@/config/site";
+import {__PROD__} from "@/utils/env";
 
 export const AGENT_DISCOVERY_CACHE_HEADERS = {
   "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
@@ -26,10 +27,6 @@ export const OPENAPI_HEADERS = {
 } as const;
 
 export const AGENT_API_VERSION = "3.0.5";
-export const MCP_PACKAGE_VERSION = "1.1.0";
-
-export const REACT_MCP_API_URL = "https://mcp-api.heroui.com";
-export const NATIVE_MCP_API_URL = "https://native-mcp-api.heroui.com";
 
 export const AGENT_SKILL_DESCRIPTIONS: Record<string, string> = {
   "papple-migration":
@@ -48,7 +45,7 @@ export function normalizeOrigin(origin: string): string {
 
 export function getRequestOrigin(request: Request): string {
   // The website proxies production requests through this zone's Vercel origin.
-  if (__PROD__) return __BASE_URL__.origin;
+  if (__PROD__) return siteConfig.siteUrl.origin;
 
   const headers = request.headers;
   const forwardedHost = headers.get("x-forwarded-host");
@@ -78,8 +75,6 @@ export function getHomepageLinkHeader(): string {
   return [
     '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
     '</.well-known/agent-skills/index.json>; rel="describedby"; type="application/json"',
-    '</.well-known/mcp>; rel="service"; type="application/json"',
-    '</.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"',
     '</.well-known/oauth-protected-resource>; rel="oauth-protected-resource"; type="application/json"',
     '</openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json"',
     '</llms.txt>; rel="service-doc"; type="text/plain"',

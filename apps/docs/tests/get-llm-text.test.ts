@@ -84,16 +84,7 @@ describe("replaceComponentsIndex", () => {
             href: "/docs/native/components/button",
             media: {dark: "", light: "", type: "video"},
             name: "button",
-            pro: false,
             title: "Button",
-          },
-          {
-            description: "",
-            href: "https://heroui.pro/docs/native/components/fab",
-            media: {dark: "", light: "", type: "video"},
-            name: "fab",
-            pro: true,
-            title: "FAB",
           },
         ],
         title: "Buttons",
@@ -102,7 +93,7 @@ describe("replaceComponentsIndex", () => {
     platform: "native",
   };
 
-  it("lists free and Pro components under their category headings", async () => {
+  it("lists components under their category headings", async () => {
     const content = 'Intro\n\n<ComponentsIndex platform="native" />';
     const platforms: string[] = [];
 
@@ -113,9 +104,7 @@ describe("replaceComponentsIndex", () => {
         return catalog;
       }),
     ).resolves.toBe(
-      "Intro\n\n## Buttons\n\n" +
-        "- [Button](/docs/native/components/button): Triggers an action\n" +
-        "- [FAB](https://heroui.pro/docs/native/components/fab) (Pro)",
+      "Intro\n\n## Buttons\n\n" + "- [Button](/docs/native/components/button): Triggers an action",
     );
     expect(platforms).toEqual(["native"]);
   });

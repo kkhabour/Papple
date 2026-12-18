@@ -6,7 +6,6 @@
   "pages": [
     "index",
     "---面向 Agent 的迁移---",
-    "(migration-for-agents)/mcp-server",
     "(migration-for-agents)/agent-skills",
     "(migration-for-agents)/agents-md",
     "---迁移流程---",

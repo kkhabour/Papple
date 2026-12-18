@@ -2,6 +2,18 @@
   "name": "@papple/storybook",
   "private": true,
   "version": "0.0.0",
+  "author": {
+    "name": "Papple contributors"
+  },
+  "homepage": "https://github.com/kkhabour/Papple",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kkhabour/Papple.git",
+    "directory": "packages/storybook"
+  },
+  "bugs": {
+    "url": "https://github.com/kkhabour/Papple/issues"
+  },
   "type": "module",
   "scripts": {
     "dev": "storybook dev --host 127.0.0.1 --port 6006 --no-open",

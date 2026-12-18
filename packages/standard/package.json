@@ -3,6 +3,18 @@
   "private": true,
   "version": "0.0.0",
   "description": "Standardized code style & lint rules for Papple.",
+  "author": {
+    "name": "Papple contributors"
+  },
+  "homepage": "https://github.com/kkhabour/Papple",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kkhabour/Papple.git",
+    "directory": "packages/standard"
+  },
+  "bugs": {
+    "url": "https://github.com/kkhabour/Papple/issues"
+  },
   "publishConfig": {
     "access": "public"
   }

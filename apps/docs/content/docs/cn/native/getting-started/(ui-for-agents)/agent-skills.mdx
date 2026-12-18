@@ -14,13 +14,13 @@ Papple Native Skills 为 AI 助手提供组件、模式与 React Native 最佳�
 ### 安装
 
 ```bash
-curl -fsSL https://heroui.com/install | bash -s papple-native
+curl -fsSL https://papple.example/install | bash -s papple-native
 ```
 
 或使用 skills 包：
 
 ```bash
-npx skills add heroui-inc/heroui
+npx skills add kkhabour/Papple
 ```
 
 <span className="text-sm text-muted">
@@ -32,7 +32,7 @@ npx skills add heroui-inc/heroui
 默认情况下，安装脚本会把 skill 安装到用户主目录，因此在所有项目中都可用。如果只想安装到当前项目，请在项目根目录下运行安装脚本并加上 `PAPPLE_SKILL_SCOPE=project`：当只有部分项目使用 Papple Native 时，这样可以避免让 skill 出现在每个项目的 agent 上下文中。
 
 ```bash
-curl -fsSL https://heroui.com/install | PAPPLE_SKILL_SCOPE=project bash -s papple-native
+curl -fsSL https://papple.example/install | PAPPLE_SKILL_SCOPE=project bash -s papple-native
 ```
 
 每个被检测到的工具都会使用它自己读取的项目目录：Claude Code 使用 `.claude/skills/`，Cursor 使用 `.cursor/skills/`，OpenCode 使用 `.opencode/skills/`，Codex 和 Antigravity 使用 `.agents/skills/`。
@@ -47,10 +47,6 @@ Skills 会被 AI **自动发现**，也可通过 `/papple-native` 显式调用�
 - 用 Papple Native 创建页面
 - 定制主题与样式
 - 查阅组件文档
-
-<Callout>
-  更复杂的场景可配合 [MCP 服务器](/docs/native/getting-started/mcp-server)，以实时访问组件文档与源码。
-</Callout>
 
 ### 包含内容
 

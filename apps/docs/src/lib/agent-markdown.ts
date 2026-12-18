@@ -74,7 +74,7 @@ Papple is the modern UI library for web and mobile, built to help teams move fas
 - [Get started](${baseUrl}/docs/react/getting-started)
 - [React components](${baseUrl}/docs/react/components)
 - [Native components](${baseUrl}/docs/native/components)
-- [GitHub repository](https://github.com/heroui-inc/heroui)
+- [GitHub repository](https://github.com/kkhabour/Papple)
 
 ## Agent resources
 
@@ -87,8 +87,6 @@ Papple is the modern UI library for web and mobile, built to help teams move fas
 - [Papple OpenAPI specification](${baseUrl}/openapi.json)
 - [Papple Docs Agent API](${baseUrl}/api/agent)
 - [API catalog](${baseUrl}/.well-known/api-catalog)
-- [MCP discovery handshake](${baseUrl}/.well-known/mcp)
-- [MCP server card](${baseUrl}/.well-known/mcp/server-card.json)
 - [Agent skills index](${baseUrl}/.well-known/agent-skills/index.json)
 
 ## MCP and skills

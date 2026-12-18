@@ -27,9 +27,9 @@ const IN_APP_COMPONENT_PATH = "components";
  * URL that Expo Router can navigate without going through `+native-intent`.
  *
  * Examples:
- *  - `https://heroui.com/docs/native-showcase/components/button` ->
+ *  - `https://papple.example/docs/native-showcase/components/button` ->
  *    `papplenative://components/button`
- *  - `https://heroui.com/docs/native-showcase/components/`       ->
+ *  - `https://papple.example/docs/native-showcase/components/`       ->
  *    `papplenative://`  (open at the app's initial route)
  *  - `""` (origin not yet resolved on the client) -> `""`
  */

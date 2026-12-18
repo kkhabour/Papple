@@ -1,4 +1,7 @@
-import {__BASE_URL__, __CDN_URL__} from "@/utils/env";
+import {__CDN_URL__} from "@/utils/env";
+
+// Site base URL. Read from NEXT_PUBLIC_SITE_URL; local dev default is http://localhost:4310.
+const SITE_URL = new URL(process.env["NEXT_PUBLIC_SITE_URL"] ?? "http://localhost:4310");
 
 export const siteConfig = {
   authors: [
@@ -14,18 +17,18 @@ export const siteConfig = {
   figmaCommunityFile: "https://www.figma.com/community/file/1546526812159103429",
   fullName: "Papple v3 (Previously NextUI) - Beautiful by default, customizable by design.",
   githubRawUrl:
-    "https://raw.githubusercontent.com/heroui-inc/heroui/refs/heads/v3/apps/docs/content/docs",
-  githubRepo: "heroui-inc/heroui",
-  githubUrl: "https://github.com/heroui-inc/heroui",
+    "https://raw.githubusercontent.com/kkhabour/Papple/refs/heads/main/apps/docs/content/docs",
+  githubRepo: "kkhabour/Papple",
+  githubUrl: "https://github.com/kkhabour/Papple",
   links: {
     discord: "https://discord.gg/9b6yyZKmH4",
-    github: "https://github.com/heroui-inc",
+    github: "https://github.com/kkhabour",
     twitter: "https://x.com/hero_ui",
   },
   name: "Papple",
   ogImage: `/images/twitter-card.jpg`,
   ogImageNative: `/images/twitter-card-native.jpeg`,
-  siteUrl: __BASE_URL__,
+  siteUrl: SITE_URL,
   supportEmail: "support@example.com",
 };
 

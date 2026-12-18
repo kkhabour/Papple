@@ -4,7 +4,6 @@ import {HomeLayout} from "fumadocs-ui/layouts/home";
 import {notFound} from "next/navigation";
 
 import {baseOptions} from "@/app/[lang]/layout.config";
-import {PappleDocsAgentTrigger} from "@/components/ai/papple-docs-agent-trigger";
 import {DesignThemeSelector} from "@/components/design-theme-selector";
 import {LanguageToggleSlot, LanguageToggleText} from "@/components/fumadocs/ui/language-toggle";
 import {SearchToggle} from "@/components/fumadocs/ui/search-toggle";
@@ -49,14 +48,12 @@ export default async function Layout({
           lg: (
             <div className="flex items-center gap-1.5">
               <SearchToggle hideIfDisabled />
-              {lang === "en" ? <PappleDocsAgentTrigger /> : null}
               <DesignThemeSelector />
             </div>
           ),
           sm: (
             <div className="flex items-center gap-1.5">
               <SearchToggle hideIfDisabled />
-              {lang === "en" ? <PappleDocsAgentTrigger /> : null}
               <DesignThemeSelector triggerVariant="ghost" />
             </div>
           ),

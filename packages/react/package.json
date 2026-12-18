@@ -8,8 +8,10 @@
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "author": "Papple <support@example.com>",
-  "homepage": "https://heroui.com",
+  "author": {
+    "name": "Papple contributors"
+  },
+  "homepage": "https://github.com/kkhabour/Papple",
   "keywords": [
     "next",
     "next ui",
@@ -38,11 +40,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/heroui-inc/heroui.git",
+    "url": "https://github.com/kkhabour/Papple.git",
     "directory": "packages/react"
   },
   "bugs": {
-    "url": "https://github.com/heroui-inc/heroui/issues"
+    "url": "https://github.com/kkhabour/Papple/issues"
   },
   "scripts": {
     "dev": "rollup -c rollup.config.mjs --watch",

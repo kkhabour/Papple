@@ -11,7 +11,7 @@
 | --------------------- | ---------------------------------------------------------------------------------------------------- | ------------------ | -------------------- |
 | Tailwind CSS v4 build | `@import "tailwindcss"; @import "@papple/styles";` in the main CSS file                              | Yes                | Yes                  |
 | Prebuilt file         | Link `node_modules/@papple/styles/dist/papple.min.css` (copy it to your static assets)               | No                 | No                   |
-| CDN                   | `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@heroui/styles@3/dist/heroui.min.css" />` | No                 | No                   |
+| CDN                   | `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@papple/styles@3/dist/papple.min.css" />` | No                 | No                   |
 
 Notes:
 
@@ -49,7 +49,7 @@ Import only what a page needs. Use explicit file paths; directory specifiers suc
     <title>Papple without React</title>
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@heroui/styles@3/dist/heroui.min.css"
+      href="https://cdn.jsdelivr.net/npm/@papple/styles@3/dist/papple.min.css"
     />
     <style>
       /* The prebuilt file has no utilities: paint the canvas with tokens */
@@ -146,7 +146,7 @@ Import only what a page needs. Use explicit file paths; directory specifiers suc
 | Loading                     | `data-pending="true"`                                                         |
 | Overlay animation           | `data-entering="true"` / `data-exiting="true"`, `data-placement="top          | bottom | left | right"` |
 
-4. **Structure matters for compound parts.** Selectors such as `.switch[aria-checked="true"] .switch__control` expect the documented nesting. Mirror the anatomy from the component docs (`https://heroui.com/docs/react/components/<name>.mdx`).
+4. **Structure matters for compound parts.** Selectors such as `.switch[aria-checked="true"] .switch__control` expect the documented nesting. Mirror the anatomy from the component docs (`https://github.com/kkhabour/Papple/tree/main/apps/docs/content/docs/en/react/components/<name>.mdx`).
 5. **Use real elements.** A `<button>` gets focus, keyboard activation, and `:disabled` for free; a `<div class="button">` gets none of it.
 
 ## Variant functions (any JS framework)

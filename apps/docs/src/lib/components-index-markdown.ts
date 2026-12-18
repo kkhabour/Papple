@@ -1,5 +1,4 @@
-import type {ComponentsCatalog} from "@/lib/components-catalog";
-import type {ComponentsPlatform} from "@/lib/pro-components";
+import type {ComponentsCatalog, ComponentsPlatform} from "@/lib/components-catalog";
 
 const COMPONENTS_INDEX_TAG = /<ComponentsIndex\s+platform\s*=\s*["'](react|native)["']\s*\/>/g;
 
@@ -8,10 +7,9 @@ export function componentsCatalogToMarkdown(catalog: ComponentsCatalog): string 
   return catalog.categories
     .map((category) => {
       const items = category.items.map((item) => {
-        const pro = item.pro ? " (Pro)" : "";
         const description = item.description ? `: ${item.description}` : "";
 
-        return `- [${item.title}](${item.href})${pro}${description}`;
+        return `- [${item.title}](${item.href})${description}`;
       });
 
       return `## ${category.title}\n\n${items.join("\n")}`;

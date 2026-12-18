@@ -17,8 +17,8 @@ node scripts/list_component_classes.mjs modal --css     # plus the raw CSS
 | Component CSS (installed)      | `node_modules/@papple/styles/dist/components/<name>.css`                                 |
 | Import order of all components | `node_modules/@papple/styles/dist/components/index.css`                                  |
 | Class ↔ prop mapping           | `node_modules/@papple/styles/dist/components/<name>/<name>.styles.js` (variant function) |
-| Human docs                     | `https://heroui.com/docs/react/components/<name>.mdx` → "CSS Classes" section            |
-| Latest source                  | `https://github.com/heroui-inc/heroui/tree/v3/packages/styles/components`                |
+| Human docs                     | `https://github.com/kkhabour/Papple/tree/main/apps/docs/content/docs/en/react/components/<name>.mdx` → "CSS Classes" section            |
+| Latest source                  | `https://github.com/kkhabour/Papple/tree/main/packages/styles/components`                |
 
 `<name>` is kebab-case: `button`, `date-picker`, `list-box-item`, `alert-dialog`.
 
@@ -234,4 +234,4 @@ A new modifier is just another class in `@layer components`. Reuse the component
 }
 ```
 
-Use it with `className` (the block class is added by the component): `<Button className="button--brand">` or, on plain HTML, `<button class="button button--brand">`. For a typed prop, extend the variant function: `tv({extend: buttonVariants, variants: {variant: {brand: "button--brand"}}})` (see the Styling guide: `https://heroui.com/docs/react/getting-started/styling.mdx`).
+Use it with `className` (the block class is added by the component): `<Button className="button--brand">` or, on plain HTML, `<button class="button button--brand">`. For a typed prop, extend the variant function: `tv({extend: buttonVariants, variants: {variant: {brand: "button--brand"}}})` (see the Styling guide: `https://github.com/kkhabour/Papple/blob/main/apps/docs/content/docs/en/react/getting-started/(handbook)/styling.mdx`).

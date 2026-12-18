@@ -9,7 +9,7 @@
  *   Theme variables organized by light/dark with HSL color format
  */
 
-const API_BASE = process.env.PAPPLE_NATIVE_API_BASE || "https://native-mcp-api.heroui.com";
+const API_BASE = process.env.PAPPLE_NATIVE_API_BASE || "";
 const APP_PARAM = "app=native-skills";
 
 // Fallback theme reference when API is unavailable
@@ -103,6 +103,8 @@ const FALLBACK_THEME = {
  * Fetch data from Papple Native API with app parameter for analytics.
  */
 async function fetchApi(endpoint) {
+  if (!API_BASE) return null;
+
   const separator = endpoint.includes("?") ? "&" : "?";
   const url = `${API_BASE}${endpoint}${separator}${APP_PARAM}`;
 

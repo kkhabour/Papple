@@ -1,7 +1,6 @@
 {
   "home": {
     "demo": {
-      "proTemplate": "Pro 模板可用",
       "themeBuilder": "在主题编辑器中打开"
     }
   },
@@ -15,8 +14,7 @@
     "reactNativeShort": "Native",
     "releases": "版本发布",
     "blog": "博客",
-    "docs": "文档",
-    "roadmap": "路线图"
+    "docs": "文档"
   },
   "notFound": {
     "imageAlt": "404 未找到",
@@ -29,15 +27,6 @@
     "allRightsReserved": "保留所有权利。",
     "contact": "联系",
     "privacy": "隐私"
-  },
-  "newsletter": {
-    "label": "Hero 新闻通讯",
-    "placeholder": "name@email.com",
-    "subscribe": "订阅",
-    "emailRequired": "请输入邮箱地址",
-    "emailInvalid": "请输入有效的邮箱地址。",
-    "apiError": "订阅失败，请稍后再试",
-    "genericError": "出现错误，请稍后再试。"
   },
   "statusChip": {
     "new": "新",
@@ -55,8 +44,7 @@
     "filters": {
       "all": "全部",
       "components": "组件",
-      "guides": "指南",
-      "pro": "Pro"
+      "guides": "指南"
     },
     "groups": {
       "components": "组件",
@@ -65,11 +53,9 @@
       "pro": "Pro",
       "suggested": "推荐"
     },
-    "askAiAbout": "询问 AI：",
     "noResults": "未找到结果",
     "hintNavigate": "导航",
     "hintOpen": "打开",
-    "hintAskAi": "询问 AI",
     "switchFramework": "改为搜索 {framework} 文档"
   },
   "componentLinks": {
@@ -96,48 +82,6 @@
     "playStore": "在 Play Store 下载",
     "androidComingSoonLabel": "Android 版本即将推出",
     "androidComingSoon": "Android · 即将推出"
-  },
-  "proBanner": {
-    "close": "关闭",
-    "default": {
-      "headerTitle": "Papple Pro 已上线",
-      "headerDetail": "组件、模板与 AI 工具",
-      "heroLabel": "现已推出",
-      "cardTitle": "使用 Papple Pro 更快构建",
-      "cardDescription": "面向 React 与 React Native 的组件、模板与 AI 工具，为注重细节的团队而打造。",
-      "cta": "探索 Pro"
-    },
-    "discount": {
-      "headerTitle": "上线优惠进行中！",
-      "headerCountdown": "{percent}% 优惠倒计时",
-      "headerCountdownCompact": "{percent}% 优惠倒计时",
-      "cardCountdown": "倒计时",
-      "cardTitle": "Papple Pro 上线优惠进行中！",
-      "cardDescription": "更多组件、图表、进阶 MCP 与 Skills，以及完整的主题构建器。限时折扣，立即获取你的授权。",
-      "cta": "立即享受优惠"
-    },
-    "blackFriday": {
-      "dayLabel": "黑色星期五",
-      "weekLabel": "黑五周",
-      "headline": "立减 {percent}%",
-      "endsIn": "倒计时",
-      "cardTitle": "使用 Papple Pro 更快构建",
-      "cardDescription": "面向 React 与 React Native 的组件、模板与 AI 工具。结账时使用优惠码。",
-      "code": "优惠码",
-      "copy": "复制",
-      "copied": "已复制",
-      "copyLabel": "复制 {code}",
-      "copiedLabel": "已复制 {code}",
-      "copiedAnnouncement": "{code} 已复制到剪贴板。",
-      "copyError": "复制失败，请手动复制优惠码。",
-      "cta": "获取优惠"
-    },
-    "units": {
-      "days": "天",
-      "hours": "时",
-      "minutes": "分",
-      "seconds": "秒"
-    }
   },
   "themes": {
     "heading": "主题编辑器",
@@ -347,14 +291,6 @@
       "markdown": {
         "title": "查看 Markdown",
         "description": "以 Markdown 格式查看页面"
-      },
-      "cursor": {
-        "title": "添加到 Cursor",
-        "description": "在 Cursor 中安装 MCP 服务器"
-      },
-      "vscode": {
-        "title": "添加到 VS Code",
-        "description": "在 VS Code 中安装 MCP 服务器"
       },
       "chatgpt": {
         "title": "在 ChatGPT 中打开",

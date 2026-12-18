@@ -10,14 +10,16 @@
  *   Full TSX source code with GitHub URL for each component
  */
 
-const API_BASE = process.env.PAPPLE_API_BASE || "https://mcp-api.heroui.com";
-const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/heroui-inc/heroui/refs/heads/v3";
+const API_BASE = process.env.PAPPLE_API_BASE || "";
+const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/kkhabour/Papple/refs/heads/main";
 const APP_PARAM = "app=react-skills";
 
 /**
  * Fetch data from Papple API with app parameter for analytics.
  */
 async function fetchApi(endpoint, method = "GET", body = null) {
+  if (!API_BASE) return null;
+
   const separator = endpoint.includes("?") ? "&" : "?";
   const url = `${API_BASE}${endpoint}${separator}${APP_PARAM}`;
 
@@ -76,7 +78,7 @@ async function fetchGithubFallback(component) {
         return {
           component,
           filePath: path,
-          githubUrl: `https://github.com/heroui-inc/heroui/blob/v3/${path}`,
+          githubUrl: `https://github.com/kkhabour/Papple/blob/main/${path}`,
           source: "fallback",
           sourceCode: content,
         };

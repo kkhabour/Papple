@@ -4,13 +4,15 @@
   "version": "3.2.9",
   "license": "Apache-2.0",
   "author": {
-    "name": "Papple",
-    "email": "support@example.com",
-    "url": "https://heroui.com/"
+    "name": "Papple contributors"
   },
+  "homepage": "https://github.com/kkhabour/Papple",
   "repository": {
     "type": "git",
-    "url": "https://github.com/heroui-inc/heroui"
+    "url": "https://github.com/kkhabour/Papple.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kkhabour/Papple/issues"
   },
   "scripts": {
     "dev": "dotenv -- turbo dev --filter=@papple/storybook",

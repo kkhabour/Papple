@@ -9,7 +9,7 @@
  *   Theme variables organized by common/light/dark with oklch color format
  */
 
-const API_BASE = process.env.PAPPLE_API_BASE || "https://mcp-api.heroui.com";
+const API_BASE = process.env.PAPPLE_API_BASE || "";
 const APP_PARAM = "app=react-skills";
 
 // Fallback theme reference when API is unavailable
@@ -55,6 +55,8 @@ const FALLBACK_THEME = {
  * Fetch data from Papple API with app parameter for analytics.
  */
 async function fetchApi(endpoint) {
+  if (!API_BASE) return null;
+
   const separator = endpoint.includes("?") ? "&" : "?";
   const url = `${API_BASE}${endpoint}${separator}${APP_PARAM}`;
 

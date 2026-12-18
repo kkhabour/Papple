@@ -1,7 +1,6 @@
 import type {LinkItemType} from "@/components/fumadocs/ui/link-item";
 import type {Dictionary} from "@/lib/dictionaries";
 
-import {ExternalLink} from "@/components/external-link";
 import {Iconify} from "@/components/iconify";
 
 export function getHomeLayoutLinks(dict: Dictionary): LinkItemType[] {
@@ -62,12 +61,6 @@ export function getHomeLayoutLinks(dict: Dictionary): LinkItemType[] {
           text: "Figma",
           url: "https://www.figma.com/community/file/1546526812159103429",
         },
-        {
-          external: true,
-          icon: <Iconify icon="route" />,
-          text: nav.roadmap,
-          url: "https://herouiv3.featurebase.app/roadmap",
-        },
       ],
       on: "menu",
       text: nav.resources,
@@ -112,13 +105,6 @@ export function getHomeLayoutLinks(dict: Dictionary): LinkItemType[] {
             {nav.blog}
           </a>
         </li>
-      ),
-      on: "nav",
-      type: "custom",
-    },
-    {
-      children: (
-        <ExternalLink href="https://herouiv3.featurebase.app/roadmap">{nav.roadmap}</ExternalLink>
       ),
       on: "nav",
       type: "custom",

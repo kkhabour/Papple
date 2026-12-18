@@ -1,9 +1,9 @@
 # Papple Contributing Guide
 
-Hello!, I am very excited that you are interested in contributing with Papple. However, before submitting your contribution, be sure to take a moment and read the following guidelines.
+Thanks for your interest in contributing to Papple. Papple is a fork of [HeroUI](https://github.com/heroui-inc/heroui) (Apache-2.0). However, before submitting your contribution, be sure to take a moment and read the following guidelines.
 
-- [Code of Conduct](https://github.com/heroui-inc/heroui/blob/canary/CODE_OF_CONDUCT.md)
-- [Reporting issues and feature requests](#reporting-issues-and-feature-requests)
+- [Code of Conduct](https://github.com/kkhabour/Papple/blob/main/CODE_OF_CONDUCT.md)
+- [Reporting issues and feature requests](#reporting-issues-and-ideas)
 - [Tooling](#tooling)
 - [Commit Convention](#commit-convention)
 - [Pull Request Guidelines](#pull-request-guidelines)
@@ -20,31 +20,29 @@ Hello!, I am very excited that you are interested in contributing with Papple. H
 
 Before you open a new report, search for an existing answer so we can keep the tracker focused:
 
-- [Open pull requests](https://github.com/heroui-inc/heroui/pulls?q=is%3Apr+is%3Aopen+sort%3Aupdated-desc)
-- [Open issues](https://github.com/heroui-inc/heroui/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc)
-- [Closed issues](https://github.com/heroui-inc/heroui/issues?q=is%3Aissue+sort%3Aupdated-desc+is%3Aclosed)
-- [Discussions](https://github.com/heroui-inc/heroui/discussions)
+- [Open pull requests](https://github.com/kkhabour/Papple/pulls?q=is%3Apr+is%3Aopen+sort%3Aupdated-desc)
+- [Open issues](https://github.com/kkhabour/Papple/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc)
+- [Closed issues](https://github.com/kkhabour/Papple/issues?q=is%3Aissue+sort%3Aupdated-desc+is%3Aclosed)
+- [Discussions](https://github.com/kkhabour/Papple/discussions)
 
 ### Bug reports
 
-Use [GitHub Issues](https://github.com/heroui-inc/heroui/issues/new/choose) and select the **Bug report** template. Include your Papple version (not “latest”), clear steps to reproduce, expected vs actual behavior, and environment details (OS, browser). A minimal reproduction on [StackBlitz](https://stackblitz.com/) or a small public repo helps us fix bugs much faster than localhost-only setups.
+Use [GitHub Issues](https://github.com/kkhabour/Papple/issues/new/choose) and select the **Bug report** template. Include your Papple version (not “latest”), clear steps to reproduce, expected vs actual behavior, and environment details (OS, browser). A minimal reproduction on [StackBlitz](https://stackblitz.com/) or a small public repo helps us fix bugs much faster than localhost-only setups.
 
 This repository is for **Papple v3** (`@papple/react` and related packages in this monorepo). Report problems in other products in their own trackers:
 
 | Product | Where to report |
 | --- | --- |
-| Papple Pro | Pro Discord or support in the Pro dashboard |
-| Papple CLI | [papple-cli issues](https://github.com/heroui-inc/heroui-cli/issues) |
-| Papple Native | [papple-native issues](https://github.com/heroui-inc/heroui-native/issues) |
+| Papple Native | Not part of this repository yet |
 | Tailwind Variants | [tailwind-variants issues](https://github.com/heroui-inc/tailwind-variants/issues) |
 
 ### Feature requests
 
-We do not use GitHub Issues for new features or component ideas. Open a thread in [Feature requests](https://github.com/heroui-inc/heroui/discussions/categories/feature-requests) on Discussions instead. Describe the problem you are solving, your proposed API or UX, and any alternatives you considered. Maintainers prefer agreement on the approach in Discussions before large pull requests (see [Pull Request Guidelines](#pull-request-guidelines)).
+We do not use GitHub Issues for new features or component ideas. Open a thread in [Feature requests](https://github.com/kkhabour/Papple/discussions/categories/ideas) on Discussions instead. Describe the problem you are solving, your proposed API or UX, and any alternatives you considered. Maintainers prefer agreement on the approach in Discussions before large pull requests (see [Pull Request Guidelines](#pull-request-guidelines)).
 
 ### Questions and ideas
 
-For troubleshooting, design questions, or open-ended ideas, use [Discussions](https://github.com/heroui-inc/heroui/discussions) or the [Discord community](https://discord.gg/9b6yyZKmH4). Use Issues only for confirmed bugs in this repo.
+For troubleshooting, design questions, or open-ended ideas, use [Discussions](https://github.com/kkhabour/Papple/discussions). Use Issues only for confirmed bugs in this repo.
 
 ## Tooling
 
@@ -91,7 +89,7 @@ https://www.conventionalcommits.org/ or check out the
 
 ## Pull Request Guidelines
 
-- The `v3` branch is basically a snapshot of the latest production version. All development must be done in dedicated branches and will be merged to `v3.x.x` branch.
+- The `main` branch is the latest version. All development must be done in dedicated branches and merged into `main` through a pull request.
 - Make sure that Github Actions are green
 - It is good to have multiple small commits while working on the PR. We'll let GitHub squash it automatically before the merge.
 - If you add a new feature:
@@ -110,13 +108,13 @@ You may use AI tools to help prepare a contribution. You are responsible for eve
 
 1. Fork of the papple repository and clone your fork
 
-2. Create a new branch out of the `v3.x.x` branch. We follow the convention
+2. Create a new branch out of the `main` branch. We follow the convention
    `[type/scope]`. For example `fix/dropdown-hook` or `docs/menu-typo`. `type`
    can be either `docs`, `fix`, `feat`, `build`, or any other conventional
    commit type. `scope` is just a short id that describes the scope of work.
 
 3. Make and commit your changes following the
-   [commit convention](https://github.com/heroui-inc/heroui/blob/main/CONTRIBUTING.md#commit-convention).
+   [commit convention](https://github.com/kkhabour/Papple/blob/main/CONTRIBUTING.md#commit-convention).
    As you go, you can run `pnpm build --filter=<module>` and
    `pnpm --filter @papple/react exec vitest run <name>` e.g. `pnpm build --filter=@papple/react && pnpm --filter @papple/react exec vitest run avatar` to make sure everything works as expected.
 
@@ -227,9 +225,9 @@ npm run build
 
 6. Send your pull request:
 
-- Send your pull request to the active `v3.x.x` development branch
+- Send your pull request to `main`
 - Your pull request will be reviewed by the maintainers and the maintainers will decide if it is accepted or not
-- Once the pull request is accepted, the maintainers will merge it to the active `v3.x.x` development branch
+- Once the pull request is accepted, the maintainers will merge it to `main`
 
 ## Visual Changes
 
@@ -257,16 +255,10 @@ Breaking changes should be accompanied with deprecations of removed functionalit
 
 If you are interested in becoming a Papple maintainer, start by
 reviewing issues and pull requests. Answer questions for those in need of
-troubleshooting. Join us in the
-[Discord Community](https://discord.gg/9b6yyZKmH4) chat room.
+troubleshooting in [Discussions](https://github.com/kkhabour/Papple/discussions).
 Once we see you helping, either we will reach out and ask you if you want to
 join or you can ask one of the current maintainers to add you. We will try our
 best to be proactive in reaching out to those that are already helping out.
-
-GitHub by default does not publicly state that you are a member of the
-organization. Please feel free to change that setting for yourself so others
-will know who's helping out. That can be configured on the [organization
-list](https://github.com/orgs/heroui-inc/people) page.
 
 Being a maintainer is not an obligation. You can help when you have time and be
 less active when you don't. If you get a new job and get busy, that's alright.

@@ -115,7 +115,7 @@ describe("Leaked and placeholder paths", () => {
   it.each(["/en/src/uniwind.d.ts", "/en/node_modules/papple-native/lib"])(
     "returns 410 for %s",
     (pathname) => {
-      const response = proxy(new NextRequest(`https://heroui.com${pathname}`));
+      const response = proxy(new NextRequest(`https://example.com${pathname}`));
 
       expect(response.status).toBe(410);
       expect(response.headers.get("x-robots-tag")).toBe("noindex, nofollow");
@@ -127,7 +127,7 @@ describe("Leaked and placeholder paths", () => {
     "/en/docs/react/getting-started/{topic}.mdx",
     "/docs/react/getting-started/%7Btopic%7D.mdx",
   ])("returns 410 for the unresolved template URL %s", (pathname) => {
-    const response = proxy(new NextRequest(`https://heroui.com${pathname}`));
+    const response = proxy(new NextRequest(`https://example.com${pathname}`));
 
     expect(response.status).toBe(410);
     expect(response.headers.get("x-robots-tag")).toBe("noindex, nofollow");

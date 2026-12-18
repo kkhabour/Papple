@@ -12,11 +12,11 @@
  */
 export const NATIVE_APP = {
   /**
-   * App Store listing for the Papple Native iOS app. Always defined because
-   * iOS is the canonical Universal-Links target and the App Store badge is
-   * always shown in the download UI.
+   * App Store listing for the Papple Native iOS app. `null` until Papple
+   * Native has a published listing; the download UI then renders a disabled
+   * "coming soon" state.
    */
-  APP_STORE_URL: "https://apps.apple.com/app/id6757860059",
+  APP_STORE_URL: null,
   /**
    * Human-readable product name used in copy ("Open in Papple Native",
    * "Download Papple Native on the App Store", etc.). Kept here so it tracks
@@ -29,7 +29,7 @@ export const NATIVE_APP = {
    * automatically when this is `null`. When the Play Store listing goes live,
    * paste its URL here and both surfaces re-enable with no other code changes.
    */
-  PLAY_STORE_URL: "https://play.google.com/store/apps/details?id=com.herouinative.android",
+  PLAY_STORE_URL: null,
   /**
    * Custom URL scheme registered by the native app. Used by the in-page
    * "Open in app" tap link on mobile to bypass iOS's same-domain Safari
@@ -51,7 +51,7 @@ export const NATIVE_APP = {
    */
   SHOWCASE_PATH_PREFIX: "/docs/native-showcase/components",
 } as const satisfies {
-  APP_STORE_URL: string;
+  APP_STORE_URL: string | null;
   NAME: string;
   PLAY_STORE_URL: string | null;
   SCHEME: string;

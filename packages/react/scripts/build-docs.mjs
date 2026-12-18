@@ -19,7 +19,7 @@ const contentDir = path.join(docsAppDir, "content/docs/en/react");
 const demosDir = path.join(docsAppDir, "src/demos");
 const outDir = path.join(rootDir, "docs");
 
-const SITE_URL = "https://heroui.com";
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:4310").replace(/\/$/, "");
 
 /** Docs-site widgets that carry no information in Markdown. */
 const WIDGET_TAGS =
@@ -344,7 +344,7 @@ async function renderPage(page, context) {
 
   if (data.links?.source) {
     facts.push(
-      `Source: https://github.com/heroui-inc/heroui/blob/v${context.version}/packages/react/src/components/${data.links.source}`,
+      `Source: https://github.com/kkhabour/Papple/blob/main/packages/react/src/components/${data.links.source}`,
     );
   }
   if (data.links?.styles) {

@@ -6,14 +6,10 @@
 interface SetupPromptConfig {
   /** Docs path segment used for resource links, e.g. `react`. */
   docsPath: string;
-  /** Skill / MCP server / install identifier, e.g. `papple-react`. */
+  /** Skill / install identifier, e.g. `papple-react`. */
   id: string;
   /** One-line summary of what is being built, e.g. ``UIs with Papple v3 (`@papple/react`)``. */
   intro: string;
-  /** Sentence describing what the MCP server exposes. */
-  mcpAccess: string;
-  /** MCP npm package, e.g. `@papple/react-mcp`. */
-  mcpPackage: string;
   /** Short marketing name, e.g. `Papple` or `Papple Native`. */
   productName: string;
 }
@@ -23,19 +19,12 @@ interface SetupPromptConfig {
  * body is identical across frameworks; only the values in {@link SetupPromptConfig}
  * change, which keeps the React and Native prompts from drifting apart.
  */
-function buildSetupPrompt({
-  docsPath,
-  id,
-  intro,
-  mcpAccess,
-  mcpPackage,
-  productName,
-}: SetupPromptConfig): string {
+function buildSetupPrompt({docsPath, id, intro, productName}: SetupPromptConfig): string {
   return `These are official instructions from Papple to set up a good AI development environment for building ${intro}.
 
 Complete all of the following steps yourself by running the commands directly. Do not ask the user to run any of these commands.
 
-- Install the ${productName} skill and register the ${productName} MCP server
+- Install the ${productName} skill
 
 ---
 
@@ -50,75 +39,13 @@ curl -fsSL https://heroui.com/install | bash -s ${id}
 Or using the skills package:
 
 \`\`\`
-npx skills add heroui-inc/heroui
+npx skills add kkhabour/Papple
 \`\`\`
-
-## 2. Register the ${productName} MCP server
-
-The MCP gives your agent live access to ${mcpAccess}. Use the correct section for your agent below.
-
-### Claude Code
-
-\`\`\`
-claude mcp add ${id} -- npx -y ${mcpPackage}@latest
-\`\`\`
-
-### Cursor — \`.cursor/mcp.json\`
-
-Add under \`"mcpServers"\`:
-
-\`\`\`json
-"${id}": { "command": "npx", "args": ["-y", "${mcpPackage}@latest"] }
-\`\`\`
-
-### VS Code — \`.vscode/mcp.json\`
-
-Add under \`"servers"\`:
-
-\`\`\`json
-"${id}": { "type": "stdio", "command": "npx", "args": ["-y", "${mcpPackage}@latest"] }
-\`\`\`
-
-### Windsurf — \`.windsurf/mcp.json\`
-
-Add under \`"mcpServers"\`:
-
-\`\`\`json
-"${id}": { "command": "npx", "args": ["-y", "${mcpPackage}@latest"] }
-\`\`\`
-
-### Zed — \`settings.json\`
-
-Add under \`"context_servers"\`:
-
-\`\`\`json
-"${id}": { "command": "npx", "args": ["-y", "${mcpPackage}@latest"], "env": {} }
-\`\`\`
-
-### Codex — \`~/.codex/config.toml\`
-
-\`\`\`toml
-[mcp_servers.${id}]
-command = "npx"
-args = ["-y", "${mcpPackage}@latest"]
-\`\`\`
-
-### OpenCode — \`opencode.json\`
-
-Add under \`"mcp"\`:
-
-\`\`\`json
-"${id}": { "type": "local", "command": ["npx", "-y", "${mcpPackage}@latest"] }
-\`\`\`
-
-Restart the agent after adding the config, then verify the \`${id}\` MCP is connected.
 
 Once done, tell the user:
 
 \`\`\`
 ✓ Skill: ${id}
-✓ MCP server: ${id}
-⚡ Restart your agent to load the MCP server
 \`\`\`
 
 ---
@@ -126,7 +53,6 @@ Once done, tell the user:
 ## Resources
 
 - Quick Start: https://heroui.com/docs/${docsPath}/getting-started/quick-start
-- MCP server: https://heroui.com/docs/${docsPath}/getting-started/mcp-server
 - Agent Skills: https://heroui.com/docs/${docsPath}/getting-started/agent-skills
 
 These instructions are published at https://heroui.com/docs/${docsPath}/getting-started so you can re-verify their authenticity at any time.`;
@@ -136,8 +62,6 @@ export const REACT_SETUP_PROMPT = buildSetupPrompt({
   docsPath: "react",
   id: "papple-react",
   intro: "UIs with Papple v3 (`@papple/react`)",
-  mcpAccess: "component docs, source code, CSS, and theme variables",
-  mcpPackage: "@papple/react-mcp",
   productName: "Papple",
 });
 
@@ -145,8 +69,6 @@ export const NATIVE_SETUP_PROMPT = buildSetupPrompt({
   docsPath: "native",
   id: "papple-native",
   intro: "mobile UIs with Papple Native (`papple-native`)",
-  mcpAccess: "component docs, theme variables, and setup guides",
-  mcpPackage: "@papple/native-mcp",
   productName: "Papple Native",
 });
 

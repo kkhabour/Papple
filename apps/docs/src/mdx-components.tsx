@@ -24,7 +24,6 @@ import {
   TryOnDevice as NativeTryOnDevice,
   VideoPlayerView as NativeVideoPlayerView,
 } from "./components/native";
-import {NewsletterForm} from "./components/newsletter-form";
 import {RelatedComponents as RelatedComponentsComponent} from "./components/related-components";
 import {VideoPlayer} from "./components/video-player";
 import {getComponentCount, getExampleCount} from "./demos";
@@ -173,7 +172,6 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     NativeQRPreviewPopover,
     NativeTryOnDevice,
     NativeVideoPlayerView,
-    NewsletterForm,
     PackageManagers,
     Pre,
     Preview,

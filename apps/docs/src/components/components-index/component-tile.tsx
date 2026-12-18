@@ -10,14 +10,6 @@ import {DemoFrame} from "@/components/demo-frame";
 import {VideoPlayerView} from "@/components/native/video-player-view";
 import StatusChip from "@/components/status-chip";
 
-function ProChip() {
-  return (
-    <span className="inline-flex h-4.5 shrink-0 items-center rounded-full bg-accent px-1.5 text-[10px] leading-none font-semibold tracking-[0.07em] text-accent-foreground">
-      PRO
-    </span>
-  );
-}
-
 function TileLink({
   children,
   className,
@@ -27,12 +19,7 @@ function TileLink({
   className?: string;
   item: CatalogItem;
 }) {
-  // Pro components live on the Pro docs, a separate site.
-  return item.pro ? (
-    <a className={className} href={item.href} rel="noopener noreferrer" target="_blank">
-      {children}
-    </a>
-  ) : (
+  return (
     <LinkRoot className={className} href={item.href}>
       {children}
     </LinkRoot>
@@ -44,7 +31,6 @@ export function ComponentTile({item}: {item: CatalogItem}) {
   const title = (
     <span className="order-1 flex h-5 min-w-0 items-center gap-2 text-sm font-medium text-(--docs-fg) sm:order-2">
       <span className="truncate">{item.title}</span>
-      {item.pro ? <ProChip /> : null}
       {item.status ? <StatusChip className="w-fit" status={item.status} /> : null}
     </span>
   );

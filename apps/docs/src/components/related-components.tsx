@@ -7,10 +7,9 @@ interface RelatedComponentsProps {
   className?: string;
 }
 
-/** Related free components, followed by related Pro components (which open the Pro docs). */
+/** Related components. */
 export async function RelatedComponents({className, component}: RelatedComponentsProps) {
-  const {free, pro} = await getRelatedComponentItems(component);
-  const items = [...free, ...pro];
+  const {free: items} = await getRelatedComponentItems(component);
 
   if (items.length === 0) return null;
 
@@ -22,7 +21,7 @@ export async function RelatedComponents({className, component}: RelatedComponent
       )}
     >
       {items.map((item) => (
-        <ComponentTile key={`${item.pro ? "pro" : "free"}-${item.name}`} item={item} />
+        <ComponentTile key={item.name} item={item} />
       ))}
     </div>
   );

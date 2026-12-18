@@ -1,8 +1,6 @@
 import type {RadiusId, ThemeId} from "./theme-values";
 import type {StaticImageData} from "next/image";
 
-import {env} from "~env";
-
 import airbnbTheme from "@/assets/themes/airbnb.png";
 import blackTheme from "@/assets/themes/black.png";
 import coinbaseTheme from "@/assets/themes/coinbase.png";
@@ -33,21 +31,14 @@ export {
   themeValuesById,
 } from "./theme-values";
 
-export const tabLabels = ["components", "dashboard", "mail", "chat", "finances", "crm"] as const;
+export const tabLabels = ["components"] as const;
 
 export type TabLabel = (typeof tabLabels)[number];
 
 export const tabs = tabLabels.map((label) => ({disabled: false, label}));
 
-export const PAPPLE_PRO_URL = env.NEXT_PUBLIC_PRO_URL ?? "https://heroui.pro";
-
-export const iframeTabs: Record<string, string> = {
-  chat: `${PAPPLE_PRO_URL}/templates/chat`,
-  crm: `${PAPPLE_PRO_URL}/templates/crm`,
-  dashboard: `${PAPPLE_PRO_URL}/templates/dashboard`,
-  finances: `${PAPPLE_PRO_URL}/templates/finances`,
-  mail: `${PAPPLE_PRO_URL}/templates/email`,
-};
+/** The Pro template previews were removed, so no tab loads an iframe. */
+export const iframeTabs: Record<string, string> = {};
 
 /**
  * Adaptive colors that need different values in light vs dark modes.

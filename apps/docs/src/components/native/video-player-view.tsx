@@ -8,9 +8,6 @@ import {useTheme} from "next-themes";
 
 import {VideoPlayer} from "../video-player";
 
-import {QRPreviewPopover} from "./qr-preview-popover";
-import {pickNativeQRTarget} from "./qr-preview-popover/target";
-
 interface VideoPlayerViewBaseProps {
   /**
    * Video source URL used while the page is in light theme.
@@ -51,14 +48,8 @@ interface VideoPlayerViewBaseProps {
    */
   controls?: boolean;
   /**
-   * Whether to show the QR code preview button.
-   *
-   * Even when `false`, the wrapper still requires `target` (the type is
-   * unconditionally required at every level to prevent accidental
-   * misconfiguration). `target` is simply ignored at runtime when the popover
-   * is not rendered.
-   *
-   * @default true
+   * Kept for MDX compatibility. The QR preview button is not rendered because
+   * Papple Native has no published demo app yet.
    */
   showQRCode?: boolean;
   /**
@@ -93,7 +84,6 @@ export const VideoPlayerView = (props: VideoPlayerViewProps) => {
     height = 300,
     playMode,
     poster,
-    showQRCode = true,
     srcDark,
     srcLight,
     width,
@@ -107,8 +97,6 @@ export const VideoPlayerView = (props: VideoPlayerViewProps) => {
 
   return (
     <div className={cn("flex flex-col items-end gap-4", className)}>
-      {!!showQRCode && <QRPreviewPopover {...pickNativeQRTarget(props)} />}
-
       <VideoPlayer
         autoPlay={autoPlay}
         controls={controls}

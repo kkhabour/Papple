@@ -15,7 +15,7 @@ Papple Native is a component library built on **Uniwind (Tailwind CSS for React 
 ## Installation
 
 ```bash
-curl -fsSL https://heroui.com/install | bash -s papple-native
+npx skills add kkhabour/Papple # then pick papple-native
 ```
 
 ---
@@ -91,11 +91,11 @@ Component docs: fetch `.mdx` with a concrete kebab-case slug. Run `node scripts/
 
 Examples:
 
-- Button: `https://heroui.com/docs/native/components/button.mdx`
-- Dialog: `https://heroui.com/docs/native/components/dialog.mdx`
-- TextField: `https://heroui.com/docs/native/components/text-field.mdx`
+- Button: `https://github.com/kkhabour/Papple/blob/main/apps/docs/content/docs/en/native/components/(buttons)/button.mdx`
+- Dialog: `https://github.com/kkhabour/Papple/blob/main/apps/docs/content/docs/en/native/components/(overlays)/dialog.mdx`
+- TextField: `https://github.com/kkhabour/Papple/blob/main/apps/docs/content/docs/en/native/components/(forms)/text-field.mdx`
 
-Getting started guides: use a concrete topic URL such as `https://heroui.com/docs/native/getting-started/quick-start.mdx`.
+Getting started guides: use a concrete topic URL such as `https://github.com/kkhabour/Papple/blob/main/apps/docs/content/docs/en/native/getting-started/(overview)/quick-start.mdx`.
 
 **Important:** Always fetch component docs before implementing. The MDX docs include complete examples, props, anatomy, and API references.
 
@@ -237,4 +237,4 @@ const { theme } = useUniwind();
 Uniwind.setTheme(theme === "light" ? "dark" : "light");
 ```
 
-For detailed theming, fetch: `https://heroui.com/docs/native/getting-started/theming.mdx`
+For detailed theming, fetch: `https://github.com/kkhabour/Papple/blob/main/apps/docs/content/docs/en/native/getting-started/(handbook)/theming.mdx`

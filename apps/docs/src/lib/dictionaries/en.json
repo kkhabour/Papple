@@ -1,7 +1,6 @@
 {
   "home": {
     "demo": {
-      "proTemplate": "Available in Pro as template",
       "themeBuilder": "Open in theme builder"
     }
   },
@@ -15,8 +14,7 @@
     "reactNativeShort": "Native",
     "releases": "Releases",
     "blog": "Blog",
-    "docs": "Docs",
-    "roadmap": "Roadmap"
+    "docs": "Docs"
   },
   "notFound": {
     "imageAlt": "404 Not Found",
@@ -29,15 +27,6 @@
     "allRightsReserved": "All rights reserved.",
     "contact": "Contact",
     "privacy": "Privacy"
-  },
-  "newsletter": {
-    "label": "Hero Newsletter",
-    "placeholder": "name@email.com",
-    "subscribe": "Subscribe",
-    "emailRequired": "Email is required",
-    "emailInvalid": "Please enter a valid email.",
-    "apiError": "Failed to subscribe newsletter",
-    "genericError": "Something went wrong. Please try again."
   },
   "statusChip": {
     "new": "New",
@@ -55,8 +44,7 @@
     "filters": {
       "all": "All",
       "components": "Components",
-      "guides": "Guides",
-      "pro": "Pro"
+      "guides": "Guides"
     },
     "groups": {
       "components": "Components",
@@ -65,11 +53,9 @@
       "pro": "Pro",
       "suggested": "Suggested"
     },
-    "askAiAbout": "Ask AI about",
     "noResults": "No results found",
     "hintNavigate": "Navigate",
     "hintOpen": "Open",
-    "hintAskAi": "Ask AI",
     "switchFramework": "Search {framework} docs instead"
   },
   "componentLinks": {
@@ -96,48 +82,6 @@
     "playStore": "Download on Play Store",
     "androidComingSoonLabel": "Android version coming soon",
     "androidComingSoon": "Android · Coming soon"
-  },
-  "proBanner": {
-    "close": "Close",
-    "default": {
-      "headerTitle": "Papple Pro is live",
-      "headerDetail": "Components, templates & AI tooling",
-      "heroLabel": "Now available",
-      "cardTitle": "Build faster with Papple Pro",
-      "cardDescription": "Components, templates, and AI tooling for React and React Native. Made for teams that care about the details.",
-      "cta": "Explore Pro"
-    },
-    "discount": {
-      "headerTitle": "Launch discount is live!",
-      "headerCountdown": "{percent}% off ends in",
-      "headerCountdownCompact": "{percent}% off in",
-      "cardCountdown": "Ends in",
-      "cardTitle": "Papple Pro launch discount is live!",
-      "cardDescription": "More components, charts, advanced MCP & Skills, and a complete theme builder. Get your license now at a discounted price for a limited time.",
-      "cta": "Get Pro deal"
-    },
-    "blackFriday": {
-      "dayLabel": "Black Friday",
-      "weekLabel": "Black Friday week",
-      "headline": "{percent}% off",
-      "endsIn": "Ends in",
-      "cardTitle": "Build faster with Papple Pro",
-      "cardDescription": "Components, templates, and AI tooling for React and React Native. Use the code at checkout.",
-      "code": "Code",
-      "copy": "Copy",
-      "copied": "Copied",
-      "copyLabel": "Copy {code}",
-      "copiedLabel": "Copied {code}",
-      "copiedAnnouncement": "{code} copied to clipboard.",
-      "copyError": "Couldn't copy. Copy the code by hand.",
-      "cta": "Get the deal"
-    },
-    "units": {
-      "days": "d",
-      "hours": "h",
-      "minutes": "m",
-      "seconds": "s"
-    }
   },
   "themes": {
     "heading": "Theme Builder",
@@ -347,14 +291,6 @@
       "markdown": {
         "title": "View as Markdown",
         "description": "View page as Markdown format"
-      },
-      "cursor": {
-        "title": "Add to Cursor",
-        "description": "Install MCP Server on Cursor"
-      },
-      "vscode": {
-        "title": "Add to VS Code",
-        "description": "Install MCP Server on VS Code"
       },
       "chatgpt": {
         "title": "Open in ChatGPT",

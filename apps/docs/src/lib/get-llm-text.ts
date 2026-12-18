@@ -205,16 +205,11 @@ async function replaceRelatedComponents(content: string): Promise<string> {
   const matches = [...content.matchAll(RELATED_COMPONENTS_REGEX)];
   const replacements = await Promise.all(
     matches.map(async ([, componentName = ""]) => {
-      const {free, pro} = await getRelatedComponentItems(componentName);
+      const {free} = await getRelatedComponentItems(componentName);
       const componentList = [
         ...free.map(
           (comp) =>
             `- **${comp.title || "Untitled Component"}**: ${comp.description || "A related component"}`,
-        ),
-        // Plain Pro URL: tracking params are for docs visitors, not agents.
-        ...pro.map(
-          (comp) =>
-            `- **[${comp.title}](${comp.href.split("?")[0]})** (Papple Pro): ${comp.description}`,
         ),
       ].join("\n");
 

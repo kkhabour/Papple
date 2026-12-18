@@ -245,7 +245,7 @@ You can extend Papple components by wrapping them and adding your own custom var
 
 ### CSS Classes
 
-The ComponentName component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/component-name.css)):
+The ComponentName component uses these CSS classes ([View source styles](https://github.com/kkhabour/Papple/blob/main/packages/styles/components/component-name.css)):
 
 #### Base & Size Classes
 

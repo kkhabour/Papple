@@ -2,6 +2,8 @@
 
 Instructions for AI agents working with the Papple v3 repository.
 
+Papple is a fork of HeroUI v3 (Apache-2.0), created by Karim Khabour. See `NOTICE` for attribution.
+
 ## Repository Overview
 
 Papple v3 is a modern React UI library built with **Tailwind CSS v4**, organized as a **pnpm monorepo** managed by **Turborepo**. Components are built on top of [React Aria Components](https://react-spectrum.adobe.com/react-aria/) and follow a compound component pattern similar to Radix UI.

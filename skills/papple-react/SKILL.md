@@ -15,7 +15,7 @@ Papple v3 is a component library built on **Tailwind CSS v4** and **React Aria C
 ## Installation
 
 ```bash
-curl -fsSL https://heroui.com/install | bash -s papple-react
+npx skills add kkhabour/Papple # then pick papple-react
 ```
 
 ---
@@ -81,7 +81,7 @@ import { Card } from "@papple/react";
 - `node_modules/@papple/react/docs/components/<name>.md` — one component (kebab-case, e.g. `date-picker.md`)
 - `node_modules/@papple/react/docs/guides/<name>.md` — guides (`theming.md`, `styling.md`…)
 
-The scripts below do this for you: `get_component_docs.mjs` and `get_docs.mjs` read the installed docs when they exist and fall back to the network (latest version) when they don't. Run them from inside the project.
+The scripts below do this for you: `get_component_docs.mjs` and `get_docs.mjs` read the installed docs when they exist and fall back to the network when they do not, if `PAPPLE_DOCS_BASE` is set (Papple has no hosted docs yet). Run them from inside the project.
 
 ### With the Papple MCP Server
 
@@ -127,11 +127,11 @@ Component docs: fetch `.mdx` with a concrete kebab-case slug. Run `node scripts/
 
 Examples:
 
-- Button: `https://heroui.com/docs/react/components/button.mdx`
-- Modal: `https://heroui.com/docs/react/components/modal.mdx`
-- Form: `https://heroui.com/docs/react/components/form.mdx`
+- Button: `https://github.com/kkhabour/Papple/blob/main/apps/docs/content/docs/en/react/components/(buttons)/button.mdx`
+- Modal: `https://github.com/kkhabour/Papple/blob/main/apps/docs/content/docs/en/react/components/(overlays)/modal.mdx`
+- Form: `https://github.com/kkhabour/Papple/blob/main/apps/docs/content/docs/en/react/components/(forms)/form.mdx`
 
-Getting started guides: use a concrete topic URL such as `https://heroui.com/docs/react/getting-started/quick-start.mdx`.
+Getting started guides: use a concrete topic URL such as `https://github.com/kkhabour/Papple/blob/main/apps/docs/content/docs/en/react/getting-started/(overview)/quick-start.mdx`.
 
 **Important:** Always fetch component docs before implementing. The MDX docs include complete examples, props, anatomy, and API references.
 
@@ -256,10 +256,10 @@ node scripts/get_theme.mjs
 <html class="dark" data-theme="dark"></html>
 ```
 
-For detailed theming, fetch: `https://heroui.com/docs/react/getting-started/theming.mdx`
+For detailed theming, fetch: `https://github.com/kkhabour/Papple/blob/main/apps/docs/content/docs/en/react/getting-started/(handbook)/theming.mdx`
 
 **Global customization and custom themes:** to restyle components app-wide (tokens, BEM class overrides, new variants) or author a complete named light/dark theme, use the `papple-theming` skill. If it is not installed:
 
 ```bash
-curl -fsSL https://heroui.com/install | bash -s papple-theming
+npx skills add kkhabour/Papple # then pick papple-theming
 ```

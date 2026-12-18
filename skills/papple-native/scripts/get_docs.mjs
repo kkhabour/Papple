@@ -12,8 +12,8 @@
  * Note: For component docs, use get_component_docs.mjs instead.
  */
 
-const API_BASE = process.env.PAPPLE_NATIVE_API_BASE || "https://native-mcp-api.heroui.com";
-const FALLBACK_BASE = "https://heroui.com";
+const API_BASE = process.env.PAPPLE_NATIVE_API_BASE || "";
+const FALLBACK_BASE = process.env.PAPPLE_DOCS_BASE || "";
 const APP_PARAM = "app=native-skills";
 
 /**
@@ -21,6 +21,8 @@ const APP_PARAM = "app=native-skills";
  * Uses v1 endpoint pattern: /v1/docs/:path
  */
 async function fetchApi(path) {
+  if (!API_BASE) return null;
+
   // The v1 API expects path without /docs/ prefix
   // Input: /docs/native/getting-started/theming
   // API expects: native/getting-started/theming (route is /v1/docs/:path(*))
@@ -54,9 +56,11 @@ async function fetchApi(path) {
 }
 
 /**
- * Fetch MDX directly from v3.heroui.com as fallback.
+ * Fetch MDX directly from PAPPLE_DOCS_BASE as fallback.
  */
 async function fetchFallback(path) {
+  if (!FALLBACK_BASE) return {error: "Set PAPPLE_DOCS_BASE (Papple has no hosted docs yet)", path};
+
   // Ensure path starts with /docs and ends with .mdx
   let cleanPath = path.replace(/^\//, "");
 

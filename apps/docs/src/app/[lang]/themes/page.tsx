@@ -2,7 +2,6 @@ import type {Metadata} from "next";
 
 import {Suspense} from "react";
 
-import {ProBanner} from "@/app/[lang]/(home)/components/pro-banner";
 import {siteConfig} from "@/config/site";
 import {CodePanelProvider} from "@/hooks/use-code-panel";
 import {DictionaryProvider} from "@/hooks/use-dictionary";
@@ -97,8 +96,6 @@ export default async function ThemeBuilderPage({params}: {params: Promise<{lang:
             <MobileFooter />
           </div>
           <Onboarding />
-          {/* Clear the z-50 mobile footer */}
-          <ProBanner className="max-sm:bottom-24" />
         </Suspense>
       </CodePanelProvider>
     </DictionaryProvider>

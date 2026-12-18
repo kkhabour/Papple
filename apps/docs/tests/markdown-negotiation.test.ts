@@ -23,12 +23,12 @@ function proxyRuns(pathname: string, accept?: string): boolean {
   return unstable_doesMiddlewareMatch({
     config,
     headers: accept ? {accept} : {},
-    url: `https://heroui.com${pathname}`,
+    url: `https://example.com${pathname}`,
   });
 }
 
 function runProxy(pathname: string, accept: string) {
-  return proxy(new NextRequest(`https://heroui.com${pathname}`, {headers: {accept}}));
+  return proxy(new NextRequest(`https://example.com${pathname}`, {headers: {accept}}));
 }
 
 describe("Markdown content negotiation", () => {
@@ -111,7 +111,7 @@ describe("Markdown content negotiation", () => {
       vi.mocked(source.getPage).mockReturnValue({title: "按钮"} as never);
 
       const response = await getMarkdown(
-        new NextRequest("https://heroui.com/agent-markdown", {
+        new NextRequest("https://example.com/agent-markdown", {
           headers: {"x-papple-markdown-path": `/cn/docs${BUTTON_PATH}`},
         }),
       );
@@ -127,7 +127,7 @@ describe("Markdown content negotiation", () => {
       vi.mocked(source.getPage).mockReturnValue(undefined);
 
       const response = await getMarkdown(
-        new NextRequest("https://heroui.com/agent-markdown", {
+        new NextRequest("https://example.com/agent-markdown", {
           headers: {"x-papple-markdown-path": "/en/docs/react/components/missing"},
         }),
       );

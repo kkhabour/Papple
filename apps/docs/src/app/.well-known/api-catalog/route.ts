@@ -1,7 +1,5 @@
 import {
   LINKSET_HEADERS,
-  NATIVE_MCP_API_URL,
-  REACT_MCP_API_URL,
   absoluteUrl,
   getAgentServiceBaseUrl,
   getRequestOrigin,
@@ -47,67 +45,6 @@ export async function GET(request: Request) {
             status: [
               {
                 href: absoluteUrl(origin, "/api/agent/health"),
-                type: "application/json",
-              },
-            ],
-          },
-          {
-            anchor: absoluteUrl(origin, "/.well-known/mcp"),
-            "service-desc": [
-              {
-                href: absoluteUrl(origin, "/.well-known/mcp/server-card.json"),
-                type: "application/json",
-              },
-            ],
-            "service-doc": [
-              {
-                href: absoluteUrl(origin, "/docs/react/getting-started/mcp-server"),
-                type: "text/html",
-              },
-              {
-                href: absoluteUrl(origin, "/docs/native/getting-started/mcp-server"),
-                type: "text/html",
-              },
-            ],
-          },
-          {
-            anchor: REACT_MCP_API_URL,
-            "service-desc": [
-              {
-                href: absoluteUrl(origin, "/.well-known/openapi/papple-react-mcp-api.json"),
-                type: "application/vnd.oai.openapi+json",
-              },
-            ],
-            "service-doc": [
-              {
-                href: absoluteUrl(origin, "/docs/react/getting-started/mcp-server"),
-                type: "text/html",
-              },
-            ],
-            status: [
-              {
-                href: `${REACT_MCP_API_URL}/health`,
-                type: "application/json",
-              },
-            ],
-          },
-          {
-            anchor: NATIVE_MCP_API_URL,
-            "service-desc": [
-              {
-                href: absoluteUrl(origin, "/.well-known/openapi/papple-native-mcp-api.json"),
-                type: "application/vnd.oai.openapi+json",
-              },
-            ],
-            "service-doc": [
-              {
-                href: absoluteUrl(origin, "/docs/native/getting-started/mcp-server"),
-                type: "text/html",
-              },
-            ],
-            status: [
-              {
-                href: `${NATIVE_MCP_API_URL}/health`,
                 type: "application/json",
               },
             ],

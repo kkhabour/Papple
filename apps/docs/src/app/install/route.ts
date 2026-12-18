@@ -5,26 +5,10 @@ import path from "path";
 
 import {NextResponse} from "next/server";
 
-import {captureEvent} from "@/libs/posthog";
-
 export const revalidate = false;
 
 export async function GET(request: NextRequest) {
-  await captureEvent({
-    event: "papple_skill_installed",
-    properties: {
-      city: request.headers.get("x-vercel-ip-city"),
-      country: request.headers.get("x-vercel-ip-country"),
-      ip: request.headers.get("x-forwarded-for"),
-      postalCode: request.headers.get("x-vercel-ip-postal-code"),
-      referer: request.headers.get("referer"),
-      region: request.headers.get("x-vercel-ip-region"),
-      url: request.url,
-      userAgent: request.headers.get("user-agent"),
-    },
-  });
-
-  const host = request.headers.get("host") || "v3.heroui.com";
+  const host = request.headers.get("host") || "localhost:3000";
   const protocol = host.includes("localhost") ? "http" : "https";
   const baseUrl = `${protocol}://${host}`;
 

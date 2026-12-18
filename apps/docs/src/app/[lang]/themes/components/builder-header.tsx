@@ -10,14 +10,11 @@ import {
   NodesRight,
 } from "@gravity-ui/icons";
 import {Button, Kbd, Separator, Tabs, Tooltip, toast} from "@papple/react";
-import {useParams} from "next/navigation";
 
-import {PappleDocsAgentTrigger} from "@/components/ai/papple-docs-agent-trigger";
 import {PappleLogo} from "@/components/papple-logo";
 import {useCodePanel} from "@/hooks/use-code-panel";
 import {useDictionary} from "@/hooks/use-dictionary";
 import useKeyPress from "@/hooks/use-key-press";
-import {i18n} from "@/lib/i18n";
 
 import {tabs} from "../constants";
 import {usePreviewTab, useUndoRedo} from "../hooks";
@@ -33,12 +30,6 @@ export function BuilderHeader() {
   const themeBuilderDict = useDictionary().themeBuilder;
   const dict = themeBuilderDict.header;
   const tabLabels = themeBuilderDict.tabs;
-  const params = useParams<{lang?: string}>();
-  const lang =
-    params?.lang && (i18n.languages as readonly string[]).includes(params.lang)
-      ? params.lang
-      : i18n.defaultLanguage;
-
   const handleShare = () => {
     navigator.clipboard.writeText(window.location.href);
     toast(dict.linkCopied, {
@@ -135,7 +126,6 @@ export function BuilderHeader() {
           <div className="flex h-auto items-center">
             <SwitchMode />
           </div>
-          {lang === "en" ? <PappleDocsAgentTrigger /> : null}
           <Tooltip closeDelay={0} delay={100}>
             <Tooltip.Trigger>
               <Button isIconOnly size="md" variant="tertiary" onPress={handleShare}>

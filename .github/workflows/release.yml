@@ -1,25 +1,16 @@
-name: Release
+name: Release check
 
+# Papple has no npm token yet, so this workflow only builds and tests.
+# Publishing to npm is intentionally not part of it.
 on:
-  push:
-    tags:
-      - "v*"
   workflow_dispatch:
-    inputs:
-      dry_run:
-        description: "Dry run (publish without actually uploading to npm)"
-        required: false
-        type: boolean
-        default: false
 
 jobs:
   release:
     runs-on: ubuntu-latest
-    environment: npm-publish
     timeout-minutes: 30
     permissions:
-      contents: write
-      id-token: write
+      contents: read
 
     steps:
       - name: Checkout
@@ -29,12 +20,6 @@ jobs:
 
       - name: Install
         uses: ./.github/common-actions/install
-
-      - name: Setup Node.js with npm for publishing
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: ".nvmrc"
-          package-manager-cache: false
 
       - name: Lint
         run: pnpm lint
@@ -68,35 +53,3 @@ jobs:
 
       - name: Build packages
         run: pnpm build
-
-      - name: Determine previous tag
-        id: prev-tag
-        run: |
-          PREV=$(git tag -l 'v*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+' | grep -vFxf <(git tag --points-at HEAD) | head -1)
-          echo "tag=${PREV:-}" >> $GITHUB_OUTPUT
-          echo "Previous tag: ${PREV:-none}"
-
-      - name: Create GitHub Release
-        if: ${{ !inputs.dry_run }}
-        run: npx changelogithub --from ${{ steps.prev-tag.outputs.tag }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        continue-on-error: true
-
-      - name: Publish @papple/styles
-        id: publish-styles
-        working-directory: packages/styles
-        run: |
-          mkdir -p "$RUNNER_TEMP/papple-release"
-          PACKAGE_TARBALL="$(node -p "const pkg = require('./package.json'); pkg.name.replace('@', '').replace('/', '-') + '-' + pkg.version + '.tgz'")"
-          pnpm pack --pack-destination "$RUNNER_TEMP/papple-release"
-          npm publish "$RUNNER_TEMP/papple-release/$PACKAGE_TARBALL" --access public ${{ inputs.dry_run && '--dry-run' || '' }}
-
-      - name: Publish @papple/react
-        if: steps.publish-styles.outcome == 'success'
-        working-directory: packages/react
-        run: |
-          mkdir -p "$RUNNER_TEMP/papple-release"
-          PACKAGE_TARBALL="$(node -p "const pkg = require('./package.json'); pkg.name.replace('@', '').replace('/', '-') + '-' + pkg.version + '.tgz'")"
-          pnpm pack --pack-destination "$RUNNER_TEMP/papple-release"
-          npm publish "$RUNNER_TEMP/papple-release/$PACKAGE_TARBALL" --access public ${{ inputs.dry_run && '--dry-run' || '' }}

@@ -8,17 +8,16 @@ body:
       value: |
         Thank you for reporting an issue :pray:.
 
-        This issue tracker is for reporting bugs found in [Papple github repository](https://github.com/heroui-inc/heroui/)
+        This issue tracker is for reporting bugs found in [Papple github repository](https://github.com/kkhabour/Papple/)
         If you have a question about how to achieve something and are struggling, please post a question
         inside of either of the following places:
-          - Papple's [Discussion's tab](https://github.com/heroui-inc/heroui/discussions)
-          - Papple's [Discord channel](https://discord.gg/9b6yyZKmH4)
+          - Papple's [Discussions tab](https://github.com/kkhabour/Papple/discussions)
 
 
         Before submitting a new bug/issue, please check the links below to see if there is a solution or question posted there already:
-         - Papple's [Issue's tab](https://github.com/heroui-inc/heroui/pulls?q=is%3Apr+is%3Aopen+sort%3Aupdated-desc)
-         - Papple's [closed issues tab](https://github.com/heroui-inc/heroui/issues?q=is%3Aissue+sort%3Aupdated-desc+is%3Aclosed)
-         - Papple's [Discussions tab](https://github.com/heroui-inc/heroui/discussions)
+         - Papple's [open issues](https://github.com/kkhabour/Papple/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc)
+         - Papple's [closed issues](https://github.com/kkhabour/Papple/issues?q=is%3Aissue+sort%3Aupdated-desc+is%3Aclosed)
+         - Papple's [Discussions tab](https://github.com/kkhabour/Papple/discussions)
 
         The more information you fill in, the better the community can help you.
   - type: input
@@ -38,9 +37,7 @@ body:
         Provide a clear and concise description of the challenge you are running into.
       placeholder: |
         This issue page is ONLY for Papple's core library. If you are facing an issue with a specific product, please refer to the following links:
-        - Papple Pro: Report in Papple Pro Discord Channel or Contact Support in Pro Dashboard
-        - Papple CLI: Report in https://github.com/heroui-inc/heroui-cli/issues
-        - Papple Native: Report in https://github.com/heroui-inc/heroui-native/issues
+        - Papple Native: not part of this repository yet.
         - Tailwind Variants: Report in https://github.com/heroui-inc/tailwind-variants/issues
     validations:
       required: true

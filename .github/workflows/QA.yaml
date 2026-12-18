@@ -3,10 +3,7 @@ name: QA
 on:
   pull_request:
     branches:
-      - canary
-      - v3*
-      - "beta-*"
-      - "rc-*"
+      - main
 
 concurrency:
   group: qa-${{ github.workflow }}-${{ github.ref }}
@@ -95,33 +92,3 @@ jobs:
           name: react-coverage
           path: packages/react/coverage
           if-no-files-found: ignore
-
-  continuous-release:
-    name: Continuous Release
-    if: github.repository == 'heroui-inc/heroui'
-    needs: [build]
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read
-      pull-requests: write
-    steps:
-      - name: Checkout branch
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Install
-        uses: ./.github/common-actions/install
-        with:
-          save-cache: false
-          turbo-cache-scope: build
-
-      # Turbo cache from the Build job should make this a near no-op when the
-      # inputs haven't changed; we still need dist/ in this job's workspace.
-      - name: Build packages
-        run: pnpm build
-
-      - name: Release
-        run: pnpx pkg-pr-new publish --pnpm './packages/styles' './packages/react'

@@ -2,6 +2,8 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+Papple is a fork of HeroUI v3 (Apache-2.0), created by Karim Khabour. See `NOTICE` for attribution.
+
 ## Repository Overview
 
 Papple v3 is a modern React UI library built with Tailwind CSS v4, using a pnpm monorepo structure managed by Turborepo.

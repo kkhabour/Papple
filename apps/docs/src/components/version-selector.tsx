@@ -33,15 +33,6 @@ export function VersionSelector({className}: {className?: string}) {
             <span>v3</span>
             <span className="ms-2 text-xs text-(--docs-fg-muted)">{currentVersion}</span>
           </div>
-          <a
-            className="flex h-9 items-center justify-between rounded-xl px-3 text-[13px] text-(--docs-fg-muted) transition-colors hover:bg-(--docs-item-hover) hover:text-foreground"
-            href="https://v2.heroui.com?utm_source=v3.heroui.com"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <span>v2</span>
-            <span className="ms-2 text-xs">2.8.x</span>
-          </a>
         </Popover.Dialog>
       </Popover.Content>
     </Popover>

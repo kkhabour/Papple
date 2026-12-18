@@ -70,16 +70,31 @@ export const StoreButtonsView = ({className, labels, size = "sm"}: StoreButtonsV
 
   return (
     <div className={className ?? "flex w-full flex-col items-stretch gap-2"}>
-      <a
-        aria-label={appStoreLabel}
-        className={["button button--primary w-full justify-center", sizeClass].join(" ")}
-        href={NATIVE_APP.APP_STORE_URL}
-        rel="noopener noreferrer"
-        target="_blank"
-      >
-        <Iconify icon="tabler:brand-apple-filled" width={iconSize} />
-        {labels.appStore}
-      </a>
+      {NATIVE_APP.APP_STORE_URL ? (
+        <a
+          aria-label={appStoreLabel}
+          className={["button button--primary w-full justify-center", sizeClass].join(" ")}
+          href={NATIVE_APP.APP_STORE_URL}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <Iconify icon="tabler:brand-apple-filled" width={iconSize} />
+          {labels.appStore}
+        </a>
+      ) : (
+        <span
+          aria-disabled="true"
+          aria-label={appStoreLabel}
+          role="link"
+          className={[
+            "button button--primary w-full cursor-not-allowed justify-center opacity-50",
+            sizeClass,
+          ].join(" ")}
+        >
+          <Iconify icon="tabler:brand-apple-filled" width={iconSize} />
+          {labels.appStore}
+        </span>
+      )}
       {NATIVE_APP.PLAY_STORE_URL ? (
         <a
           aria-label={playStoreLabel}
