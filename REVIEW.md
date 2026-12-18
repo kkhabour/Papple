@@ -19,9 +19,13 @@ npm run review -- Button
 
 ## Follow results on localhost
 
-Start `npm run review:live` in a second terminal and open [the dashboard](http://localhost:4821). The server binds to loopback. Follow latest checks for new results every two seconds while the page is visible. The test runner saves a report after each component. It preserves failed measurements, excludes quick checks and self-calibration from the dashboard, and keeps old runs available in the history menu. Select a run to pause automatic updates. Copy the address to bookmark the current state and region.
+With `npm run dev` running, choose **Getting started → Comparison** in the [local docs](http://localhost:4820/comparison/). Open it from a component to inspect that control directly. The searchable catalog shows all 250 entries. Filter by measured, missing or over budget. The local route is available only in development.
 
-The dashboard reads completed tests. Run a comparison after an edit. The history menu labels old scoring rules and omits deltas across different rules.
+For a standalone server, run `npm run review:live` and open [the dashboard](http://localhost:4821). The server binds to loopback. Follow latest checks for new results every two seconds while the page is visible. The test runner saves a report after each component. It preserves failed measurements, excludes quick checks and self-calibration from the dashboard, and keeps old runs available in the history menu. Select a run to pause automatic updates. Copy the address to bookmark the current state and region.
+
+Use `npm run review:live -- --output .tmp/Papple-comparison.html` to keep a specific HTML file in sync. The service replaces that file after each completed component. While open, the file checks a loopback revision endpoint and reloads on change, preserving the URL fragment. If the service is offline, the last measurements remain readable. `npm run review:report` still makes a self-contained snapshot with no network requests.
+
+The dashboard reads completed tests. Run a comparison after an edit. Follow latest retains prior measurements for components absent from the latest run, when reference version and scoring rules agree. The history menu labels old scoring rules and omits deltas across different rules. Always check the source commit before signoff.
 
 Each comparison prints an evidence directory under `.tmp/reviews/`. Generate an offline HTML report with `npm run review:report -- <directory>`. The JSON includes state, geometry, motion and budget data. Open the report even when the command exits with a failure. Red pixels identify differences. The reviewer can move from the worst region to the full control and check the measurements.
 

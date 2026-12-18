@@ -1,11 +1,39 @@
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { inventory } from "./contracts.mjs";
+import { join, dirname } from "node:path";
 export function renderReport(directory, live = null) {
   const report = JSON.parse(
     readFileSync(join(directory, "report.json"), "utf8"),
   );
   if (!report.results.length) throw Error("No component measurements");
 
+  report.catalog = inventory();
+  const locations = new Map();
+  if (live) {
+    // New runs may cover a single component. Keep the last result per
+    // component, without merging scoring systems or modifying raw reports.
+    const selected = live.follow
+      ? live.runs.filter(
+          (r) => r.required === live.run.required && r.hero === live.run.hero,
+        )
+      : [live.run];
+    const byName = new Map();
+    for (const run of selected) {
+      if (run.components.every((c) => byName.has(c.name))) continue;
+      const path = join(dirname(directory), run.id);
+      const source =
+        run.id === live.run.id
+          ? report
+          : JSON.parse(readFileSync(join(path, "report.json"), "utf8"));
+      for (const result of source.results) {
+        if (byName.has(result.name)) continue;
+        locations.set(result.name, path);
+        result.runId = run.id;
+        byName.set(result.name, result);
+      }
+    }
+    report.results = [...byName.values()];
+  }
   // Keep repeated screenshots only once in the portable copy.
   const assets = new Map();
   for (const result of report.results) {
@@ -15,7 +43,7 @@ export function renderReport(directory, live = null) {
       }
       row.images = ["reference", "candidate", "diff"].map((side) => {
         const path = join(
-          directory,
+          locations.get(result.name) || directory,
           result.name,
           row.stem + "-" + side + ".png",
         );
@@ -36,10 +64,27 @@ export function renderReport(directory, live = null) {
 
   if (!live) return html;
   return html
-    .replace("default-src 'none';", "default-src 'none'; connect-src 'self';")
+    .replace(
+      "default-src 'none';",
+      "default-src 'none'; connect-src 'self' http://127.0.0.1:" +
+        live.port +
+        ";",
+    )
     .replace(
       "<!-- LIVE -->",
       '<div id="tracking"><span id="live-status"></span><select id="history" aria-label="Comparison history"></select></div>',
+    )
+    .replace(
+      "<strong><span aria-hidden",
+      live.base === "/comparison/"
+        ? '<a href="/" style="text-decoration:none;color:inherit" aria-label="Back to Papple docs"><strong><span aria-hidden'
+        : "<strong><span aria-hidden",
+    )
+    .replace(
+      "</span>Papple</strong>",
+      live.base === "/comparison/"
+        ? "</span>Papple</strong></a>"
+        : "</span>Papple</strong>",
     )
     .replace("<!-- DELTA -->", '<p id="change"></p>')
     .replace(

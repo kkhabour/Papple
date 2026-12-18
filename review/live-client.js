@@ -1,4 +1,5 @@
 // Injected only into the local version. The downloadable report stays offline.
+const fromDisk = location.protocol === "file:";
 const picker = id("history");
 const follow = live.follow;
 const labelRun = (r) =>
@@ -16,7 +17,7 @@ for (const run of live.runs)
   );
 picker.onchange = () => {
   location.href =
-    "/" +
+    (fromDisk ? "http://localhost:" + live.port + "/" : live.base) +
     (picker.value ? "?run=" + encodeURIComponent(picker.value) : "") +
     location.hash;
 };
@@ -25,10 +26,10 @@ const note = follow
   ? "Live results · Updated " + updated
   : "Saved run · " + updated;
 text("live-status", note);
-const older = live.runs.slice(
-  live.runs.findIndex((r) => r.id === live.run.id) + 1,
-);
 function showChange(result) {
+  if(!result.budget){text("change","");text("build",originalBuild);return;}
+  const source = live.runs.find((r) => r.id === result.runId) || live.run;
+  const older = live.runs.slice(live.runs.indexOf(source) + 1);
   const earlier = older.find((r) =>
     r.components.some((c) => c.name === result.name),
   );
@@ -58,8 +59,14 @@ function showChange(result) {
       cost.toLocaleString("en-US") +
       " B";
   }
+  if (source.id !== live.run.id)
+    change = " · Retained from " + labelRun(source) + change;
   text("change", pct + change);
+  if (source.id !== live.run.id)
+    text("build", "This component was measured on " + labelRun(source));
+  else text("build", originalBuild);
 }
+const originalBuild = id("build").innerText;
 showChange(current);
 document.addEventListener("componentchange", () => showChange(current));
 if (follow) {
@@ -69,7 +76,18 @@ if (follow) {
       return;
     checking = true;
     try {
-      const response = await fetch("/runs", { cache: "no-store" });
+      if (fromDisk) {
+        const response = await fetch(
+          "http://127.0.0.1:" + live.port + "/revision",
+          { cache: "no-store" },
+        );
+        if (!response.ok) throw Error("offline");
+        const token = await response.text();
+        if (token && token !== live.revision) location.reload();
+        else text("live-status", note);
+        return;
+      }
+      const response = await fetch(live.base + "runs", { cache: "no-store" });
       if (!response.ok) throw Error("offline");
       const runs = await response.json();
       const latest = runs[0];
@@ -77,16 +95,7 @@ if (follow) {
         latest &&
         (latest.id !== live.run.id || latest.updated !== live.run.updated)
       ) {
-        if (latest.components.some((c) => c.name === current.name))
-          location.reload();
-        else
-          text(
-            "live-status",
-            "Latest run · " +
-              latest.components.length +
-              " finished · Showing the previous run for " +
-              current.name,
-          );
+        location.reload();
       } else text("live-status", note);
     } catch {
       text(

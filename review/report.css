@@ -100,3 +100,11 @@ header {flex-wrap:wrap;padding-block:10px}
 #live-status{color:var(--accent);font-weight:550}
 #change{font-size:13px;text-align:right;margin-top:3px}
 @media(max-width:710px){#tracking{width:100%;gap:6px}#history{width:100%}#change{text-align:left}}
+
+#catalog{font-size:13px;border:none;padding:0;margin:10px 0}
+#find{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+#find input{background:var(--surface);color:inherit;min-height:38px;border-radius:9px;border:1px solid var(--line);padding:8px 12px;font:inherit;min-width:0;flex:1 1 180px}
+#filter{width:auto;margin:0}
+#catalog table{min-width:680px}
+#catalog thead{position:sticky;top:0;background:var(--page)}
+#catalog th{width:20%}

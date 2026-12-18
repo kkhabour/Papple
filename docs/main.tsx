@@ -862,6 +862,11 @@ function App() {
               <div key={g}>
                 <h4>{g}</h4>
                 {links.map(navLink)}
+                {import.meta.env.DEV && g === "Getting started" && (
+                  <a href={info ? "/comparison/#" + name : "/comparison/"}>
+                    <Blend /> Comparison
+                  </a>
+                )}
               </div>
             ) : null;
           })}

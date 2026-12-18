@@ -17,6 +17,24 @@
       <h1>Visual comparison</h1>
       <p id="overview"></p>
       <p id="scope"></p>
+      <details id="catalog">
+        <summary id="coverage"></summary>
+        <div id="find">
+          <input id="query" type="search" placeholder="Find a component or group" aria-label="Filter catalog">
+          <select id="filter" aria-label="Review status">
+            <option value="all">All components</option>
+            <option value="tested">Measured</option>
+            <option value="untested">No result</option>
+            <option value="over">Over JS budget</option>
+          </select>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Component</th><th>Group</th><th>Comparison</th><th>Lowest score</th><th>JS / budget</th></tr></thead>
+            <tbody id="queue"></tbody>
+          </table>
+        </div>
+      </details>
       <nav id="components" aria-label="Components and lowest pixel scores out of ten"></nav>
       <section aria-labelledby="component">
         <div class="heading">
@@ -88,7 +106,7 @@
     <script id="data" type="application/json">/* DATA */</script>
     <script>
       const id = (key) => document.getElementById(key);
-      const { meta, results, images } = JSON.parse(id("data").textContent);
+      const { meta, results, images, catalog } = JSON.parse(id("data").textContent);
       const candidate = meta.self ? "HeroUI repeat" : "Papple";
       const minimum = meta.self ? meta.repeatMinimum : meta.required;
       const score = (n) => Number.isFinite(n) ? (n < 10 && n.toFixed(3) === "10.000" ? "<10.000" : n.toFixed(3)) : "—";
@@ -143,7 +161,7 @@
         id("more").hidden = !allIssues.length;
         list("findings", allIssues);
         id("inspection").hidden = !rows.length;
-        if (!rows.length) return;
+        if (!rows.length) {text("summary","No measurements available");return;}
         lowest = rows.reduce((n, r, i) => r.score < rows[n].score ? i : n, 0);
         text("rowCount", "All " + rows.length + " comparisons for " + result.name);
         id("rows").replaceChildren(...rows.map((r, i) => {
@@ -222,13 +240,57 @@
       id("next").onclick = () => show(position + 1);
       function restore(){
         const [name, ...key] = location.hash.slice(1).split("/");
-        const entry = results.find(r => r.name === name) || results[0];
+        const record=catalog.find(r=>r.name===name);
+        const entry = tested.get(name);
+        if(!entry&&record){
+          choose({name,state:"BLOCKED",rows:[],errors:[record.next],issues:[]});
+          id('catalog').open=true;
+          id('query').value=name;
+          id("filter").value="all";
+          filterQueue();
+          return;
+        }
+        if(!entry){choose(results[0]);return}
         choose(entry);
         const index = entry.rows.findIndex(r=>r.key===key.join("/"));
         if (index >= 0) show(index);
       }
-      restore();
       addEventListener("hashchange", restore);
+      const tested=new Map(results.map(r=>[r.name,r]));
+      const costed=results.filter(r=>r.budget);
+      const inBudget=costed.filter(r=>r.bytes<=r.budget);
+      text("coverage","All "+catalog.length+" components · "+tested.size+" measured · "+(catalog.length-tested.size)+" without results"+(costed.length?" · "+inBudget.length+" of "+costed.length+" within JS budget":""));
+      function filterQueue(){
+       const query=id("query").value.trim().toLowerCase();
+       const filter=id("filter").value;
+       const out=[];
+       for(const item of catalog){
+         const entry=tested.get(item.name);
+         if(!(item.name+" "+item.group).toLowerCase().includes(query))continue;
+         if(filter==="tested"&&!entry||filter==="untested"&&entry||filter==="over"&&!(entry?.bytes>entry?.budget))continue;
+         const tr=element("tr","");
+         const title=element("td",item.name);
+         if(entry){
+           const open=element("button",item.name);
+           open.onclick=()=>{choose(entry);id("catalog").open=false;tabs[results.indexOf(entry)].focus()};
+           title.replaceChildren(open);
+         }
+         const state=entry?.state || (item.contract?"Awaiting comparison":item.implemented?"Needs reference tests":"Planned");
+         const size=element("td",entry?.budget?money(entry.bytes)+" / "+money(entry.budget):"—");
+         if(entry?.bytes>entry?.budget)size.className="warning";
+         tr.append(title,element("td",item.group),element("td",state),element("td",score(entry?.score)),size);
+         out.push(tr);
+       }
+       if(!out.length){
+        const tr=element("tr",""),cell=element("td","No matching components");
+        cell.colSpan=5;tr.append(cell);out.push(tr);
+       }
+       id("queue").replaceChildren(...out);
+      }
+      id("query").oninput=filterQueue;
+      id("filter").onchange=filterQueue;
+      filterQueue();
+      restore();
       /* CLIENT */
     </script>
   </body>
