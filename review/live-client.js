@@ -51,7 +51,7 @@ function showChange(result) {
     change =
       " · Previous run " +
       new Date(earlier.updated).toLocaleTimeString() +
-      " · Score change " +
+      " · Visual change " +
       sign(delta) +
       delta.toFixed(3) +
       " · JS change " +
@@ -93,7 +93,7 @@ if (follow) {
       const latest = runs[0];
       if (
         latest &&
-        (latest.id !== live.run.id || latest.updated !== live.run.updated)
+        (latest.id !== live.run.id || latest.revision !== live.run.revision)
       ) {
         location.reload();
       } else text("live-status", note);

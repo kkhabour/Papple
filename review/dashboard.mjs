@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { writeFileSync, renameSync } from "node:fs";
 import { readFileSync, readdirSync, statSync, mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -36,10 +37,33 @@ function available() {
         };
         cache.set(id, item);
       }
-      if (!item.self && !item.quick && item.components.length) runs.push(item);
+      if (!item.self && !item.quick && item.components.length)
+        runs.push({ ...item });
     } catch {
       /* A writer may still be saving the new result. */
     }
+  }
+  // Sidecars may arrive after the visual run or for a retained component.
+  // Keep original run times for history and watch all evidence separately.
+  if (runs.length) {
+    const versions = runs.map((run) => {
+      const folderPath = join(folder, run.id);
+      const files = readdirSync(folderPath)
+        .filter((file) => file.endsWith("-perf.json"))
+        .sort();
+      return [
+        run.id,
+        run.updated,
+        ...files.map((file) => [
+          file,
+          statSync(join(folderPath, file)).mtimeMs,
+        ]),
+      ];
+    });
+    runs[0].revision = createHash("sha256")
+      .update(JSON.stringify(versions))
+      .digest("hex")
+      .slice(0, 16);
   }
   return runs;
 }
@@ -52,7 +76,7 @@ export function createDashboard({ port, output = null, base = "/" }) {
     const runs = available(),
       run = runs[0];
     if (!run) return;
-    const token = run.id + "-" + run.updated;
+    const token = run.revision;
     if (token === revision) return;
     try {
       const html = renderReport(join(folder, run.id), {

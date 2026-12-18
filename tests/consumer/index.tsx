@@ -2,8 +2,10 @@ import { createRoot } from "react-dom/client";
 import * as React from "react";
 import {
   Button,
+  Checkbox,
   Drawer,
   Switch,
+  Tabs,
   ReviewTable,
   Dialog,
   ToggleButton,
@@ -44,4 +46,46 @@ function App() {
     </div>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+
+// One production export per measurement. The regular consumer checks above
+// still exercise these controls together on the default route.
+function Probe({ name }: { name: string }) {
+  const [count, setCount] = React.useState(0);
+  const controls: Record<string, React.ReactNode> = {
+    Button: (
+      <Button onClick={() => setCount((n) => n + 1)}>Count {count}</Button>
+    ),
+    Checkbox: <Checkbox label="Accept terms" />,
+    Switch: <Switch label="Include notes" />,
+    TextField: <TextField label="Reference" />,
+    Tabs: (
+      <Tabs
+        label="Order details"
+        panels={{ Overview: "Two notebooks.", Activity: "Order shipped." }}
+      />
+    ),
+    Drawer: (
+      <Drawer label="Read source">
+        <p>Two notebooks, blue.</p>
+      </Drawer>
+    ),
+  };
+  return (
+    <div
+      id="probe"
+      style={{
+        display: "grid",
+        width: 340,
+        margin: "80px auto",
+        fontFamily: "system-ui",
+      }}
+    >
+      {controls[name]}
+    </div>
+  );
+}
+
+const probe = new URLSearchParams(location.search).get("probe");
+createRoot(document.getElementById("root")!).render(
+  probe ? <Probe name={probe} /> : <App />,
+);

@@ -23,6 +23,7 @@
     "review:test": "vitest run review",
     "review:gate": "node review/gate.mjs",
     "review:report": "node review/report.mjs",
+    "review:perf": "node review/benchmark.mjs",
     "review:live": "node review/live.mjs"
   },
   "dependencies": {

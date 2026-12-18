@@ -107,4 +107,15 @@ header {flex-wrap:wrap;padding-block:10px}
 #filter{width:auto;margin:0}
 #catalog table{min-width:680px}
 #catalog thead{position:sticky;top:0;background:var(--page)}
-#catalog th{width:20%}
+#catalog table{min-width:860px}
+#reason:not(:empty){margin-top:6px;font-weight:550}
+#grades:not([hidden]){display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:12px;margin:16px 0 8px;border-block:1px solid var(--line);padding:14px 0}
+#grades h3{font-size:13px;color:var(--muted);margin:0;letter-spacing:0}
+#grades strong{font-size:19px;letter-spacing:-.025em}
+#grades p{font-size:13px}
+@media(max-width:710px){
+  #grades:not([hidden]){grid-template-columns:1fr;gap:10px}
+  #grades>div{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px}
+  #grades strong{font-size:16px;text-align:right}
+  #grades p{grid-column:1/-1}
+}

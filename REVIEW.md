@@ -88,3 +88,11 @@ npm run review:gate -- Button .tmp/reviews/<candidate>/report.json .tmp/reviews/
 ```
 
 The gate rejects an incomplete matrix, a stale commit, quick runs, a dirty tree, self-approval, missing evidence or a failed measurement. Run it for each component. Replace the component with `--all` for a catalog-wide decision using full reports and an entry for each component. The scripts do not merge, publish, change branch protection or start agents by themselves.
+
+## Dashboard scores
+
+Select a component or expand the catalog to compare three scores. Visual uses the lowest crop. Animation counts matching actions across the complete matrix. Each action with animation on either side and its reduced-motion counterpart contribute one check each, regardless of crop count. The existing motion comparator checks timing, keyframes, sampled progress and reduced motion. Empty or incomplete comparisons are unscored.
+
+For a clean full candidate run, use `npm run review:perf -- .tmp/reviews/<run-id>` on the same commit. This runs the packed consumer and writes each component’s runtime evidence beside its report. The live dashboard updates as each file arrives. Historical results without compatible evidence stay pending.
+
+Performance uses the lowest of three scores. Each is 10 within budget or 10 × budget / measured value when over. Use the isolated gzip JS limit, 100 ms p95 input-to-screenshot time and 1% estimated missed refreshes. Use the worse motion mode per metric. The command exits unsuccessfully if any measured score misses its target. The dashboard adds diagnostic information and leaves the independent approval process intact. In particular, accessibility failures still block release even with three perfect scores.
