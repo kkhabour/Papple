@@ -31,7 +31,7 @@ button {
 svg {
   flex-shrink: 0;
 }
-button:focus-visible,
+button:not(.pp-btn):focus-visible,
 a:focus-visible,
 input:focus-visible {
   outline: 2px solid #518efb;
@@ -804,19 +804,6 @@ aside a svg:first-child {
   font-size: 20px;
   margin-top: 37px;
 }
-.stage .pp-btn {
-  min-height: 36px;
-  padding-inline: 16px;
-}
-.stage .pp-btn.pp-icon {
-  padding: 0;
-}
-.stage .pp-btn[data-size="sm"] {
-  min-height: 31px;
-}
-.stage .pp-btn[data-size="lg"] {
-  min-height: 46px;
-}
 .frame .snippet {
   height: 120px;
 }
@@ -982,9 +969,6 @@ aside a svg:first-child {
 }
 .filter input::placeholder {
   color: var(--pp-muted);
-}
-.stage .pp-btn {
-  font-weight: 530;
 }
 .sample .pp-Drawer {
   max-width: 94vw;

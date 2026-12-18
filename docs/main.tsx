@@ -327,6 +327,22 @@ function Buttons() {
         <Button loading>Saving…</Button>
         <Button disabled>Save</Button>
       </Preview>
+      <h3 id="contrast">Text contrast</h3>
+      <p>
+        The default blue gives 14 px text about 3.6:1 contrast at rest and 3.1:1
+        on hover. Both fall below the WCAG AA minimum of 4.5:1. Use{" "}
+        <code>data-contrast="more"</code> on the button or its parent for
+        stronger contrast. This style also follows the system setting.
+      </p>
+      <Preview
+        code={
+          '<Button data-contrast="more" type="submit">Save changes</Button>'
+        }
+      >
+        <Button data-contrast="more" type="submit">
+          Save changes
+        </Button>
+      </Preview>
     </>
   );
 }
@@ -669,6 +685,7 @@ function App() {
               "Variants",
               "Sizes",
               "States",
+              "Contrast",
               "API reference",
               "Performance",
             ]
@@ -702,6 +719,7 @@ function App() {
     localStorage.pappleTheme = theme;
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.setProperty("--pp-accent", hue);
+    document.documentElement.style.setProperty("--pp-button-accent", hue);
     localStorage.pappleHue = hue;
   }, [theme, hue]);
   useEffect(() => {

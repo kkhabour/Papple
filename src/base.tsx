@@ -34,7 +34,7 @@ export function Button({
       data-variant={variant}
       data-size={size}
     >
-      {loading && <span className="pp-spinner" />}
+      {loading && <span className="pp-spinner" aria-hidden="true" />}
       {children}
     </button>
   );

@@ -21,3 +21,10 @@ Run `npm run consumer` and `npm run bench` from the repository root. The test us
 On 18 December 2026 in headless Chrome 159 at 1280 × 800, 20 clicks after two warmups produced a 32.5 ms p95 from event timestamp to second animation callback. Four drawer entrances had a 16.8 ms p95 callback gap across 73 samples. No gap exceeded 50 ms. Screenshots and accessibility scans run outside that interval. This measures scheduling on one machine, not presentation time, dropped frames, mobile behavior or field INP. Repeat on target devices before making a release decision.
 
 A first experiment bundled React Aria popover code into the drawer and reached 33,625 gzip bytes. Isolating popovers and using the browser dialog for the drawer reduced that measurement to 765 bytes. Check [current numbers](docs/sizes.json) for later revisions.
+
+
+## Button
+
+After `npm run consumer`, run `node scripts/button-perf.mjs`. Chrome clicks the counter in the production consumer and captures its label. The probe checks that the count increases once and that the captured pixels change. It records time from the click event until capture returns, including screenshot overhead. This gives a conservative estimate of browser response. Hardware presentation time and field INP remain unmeasured.
+
+The test collects 20 observations after three warmups for each motion preference. It then measures frame intervals over six press and release cycles without screenshots. Estimated missed refreshes count whole intervals beyond the median cadence. See `.tmp/button-perf.json` for the samples and hardware.

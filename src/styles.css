@@ -32,65 +32,166 @@
   box-sizing: border-box;
   font: inherit;
 }
+:root,
+[data-theme="light"] {
+  --pp-btn-ring-offset: oklch(97.02% 0 0);
+  --pp-btn-border-color: oklch(90% 0.004 286.32);
+}
+[data-theme="dark"] {
+  --pp-btn-ring-offset: oklch(12% 0.005 285.823);
+  --pp-btn-border-color: oklch(28% 0.006 286.033);
+}
+/*
+ * Button. Public customization hooks (all optional, with fallbacks):
+ *   --pp-button-accent, --pp-button-accent-foreground,
+ *   --pp-button-bg, --pp-button-fg, --pp-button-bg-hover,
+ *   --pp-button-radius, --pp-button-focus, --pp-button-ring-offset,
+ *   --pp-button-height, --pp-button-padding-inline
+ */
 .pp-btn {
+  --pp-btn-accent: var(--pp-button-accent, oklch(62.04% 0.195 253.83));
+  --pp-btn-accent-fg: var(--pp-button-accent-foreground, oklch(99.11% 0 0));
+  --pp-btn-v-bg: var(--pp-btn-accent);
+  --pp-btn-v-fg: var(--pp-btn-accent-fg);
+  --pp-btn-v-bg-hover: color-mix(
+    in oklab,
+    var(--pp-btn-accent) 90%,
+    var(--pp-btn-accent-fg) 10%
+  );
+  --pp-btn-h: 40px;
+  --pp-btn-px: 16px;
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  gap: 7px;
-  line-height: 1.3;
-  padding: 0 17px;
-  min-height: 38px;
-  font-weight: 510;
+  gap: 8px;
+  box-sizing: border-box;
+  height: var(--pp-button-height, var(--pp-btn-h));
+  margin: 0;
+  padding-block: 0;
+  padding-inline: var(--pp-button-padding-inline, var(--pp-btn-px));
+  font-family: inherit;
+  font-style: inherit;
   font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  text-transform: none;
+  white-space: nowrap;
+  color: var(--pp-button-fg, var(--pp-btn-v-fg));
+  background-color: var(--pp-button-bg, var(--pp-btn-v-bg));
+  background-image: none;
+  border: 0 solid var(--pp-btn-border-color, oklch(90% 0.004 286.32));
+  border-radius: var(--pp-button-radius, 24px);
+  box-shadow: none;
+  outline-style: none;
+  appearance: button;
   cursor: pointer;
-  border: 1px solid transparent;
-  background: var(--pp-accent);
-  color: white;
-  border-radius: 999px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transform: translateZ(0);
   transition:
-    transform 0.15s,
-    filter 0.15s,
-    background-color 0.15s;
+    transform 0.25s ease,
+    background-color 0.1s cubic-bezier(0, 0, 0.2, 1),
+    box-shadow 0.1s cubic-bezier(0, 0, 0.2, 1);
+}
+@media (min-width: 48rem) {
+  .pp-btn {
+    --pp-btn-h: 36px;
+  }
 }
 .pp-btn[data-size="sm"] {
-  min-height: 31px;
-  font-size: 12px;
-  padding: 0 12px;
+  --pp-btn-h: 36px;
+  --pp-btn-px: 12px;
 }
 .pp-btn[data-size="lg"] {
-  min-height: 46px;
+  --pp-btn-h: 44px;
+  --pp-btn-px: 16px;
   font-size: 16px;
-  padding: 0 22px;
+  line-height: 24px;
+}
+@media (min-width: 48rem) {
+  .pp-btn[data-size="sm"] {
+    --pp-btn-h: 32px;
+  }
+  .pp-btn[data-size="lg"] {
+    --pp-btn-h: 40px;
+  }
+}
+.pp-btn > svg {
+  flex-shrink: 0;
+  pointer-events: none;
 }
 .pp-btn[data-variant="secondary"] {
-  background: var(--pp-chip);
-  color: var(--pp-ink);
+  --pp-btn-v-bg: var(--pp-chip);
+  --pp-btn-v-fg: var(--pp-ink);
+  --pp-btn-v-bg-hover: color-mix(
+    in oklab,
+    var(--pp-chip) 92%,
+    var(--pp-ink) 8%
+  );
 }
 .pp-btn:is([data-variant="outline"], [data-variant="ghost"]) {
-  background: transparent;
-  color: var(--pp-ink);
+  --pp-btn-v-bg: transparent;
+  --pp-btn-v-fg: var(--pp-ink);
+  --pp-btn-v-bg-hover: var(--pp-chip);
 }
 .pp-btn[data-variant="outline"] {
+  border-width: 1px;
   border-color: var(--pp-line);
 }
 .pp-btn[data-variant="danger"] {
-  background: var(--pp-red);
+  --pp-btn-v-bg: var(--pp-red);
+  --pp-btn-v-fg: #fff;
+  --pp-btn-v-bg-hover: color-mix(in oklab, var(--pp-red) 90%, #fff 10%);
 }
-.pp-btn:hover {
-  filter: brightness(1.1);
+.pp-btn[data-variant="tertiary"] {
+  --pp-btn-v-bg: color-mix(in srgb, var(--pp-accent) 14%, transparent);
+  --pp-btn-v-fg: var(--pp-ink);
+  --pp-btn-v-bg-hover: color-mix(in srgb, var(--pp-accent) 22%, transparent);
 }
-.pp-btn:is([data-variant="ghost"], [data-variant="outline"]):hover {
-  background: var(--pp-chip);
+.pp-btn[data-variant="soft-danger"] {
+  --pp-btn-v-bg: #de24561f;
+  --pp-btn-v-fg: var(--pp-ink);
+  --pp-btn-v-bg-hover: #de24562e;
+}
+@media (hover: hover) {
+  .pp-btn:hover:not(:disabled) {
+    background-color: var(--pp-button-bg-hover, var(--pp-btn-v-bg-hover));
+  }
 }
 .pp-btn:active:not(:disabled) {
-  transform: scale(0.95);
+  background-color: var(--pp-button-bg-hover, var(--pp-btn-v-bg-hover));
+  transform: scale(0.97);
+  /* Match reference compositing: promote to its own layer while pressed. */
+  will-change: transform;
+}
+.pp-btn[data-size="sm"]:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.pp-btn[data-size="lg"]:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.pp-btn:focus-visible {
+  outline-style: none;
+  box-shadow:
+    0 0 #0000,
+    0 0 #0000,
+    0 0 0 2px
+      var(--pp-button-ring-offset, var(--pp-btn-ring-offset, oklch(97.02% 0 0))),
+    0 0 0 4px var(--pp-button-focus, var(--pp-btn-accent)),
+    0 0 #0000;
 }
 .pp-btn:disabled {
-  opacity: 0.55;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 .pp-btn.pp-icon {
   padding: 0;
+  width: var(--pp-button-height, var(--pp-btn-h));
   aspect-ratio: 1;
 }
 .pp-row,
@@ -133,36 +234,118 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pp-btn,
+  /* Drop motion, but keep the pressed scale as a static state cue. */
+  .pp-btn {
+    transition: none;
+  }
   .pp-spinner {
     animation: none;
     transition: none;
-    transform: none !important;
   }
 }
 
 .pp-btn[data-full] {
   width: 100%;
 }
-.pp-btn[data-variant="tertiary"] {
-  background: color-mix(in srgb, var(--pp-accent) 14%, transparent);
-  color: var(--pp-ink);
-}
-.pp-btn[data-variant="soft-danger"] {
-  background: #de24561f;
-  color: var(--pp-ink);
-}
-.pp-btn:focus-visible,
 .pp-input:focus-visible,
 .pp-check:focus-visible {
   outline: 2px solid var(--pp-accent);
   outline-offset: 3px;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .pp-btn {
-    transition:
-      transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1),
-      filter 0.15s,
-      background-color 0.15s;
+
+/*
+ * Button high contrast. Default colors above are intentionally unchanged
+ * (some fail WCAG and are reported as such). High contrast applies when:
+ *   - the user requests it: @media (prefers-contrast: more), or
+ *   - a consumer opts in: data-contrast="more" on .pp-btn or any ancestor.
+ * Optional hooks: --pp-button-hc-bg, --pp-button-hc-fg,
+ *   --pp-button-hc-bg-hover, --pp-button-hc-focus.
+ */
+.pp-btn {
+  --pp-btn-hc-bg: var(--pp-button-hc-bg, var(--pp-ink));
+  --pp-btn-hc-fg: var(--pp-button-hc-fg, var(--pp-bg));
+  --pp-btn-hc-bg-hover: var(
+    --pp-button-hc-bg-hover,
+    color-mix(in oklab, var(--pp-ink) 85%, var(--pp-bg))
+  );
+  --pp-btn-hc-focus: var(--pp-button-hc-focus, var(--pp-ink));
+}
+.pp-btn[data-contrast="more"],
+[data-contrast="more"] .pp-btn {
+  --pp-btn-v-bg: var(--pp-btn-hc-bg);
+  --pp-btn-v-fg: var(--pp-btn-hc-fg);
+  --pp-btn-v-bg-hover: var(--pp-btn-hc-bg-hover);
+  color: var(--pp-btn-v-fg);
+  background-color: var(--pp-btn-v-bg);
+  border-width: 1px;
+  border-color: currentColor;
+}
+.pp-btn[data-contrast="more"]:is(
+    [data-variant="outline"],
+    [data-variant="ghost"]
+  ),
+[data-contrast="more"]
+  .pp-btn:is([data-variant="outline"], [data-variant="ghost"]) {
+  --pp-btn-v-bg: transparent;
+  --pp-btn-v-fg: var(--pp-ink);
+  --pp-btn-v-bg-hover: var(--pp-chip);
+}
+.pp-btn[data-contrast="more"]:is(:hover, :active):not(:disabled),
+[data-contrast="more"] .pp-btn:is(:hover, :active):not(:disabled) {
+  background-color: var(--pp-btn-v-bg-hover);
+}
+.pp-btn[data-contrast="more"]:focus-visible,
+[data-contrast="more"] .pp-btn:focus-visible {
+  outline: 2px solid var(--pp-btn-hc-focus);
+  outline-offset: 2px;
+}
+@media (prefers-contrast: more) {
+  :root .pp-btn {
+    --pp-btn-v-bg: var(--pp-btn-hc-bg);
+    --pp-btn-v-fg: var(--pp-btn-hc-fg);
+    --pp-btn-v-bg-hover: var(--pp-btn-hc-bg-hover);
+    color: var(--pp-btn-v-fg);
+    background-color: var(--pp-btn-v-bg);
+    border-width: 1px;
+    border-color: currentColor;
+  }
+  :root .pp-btn:is([data-variant="outline"], [data-variant="ghost"]) {
+    --pp-btn-v-bg: transparent;
+    --pp-btn-v-fg: var(--pp-ink);
+    --pp-btn-v-bg-hover: var(--pp-chip);
+  }
+  :root .pp-btn:is(:hover, :active):not(:disabled) {
+    background-color: var(--pp-btn-v-bg-hover);
+  }
+  :root .pp-btn:focus-visible {
+    outline: 2px solid var(--pp-btn-hc-focus);
+    outline-offset: 2px;
+  }
+}
+@media (forced-colors: active) {
+  :root .pp-btn {
+    forced-color-adjust: none;
+    color: ButtonText;
+    background-color: ButtonFace;
+    border: 1px solid ButtonText;
+  }
+  :root .pp-btn:is(:hover, :active):not(:disabled) {
+    color: HighlightText;
+    background-color: Highlight;
+    border-color: Highlight;
+  }
+  :root .pp-btn:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+  :root .pp-btn:disabled {
+    opacity: 1;
+    color: GrayText;
+    border-color: GrayText;
+  }
+  .pp-spinner {
+    border-color: CanvasText;
+    border-right-color: transparent;
   }
 }
