@@ -1,8 +1,8 @@
 import { PNG } from "pngjs";
 import pixelmatch from "pixelmatch";
-export const threshold = 0.05;
-export const required = 9.5;
-export const repeatMinimum = 9.95;
+export const threshold = 0;
+export const required = 10;
+export const repeatMinimum = 10;
 export function comparePixels(a, b) {
   if (
     !a ||
@@ -15,11 +15,28 @@ export function comparePixels(a, b) {
     throw Error("Need matching nonempty image dimensions");
   const { width, height } = a;
   const diff = new PNG({ width, height });
-  const changed = pixelmatch(a.data, b.data, diff.data, width, height, {
+  pixelmatch(a.data, b.data, diff.data, width, height, {
     threshold,
     includeAA: true,
   });
   const total = width * height;
+  // Pixelmatch draws the overlay. Count raw channel differences separately,
+  // even for a single channel change on a completely transparent pixel.
+  let changed = 0;
+  for (let i = 0; i < total * 4; i += 4) {
+    if (
+      a.data[i] !== b.data[i] ||
+      a.data[i + 1] !== b.data[i + 1] ||
+      a.data[i + 2] !== b.data[i + 2] ||
+      a.data[i + 3] !== b.data[i + 3]
+    ) {
+      changed++;
+      diff.data[i] = 255;
+      diff.data[i + 1] = 0;
+      diff.data[i + 2] = 0;
+      diff.data[i + 3] = 255;
+    }
+  }
   return { changed, total, score: 10 * (1 - changed / total), diff };
 }
 // Compare an identical screen rectangle in both captures. Never resize or
@@ -50,7 +67,7 @@ export function compareRegion(first, second, part, padding = 0) {
     candidate = crop(second.png);
   const issues = [];
   for (const key of ["x", "y", "width", "height"]) {
-    if (Math.abs(a[key] - b[key]) > 1)
+    if (a[key] !== b[key])
       issues.push(part + " " + key + " " + a[key] + " → " + b[key] + " px");
   }
   for (const key of ["fontFamily", "fontWeight", "fontSize", "lineHeight"]) {
@@ -85,7 +102,8 @@ export function verdict(result, expected, mode = {}) {
     return { state: "BLOCKED", score: null };
   const score = Math.min(...result.rows.map((r) => r.score));
   const failed =
-    score < (mode.self ? repeatMinimum : required) ||
+    score !== required ||
+    result.rows.some((r) => r.changed !== 0) ||
     result.issues.length ||
     result.rows.some((r) => r.issues.length);
   const success = mode.self

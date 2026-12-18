@@ -45,15 +45,22 @@ test("a 4px geometry error blocks otherwise identical bitmaps", () => {
   assert.ok(pair.issues.some((x) => x.includes("height")));
 });
 test("never round up, average away, or skip a failed state", () => {
-  const row = (key, score) => ({ key, score, repeat: 10, issues: [] });
+  const row = (key, score) => ({
+    key,
+    score,
+    repeat: 10,
+    changed: score === 10 ? 0 : 1,
+    issues: [],
+  });
   const state = (b, mode) =>
     verdict(
       { rows: [row("a", 10), b], issues: [], errors: [] },
       ["a", "b"],
       mode,
     ).state;
-  assert.equal(state(row("b", 9.49999)), "FAIL");
-  assert.equal(state(row("b", 9.5)), "READY FOR REVIEW");
+  assert.equal(state(row("b", 9.99999)), "FAIL");
+  assert.equal(state(row("b", 10)), "READY FOR REVIEW");
+  assert.equal(state({ ...row("b", 10), changed: 1 }), "FAIL");
   assert.equal(state(row("b", 10), { quick: true }), "DIAGNOSTIC ONLY");
   assert.equal(state(row("b", 10), { dirty: true }), "UNCOMMITTED");
   assert.equal(state(row("b", 9.94), { self: true }), "FAIL");
@@ -66,7 +73,16 @@ test("never round up, average away, or skip a failed state", () => {
   );
 });
 
-function mock({ dirty = false, quick = false } = {}) {
+test("one changed channel in a million pixels still fails", () => {
+  const a = new PNG({ width: 1000, height: 1000 }),
+    b = new PNG({ width: 1000, height: 1000 });
+  a.data[0] = 1;
+  const result = comparePixels(a, b);
+  assert.equal(result.changed, 1);
+  assert.ok(result.score < 10);
+});
+
+function mock({ dirty = false, quick = false, empty = false } = {}) {
   const head = "unit-test-commit",
     name = "Tabs";
   const rows = matrix(name).flatMap((s) =>
@@ -81,12 +97,22 @@ function mock({ dirty = false, quick = false } = {}) {
       })),
     ),
   );
+  const boxes = (state) =>
+    empty
+      ? {}
+      : Object.fromEntries(
+          partsFor(name, state).map((part) => [
+            part,
+            { x: 1, y: 1, width: 20, height: 20 },
+          ]),
+        );
   const actions = matrix(name).flatMap((s) =>
     s.states.map((state) => ({
       action: s.id + "/" + state,
+      viewportMatch: true,
       issues: [],
-      ref: { boxes: {}, motion: [] },
-      test: { boxes: {}, motion: [] },
+      ref: { boxes: boxes(state), motion: [] },
+      test: { boxes: boxes(state), motion: [] },
     })),
   );
   const run = (self) =>
@@ -95,9 +121,9 @@ function mock({ dirty = false, quick = false } = {}) {
         commit: head,
         dirty,
         quick,
-        threshold: 0.05,
-        required: 9.5,
-        repeatMinimum: 9.95,
+        threshold: 0,
+        required: 10,
+        repeatMinimum: 10,
         browser: "Chrome",
         platform: "os",
         arch: "cpu",
@@ -124,11 +150,11 @@ function mock({ dirty = false, quick = false } = {}) {
       scores: {
         layout: 10,
         typeAndColor: 10,
-        motion: 9.5,
+        motion: 10,
         behavior: 10,
         docs: 10,
       },
-      reviewerScore: 9.5,
+      reviewerScore: 10,
       samples: 20,
       responseP95ms: 50,
       evidence: Object.fromEntries(checks.map((k) => [k, "test-only"])),
@@ -157,4 +183,5 @@ test("reviewer, build, calibration and evidence must match", () => {
   assert.ok(assess({ ...input, head: "stale" }).length > 0);
   assert.ok(assess(mock({ quick: true })).length > 0);
   assert.ok(assess(mock({ dirty: true })).length > 0);
+  assert.ok(assess(mock({ empty: true })).length > 0);
 });

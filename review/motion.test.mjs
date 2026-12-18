@@ -30,12 +30,13 @@ test("frame jitter, scheduling, target markup and names do not affect comparison
   assert.deepEqual(compareMotion([reference], [candidate]), []);
 });
 
-test("target origin tolerates two CSS pixels and tracks portals after mounting", () => {
+test("target origin must match exactly and tracks portals after mounting", () => {
   const rect = { x: 42, y: 30, width: 20, height: 24 };
   for (const key of ["startBox", "endBox"]) {
     const ref = [fade({ [key]: rect })];
     const test = (x) => compareMotion(ref, [fade({ [key]: { ...rect, x } })]);
-    assert.deepEqual(test(44), []);
+    assert.deepEqual(test(42), []);
+    assert.ok(test(42.01).length > 0);
     assert.match(test(45)[0], /target .* x differs/);
   }
   assert.match(
@@ -88,22 +89,13 @@ test("a motion can only satisfy one matching effect", () => {
   assert.match(compareMotion([], [fade()])[0], /Extra opacity/);
 });
 
-test("overlapping duration and delay tolerances allow a complete pairing", () => {
-  const reference = [fade(), fade({ duration: 210, delay: 20 })];
-  const candidate = [fade({ delay: 12 }), fade({ duration: 210 })];
-  assert.deepEqual(compareMotion(reference, candidate), []);
-});
-
-test("timing tolerance is inclusive at 16.7 ms for each interval", () => {
-  assert.deepEqual(
-    compareMotion([fade({ duration: 600 })], [fade({ duration: 616.7 })]),
-    [],
-  );
+test("duration and delays must be identical", () => {
   for (const key of ["duration", "delay", "endDelay"]) {
-    const result = (delta) =>
-      compareMotion([fade()], [fade({ [key]: fade()[key] + delta })]);
-    assert.deepEqual(result(16.7), []);
-    assert.match(result(16.8)[0], new RegExp(key));
+    const result = compareMotion(
+      [fade()],
+      [fade({ [key]: fade()[key] + 0.01 })],
+    );
+    assert.match(result[0], new RegExp(key));
   }
 });
 

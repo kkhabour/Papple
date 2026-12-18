@@ -11,6 +11,7 @@
     <header>
       <strong><span aria-hidden="true"><!-- MARK --></span>Papple</strong>
       <span id="run"></span>
+      <!-- LIVE -->
     </header>
     <main>
       <h1>Visual comparison</h1>
@@ -23,6 +24,7 @@
           <strong id="verdict"></strong>
           <span id="summary"></span>
         </div>
+        <!-- DELTA -->
         <ul id="errors"></ul>
         <div id="inspection">
           <div class="controls">
@@ -89,7 +91,7 @@
       const { meta, results, images } = JSON.parse(id("data").textContent);
       const candidate = meta.self ? "HeroUI repeat" : "Papple";
       const minimum = meta.self ? meta.repeatMinimum : meta.required;
-      const score = (n) => Number.isFinite(n) ? n.toFixed(3) : "—";
+      const score = (n) => Number.isFinite(n) ? (n < 10 && n.toFixed(3) === "10.000" ? "<10.000" : n.toFixed(3)) : "—";
       const count = (n) => n.toLocaleString("en-US");
       const text = (key, value) => { id(key).textContent = value; };
       const element = (tag, label) => {
@@ -103,17 +105,16 @@
           new Option(v.replaceAll("-", " · "), v, false, v === selected)));
       };
       const money = (bytes) => count(bytes) + " B";
-      const modes = [meta.self && "calibration", meta.quick && "quick sample", meta.dirty && "uncommitted changes"].filter(Boolean);
+      const modes = [meta.required !== 10 && "earlier scoring rules",meta.self && "calibration", meta.quick && "quick sample", meta.dirty && "uncommitted changes"].filter(Boolean);
       const passed = results.filter((r) => r.state === "READY FOR REVIEW").length;
       text("run", "HeroUI " + meta.hero + "   /   " + meta.date.slice(0, 10));
       text("overview", meta.self ? "Reference repeated against itself for calibration." :
         passed + " of " + results.length + " tested components ready for independent review. Each region must reach " + minimum + "/10.");
       text("scope", "Isolated React package defaults in Chrome. Scores measure matching pixels only." +
         (modes.length ? " Diagnostic run only (" + modes.join(", ") + "). No sign-off." : " A reviewer must still verify the results."));
-      text("method", "Each score is ten times the fraction of matching pixels. Pixelmatch uses a color threshold of " +
-        meta.threshold + " and counts antialiasing differences. Even a small offset can move many pixels. A score describes this exact crop and state, not overall quality or perceived similarity.");
+      text("method","Each score is ten times the fraction of matching pixels. "+(meta.threshold===0?"A single different red, green, blue or alpha value fails the region. The full viewport must match too.":"This earlier run used a color threshold of "+meta.threshold+".")+" Small offsets can move many pixels. The score covers this crop and state only.");
       text("rules", "The lowest region sets the component score. The gate uses unrounded values and requires repeated captures to reach " +
-        meta.repeatMinimum + "/10. Layout shifts over 1 px, type differences, motion, behavior, accessibility findings and JavaScript budgets are checked separately. Missing or unstable evidence blocks a verdict.");
+        meta.repeatMinimum + "/10. Layout, type, motion, behavior, accessibility and JavaScript size must also pass. Missing or unstable evidence blocks a verdict.");
       text("build", "Chrome " + meta.browser + " · " + meta.platform + " " + meta.arch + " · " + meta.date +
         " · " + meta.commit.slice(0, 12) + (meta.dirty ? " + local changes" : ""));
       document.querySelector(".candidate").textContent = candidate;
@@ -127,6 +128,7 @@
       let current, position, lowest;
       function choose(result) {
         current = result;
+        document.dispatchEvent(new Event("componentchange"));
         tabs.forEach((b, i) => b.setAttribute("aria-pressed", String(results[i] === result)));
         text("component", result.name);
         text("verdict", result.state);
@@ -163,6 +165,8 @@
         position = (index + rows.length) % rows.length;
         const row = rows[position];
         const [scenario, state, part] = row.key.split("/");
+        const hash = "#" + current.name + "/" + row.key;
+        if (location.hash !== hash) history.replaceState(null, "", hash);
         const keys = rows.map((r) => r.key.split("/"));
         select("scenario", keys.map((k) => k[0]), scenario);
         select("state", keys.filter((k) => k[0] === scenario).map((k) => k[1]), state);
@@ -216,7 +220,16 @@
       id("worst").onclick = () => show(lowest);
       id("back").onclick = () => show(position - 1);
       id("next").onclick = () => show(position + 1);
-      choose(results[0]);
+      function restore(){
+        const [name, ...key] = location.hash.slice(1).split("/");
+        const entry = results.find(r => r.name === name) || results[0];
+        choose(entry);
+        const index = entry.rows.findIndex(r=>r.key===key.join("/"));
+        if (index >= 0) show(index);
+      }
+      restore();
+      addEventListener("hashchange", restore);
+      /* CLIENT */
     </script>
   </body>
 </html>

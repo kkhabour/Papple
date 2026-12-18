@@ -62,9 +62,19 @@ export function assess({ name, head, candidate, calibration, approval }) {
         item.actions.some(
           (a) =>
             !actions.delete(a.action) ||
+            a.viewportMatch !== true ||
             a.issues?.length !== 0 ||
-            !a.ref?.boxes ||
-            !a.test?.boxes ||
+            [a.ref, a.test].some((side) =>
+              partsFor(name, a.action.split("/")[1]).some((part) => {
+                const b = side?.boxes?.[part];
+                return (
+                  !b ||
+                  ![b.x, b.y, b.width, b.height].every(Number.isFinite) ||
+                  b.width <= 0 ||
+                  b.height <= 0
+                );
+              }),
+            ) ||
             !Array.isArray(a.ref.motion) ||
             !Array.isArray(a.test.motion),
         )

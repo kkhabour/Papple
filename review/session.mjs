@@ -223,6 +223,10 @@ export async function session(browser, url, side, name, spec) {
     if (name === "Button" && state === "activated" && !mobile) {
       await target.focus();
       await page.keyboard.press("Enter");
+      check(
+        (await subject.getAttribute("data-count")) === "2",
+        "Enter should fire exactly once",
+      );
       await page.keyboard.press("Space");
       check(
         (await subject.getAttribute("data-count")) === "3",

@@ -1,6 +1,6 @@
 # How Papple reviews a component
 
-A component needs **at least 9.5 out of 10 for every measured region** and **at least 9.5 from an independent reviewer**. Both requirements apply to each component. A perfect Button cannot compensate for a broken Checkbox. Screen comparisons alone can miss a nonfunctional control.
+A component needs **10/10 in every region** and **10/10 in every independent review category**. Both requirements apply to each component. A perfect Button cannot compensate for a broken Checkbox. Screen comparisons alone can miss a nonfunctional control.
 
 The [catalog](catalog.json) defines the queue. Run `npm run review:status -- --list` to see every entry. A check in [PLAN.md](PLAN.md) means the example exists. Review and release have separate requirements.
 
@@ -16,6 +16,12 @@ npm run review -- Button --quick
 npm run review -- Button --self
 npm run review -- Button
 ```
+
+## Follow results on localhost
+
+Start `npm run review:live` in a second terminal and open [the dashboard](http://localhost:4821). The server binds to loopback. Follow latest checks for new results every two seconds while the page is visible. The test runner saves a report after each component. It preserves failed measurements, excludes quick checks and self-calibration from the dashboard, and keeps old runs available in the history menu. Select a run to pause automatic updates. Copy the address to bookmark the current state and region.
+
+The dashboard reads completed tests. Run a comparison after an edit. The history menu labels old scoring rules and omits deltas across different rules.
 
 Each comparison prints an evidence directory under `.tmp/reviews/`. Generate an offline HTML report with `npm run review:report -- <directory>`. The JSON includes state, geometry, motion and budget data. Open the report even when the command exits with a failure. Red pixels identify differences. The reviewer can move from the worst region to the full control and check the measurements.
 
@@ -48,12 +54,12 @@ The initial test matrix uses Chrome at 1440 × 900 with a mouse and keyboard, an
 
 | Check | Rule |
 | --- | --- |
-| Pixels | [Pixelmatch](https://github.com/mapbox/pixelmatch) counts differences with a per-pixel color tolerance of 0.05 and antialiasing included. Each score is ten times the fraction of matching pixels. The lowest raw score must reach 9.5. A score of 9.5 still permits 5% changed pixels. |
+| Pixels | Count every differing RGBA pixel, including antialiasing. Use [Pixelmatch](https://github.com/mapbox/pixelmatch) for the red overlay. Each score is ten times the fraction of matching pixels. One changed pixel fails the region. The entire viewport must match too. |
 | Region | Use matching screen coordinates covering both bounding boxes, no rescaling or image alignment. Include separate critical parts such as a checkbox indicator and selected tab, plus focus padding. Inspect shadows, backdrop, label, clipping and panel content separately. |
-| Stability | Capture both pages twice. Each repeat and each independent reference pair must score at least 9.95. Missing, duplicate, unstable and invalid captures block approval. [Playwright explains environment variation](https://playwright.dev/docs/test-snapshots). |
-| Layout | Measured anchors and dimensions must be within 1 CSS px. Compare measured font family, weight, size and line height. Inspect rendered glyphs and check fallback fonts and contrast. |
+| Stability | Capture both pages twice. Each repeat and each independent reference pair must score 10/10. Missing, duplicate, unstable and invalid captures block approval. [Playwright explains environment variation](https://playwright.dev/docs/test-snapshots). |
+| Layout | Measured anchors and dimensions must match exactly. Compare measured font family, weight, size and line height. Inspect rendered glyphs and check fallback fonts and contrast. |
 | Behavior | Verify the resulting state and content. Include disabled controls, focus transfer and return, reversible actions and keyboard operations. Check the accessible names, announcements and focus order manually. Automated axe checks cover the initial and active candidate states in normal motion. |
-| Motion | Track [browser animations](https://developer.mozilla.org/en-US/docs/Web/API/Element/getAnimations), including pseudo-elements. Compare active properties, keyframes, easing, duration and delay within 16.7 ms for timing, input onset within 33.4 ms and target boxes within 2 px where measurable. For transform matrices only, allow 0.0001 per numeric coefficient for Chrome’s floating-point noise during interrupted taps. Check reduced motion separately. Inspect real-time motion and interruptions. Canvas, timers and direct frame updates need dedicated probes. |
+| Motion | Track [browser animations](https://developer.mozilla.org/en-US/docs/Web/API/Element/getAnimations), including pseudo-elements. Compare active properties, keyframes, easing, duration, delay and target geometry for equality. Allow 33.4 ms of input scheduling jitter and 0.1 ms of remaining time drift in a matrix transition interrupted by a tap. For transform matrices only, allow 0.0001 per numeric coefficient for Chrome’s floating-point noise during interrupted taps. Check reduced motion separately. Inspect real-time motion and interruptions. Canvas, timers and direct frame updates need dedicated probes. |
 | Cost | Measure a minified gzip import from the built library with peers and shared CSS excluded. The pilot budgets are 3 KiB for simple inputs and 10 KiB for Tabs and Drawer. Run the [consumer and runtime checks](PERFORMANCE.md) separately. Require p95 response within 100 ms from at least 20 measured interactions after warmup. Record hardware, build, action, median, p95, frame timing and measurement method. A scheduling proxy alone cannot establish paint latency. |
 
 These are Papple's initial acceptance thresholds. Calibrate them on known-good and deliberately broken fixtures. Changing a tolerance requires a separate review. Use a clean checkout and a locked dependency tree. Keep reference styles outside the candidate. Do not hide mismatches with masks, oversized backgrounds or hand-aligned screenshots.
@@ -70,7 +76,7 @@ These are Papple's initial acceptance thresholds. Calibrate them on known-good a
 
 ## Record the decision
 
-For a passing review, the independent reviewer fills an array of records using [the empty template](review/approval.example.json). Use the exact commit SHA, distinct reviewer and implementer IDs, and SHA-256 digests of the candidate and calibration JSON files. Record paths to real evidence. The orchestrator verifies the identity and opens the evidence. The local file records a decision and cannot authenticate a reviewer.
+For a passing review, the independent reviewer fills an array of records using [the empty template](review/approval.example.json). Use the exact commit SHA, distinct reviewer and implementer IDs, and SHA-256 digests of the candidate and calibration JSON files. Record nonempty local evidence files relative to the reviewer record. The gate rereads and compares the actual image pairs. The orchestrator verifies the identity and opens the evidence. The local file records a decision and cannot authenticate a reviewer.
 
 ```sh
 shasum -a 256 .tmp/reviews/<candidate>/report.json .tmp/reviews/<calibration>/report.json

@@ -121,31 +121,13 @@ try {
             ...test.issues,
             ...compareMotion(ref.motion, test.motion, spec.reduced && !self),
           ];
-          const boxes = [
-            ...Object.values(ref.boxes),
-            ...Object.values(test.boxes),
-          ];
-          const x = Math.max(
-            0,
-            Math.floor(Math.min(...boxes.map((b) => b.x))) - 8,
-          );
-          const y = Math.max(
-            0,
-            Math.floor(Math.min(...boxes.map((b) => b.y))) - 8,
-          );
-          const width =
-            Math.min(
-              spec.viewport.width,
-              Math.ceil(Math.max(...boxes.map((b) => b.x + b.width))) + 8,
-            ) - x;
-          const height =
-            Math.min(
-              spec.viewport.height,
-              Math.ceil(Math.max(...boxes.map((b) => b.y + b.height))) + 8,
-            ) - y;
-          const clip = { x, y, width, height };
-          const [a, b] = await together((p) => p.shoot(clip));
-          const [a2, b2] = await together((p) => p.shoot(clip));
+          // Every viewport pixel must match, even outside the tight crops.
+          const [a, b] = await together((p) => p.shoot());
+          const [a2, b2] = await together((p) => p.shoot());
+          const viewportMatch = a.data.equals(b.data);
+          if (!viewportMatch) issues.push("Full viewport pixels differ");
+          if (!a.data.equals(a2.data) || !b.data.equals(b2.data))
+            result.errors.push(action + " unstable full viewport");
           if (!self && ["rest", "activated"].includes(state) && !spec.reduced)
             issues.push(...(await pair[1].axe()));
           const [baselineChecks, candidateChecks] = await together((p) =>
@@ -156,19 +138,9 @@ try {
               action + " reference " + baselineChecks.join(", "),
             );
           issues.push(...candidateChecks);
-          result.actions.push({ action, ref, test, issues });
+          result.actions.push({ action, ref, test, issues, viewportMatch });
           result.issues.push(...issues.map((msg) => action + " " + msg));
-          function local(data, png) {
-            return {
-              png,
-              boxes: Object.fromEntries(
-                Object.entries(data.boxes).map(([key, box]) => [
-                  key,
-                  { ...box, x: box.x - x, y: box.y - y },
-                ]),
-              ),
-            };
-          }
+          const local = (data, png) => ({ boxes: data.boxes, png });
           for (const part of partsFor(name, state)) {
             const key = action + "/" + part;
             const pad = ["focus", "keyboard"].includes(state) ? 6 : 0;
@@ -229,7 +201,7 @@ try {
       name,
       self ? "CALIBRATION" : quick ? "DIAGNOSTIC" : "COMPARISON",
       result.state,
-      result.score?.toFixed(3) ?? "—",
+      result.score == null ? "—" : String(result.score),
       worst?.key,
       result.rows.length + "/" + expected.length,
       result.errors.slice(0, 2),

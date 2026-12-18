@@ -224,7 +224,7 @@ function differences(expected, actual) {
     if (!expected[key] || !actual[key]) continue;
     for (const axis of ["x", "y", "width", "height"]) {
       const delta = Math.abs(expected[key][axis] - actual[key][axis]);
-      if (delta > 2)
+      if (delta > 0)
         reasons.push(`target ${key} ${axis} differs by ${delta.toFixed(2)} px`);
     }
   }
@@ -247,7 +247,12 @@ function differences(expected, actual) {
   if (progress) reasons.push(progress);
   for (const key of ["duration", "delay", "endDelay"]) {
     const deltaMs = Math.abs(expected[key] - actual[key]);
-    if (Number(deltaMs.toFixed(4)) > frameToleranceMs) {
+    // Rapid taps can reverse an in-flight scale transition. Chrome
+    // computes its remaining time from the fractional frame timestamp.
+    const interrupted =
+      key === "duration" &&
+      expected.keyframes[0]?.values.transform?.startsWith("matrix");
+    if (deltaMs > (interrupted ? 0.1 : 0)) {
       reasons.push(`${key} ${actual[key]} ms, expected ${expected[key]} ms`);
     }
   }

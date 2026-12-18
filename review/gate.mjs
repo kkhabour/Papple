@@ -1,6 +1,9 @@
 import fs from "node:fs";
+import { dirname, resolve } from "node:path";
+import { PNG } from "pngjs";
+import { comparePixels } from "./diff.mjs";
 import { execFileSync } from "node:child_process";
-import { assess, selectNames } from "./approval.mjs";
+import { assess, selectNames, checks } from "./approval.mjs";
 
 const [name, candidateFile, calibrationFile, approvalFile] =
   process.argv.slice(2);
@@ -28,6 +31,38 @@ try {
       approval: matches[0],
     });
     if (issues.length) throw Error(component + " · " + issues.join(" · "));
+    for (const key of checks) {
+      const path = resolve(dirname(approvalFile), matches[0].evidence[key]);
+      const info = fs.statSync(path);
+      if (!info.isFile() || !info.size)
+        throw Error("Empty or invalid " + key + " evidence");
+    }
+    for (const [file, raw] of [
+      [candidateFile, candidate],
+      [calibrationFile, calibration],
+    ]) {
+      const result = JSON.parse(raw).results.find(
+        (item) => item.name === component,
+      );
+      for (const row of result.rows) {
+        const image = (side) =>
+          PNG.sync.read(
+            fs.readFileSync(
+              resolve(
+                dirname(file),
+                component,
+                row.key.replaceAll("/", "-") + "-" + side + ".png",
+              ),
+            ),
+          );
+        const { changed, total } = comparePixels(
+          image("reference"),
+          image("candidate"),
+        );
+        if (changed !== 0 || total !== row.total)
+          throw Error("Capture mismatch " + row.key);
+      }
+    }
     console.log("Reviewer record and measurements verified", component, head);
   }
 } catch (error) {
