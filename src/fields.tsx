@@ -24,8 +24,33 @@ function Field({ label, type, ...p }: FieldProps & { type: string }) {
     </label>
   );
 }
-export function TextField(p: FieldProps) {
-  return <Field type="text" {...p} />;
+// TextField structure adapted from HeroUI 3.2.9 for Papple's native input.
+// Copyright 2025 NextUI Inc. See packages/ui/THIRD_PARTY_NOTICES.md.
+export function TextField({
+  label,
+  id,
+  className,
+  type = "text",
+  ...p
+}: FieldProps & {
+  type?: "text" | "email" | "password" | "search" | "url" | "tel";
+}) {
+  let autoId = useId();
+  let inputId = id || autoId;
+  return (
+    <div data-slot="textfield" className="pp-tf">
+      <label data-slot="label" htmlFor={inputId}>
+        {label}
+      </label>
+      <input
+        {...p}
+        id={inputId}
+        type={type}
+        data-slot="input"
+        className={className ? "pp-tf-input " + className : "pp-tf-input"}
+      />
+    </div>
+  );
 }
 export function SearchField(p: FieldProps) {
   return <Field type="search" {...p} />;

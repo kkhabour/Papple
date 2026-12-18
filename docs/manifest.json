@@ -177,7 +177,7 @@
   "TextField": {
     "module": "fields",
     "desc": "Enter a short line of text.",
-    "api": "Use label for the visible name. Pass standard input attributes such as name, required, disabled or onChange."
+    "api": "Use label for a visible name. Choose type=\"email\" for email addresses or leave type unset for plain text. Pass value and onChange to control the input."
   },
   "SearchField": {
     "module": "fields",

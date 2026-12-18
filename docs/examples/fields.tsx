@@ -38,7 +38,17 @@ import {
 } from "../../src/fields";
 
 export function TextFieldDemo() {
-  return <TextField label="Project name" />;
+  return (
+    <div style={{ width: "16rem", maxWidth: "100%" }}>
+      <TextField
+        name="email"
+        type="email"
+        label="Email"
+        placeholder="Enter your email"
+        autoComplete="email"
+      />
+    </div>
+  );
 }
 
 export function SearchFieldDemo() {

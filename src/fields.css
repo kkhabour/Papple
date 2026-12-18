@@ -423,3 +423,174 @@ fieldset.pp-stack {
     outline-offset: 2px;
   }
 }
+/* TextField styles adapted for native state selectors from HeroUI 3.2.9.
+ * Copyright 2025 NextUI Inc. See packages/ui/THIRD_PARTY_NOTICES.md. */
+:is(.dark, [data-theme="dark"]) .pp-tf {
+  color-scheme: dark;
+}
+:is(.light, [data-theme="light"]) .pp-tf {
+  color-scheme: light;
+}
+.pp-tf {
+  --pp-tf-fg: light-dark(oklch(0.2103 0.0059 285.89), oklch(0.9911 0 0));
+  --pp-tf-field: light-dark(oklch(1 0 0), oklch(0.2103 0.0059 285.89));
+  --pp-tf-field-hover: light-dark(
+    oklab(0.982833 0.0000351168 -0.00012336 / 0.92),
+    oklab(0.227274 0.00158025 -0.0055512 / 0.92)
+  );
+  --pp-tf-placeholder: light-dark(
+    oklch(0.5517 0.0138 285.94),
+    oklch(0.705 0.015 286.067)
+  );
+  --pp-tf-border: #0000;
+  --pp-tf-border-hover: light-dark(
+    oklab(0.2103 0.00161537 -0.00567456 / 0.1),
+    oklab(0.9911 0 0 / 0.1)
+  );
+  --pp-tf-border-focus: light-dark(
+    oklab(0.2103 0.00161537 -0.00567456 / 0.22),
+    oklab(0.9911 0 0 / 0.22)
+  );
+  --pp-tf-focus: oklch(0.6204 0.195 253.83);
+  --pp-tf-danger: light-dark(
+    oklch(0.6532 0.2328 25.74),
+    oklch(0.594 0.1967 24.63)
+  );
+  --pp-tf-line: light-dark(oklch(0.9 0.004 286.32), oklch(0.28 0.006 286.033));
+  --pp-tf-shadow:
+    0 0 0 1px light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.14)),
+    0 1px 2px light-dark(rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.4));
+  --pp-tf-ring-offset: 0 0 #0000;
+  --pp-tf-ring: 0 0 #0000;
+  --pp-tf-bg: var(--pp-tf-field);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pp-tf,
+.pp-tf > label {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid var(--pp-tf-line);
+}
+.pp-tf > label {
+  display: block;
+  max-width: none;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  color: var(--pp-tf-fg);
+}
+.pp-tf > input.pp-tf-input {
+  box-sizing: border-box;
+  margin: 0;
+  min-width: auto;
+  min-height: auto;
+  max-width: none;
+  padding: 8px 12px;
+  border: 0 solid var(--pp-tf-border);
+  border-radius: 12px;
+  background-color: var(--pp-tf-bg);
+  color: var(--pp-tf-fg);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: inherit;
+  accent-color: auto;
+  outline-style: none;
+  box-shadow:
+    0 0 #0000,
+    0 0 #0000,
+    var(--pp-tf-ring-offset),
+    var(--pp-tf-ring),
+    var(--pp-tf-shadow);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s cubic-bezier(0, 0, 0.2, 1);
+}
+.pp-tf > input.pp-tf-input::placeholder {
+  color: var(--pp-tf-placeholder);
+  opacity: 1;
+}
+@media (min-width: 40rem) {
+  .pp-tf > input.pp-tf-input {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}
+@media (hover: hover) {
+  .pp-tf > input.pp-tf-input:hover:not(:focus) {
+    --pp-tf-bg: var(--pp-tf-field-hover);
+    border-color: var(--pp-tf-border-hover);
+  }
+}
+.pp-tf > input.pp-tf-input:focus {
+  --pp-tf-bg: var(--pp-tf-field);
+  --pp-tf-ring-offset: 0 0 0 0 #fff;
+  --pp-tf-ring: 0 0 0 2px var(--pp-tf-focus);
+  border-color: var(--pp-tf-border-focus);
+}
+.pp-tf > input.pp-tf-input[aria-invalid="true"] {
+  --pp-tf-bg: var(--pp-tf-field);
+  border-color: var(--pp-tf-danger);
+}
+.pp-tf > input.pp-tf-input[aria-invalid="true"]:focus {
+  --pp-tf-ring: 0 0 0 2px var(--pp-tf-danger);
+}
+.pp-tf:has(> input[aria-invalid="true"]) > label {
+  color: var(--pp-tf-danger);
+}
+.pp-tf:has(> input:required) > label::after {
+  content: "*";
+  content: "*" / "";
+  margin-inline-start: 2px;
+  color: var(--pp-tf-danger);
+}
+.pp-tf > input.pp-tf-input:disabled,
+.pp-tf:has(> input:disabled) > label {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.pp-tf > input.pp-tf-input:is(:-webkit-autofill, :autofill) {
+  background-color: var(--pp-tf-bg);
+  box-shadow:
+    0 0 0 1000px var(--pp-tf-bg) inset,
+    0 0 #0000,
+    0 0 #0000,
+    var(--pp-tf-ring-offset),
+    var(--pp-tf-ring),
+    var(--pp-tf-shadow);
+  -webkit-text-fill-color: var(--pp-tf-fg);
+  caret-color: var(--pp-tf-fg);
+  transition:
+    background-color 9999s ease-in-out 0s,
+    border-color 0.15s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-tf > input.pp-tf-input {
+    transition: none;
+  }
+  .pp-tf > input.pp-tf-input:is(:-webkit-autofill, :autofill) {
+    transition: background-color 9999s ease-in-out 0s;
+  }
+}
+@media (forced-colors: active) {
+  .pp-tf > input.pp-tf-input {
+    border: 1px solid FieldText;
+    padding: 7px 11px;
+  }
+  .pp-tf > input.pp-tf-input:focus {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .pp-tf > input.pp-tf-input[aria-invalid="true"] {
+    border-style: dashed;
+  }
+  .pp-tf > input.pp-tf-input:disabled,
+  .pp-tf:has(> input:disabled) > label {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

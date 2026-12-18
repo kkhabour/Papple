@@ -1095,6 +1095,12 @@
       "native": false
     },
     {
+      "key": "type",
+      "optional": true,
+      "type": "\"search\" | \"text\" | \"email\" | \"tel\" | \"password\" | \"url\"",
+      "native": false
+    },
+    {
       "key": "ref",
       "optional": true,
       "type": "Ref<HTMLInputElement>",

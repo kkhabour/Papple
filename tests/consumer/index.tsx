@@ -115,9 +115,43 @@ function ToggleForm({ Control }: { Control: typeof Checkbox | typeof Switch }) {
   );
 }
 
+function TextForm() {
+  const input = React.useRef<HTMLInputElement>(null);
+  const [name, setName] = React.useState("");
+  return (
+    <form style={{ maxWidth: "100%", fontFamily: "system-ui" }}>
+      <TextField label="City" name="city" defaultValue="Rabat" maxLength={12} />
+      <TextField
+        ref={input}
+        label="Project"
+        name="project"
+        id="project-field"
+        value={name}
+        onChange={(event) => setName(event.currentTarget.value)}
+        required
+        aria-describedby="project-help"
+      />
+      <span id="project-help">Enter a project name</span>
+      <output>{name}</output>
+      <TextField
+        label="Hidden from submission"
+        name="disabled"
+        disabled
+        defaultValue="off"
+      />
+      <TextField label="Reference" name="code" readOnly value="007" />
+      <button type="button" onClick={() => input.current?.focus()}>
+        Focus project
+      </button>
+    </form>
+  );
+}
+
 const probe = new URLSearchParams(location.search).get("probe");
 createRoot(document.getElementById("root")!).render(
-  probe === "CheckboxForm" || probe === "SwitchForm" ? (
+  probe === "TextForm" ? (
+    <TextForm />
+  ) : probe === "CheckboxForm" || probe === "SwitchForm" ? (
     <ToggleForm Control={probe === "CheckboxForm" ? Checkbox : Switch} />
   ) : probe ? (
     <Probe name={probe} />
