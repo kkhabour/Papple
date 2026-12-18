@@ -1,7 +1,6 @@
 import {Avatar, Link} from "@papple/react";
 import * as React from "react";
 
-import {siteConfig} from "@/config/site";
 import {GITHUB_API_URL} from "@/utils/constants";
 
 /* -------------------------------------------------------------------------------------------------
@@ -38,6 +37,10 @@ const CACHE_CONFIG = {
 };
 
 const COMMITS_PER_PAGE = 100;
+
+// Release notes reference PR numbers from the upstream HeroUI repository,
+// so contributors must be looked up there, not in the Papple repository.
+const UPSTREAM_PR_REPO = "heroui-inc/heroui";
 
 const BOT_LOGINS = new Set(["web-flow", "ghost", "cursoragent"]);
 
@@ -97,7 +100,7 @@ async function fetchAllCommits(prNumber: number): Promise<GitHubCommit[]> {
   let page = 1;
 
   while (true) {
-    const url = `${GITHUB_API_URL}/repos/${siteConfig.githubRepo}/pulls/${prNumber}/commits?page=${page}&per_page=${COMMITS_PER_PAGE}`;
+    const url = `${GITHUB_API_URL}/repos/${UPSTREAM_PR_REPO}/pulls/${prNumber}/commits?page=${page}&per_page=${COMMITS_PER_PAGE}`;
     const response = await fetch(url, CACHE_CONFIG);
 
     if (!response.ok) break;
@@ -122,7 +125,7 @@ async function fetchAllCommits(prNumber: number): Promise<GitHubCommit[]> {
  */
 async function fetchPRDetails(prNumber: number): Promise<GitHubPR | null> {
   try {
-    const url = `${GITHUB_API_URL}/repos/${siteConfig.githubRepo}/pulls/${prNumber}`;
+    const url = `${GITHUB_API_URL}/repos/${UPSTREAM_PR_REPO}/pulls/${prNumber}`;
     const response = await fetch(url, CACHE_CONFIG);
 
     if (!response.ok) return null;
