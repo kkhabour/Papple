@@ -4,7 +4,7 @@ import { Platform } from 'react-native';
  * Display name constants for ScrollShadow components
  */
 export const SCROLL_SHADOW_DISPLAY_NAME = {
-  ROOT: 'HeroUINative.ScrollShadow',
+  ROOT: 'PappleNative.ScrollShadow',
 } as const;
 
 /**

@@ -31,8 +31,10 @@ export type FieldErrorRootAnimation = AnimationRoot<{
 /**
  * Props for the FieldError root component
  */
-export interface FieldErrorRootProps
-  extends Omit<AnimatedProps<ViewProps>, 'entering' | 'exiting'> {
+export interface FieldErrorRootProps extends Omit<
+  AnimatedProps<ViewProps>,
+  'entering' | 'exiting'
+> {
   /**
    * The content of the error field
    * When passed as string, it will be wrapped with Text component

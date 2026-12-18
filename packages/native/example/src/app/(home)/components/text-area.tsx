@@ -6,7 +6,7 @@ import {
   Label,
   TextArea,
   TextField,
-} from 'heroui-native';
+} from 'papple-native';
 import { useWindowDimensions, View } from 'react-native';
 import { useReanimatedKeyboardAnimation } from 'react-native-keyboard-controller';
 import Animated, {

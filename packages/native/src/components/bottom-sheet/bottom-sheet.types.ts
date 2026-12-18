@@ -36,8 +36,10 @@ export type BottomSheetRef = TrueSheetMethods;
  *
  * @see {@linkcode BottomSheetRef}
  */
-export interface BottomSheetProps
-  extends Omit<TrueSheetProps, 'children' | 'onPositionChange'> {
+export interface BottomSheetProps extends Omit<
+  TrueSheetProps,
+  'children' | 'onPositionChange'
+> {
   /**
    * The sheet content, usually a `BottomSheet.Content`.
    */
@@ -191,8 +193,7 @@ export interface BottomSheetDescriptionProps extends TextProps {
  * (`-1` while off screen), and `animatedDetent` is the current detent as a
  * fraction (`0`-`1`) of the available height.
  */
-export interface UseBottomSheetAnimationReturn
-  extends ReanimatedTrueSheetContextValue {
+export interface UseBottomSheetAnimationReturn extends ReanimatedTrueSheetContextValue {
   /**
    * How far the sheet is presented: `0` while off screen, `1` once it rests
    * at a detent, in between while it moves in or is dragged out.

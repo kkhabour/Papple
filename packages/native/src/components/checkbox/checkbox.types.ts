@@ -67,12 +67,13 @@ export type CheckboxRootAnimation = AnimationRoot<{
 /**
  * Props for the main Checkbox component
  */
-export interface CheckboxProps
-  extends Omit<CheckboxPrimitivesTypes.RootProps, 'children'> {
+export interface CheckboxProps extends Omit<
+  CheckboxPrimitivesTypes.RootProps,
+  'children'
+> {
   /** Child elements to render inside the checkbox, or a render function */
   children?:
-    | React.ReactNode
-    | ((props: CheckboxRenderProps) => React.ReactNode);
+    React.ReactNode | ((props: CheckboxRenderProps) => React.ReactNode);
 
   /** Variant style for the checkbox
    * @default 'primary'
@@ -187,14 +188,12 @@ export type CheckboxIndicatorAnimation = Animation<{
 /**
  * Props for the CheckboxIndicator component
  */
-export interface CheckboxIndicatorProps
-  extends AnimatedProps<
-    Omit<CheckboxPrimitivesTypes.IndicatorProps, 'children'>
-  > {
+export interface CheckboxIndicatorProps extends AnimatedProps<
+  Omit<CheckboxPrimitivesTypes.IndicatorProps, 'children'>
+> {
   /** Child elements to render inside the indicator, or a render function */
   children?:
-    | React.ReactNode
-    | ((props: CheckboxRenderProps) => React.ReactNode);
+    React.ReactNode | ((props: CheckboxRenderProps) => React.ReactNode);
 
   /** Custom class name for the indicator
    *

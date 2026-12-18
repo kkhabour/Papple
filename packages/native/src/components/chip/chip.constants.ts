@@ -2,7 +2,7 @@
  * Display names for chip components
  */
 export const DISPLAY_NAME = {
-  CHIP_ROOT: 'HeroUINative.Chip.Root',
-  CHIP_LABEL_CONTENT: 'HeroUINative.Chip.Label',
-  CHIP_BACKGROUND: 'HeroUINative.Chip.Background',
+  CHIP_ROOT: 'PappleNative.Chip.Root',
+  CHIP_LABEL_CONTENT: 'PappleNative.Chip.Label',
+  CHIP_BACKGROUND: 'PappleNative.Chip.Background',
 } as const;

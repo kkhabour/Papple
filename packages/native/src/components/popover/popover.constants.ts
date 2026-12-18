@@ -2,16 +2,16 @@
  * Display names for the Popover components
  */
 export const DISPLAY_NAME = {
-  ROOT: 'HeroUINative.Popover.Root',
-  TRIGGER: 'HeroUINative.Popover.Trigger',
-  PORTAL: 'HeroUINative.Popover.Portal',
-  OVERLAY: 'HeroUINative.Popover.Overlay',
-  CONTENT: 'HeroUINative.Popover.Content',
-  CONTENT_BACKGROUND: 'HeroUINative.Popover.ContentBackground',
-  CLOSE: 'HeroUINative.Popover.Close',
-  TITLE: 'HeroUINative.Popover.Title',
-  DESCRIPTION: 'HeroUINative.Popover.Description',
-  ARROW: 'HeroUINative.Popover.Arrow',
+  ROOT: 'PappleNative.Popover.Root',
+  TRIGGER: 'PappleNative.Popover.Trigger',
+  PORTAL: 'PappleNative.Popover.Portal',
+  OVERLAY: 'PappleNative.Popover.Overlay',
+  CONTENT: 'PappleNative.Popover.Content',
+  CONTENT_BACKGROUND: 'PappleNative.Popover.ContentBackground',
+  CLOSE: 'PappleNative.Popover.Close',
+  TITLE: 'PappleNative.Popover.Title',
+  DESCRIPTION: 'PappleNative.Popover.Description',
+  ARROW: 'PappleNative.Popover.Arrow',
 };
 
 /**

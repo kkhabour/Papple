@@ -238,8 +238,7 @@ export interface ToastShowOptionsWithComponent {
  * - If component is NOT provided: all config props are available
  */
 export type ToastShowOptions =
-  | ToastShowOptionsWithComponent
-  | (ToastShowConfig & { component?: never });
+  ToastShowOptionsWithComponent | (ToastShowConfig & { component?: never });
 
 /**
  * Represents a single toast item in the state

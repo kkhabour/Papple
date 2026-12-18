@@ -5,7 +5,7 @@ Input component for entering one-time passwords (OTP) with individual character 
 ## Import
 
 ```tsx
-import { InputOTP } from 'heroui-native';
+import { InputOTP } from 'papple-native';
 ```
 
 ## Anatomy
@@ -140,7 +140,7 @@ Display validation errors when the OTP is invalid.
 Restrict input to specific character patterns using regex. Three predefined patterns are available: `REGEXP_ONLY_DIGITS` (matches digits 0-9), `REGEXP_ONLY_CHARS` (matches alphabetic characters a-z, A-Z), and `REGEXP_ONLY_DIGITS_AND_CHARS` (matches both digits and alphabetic characters).
 
 ```tsx
-import { InputOTP, REGEXP_ONLY_CHARS } from 'heroui-native';
+import { InputOTP, REGEXP_ONLY_CHARS } from 'papple-native';
 
 <InputOTP
   maxLength={6}
@@ -195,7 +195,7 @@ Use render props in Group to create custom slot layouts.
 ## Example
 
 ```tsx
-import { InputOTP, Label, Description, type InputOTPRef } from 'heroui-native';
+import { InputOTP, Label, Description, type InputOTPRef } from 'papple-native';
 import { View } from 'react-native';
 import { useRef } from 'react';
 
@@ -235,7 +235,7 @@ export default function InputOTPExample() {
 }
 ```
 
-You can find more examples in the [GitHub repository](<https://github.com/heroui-inc/heroui-native/blob/main/example/src/app/(home)/components/input-otp.tsx>).
+You can find more examples in the [GitHub repository](<https://github.com/kkhabour/Papple/blob/main/packages/native/example/src/app/(home)/components/input-otp.tsx>).
 
 ## API Reference
 

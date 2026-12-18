@@ -5,7 +5,7 @@ A simple line to separate content visually.
 ## Import
 
 ```tsx
-import { Separator } from 'heroui-native';
+import { Separator } from 'papple-native';
 ```
 
 ## Anatomy
@@ -66,14 +66,14 @@ Set a specific thickness value for precise control.
 ## Example
 
 ```tsx
-import { Separator, Surface } from 'heroui-native';
+import { Separator, Surface } from 'papple-native';
 import { Text, View } from 'react-native';
 
 export default function SeparatorExample() {
   return (
     <Surface variant="secondary" className="px-6 py-7">
       <Text className="text-base font-medium text-foreground">
-        HeroUI Native
+        Papple Native
       </Text>
       <Text className="text-sm text-muted">
         A modern React Native component library.
@@ -91,7 +91,7 @@ export default function SeparatorExample() {
 }
 ```
 
-You can find more examples in the [GitHub repository](<https://github.com/heroui-inc/heroui-native/blob/main/example/src/app/(home)/components/separator.tsx>).
+You can find more examples in the [GitHub repository](<https://github.com/kkhabour/Papple/blob/main/packages/native/example/src/app/(home)/components/separator.tsx>).
 
 ## API Reference
 

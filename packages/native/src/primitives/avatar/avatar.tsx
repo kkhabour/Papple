@@ -60,7 +60,7 @@ const Root = forwardRef<RootRef, RootProps>(
   }
 );
 
-Root.displayName = 'HeroUINative.Primitive.Avatar.Root';
+Root.displayName = 'PappleNative.Primitive.Avatar.Root';
 
 // --------------------------------------------------
 
@@ -162,7 +162,7 @@ const Image: React.ForwardRefExoticComponent<
   }
 );
 
-Image.displayName = 'HeroUINative.Primitive.Avatar.Image';
+Image.displayName = 'PappleNative.Primitive.Avatar.Image';
 
 // --------------------------------------------------
 
@@ -180,7 +180,7 @@ const Fallback = forwardRef<FallbackRef, FallbackProps>(
   }
 );
 
-Fallback.displayName = 'HeroUINative.Primitive.Avatar.Fallback';
+Fallback.displayName = 'PappleNative.Primitive.Avatar.Fallback';
 
 // --------------------------------------------------
 

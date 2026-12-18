@@ -1,5 +1,5 @@
 import { BlurView } from 'expo-blur';
-import { cn } from 'heroui-native';
+import { cn } from 'papple-native';
 import { type FC, type PropsWithChildren } from 'react';
 import { StyleSheet, View } from 'react-native';
 

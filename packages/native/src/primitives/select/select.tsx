@@ -698,19 +698,19 @@ const GroupLabel = React.forwardRef<GroupLabelRef, GroupLabelProps>(
 
 // --------------------------------------------------
 
-Root.displayName = 'HeroUINative.Primitive.Select.Root';
-Trigger.displayName = 'HeroUINative.Primitive.Select.Trigger';
-TriggerIndicator.displayName = 'HeroUINative.Primitive.Select.TriggerIndicator';
-Value.displayName = 'HeroUINative.Primitive.Select.Value';
-Overlay.displayName = 'HeroUINative.Primitive.Select.Overlay';
-PopoverContent.displayName = 'HeroUINative.Primitive.Select.PopoverContent';
-DialogContent.displayName = 'HeroUINative.Primitive.Select.DialogContent';
-Close.displayName = 'HeroUINative.Primitive.Select.Close';
-Item.displayName = 'HeroUINative.Primitive.Select.Item';
-ItemLabel.displayName = 'HeroUINative.Primitive.Select.ItemLabel';
-ItemIndicator.displayName = 'HeroUINative.Primitive.Select.ItemIndicator';
-Group.displayName = 'HeroUINative.Primitive.Select.Group';
-GroupLabel.displayName = 'HeroUINative.Primitive.Select.GroupLabel';
+Root.displayName = 'PappleNative.Primitive.Select.Root';
+Trigger.displayName = 'PappleNative.Primitive.Select.Trigger';
+TriggerIndicator.displayName = 'PappleNative.Primitive.Select.TriggerIndicator';
+Value.displayName = 'PappleNative.Primitive.Select.Value';
+Overlay.displayName = 'PappleNative.Primitive.Select.Overlay';
+PopoverContent.displayName = 'PappleNative.Primitive.Select.PopoverContent';
+DialogContent.displayName = 'PappleNative.Primitive.Select.DialogContent';
+Close.displayName = 'PappleNative.Primitive.Select.Close';
+Item.displayName = 'PappleNative.Primitive.Select.Item';
+ItemLabel.displayName = 'PappleNative.Primitive.Select.ItemLabel';
+ItemIndicator.displayName = 'PappleNative.Primitive.Select.ItemIndicator';
+Group.displayName = 'PappleNative.Primitive.Select.Group';
+GroupLabel.displayName = 'PappleNative.Primitive.Select.GroupLabel';
 
 export {
   Close,

@@ -31,8 +31,10 @@ export type DescriptionAnimation = AnimationRoot<{
 /**
  * Props for the Description component
  */
-export interface DescriptionProps
-  extends Omit<AnimatedProps<TextProps>, 'entering' | 'exiting'> {
+export interface DescriptionProps extends Omit<
+  AnimatedProps<TextProps>,
+  'entering' | 'exiting'
+> {
   /**
    * Description text content
    */

@@ -1726,8 +1726,8 @@ msgstr "הצטרפות לצוות"
 #: src/app/(home)/components/toast-native-modal.tsx
 #: src/app/(home)/components/toast.tsx
 #: src/app/(home)/components/toast.tsx
-msgid "Junior Garcia sent you an invitation to join HeroUI team!"
-msgstr "ג'וניור גרסיה שלח לך הזמנה להצטרף לצוות HeroUI!"
+msgid "Junior Garcia sent you an invitation to join Papple team!"
+msgstr "ג'וניור גרסיה שלח לך הזמנה להצטרף לצוות Papple!"
 
 #: src/app/(home)/components/bottom-sheet.tsx
 msgid "Keep yourself safe"
@@ -3511,8 +3511,8 @@ msgstr "עדכנו את התוכנה לגרסה האחרונה לאבטחה ול
 
 #: src/app/(home)/components/toast.tsx
 #: src/app/(home)/components/toast.tsx
-msgid "Upgrade to a paid plan to continue using HeroUI Chat"
-msgstr "שדרגו למסלול בתשלום כדי להמשיך להשתמש ב-HeroUI Chat"
+msgid "Upgrade to a paid plan to continue using Papple Chat"
+msgstr "שדרגו למסלול בתשלום כדי להמשיך להשתמש ב-Papple Chat"
 
 #: src/app/(home)/components/dialog.tsx
 msgid "Upload Audio"
@@ -3836,8 +3836,8 @@ msgstr "אפשר לשנות או לבטל הזמנה ללא עלות בתוך ש
 
 #: src/app/(home)/components/toast.tsx
 #: src/app/(home)/components/toast.tsx
-msgid "You can continue using HeroUI Chat and more"
-msgstr "תוכלו להמשיך להשתמש ב-HeroUI Chat ועוד"
+msgid "You can continue using Papple Chat and more"
+msgstr "תוכלו להמשיך להשתמש ב-Papple Chat ועוד"
 
 #: src/components/bottom-sheet/sticky-footer.tsx
 msgid "You can stop using the service at any time. We may suspend or end access if these terms are broken or if required to protect other users."

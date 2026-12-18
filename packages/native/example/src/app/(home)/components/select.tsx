@@ -7,7 +7,7 @@ import {
   Select,
   Separator,
   useThemeColor,
-} from 'heroui-native';
+} from 'papple-native';
 import React, { useRef, useState } from 'react';
 import {
   Platform,

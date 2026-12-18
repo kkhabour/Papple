@@ -1,7 +1,7 @@
 import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react/macro';
-import type { MenuKey } from 'heroui-native';
-import { Avatar, Button, cn, Menu, Separator, SubMenu } from 'heroui-native';
+import type { MenuKey } from 'papple-native';
+import { Avatar, Button, cn, Menu, Separator, SubMenu } from 'papple-native';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { withUniwind } from 'uniwind';

@@ -3,7 +3,7 @@
    container; translating placeholder Latin is meaningless. */
 import { LegendList } from '@legendapp/list/react-native';
 import { msg } from '@lingui/core/macro';
-import { ScrollShadow, Surface } from 'heroui-native';
+import { ScrollShadow, Surface } from 'papple-native';
 import {
   ScrollView,
   StyleSheet,

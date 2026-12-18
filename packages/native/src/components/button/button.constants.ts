@@ -2,7 +2,7 @@
  * Display names for Button components
  */
 export const DISPLAY_NAME = {
-  BUTTON_ROOT: 'HeroUINative.Button.Root',
-  BUTTON_LABEL: 'HeroUINative.Button.Label',
-  BUTTON_BACKGROUND: 'HeroUINative.Button.Background',
+  BUTTON_ROOT: 'PappleNative.Button.Root',
+  BUTTON_LABEL: 'PappleNative.Button.Label',
+  BUTTON_BACKGROUND: 'PappleNative.Button.Background',
 };

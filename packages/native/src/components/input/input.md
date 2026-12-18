@@ -5,7 +5,7 @@ A text input component with styled border and background for collecting user inp
 ## Import
 
 ```tsx
-import { Input } from 'heroui-native';
+import { Input } from 'papple-native';
 ```
 
 ## Usage
@@ -15,7 +15,7 @@ import { Input } from 'heroui-native';
 Input can be used standalone or within a TextField component.
 
 ```tsx
-import { Input } from 'heroui-native';
+import { Input } from 'papple-native';
 
 <Input placeholder="Enter your email" />;
 ```
@@ -25,7 +25,7 @@ import { Input } from 'heroui-native';
 Input works seamlessly with TextField for complete form structure.
 
 ```tsx
-import { Input, Label, TextField } from 'heroui-native';
+import { Input, Label, TextField } from 'papple-native';
 
 <TextField>
   <Label>Email</Label>
@@ -38,7 +38,7 @@ import { Input, Label, TextField } from 'heroui-native';
 Display error state when the input is invalid.
 
 ```tsx
-import { FieldError, Input, Label, TextField } from 'heroui-native';
+import { FieldError, Input, Label, TextField } from 'papple-native';
 
 <TextField isRequired isInvalid={true}>
   <Label>Email</Label>
@@ -52,7 +52,7 @@ import { FieldError, Input, Label, TextField } from 'heroui-native';
 Override the context's invalid state for the input.
 
 ```tsx
-import { FieldError, Input, Label, TextField } from 'heroui-native';
+import { FieldError, Input, Label, TextField } from 'papple-native';
 
 <TextField isInvalid={true}>
   <Label isInvalid={false}>Email</Label>
@@ -66,7 +66,7 @@ import { FieldError, Input, Label, TextField } from 'heroui-native';
 Disable the input to prevent interaction.
 
 ```tsx
-import { Input, Label, TextField } from 'heroui-native';
+import { Input, Label, TextField } from 'papple-native';
 
 <TextField isDisabled>
   <Label>Disabled Field</Label>
@@ -79,7 +79,7 @@ import { Input, Label, TextField } from 'heroui-native';
 Use different variants to style the input based on context.
 
 ```tsx
-import { Input, Label, TextField } from 'heroui-native';
+import { Input, Label, TextField } from 'papple-native';
 
 <TextField>
   <Label>Primary Variant</Label>
@@ -97,7 +97,7 @@ import { Input, Label, TextField } from 'heroui-native';
 Customize the input appearance using className.
 
 ```tsx
-import { Input, Label, TextField } from 'heroui-native';
+import { Input, Label, TextField } from 'papple-native';
 
 <TextField>
   <Label>Custom Styled</Label>
@@ -116,7 +116,7 @@ import { Input, Label, TextField } from 'heroui-native';
 
 ```tsx
 import { Ionicons } from '@expo/vector-icons';
-import { Description, Input, Label, TextField } from 'heroui-native';
+import { Description, Input, Label, TextField } from 'papple-native';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { withUniwind } from 'uniwind';
@@ -178,7 +178,7 @@ export const TextInputContent = () => {
 };
 ```
 
-You can find more examples in the [GitHub repository](<https://github.com/heroui-inc/heroui-native/blob/main/example/src/app/(home)/components/input.tsx>).
+You can find more examples in the [GitHub repository](<https://github.com/kkhabour/Papple/blob/main/packages/native/example/src/app/(home)/components/input.tsx>).
 
 ## API Reference
 

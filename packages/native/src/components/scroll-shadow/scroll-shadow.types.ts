@@ -23,13 +23,7 @@ export type ScrollShadowOrientation = 'horizontal' | 'vertical';
  * @default 'auto'
  */
 export type ScrollShadowVisibility =
-  | 'auto'
-  | 'top'
-  | 'bottom'
-  | 'left'
-  | 'right'
-  | 'both'
-  | 'none';
+  'auto' | 'top' | 'bottom' | 'left' | 'right' | 'both' | 'none';
 
 /**
  * Props passed to a custom `LinearGradientComponent`

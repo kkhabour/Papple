@@ -51,8 +51,7 @@ export interface RadioGroupItemRenderProps {
 export interface RadioGroupItemProps extends Omit<ItemProps, 'children'> {
   /** Radio item content, or a render function */
   children?:
-    | React.ReactNode
-    | ((props: RadioGroupItemRenderProps) => React.ReactNode);
+    React.ReactNode | ((props: RadioGroupItemRenderProps) => React.ReactNode);
   /** Whether the radio item is invalid @default false */
   isInvalid?: boolean;
   /** Variant style for the radio item

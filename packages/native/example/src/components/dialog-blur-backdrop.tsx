@@ -1,4 +1,4 @@
-import { Dialog, useDialogAnimation } from 'heroui-native';
+import { Dialog, useDialogAnimation } from 'papple-native';
 import { StyleSheet } from 'react-native';
 import { interpolate, useDerivedValue } from 'react-native-reanimated';
 import { useAppTheme } from '../contexts/app-theme-context';

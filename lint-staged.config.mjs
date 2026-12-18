@@ -47,12 +47,29 @@ async function removeIgnoredFilesLegacy(files, eslint) {
 const lintStaged = {
   "**/*.{cjs,mjs,js,ts,jsx,tsx}": async (files) => {
     if (LINT_MODE === "Experimental") {
-      // use ESLint with experimental configuration file resolution
-      const filesToLint = await removeIgnoredFilesNew(files);
+      // packages/native has its own ESLint config and Prettier plugins, which only
+      // resolve when ESLint runs from inside that package.
+      const isNative = (file) => relative(projectRoot, file).startsWith("packages/native/");
+      const nativeFiles = files.filter(isNative);
+      const otherFiles = files.filter((file) => !isNative(file));
+      const commands = [];
 
-      return [
-        `eslint --flag v10_config_lookup_from_file --max-warnings=0 --no-warn-ignored --fix ${filesToLint}`,
-      ];
+      if (nativeFiles.length) {
+        commands.push(
+          `pnpm --dir packages/native exec eslint --max-warnings=0 --no-warn-ignored --fix ${nativeFiles.join(" ")}`,
+        );
+      }
+
+      if (otherFiles.length) {
+        // use ESLint with experimental configuration file resolution
+        const filesToLint = await removeIgnoredFilesNew(otherFiles);
+
+        commands.push(
+          `eslint --flag v10_config_lookup_from_file --max-warnings=0 --no-warn-ignored --fix ${filesToLint}`,
+        );
+      }
+
+      return commands;
     }
 
     if (LINT_MODE === "Legacy") {
@@ -91,7 +108,15 @@ const lintStaged = {
   },
 
   "**/*.{html,css,scss,json,jsonc,md,mdx}": async (files) => {
-    return [`prettier --ignore-path .prettierignore --write ${files.join(" ")}`];
+    // packages/native keeps its own Prettier config (single quotes, organize-imports plugin)
+    // and is formatted through its own ESLint run (`pnpm --filter papple-native lint`).
+    const rootFiles = files.filter(
+      (file) => !relative(projectRoot, file).startsWith("packages/native/"),
+    );
+
+    if (!rootFiles.length) return [];
+
+    return [`prettier --ignore-path .prettierignore --write ${rootFiles.join(" ")}`];
   },
 };
 

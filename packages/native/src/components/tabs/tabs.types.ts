@@ -109,8 +109,10 @@ export interface TabsTriggerRenderProps {
 /**
  * Props for the TabsTrigger component
  */
-export interface TabsTriggerProps
-  extends Omit<TabsPrimitivesTypes.TriggerProps, 'children'> {
+export interface TabsTriggerProps extends Omit<
+  TabsPrimitivesTypes.TriggerProps,
+  'children'
+> {
   /**
    * The unique value identifying this tab
    */
@@ -128,8 +130,7 @@ export interface TabsTriggerProps
    * Child elements to render inside the trigger, or a render function
    */
   children?:
-    | React.ReactNode
-    | ((props: TabsTriggerRenderProps) => React.ReactNode);
+    React.ReactNode | ((props: TabsTriggerRenderProps) => React.ReactNode);
 }
 
 /**
@@ -180,8 +181,7 @@ type TabsIndicatorTimingAnimationValue = AnimationValue<{
  * Animation value for tabs indicator properties (width, height, translateX)
  */
 type TabsIndicatorPropertyAnimationValue =
-  | TabsIndicatorSpringAnimationValue
-  | TabsIndicatorTimingAnimationValue;
+  TabsIndicatorSpringAnimationValue | TabsIndicatorTimingAnimationValue;
 
 /**
  * Animation configuration for tabs indicator component

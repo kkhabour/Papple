@@ -38,7 +38,7 @@ import {
   TextArea,
   TextField,
   Typography,
-} from 'heroui-native';
+} from 'papple-native';
 import type { ReactNode } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 

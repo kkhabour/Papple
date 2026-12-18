@@ -5,7 +5,7 @@ Adds dynamic gradient shadows to scrollable content based on scroll position and
 ## Import
 
 ```tsx
-import { ScrollShadow } from 'heroui-native';
+import { ScrollShadow } from 'papple-native';
 ```
 
 ## Anatomy
@@ -99,7 +99,7 @@ const scrollHandler = useAnimatedScrollHandler({
 ## Example
 
 ```tsx
-import { ScrollShadow, Surface } from 'heroui-native';
+import { ScrollShadow, Surface } from 'papple-native';
 import { FlatList, ScrollView, Text, View } from 'react-native';
 
 export default function ScrollShadowExample() {
@@ -149,7 +149,7 @@ export default function ScrollShadowExample() {
 }
 ```
 
-You can find more examples in the [GitHub repository](<https://github.com/heroui-inc/heroui-native/blob/main/example/src/app/(home)/components/scroll-shadow.tsx>).
+You can find more examples in the [GitHub repository](<https://github.com/kkhabour/Papple/blob/main/packages/native/example/src/app/(home)/components/scroll-shadow.tsx>).
 
 ## API Reference
 
@@ -204,7 +204,7 @@ Shadows are drawn with the native `backgroundImage` style (`linear-gradient`), s
 | ---------------- | ------------------------------ | -------------------------------------------------------- |
 | `0.87` and newer | `backgroundImage`              | Stable API. Recommended                                  |
 | `0.81` - `0.86`  | `experimental_backgroundImage` | Uses the experimental API these versions provide         |
-| below `0.81`     | Not supported                  | Below the minimum React Native version for HeroUI Native |
+| below `0.81`     | Not supported                  | Below the minimum React Native version for Papple Native |
 
 The version is read once from `Platform.constants.reactNativeVersion`, so no configuration is needed.
 

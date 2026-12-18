@@ -12,7 +12,7 @@ import {
   RadioGroup,
   Tabs,
   TextField,
-} from 'heroui-native';
+} from 'papple-native';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, {

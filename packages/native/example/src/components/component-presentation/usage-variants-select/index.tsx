@@ -1,7 +1,7 @@
 import { useLingui } from '@lingui/react/macro';
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
-import { colorKit, Select, useThemeColor } from 'heroui-native';
+import { colorKit, Select, useThemeColor } from 'papple-native';
 import {
   FlatList,
   Platform,

@@ -3,7 +3,7 @@ import {
   useTrueSheet,
   type SheetDetent,
 } from '@lodev09/react-native-true-sheet';
-import { BottomSheet, Button } from 'heroui-native';
+import { BottomSheet, Button } from 'papple-native';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { AppText } from '../app-text';

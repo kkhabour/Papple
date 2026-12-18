@@ -55,8 +55,10 @@ export type SwitchRootAnimation = AnimationRoot<{
 /**
  * Props for the main Switch component
  */
-export interface SwitchProps
-  extends Omit<SwitchPrimitivesTypes.RootProps, 'children'> {
+export interface SwitchProps extends Omit<
+  SwitchPrimitivesTypes.RootProps,
+  'children'
+> {
   /** Content to render inside the switch, or a render function */
   children?: React.ReactNode | ((props: SwitchRenderProps) => React.ReactNode);
 
@@ -164,8 +166,10 @@ export type SwitchThumbAnimation = Animation<{
 /**
  * Props for the SwitchThumb component
  */
-export interface SwitchThumbProps
-  extends Omit<AnimatedProps<SwitchPrimitivesTypes.ThumbProps>, 'children'> {
+export interface SwitchThumbProps extends Omit<
+  AnimatedProps<SwitchPrimitivesTypes.ThumbProps>,
+  'children'
+> {
   /** Content to render inside the thumb, or a render function */
   children?: React.ReactNode | ((props: SwitchRenderProps) => React.ReactNode);
 
@@ -219,8 +223,10 @@ export interface SwitchContentProps {
 /**
  * Context value for switch components
  */
-export interface SwitchContextValue
-  extends Pick<SwitchProps, 'isSelected' | 'isDisabled'> {}
+export interface SwitchContextValue extends Pick<
+  SwitchProps,
+  'isSelected' | 'isDisabled'
+> {}
 
 /**
  * Context value for switch animation state

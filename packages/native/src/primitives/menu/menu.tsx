@@ -781,17 +781,17 @@ const Label = forwardRef<LabelRef, LabelProps>(({ asChild, ...props }, ref) => {
 
 // --------------------------------------------------
 
-Root.displayName = 'HeroUINative.Menu.Root';
-Trigger.displayName = 'HeroUINative.Menu.Trigger';
-Overlay.displayName = 'HeroUINative.Menu.Overlay';
-Content.displayName = 'HeroUINative.Menu.Content';
-Close.displayName = 'HeroUINative.Menu.Close';
-Group.displayName = 'HeroUINative.Menu.Group';
-Item.displayName = 'HeroUINative.Menu.Item';
-ItemTitle.displayName = 'HeroUINative.Menu.ItemTitle';
-ItemDescription.displayName = 'HeroUINative.Menu.ItemDescription';
-ItemIndicator.displayName = 'HeroUINative.Menu.ItemIndicator';
-Label.displayName = 'HeroUINative.Menu.Label';
+Root.displayName = 'PappleNative.Menu.Root';
+Trigger.displayName = 'PappleNative.Menu.Trigger';
+Overlay.displayName = 'PappleNative.Menu.Overlay';
+Content.displayName = 'PappleNative.Menu.Content';
+Close.displayName = 'PappleNative.Menu.Close';
+Group.displayName = 'PappleNative.Menu.Group';
+Item.displayName = 'PappleNative.Menu.Item';
+ItemTitle.displayName = 'PappleNative.Menu.ItemTitle';
+ItemDescription.displayName = 'PappleNative.Menu.ItemDescription';
+ItemIndicator.displayName = 'PappleNative.Menu.ItemIndicator';
+Label.displayName = 'PappleNative.Menu.Label';
 
 export {
   Close,

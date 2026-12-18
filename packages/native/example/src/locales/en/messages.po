@@ -1726,8 +1726,8 @@ msgstr "Join a team"
 #: src/app/(home)/components/toast-native-modal.tsx
 #: src/app/(home)/components/toast.tsx
 #: src/app/(home)/components/toast.tsx
-msgid "Junior Garcia sent you an invitation to join HeroUI team!"
-msgstr "Junior Garcia sent you an invitation to join HeroUI team!"
+msgid "Junior Garcia sent you an invitation to join Papple team!"
+msgstr "Junior Garcia sent you an invitation to join Papple team!"
 
 #: src/app/(home)/components/bottom-sheet.tsx
 msgid "Keep yourself safe"
@@ -3511,8 +3511,8 @@ msgstr "Update your software to the latest version for better security and perfo
 
 #: src/app/(home)/components/toast.tsx
 #: src/app/(home)/components/toast.tsx
-msgid "Upgrade to a paid plan to continue using HeroUI Chat"
-msgstr "Upgrade to a paid plan to continue using HeroUI Chat"
+msgid "Upgrade to a paid plan to continue using Papple Chat"
+msgstr "Upgrade to a paid plan to continue using Papple Chat"
 
 #: src/app/(home)/components/dialog.tsx
 msgid "Upload Audio"
@@ -3836,8 +3836,8 @@ msgstr "You can change or cancel an order free of charge within two hours of pla
 
 #: src/app/(home)/components/toast.tsx
 #: src/app/(home)/components/toast.tsx
-msgid "You can continue using HeroUI Chat and more"
-msgstr "You can continue using HeroUI Chat and more"
+msgid "You can continue using Papple Chat and more"
+msgstr "You can continue using Papple Chat and more"
 
 #: src/components/bottom-sheet/sticky-footer.tsx
 msgid "You can stop using the service at any time. We may suspend or end access if these terms are broken or if required to protect other users."

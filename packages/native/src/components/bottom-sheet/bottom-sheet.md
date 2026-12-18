@@ -4,7 +4,7 @@ Displays a bottom sheet presented natively — the sheet presentation controller
 
 ## Installation
 
-`BottomSheet` needs the TrueSheet package (an optional peer dependency of HeroUI Native):
+`BottomSheet` needs the TrueSheet package (an optional peer dependency of Papple Native):
 
 ```bash
 npx expo install @lodev09/react-native-true-sheet
@@ -15,7 +15,7 @@ It is a native module, so rebuild the app after installing it. The `presentation
 ## Import
 
 ```tsx
-import { BottomSheet, type BottomSheetRef } from 'heroui-native';
+import { BottomSheet, type BottomSheetRef } from 'papple-native';
 ```
 
 ## Anatomy
@@ -85,7 +85,7 @@ sheetRef.current?.resize(0); // move to the first detent
 
 You don't need a ref to control a sheet. Give it a unique `name` and control it from anywhere — another component, a store, a navigation listener — with the imperative TrueSheet API: `present`, `resize`, `dismiss`, `dismissStack`, and `dismissAll`.
 
-Use the `useTrueSheet()` hook inside components. It works on every platform (on web it needs `TrueSheetProvider`, which `HeroUINativeProvider` already includes):
+Use the `useTrueSheet()` hook inside components. It works on every platform (on web it needs `TrueSheetProvider`, which `PappleNativeProvider` already includes):
 
 ```tsx
 import { useTrueSheet } from '@lodev09/react-native-true-sheet';
@@ -239,7 +239,7 @@ Presenting a sheet while another is open stacks it on top. `dismiss()` closes a 
 ## Example
 
 ```tsx
-import { BottomSheet, Button, type BottomSheetRef } from 'heroui-native';
+import { BottomSheet, Button, type BottomSheetRef } from 'papple-native';
 import { useRef } from 'react';
 import { View } from 'react-native';
 

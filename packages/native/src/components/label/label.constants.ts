@@ -2,6 +2,6 @@
  * Display names for Label components
  */
 export const DISPLAY_NAME = {
-  LABEL_ROOT: 'HeroUINative.Label.Root',
-  LABEL_TEXT: 'HeroUINative.Label.Text',
+  LABEL_ROOT: 'PappleNative.Label.Root',
+  LABEL_TEXT: 'PappleNative.Label.Text',
 } as const;

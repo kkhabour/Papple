@@ -118,8 +118,10 @@ export type DialogOverlayBlurViewProps = PopupOverlayBlurViewProps;
 /**
  * Dialog Overlay component props
  */
-export interface DialogOverlayProps
-  extends Omit<DialogPrimitivesTypes.OverlayProps, 'asChild'> {
+export interface DialogOverlayProps extends Omit<
+  DialogPrimitivesTypes.OverlayProps,
+  'asChild'
+> {
   /**
    * Additional CSS class for the overlay
    *
@@ -175,8 +177,10 @@ export type DialogContentAnimation = PopupDialogContentAnimation;
 /**
  * Dialog Content component props
  */
-export interface DialogContentProps
-  extends Omit<DialogPrimitivesTypes.ContentProps, 'asChild'> {
+export interface DialogContentProps extends Omit<
+  DialogPrimitivesTypes.ContentProps,
+  'asChild'
+> {
   /**
    * Additional CSS class for the content container
    *

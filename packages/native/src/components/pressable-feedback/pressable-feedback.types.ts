@@ -208,8 +208,10 @@ export type PressableFeedbackRootAnimation = AnimationRoot<{
 /**
  * Props for PressableFeedback root component
  */
-export interface PressableFeedbackProps
-  extends Omit<AnimatedProps<PressableProps>, 'disabled'> {
+export interface PressableFeedbackProps extends Omit<
+  AnimatedProps<PressableProps>,
+  'disabled'
+> {
   /**
    * Whether the pressable component is disabled
    * @default false
@@ -289,8 +291,7 @@ export interface PressableFeedbackScaleProps extends AnimatedProps<ViewProps> {
 /**
  * Props for PressableFeedback highlight component
  */
-export interface PressableFeedbackHighlightProps
-  extends AnimatedProps<ViewProps> {
+export interface PressableFeedbackHighlightProps extends AnimatedProps<ViewProps> {
   /**
    * Additional CSS classes
    *

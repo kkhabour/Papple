@@ -8,7 +8,7 @@ import {
   colorKit,
   Tabs,
   useThemeColor,
-} from 'heroui-native';
+} from 'papple-native';
 import { useState, type RefObject } from 'react';
 import {
   ScrollView,

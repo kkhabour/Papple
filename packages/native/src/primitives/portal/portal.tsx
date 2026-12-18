@@ -3,7 +3,7 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { Platform, type ViewStyle } from 'react-native';
 import type { ViewRef } from '../../helpers/internal/types';
 
-const DEFAULT_PORTAL_HOST = 'HEROUI_NATIVE_DEFAULT_HOST_NAME';
+const DEFAULT_PORTAL_HOST = 'PAPPLE_NATIVE_DEFAULT_HOST_NAME';
 
 type PortalMap = Map<string, React.ReactNode>;
 type PortalHostMap = Map<string, PortalMap>;

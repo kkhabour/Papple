@@ -1,4 +1,4 @@
-import { ControlField, Label, Switch, useThemeColor } from 'heroui-native';
+import { ControlField, Label, Switch, useThemeColor } from 'papple-native';
 import type { FC } from 'react';
 import { View } from 'react-native';
 import { BlurContainer } from './blur-container';

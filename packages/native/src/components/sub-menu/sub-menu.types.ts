@@ -194,8 +194,10 @@ export interface SubMenuTriggerIndicatorProps extends ViewProps {
  * Props for the SubMenu Content component.
  * Renders inline content when the submenu is open.
  */
-export interface SubMenuContentProps
-  extends Omit<SubMenuPrimitivesTypes.ContentProps, 'forceMount'> {
+export interface SubMenuContentProps extends Omit<
+  SubMenuPrimitivesTypes.ContentProps,
+  'forceMount'
+> {
   /** Additional CSS class for the content container */
   className?: string;
   /** The submenu items */

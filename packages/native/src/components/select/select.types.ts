@@ -173,8 +173,7 @@ export type SelectTriggerIndicatorAnimation = Animation<{
 /**
  * Props for the Select.TriggerIndicator component
  */
-export interface SelectTriggerIndicatorProps
-  extends AnimatedProps<SelectPrimitivesTypes.TriggerIndicatorProps> {
+export interface SelectTriggerIndicatorProps extends AnimatedProps<SelectPrimitivesTypes.TriggerIndicatorProps> {
   /**
    * Custom trigger indicator content, if not provided defaults to animated chevron
    */
@@ -326,8 +325,7 @@ export interface SelectContentPopoverProps
 /**
  * Select Content props for 'bottom-sheet' presentation
  */
-export interface SelectContentBottomSheetProps
-  extends BaseBottomSheetContentProps {
+export interface SelectContentBottomSheetProps extends BaseBottomSheetContentProps {
   /**
    * Presentation mode for the select
    */
@@ -435,8 +433,10 @@ export interface SelectItemRenderProps {
 /**
  * Select Item component props
  */
-export interface SelectItemProps
-  extends Omit<SelectPrimitivesTypes.ItemProps, 'children'> {
+export interface SelectItemProps extends Omit<
+  SelectPrimitivesTypes.ItemProps,
+  'children'
+> {
   /**
    * Additional CSS class for the item
    */

@@ -1,10 +1,10 @@
 # Theming
 
-HeroUI Native uses CSS variables for theming. Customize everything from colors to component styles using standard CSS.
+Papple Native uses CSS variables for theming. Customize everything from colors to component styles using standard CSS.
 
 ## How It Works
 
-HeroUI Native's theming system is built on top of [Tailwind CSS v4](https://tailwindcss.com/docs/theme)'s theme via [Uniwind](https://uniwind.dev/). When you import `heroui-native/styles`, it uses Tailwind's built-in color palettes, maps them to semantic variables, automatically switches between light and dark themes, and uses CSS layers and the `@theme` directive for organization.
+Papple Native's theming system is built on top of [Tailwind CSS v4](https://tailwindcss.com/docs/theme)'s theme via [Uniwind](https://uniwind.dev/). When you import `papple-native/styles`, it uses Tailwind's built-in color palettes, maps them to semantic variables, automatically switches between light and dark themes, and uses CSS layers and the `@theme` directive for organization.
 
 **Naming pattern:**
 
@@ -25,11 +25,11 @@ import { View, Text } from 'react-native';
 
 **Switch themes:**
 
-HeroUI Native automatically supports dark mode through [Uniwind](https://docs.uniwind.dev/theming/basics). The theme switches between light and dark variants based on system preferences or manual selection:
+Papple Native automatically supports dark mode through [Uniwind](https://docs.uniwind.dev/theming/basics). The theme switches between light and dark variants based on system preferences or manual selection:
 
 ```tsx
 import { Uniwind, useUniwind } from 'uniwind';
-import { Button } from 'heroui-native';
+import { Button } from 'papple-native';
 
 function ThemeToggle() {
   const { theme } = useUniwind();
@@ -237,7 +237,7 @@ Apply themes in your app:
 
 ```tsx
 import { Uniwind } from 'uniwind';
-import { Button } from 'heroui-native';
+import { Button } from 'papple-native';
 
 function App() {
   return (
@@ -292,7 +292,7 @@ First, load your custom fonts (using Expo's `useFonts` hook for example):
 
 ```tsx
 import { useFonts } from 'expo-font';
-import { HeroUINativeProvider } from 'heroui-native';
+import { PappleNativeProvider } from 'papple-native';
 import {
   YourFont_400Regular,
   YourFont_500Medium,
@@ -310,7 +310,7 @@ export default function App() {
     return null; // Or return a loading screen
   }
 
-  return <HeroUINativeProvider>{/* Your app content */}</HeroUINativeProvider>;
+  return <PappleNativeProvider>{/* Your app content */}</PappleNativeProvider>;
 }
 ```
 
@@ -329,7 +329,7 @@ After loading the fonts, override the font CSS variables in your `global.css` fi
 
 **Note:** The font names in CSS variables should match the PostScript names of your loaded fonts. Check your font package documentation or use the font names exactly as they appear in your `useFonts` hook.
 
-All HeroUI Native components automatically use these font variables, ensuring consistent typography throughout your app.
+All Papple Native components automatically use these font variables, ensuring consistent typography throughout your app.
 
 ### How Font Weights Resolve
 
@@ -342,7 +342,7 @@ Components request weights through the `font-normal`, `font-medium`, `font-semib
 
 ## Variables Reference
 
-HeroUI defines three types of variables:
+Papple defines three types of variables:
 
 1. **Base Variables** — Non-changing values like `--white`, `--black`
 2. **Theme Variables** — Colors that change between light/dark themes

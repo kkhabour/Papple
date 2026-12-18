@@ -8,7 +8,7 @@ We want this community to be friendly and respectful to each other. Please follo
 
 ### Important Guidelines
 
-HeroUI Native follows a **strict design system** based on our Figma designs and roadmap. To ensure consistency and quality:
+Papple Native follows a **strict design system** based on our Figma designs and roadmap. To ensure consistency and quality:
 
 **No Unauthorized Changes**: Do NOT:
 
@@ -21,7 +21,7 @@ HeroUI Native follows a **strict design system** based on our Figma designs and 
 
 If you want to suggest significant changes or new features:
 
-1. **GitHub Discussions** (Preferred): Start a discussion in [GitHub Discussions](https://github.com/heroui-inc/heroui/discussions)
+1. **GitHub Discussions** (Preferred): Start a discussion in [GitHub Discussions](https://github.com/kkhabour/Papple/discussions)
    - Use for: Feature proposals, API changes, new component ideas
    - Include: Use cases, examples, and rationale
 
@@ -81,7 +81,7 @@ yarn example ios
 To confirm that the app is running with the new architecture, you can check the Metro logs for a message like this:
 
 ```sh
-Running "HerouiNativeExample" with {"fabric":true,"initialProps":{"concurrentRoot":true},"rootTag":1}
+Running "PappleNativeExample" with {"fabric":true,"initialProps":{"concurrentRoot":true},"rootTag":1}
 ```
 
 Note the `"fabric":true` and `"concurrentRoot":true` properties.
@@ -156,7 +156,7 @@ The `package.json` file contains various scripts for common tasks:
 
 ## Component Engineering Design System
 
-When adding new components to HeroUI Native, follow our standardized component engineering process to ensure consistency and quality across the library.
+When adding new components to Papple Native, follow our standardized component engineering process to ensure consistency and quality across the library.
 
 ### Component Structure
 
@@ -166,7 +166,7 @@ All components must follow these architectural patterns:
 2. **File Organization**: Each component requires specific files in a strict order
 3. **Styling**: Use NativeWind v4 with tailwind-variants for all styling
 4. **Animations**: Use react-native-reanimated for animations when needed
-5. **API Compatibility**: Component structure and API must align with the latest HeroUI web version where possible
+5. **API Compatibility**: Component structure and API must align with the latest Papple web version where possible
 
 ### Required Files for New Components
 

@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react/macro';
-import { BottomSheet, Button, type BottomSheetRef } from 'heroui-native';
+import { BottomSheet, Button, type BottomSheetRef } from 'papple-native';
 import { useRef } from 'react';
 import { View } from 'react-native';
 

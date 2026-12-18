@@ -5,10 +5,10 @@ import type { TextType } from './text.types';
  * Display names for Text components
  */
 export const DISPLAY_NAME = {
-  TEXT_ROOT: 'HeroUINative.Text',
-  TEXT_HEADING: 'HeroUINative.Text.Heading',
-  TEXT_PARAGRAPH: 'HeroUINative.Text.Paragraph',
-  TEXT_CODE: 'HeroUINative.Text.Code',
+  TEXT_ROOT: 'PappleNative.Text',
+  TEXT_HEADING: 'PappleNative.Text.Heading',
+  TEXT_PARAGRAPH: 'PappleNative.Text.Paragraph',
+  TEXT_CODE: 'PappleNative.Text.Code',
 } as const;
 
 export const DYNAMIC_TYPE_RAMP: Record<TextType, TextProps['dynamicTypeRamp']> =

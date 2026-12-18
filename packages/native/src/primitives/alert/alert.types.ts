@@ -9,11 +9,7 @@ import type {
  * Alert status type controlling the visual treatment and icon displayed.
  */
 export type AlertStatus =
-  | 'default'
-  | 'accent'
-  | 'success'
-  | 'warning'
-  | 'danger';
+  'default' | 'accent' | 'success' | 'warning' | 'danger';
 
 /**
  * Context for the alert root component.

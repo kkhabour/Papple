@@ -78,8 +78,9 @@ interface SlottableViewProps extends ComponentPropsWithAsChild<typeof View> {}
  * Pressable component props with asChild support for slot composition
  * Enables Pressable components to be used with the Slot pattern
  */
-interface SlottablePressableProps
-  extends ComponentPropsWithAsChild<typeof Pressable> {}
+interface SlottablePressableProps extends ComponentPropsWithAsChild<
+  typeof Pressable
+> {}
 
 /**
  * Text component props with asChild support for slot composition

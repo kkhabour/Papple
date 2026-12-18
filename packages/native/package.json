@@ -1,5 +1,5 @@
 {
-  "name": "heroui-native",
+  "name": "papple-native",
   "version": "1.1.2",
   "description": "Beautiful, fast and modern React Native UI library",
   "main": "./lib/module/index.js",
@@ -35,16 +35,13 @@
     "!**/.*"
   ],
   "scripts": {
-    "example": "yarn workspace heroui-native-example",
     "test": "jest",
     "typecheck": "bash ./scripts/typecheck.sh",
     "lint": "eslint \"src/**/*.{ts,tsx}\" \"example/src/**/*.{ts,tsx}\"",
     "clean": "del-cli lib",
-    "prepare": "bob build",
-    "changelog": "conventional-changelog -p angular -i CHANGELOG.md -s --commit-path .",
-    "release": "bumpp --execute='yarn changelog' --all",
     "prepack": "node scripts/update-exports.js prepack",
-    "postpack": "node scripts/update-exports.js postpack"
+    "postpack": "node scripts/update-exports.js postpack",
+    "build": "bob build"
   },
   "keywords": [
     "react-native",
@@ -55,24 +52,25 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/heroui-inc/heroui-native.git"
+    "url": "https://github.com/kkhabour/Papple",
+    "directory": "packages/native"
   },
-  "author": "HeroUI <support@heroui.com> (https://github.com/heroui-inc)",
+  "author": {
+    "name": "Papple contributors"
+  },
   "license": "Apache-2.0",
   "bugs": {
-    "url": "https://github.com/heroui-inc/heroui-native/issues"
+    "url": "https://github.com/kkhabour/Papple/issues"
   },
-  "homepage": "https://github.com/heroui-inc/heroui-native#readme",
+  "homepage": "https://github.com/kkhabour/Papple/tree/main/packages/native#readme",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
   },
   "devDependencies": {
-    "@commitlint/config-conventional": "^19.6.0",
     "@eslint/compat": "^1.2.7",
     "@eslint/eslintrc": "^3.3.0",
     "@eslint/js": "^9.22.0",
-    "@evilmartians/lefthook": "^1.5.0",
     "@lodev09/react-native-true-sheet": "^4.1.0",
     "@react-native-community/cli": "latest",
     "@react-native/babel-preset": "0.88.0",
@@ -80,12 +78,10 @@
     "@react-native/jest-preset": "0.88.0",
     "@types/jest": "^29.5.5",
     "@types/react": "~19.3.0",
+    "@typescript-eslint/eslint-plugin": "7.18.0",
+    "@typescript-eslint/parser": "7.18.0",
     "babel-plugin-module-resolver": "^5.0.2",
     "babel-plugin-transform-remove-imports": "^1.8.0",
-    "bumpp": "^9.10.2",
-    "changelogithub": "^13.16.0",
-    "commitlint": "^19.6.1",
-    "conventional-changelog": "^7.1.1",
     "del-cli": "^7.0.0",
     "eslint": "^9.22.0",
     "eslint-config-prettier": "^10.1.1",
@@ -135,28 +131,15 @@
       "optional": true
     }
   },
-  "workspaces": [
-    "example"
-  ],
-  "packageManager": "yarn@3.6.1",
   "jest": {
     "preset": "@react-native/jest-preset",
     "modulePathIgnorePatterns": [
       "<rootDir>/example/node_modules",
       "<rootDir>/lib/"
+    ],
+    "transformIgnorePatterns": [
+      "node_modules/(?!(\\.pnpm/)?((jest-)?react-native|@react-native(-community)?|@react-native\\+[^/@]+)[/@])"
     ]
-  },
-  "commitlint": {
-    "extends": [
-      "@commitlint/config-conventional"
-    ]
-  },
-  "bumpp": {
-    "commit": true,
-    "confirm": true,
-    "push": true,
-    "tag": true,
-    "release": "prompt"
   },
   "prettier": {
     "quoteProps": "consistent",

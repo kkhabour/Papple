@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { BottomSheet, useThemeColor, type BottomSheetRef } from 'heroui-native';
+import { BottomSheet, useThemeColor, type BottomSheetRef } from 'papple-native';
 import { useEffect, useRef } from 'react';
 import { View, type ScrollViewInstance } from 'react-native';
 import {

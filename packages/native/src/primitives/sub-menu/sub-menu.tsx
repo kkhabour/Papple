@@ -125,8 +125,8 @@ const Content = forwardRef<ContentRef, ContentProps>(
 
 // --------------------------------------------------
 
-Root.displayName = 'HeroUINative.SubMenu.Root';
-Trigger.displayName = 'HeroUINative.SubMenu.Trigger';
-Content.displayName = 'HeroUINative.SubMenu.Content';
+Root.displayName = 'PappleNative.SubMenu.Root';
+Trigger.displayName = 'PappleNative.SubMenu.Trigger';
+Content.displayName = 'PappleNative.SubMenu.Content';
 
 export { Content, Root, Trigger, useSubMenuContext };

@@ -400,10 +400,10 @@ const Close = forwardRef<CloseRef, CloseProps>(
 
 // --------------------------------------------------
 
-Root.displayName = 'HeroUINative.Popover.Root';
-Trigger.displayName = 'HeroUINative.Popover.Trigger';
-Overlay.displayName = 'HeroUINative.Popover.Overlay';
-Content.displayName = 'HeroUINative.Popover.Content';
-Close.displayName = 'HeroUINative.Popover.Close';
+Root.displayName = 'PappleNative.Popover.Root';
+Trigger.displayName = 'PappleNative.Popover.Trigger';
+Overlay.displayName = 'PappleNative.Popover.Overlay';
+Content.displayName = 'PappleNative.Popover.Content';
+Close.displayName = 'PappleNative.Popover.Close';
 
 export { Close, Content, Overlay, Portal, Root, Trigger, useRootContext };

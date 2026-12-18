@@ -9,7 +9,7 @@ import {
   Radio,
   RadioGroup,
   useDialog,
-} from 'heroui-native';
+} from 'papple-native';
 import { useMemo, useState, type FC } from 'react';
 import { Platform, useWindowDimensions, View } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
@@ -101,7 +101,7 @@ export const Project: FC = () => {
       },
       {
         value: 'hero-ui-native',
-        label: 'HeroUI Native',
+        label: 'Papple Native',
         indicator: (
           <StyledMaterialCommunityIcons
             name="arrow-right-drop-circle"
@@ -112,7 +112,7 @@ export const Project: FC = () => {
       },
       {
         value: 'hero-ui-web',
-        label: 'HeroUI Web',
+        label: 'Papple Web',
         indicator: (
           <StyledMaterialCommunityIcons
             name="web"
@@ -123,7 +123,7 @@ export const Project: FC = () => {
       },
       {
         value: 'hero-ui-chat',
-        label: 'HeroUI Chat',
+        label: 'Papple Chat',
         indicator: (
           <StyledMaterialCommunityIcons
             name="adjust"

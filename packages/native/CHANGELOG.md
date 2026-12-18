@@ -1,3 +1,5 @@
+Papple Native is based on HeroUI Native. Entries up to 1.1.2 are HeroUI Native releases.
+
 ## <small>1.1.2 (2026-12-07)</small>
 
 * chore: prepare v1.1.2 release ([3f5836b](https://github.com/heroui-inc/heroui-native/commit/3f5836b))
@@ -536,7 +538,7 @@
 * fix(popup): initial controlled state issue ([ae61916](https://github.com/heroui-inc/heroui-native/commit/ae61916))
 * fix(select): triger ref close issue ([e2cc7e7](https://github.com/heroui-inc/heroui-native/commit/e2cc7e7))
 * feat: add description component ([0b01d98](https://github.com/heroui-inc/heroui-native/commit/0b01d98))
-* feat: add devInfo to HeroUINativeProvider configs ([51c4c30](https://github.com/heroui-inc/heroui-native/commit/51c4c30))
+* feat: add devInfo to PappleNativeProvider configs ([51c4c30](https://github.com/heroui-inc/heroui-native/commit/51c4c30))
 * feat: add label component ([3dd0cfe](https://github.com/heroui-inc/heroui-native/commit/3dd0cfe))
 * feat(input-otp): add initial components ([11972cf](https://github.com/heroui-inc/heroui-native/commit/11972cf))
 * feat(input-otp): add placeholder props to slot text ([f175c66](https://github.com/heroui-inc/heroui-native/commit/f175c66))
@@ -820,7 +822,7 @@
 * feat(toast): handle onShow and onHide callbacks ([3025868](https://github.com/heroui-inc/heroui-native/commit/3025868))
 * feat(toast): handle persistent duration ([5c78461](https://github.com/heroui-inc/heroui-native/commit/5c78461))
 * feat(toast): provide toast item props ([44e95ec](https://github.com/heroui-inc/heroui-native/commit/44e95ec))
-* feat(toast): set up heroui native provider with toast configs ([d5c14c7](https://github.com/heroui-inc/heroui-native/commit/d5c14c7))
+* feat(toast): set up papple native provider with toast configs ([d5c14c7](https://github.com/heroui-inc/heroui-native/commit/d5c14c7))
 * refactor(toast): adjust exiting easing ([d535244](https://github.com/heroui-inc/heroui-native/commit/d535244))
 * refactor(toast): auto hide feature ([29c3ebe](https://github.com/heroui-inc/heroui-native/commit/29c3ebe))
 * refactor(toast): handle hide last item case ([ebcd360](https://github.com/heroui-inc/heroui-native/commit/ebcd360))
@@ -962,7 +964,7 @@
 * refactor(skeleton): example screen ([c19d2b5](https://github.com/heroui-inc/heroui-native/commit/c19d2b5))
 * refactor(spinner): change default color from foreground to accent ([1847e89](https://github.com/heroui-inc/heroui-native/commit/1847e89))
 * refactor(spinner): example screen ([2cc9e99](https://github.com/heroui-inc/heroui-native/commit/2cc9e99))
-* refactor(styles): move styles to heroui package ([ceabdfd](https://github.com/heroui-inc/heroui-native/commit/ceabdfd))
+* refactor(styles): move styles to papple package ([ceabdfd](https://github.com/heroui-inc/heroui-native/commit/ceabdfd))
 * refactor(surface): variant prop ([3c59ae3](https://github.com/heroui-inc/heroui-native/commit/3c59ae3))
 * refactor(switch): example screen ([467c217](https://github.com/heroui-inc/heroui-native/commit/467c217))
 * refactor(tabs): example screen ([4bb218e](https://github.com/heroui-inc/heroui-native/commit/4bb218e))
@@ -1043,7 +1045,7 @@
 * refactor(skeleton): example screen ([c19d2b5](https://github.com/heroui-inc/heroui-native/commit/c19d2b5))
 * refactor(spinner): change default color from foreground to accent ([1847e89](https://github.com/heroui-inc/heroui-native/commit/1847e89))
 * refactor(spinner): example screen ([2cc9e99](https://github.com/heroui-inc/heroui-native/commit/2cc9e99))
-* refactor(styles): move styles to heroui package ([ceabdfd](https://github.com/heroui-inc/heroui-native/commit/ceabdfd))
+* refactor(styles): move styles to papple package ([ceabdfd](https://github.com/heroui-inc/heroui-native/commit/ceabdfd))
 * refactor(surface): variant prop ([3c59ae3](https://github.com/heroui-inc/heroui-native/commit/3c59ae3))
 * refactor(switch): example screen ([467c217](https://github.com/heroui-inc/heroui-native/commit/467c217))
 * refactor(tabs): example screen ([4bb218e](https://github.com/heroui-inc/heroui-native/commit/4bb218e))
@@ -1131,7 +1133,7 @@
 * refactor(select): remove SelectGroup part ([a214f95](https://github.com/heroui-inc/heroui-native/commit/a214f95))
 * refactor(select): rename SelectGroupLabel to SelectListLabel ([ca9e45e](https://github.com/heroui-inc/heroui-native/commit/ca9e45e))
 * refactor(select): select-item-label and select-item-description ([9b85570](https://github.com/heroui-inc/heroui-native/commit/9b85570))
-* chore: apply heroui-native button in cooking onboarding showcase ([e188126](https://github.com/heroui-inc/heroui-native/commit/e188126))
+* chore: apply papple-native button in cooking onboarding showcase ([e188126](https://github.com/heroui-inc/heroui-native/commit/e188126))
 * chore: ios 26 fixes ([2e81763](https://github.com/heroui-inc/heroui-native/commit/2e81763))
 * chore: remove radio link from readme ([7eab1de](https://github.com/heroui-inc/heroui-native/commit/7eab1de))
 * chore: trigger mcp extraction on release ([277aeb6](https://github.com/heroui-inc/heroui-native/commit/277aeb6))

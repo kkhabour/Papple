@@ -157,8 +157,7 @@ const ButtonRoot = forwardRef<PressableRef, ButtonRootProps>((props, ref) => {
     }
 
     const highlightAnimation = resolvedAnimation?.highlight as
-      | PressableFeedbackHighlightAnimation
-      | undefined;
+      PressableFeedbackHighlightAnimation | undefined;
 
     if (highlightAnimation === false || highlightAnimation === 'disabled') {
       return undefined;
@@ -195,8 +194,7 @@ const ButtonRoot = forwardRef<PressableRef, ButtonRootProps>((props, ref) => {
     }
 
     const rippleAnimation = resolvedAnimation?.ripple as
-      | PressableFeedbackRippleAnimation
-      | undefined;
+      PressableFeedbackRippleAnimation | undefined;
 
     if (rippleAnimation === false || rippleAnimation === 'disabled') {
       return undefined;
@@ -230,8 +228,7 @@ const ButtonRoot = forwardRef<PressableRef, ButtonRootProps>((props, ref) => {
   }, [feedbackVariant, highlightColorMap, resolvedAnimation?.ripple]);
 
   const scaleAnimation = resolvedAnimation?.scale as
-    | PressableFeedbackScaleAnimation
-    | undefined;
+    PressableFeedbackScaleAnimation | undefined;
 
   const rootAnimation = useMemo(() => {
     if (allAnimationsDisabled) {

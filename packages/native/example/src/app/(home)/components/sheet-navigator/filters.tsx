@@ -1,6 +1,6 @@
 import { useLingui } from '@lingui/react/macro';
 import { useTrueSheetNavigation } from '@lodev09/react-native-true-sheet/navigation/expo-router';
-import { Button, Slider } from 'heroui-native';
+import { Button, Slider } from 'papple-native';
 import { StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { AppText } from '../../../../components/app-text';

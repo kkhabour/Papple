@@ -54,8 +54,10 @@ export type InputOTPRef = InputOTPPrimitivesTypes.RootRef;
  * Props for the InputOTP.Group component
  * Extends the primitive GroupProps
  */
-export interface InputOTPGroupProps
-  extends Omit<InputOTPPrimitivesTypes.GroupProps, 'children'> {
+export interface InputOTPGroupProps extends Omit<
+  InputOTPPrimitivesTypes.GroupProps,
+  'children'
+> {
   /**
    * Additional CSS classes
    */
@@ -65,8 +67,7 @@ export interface InputOTPGroupProps
    * that receives slot data and other context values
    */
   children?:
-    | React.ReactNode
-    | ((props: InputOTPGroupRenderProps) => React.ReactNode);
+    React.ReactNode | ((props: InputOTPGroupRenderProps) => React.ReactNode);
 }
 
 /**

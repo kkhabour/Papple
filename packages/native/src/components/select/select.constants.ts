@@ -2,22 +2,22 @@
  * Display names for the Select components
  */
 export const DISPLAY_NAME = {
-  ROOT: 'HeroUINative.Select.Root',
-  TRIGGER: 'HeroUINative.Select.Trigger',
-  TRIGGER_BACKGROUND: 'HeroUINative.Select.TriggerBackground',
-  VALUE: 'HeroUINative.Select.Value',
-  PORTAL: 'HeroUINative.Select.Portal',
-  OVERLAY: 'HeroUINative.Select.Overlay',
-  CONTENT: 'HeroUINative.Select.Content',
-  CONTENT_BACKGROUND: 'HeroUINative.Select.ContentBackground',
-  ITEM: 'HeroUINative.Select.Item',
-  ITEM_LABEL: 'HeroUINative.Select.ItemLabel',
-  ITEM_DESCRIPTION: 'HeroUINative.Select.ItemDescription',
-  ITEM_INDICATOR: 'HeroUINative.Select.ItemIndicator',
-  LIST_LABEL: 'HeroUINative.Select.ListLabel',
-  CLOSE: 'HeroUINative.Select.Close',
-  TRIGGER_INDICATOR: 'HeroUINative.Select.TriggerIndicator',
-  CHEVRON_DOWN_ICON: 'HeroUINative.Select.ChevronDownIcon',
+  ROOT: 'PappleNative.Select.Root',
+  TRIGGER: 'PappleNative.Select.Trigger',
+  TRIGGER_BACKGROUND: 'PappleNative.Select.TriggerBackground',
+  VALUE: 'PappleNative.Select.Value',
+  PORTAL: 'PappleNative.Select.Portal',
+  OVERLAY: 'PappleNative.Select.Overlay',
+  CONTENT: 'PappleNative.Select.Content',
+  CONTENT_BACKGROUND: 'PappleNative.Select.ContentBackground',
+  ITEM: 'PappleNative.Select.Item',
+  ITEM_LABEL: 'PappleNative.Select.ItemLabel',
+  ITEM_DESCRIPTION: 'PappleNative.Select.ItemDescription',
+  ITEM_INDICATOR: 'PappleNative.Select.ItemIndicator',
+  LIST_LABEL: 'PappleNative.Select.ListLabel',
+  CLOSE: 'PappleNative.Select.Close',
+  TRIGGER_INDICATOR: 'PappleNative.Select.TriggerIndicator',
+  CHEVRON_DOWN_ICON: 'PappleNative.Select.ChevronDownIcon',
 } as const;
 
 /**

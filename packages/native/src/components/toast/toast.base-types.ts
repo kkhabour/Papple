@@ -11,11 +11,7 @@ import type {
  * Toast variant types
  */
 export type ToastVariant =
-  | 'default'
-  | 'accent'
-  | 'success'
-  | 'warning'
-  | 'danger';
+  'default' | 'accent' | 'success' | 'warning' | 'danger';
 
 /**
  * Toast placement types

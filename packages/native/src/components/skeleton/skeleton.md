@@ -5,7 +5,7 @@ Displays a loading placeholder with shimmer or pulse animation effects.
 ## Import
 
 ```tsx
-import { Skeleton } from 'heroui-native';
+import { Skeleton } from 'papple-native';
 ```
 
 ## Anatomy
@@ -117,7 +117,7 @@ Apply custom Reanimated transitions when skeleton appears or disappears.
 ## Example
 
 ```tsx
-import { Avatar, Card, Skeleton } from 'heroui-native';
+import { Avatar, Card, Skeleton } from 'papple-native';
 import { useState } from 'react';
 import { Image, Text, View } from 'react-native';
 
@@ -168,7 +168,7 @@ export default function SkeletonExample() {
 }
 ```
 
-You can find more examples in the [GitHub repository](<https://github.com/heroui-inc/heroui-native/blob/main/example/src/app/(home)/components/skeleton.tsx>).
+You can find more examples in the [GitHub repository](<https://github.com/kkhabour/Papple/blob/main/packages/native/example/src/app/(home)/components/skeleton.tsx>).
 
 ## API Reference
 

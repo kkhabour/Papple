@@ -9,7 +9,7 @@ import {
   useToast,
   type BottomSheetRef,
   type InputOTPRef,
-} from 'heroui-native';
+} from 'papple-native';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { AppText } from '../app-text';

@@ -27,19 +27,18 @@ export interface DevInfoConfig {
 }
 
 /**
- * Configuration object for HeroUINativeProvider
+ * Configuration object for PappleNativeProvider
  *
- * @interface HeroUINativeConfig
+ * @interface PappleNativeConfig
  * @extends TextComponentContextValue
  * @extends TextInputComponentContextValue
  *
  * @description
- * Contains configuration options for the HeroUI Native provider.
+ * Contains configuration options for the Papple Native provider.
  * Additional configuration options can be added in future versions.
  */
-export interface HeroUINativeConfig
-  extends TextComponentContextValue,
-    TextInputComponentContextValue {
+export interface PappleNativeConfig
+  extends TextComponentContextValue, TextInputComponentContextValue {
   /**
    * Global animation configuration
    *
@@ -68,7 +67,7 @@ export interface HeroUINativeConfig
    * Layout direction configuration
    *
    * @description
-   * Set to `true` to inform HeroUI Native components that they are rendered
+   * Set to `true` to inform Papple Native components that they are rendered
    * in a right-to-left layout. Components rely on Yoga logical properties
    * (`start`/`end`) for positioning, but JS-driven logic such as gesture
    * deltas needs this flag to resolve the effective direction.
@@ -82,32 +81,32 @@ export interface HeroUINativeConfig
 }
 
 /**
- * Props for HeroUINativeProvider component
+ * Props for PappleNativeProvider component
  *
- * @interface HeroUINativeProviderProps
+ * @interface PappleNativeProviderProps
  *
  * @description
  * Main provider component props that wraps the entire application
- * or a section of it to provide HeroUI Native functionality.
+ * or a section of it to provide Papple Native functionality.
  *
  * @example
  * ```tsx
- * <HeroUINativeProvider config={{
+ * <PappleNativeProvider config={{
  *   textProps: {
  *     allowFontScaling: false,
  *     maxFontSizeMultiplier: 1.5
  *   }
  * }}>
  *   <App />
- * </HeroUINativeProvider>
+ * </PappleNativeProvider>
  * ```
  */
-export interface HeroUINativeProviderProps {
+export interface PappleNativeProviderProps {
   /**
    * Child components to render within the provider
    *
    * @description
-   * All children will have access to HeroUI Native theme
+   * All children will have access to Papple Native theme
    * and configuration through the provider.
    */
   children: ReactNode;
@@ -120,7 +119,7 @@ export interface HeroUINativeProviderProps {
    *
    * @example
    * ```tsx
-   * const config: HeroUINativeConfig = {
+   * const config: PappleNativeConfig = {
    *   textProps: {
    *     allowFontScaling: false,
    *     adjustsFontSizeToFit: false,
@@ -129,5 +128,5 @@ export interface HeroUINativeProviderProps {
    * };
    * ```
    */
-  config?: HeroUINativeConfig;
+  config?: PappleNativeConfig;
 }

@@ -5,7 +5,7 @@ import {
   BottomSheet,
   Button,
   type BottomSheetRef,
-} from 'heroui-native';
+} from 'papple-native';
 import { useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { AppText } from '../app-text';

@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react/macro';
-import { Toast, type ToastComponentProps } from 'heroui-native';
+import { Toast, type ToastComponentProps } from 'papple-native';
 import { useCallback, useEffect } from 'react';
 import { View } from 'react-native';
 import Animated, {

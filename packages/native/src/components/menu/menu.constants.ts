@@ -2,19 +2,19 @@
  * Display names for the Menu components
  */
 export const DISPLAY_NAME = {
-  ROOT: 'HeroUINative.Menu.Root',
-  TRIGGER: 'HeroUINative.Menu.Trigger',
-  PORTAL: 'HeroUINative.Menu.Portal',
-  OVERLAY: 'HeroUINative.Menu.Overlay',
-  CONTENT: 'HeroUINative.Menu.Content',
-  CONTENT_BACKGROUND: 'HeroUINative.Menu.ContentBackground',
-  CLOSE: 'HeroUINative.Menu.Close',
-  LABEL: 'HeroUINative.Menu.Label',
-  GROUP: 'HeroUINative.Menu.Group',
-  ITEM: 'HeroUINative.Menu.Item',
-  ITEM_TITLE: 'HeroUINative.Menu.ItemTitle',
-  ITEM_DESCRIPTION: 'HeroUINative.Menu.ItemDescription',
-  ITEM_INDICATOR: 'HeroUINative.Menu.ItemIndicator',
+  ROOT: 'PappleNative.Menu.Root',
+  TRIGGER: 'PappleNative.Menu.Trigger',
+  PORTAL: 'PappleNative.Menu.Portal',
+  OVERLAY: 'PappleNative.Menu.Overlay',
+  CONTENT: 'PappleNative.Menu.Content',
+  CONTENT_BACKGROUND: 'PappleNative.Menu.ContentBackground',
+  CLOSE: 'PappleNative.Menu.Close',
+  LABEL: 'PappleNative.Menu.Label',
+  GROUP: 'PappleNative.Menu.Group',
+  ITEM: 'PappleNative.Menu.Item',
+  ITEM_TITLE: 'PappleNative.Menu.ItemTitle',
+  ITEM_DESCRIPTION: 'PappleNative.Menu.ItemDescription',
+  ITEM_INDICATOR: 'PappleNative.Menu.ItemIndicator',
 };
 
 /**

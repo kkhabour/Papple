@@ -75,4 +75,4 @@ export const PopupSheetContent = forwardRef<
   }
 );
 
-PopupSheetContent.displayName = 'HeroUINative.PopupSheetContent';
+PopupSheetContent.displayName = 'PappleNative.PopupSheetContent';

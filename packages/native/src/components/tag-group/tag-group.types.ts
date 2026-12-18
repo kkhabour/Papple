@@ -26,8 +26,10 @@ export interface TagRenderProps {
  * Props for the TagGroup root component.
  * Wraps the primitive Root with size, variant, and animation support.
  */
-export interface TagGroupProps
-  extends Omit<TagGroupPrimitivesTypes.RootProps, 'asChild'> {
+export interface TagGroupProps extends Omit<
+  TagGroupPrimitivesTypes.RootProps,
+  'asChild'
+> {
   /** Size of all tags in the group @default "md" */
   size?: TagGroupSize;
 
@@ -75,12 +77,13 @@ export type TagGroupItemBackgroundProps = ViewProps & {
  * Props for the TagGroup.Item component.
  * Represents an individual tag within a TagGroup.
  */
-export interface TagGroupItemProps
-  extends Omit<TagGroupPrimitivesTypes.ItemProps, 'asChild' | 'children'> {
+export interface TagGroupItemProps extends Omit<
+  TagGroupPrimitivesTypes.ItemProps,
+  'asChild' | 'children'
+> {
   /** Tag content: string, elements, or a render function receiving TagRenderProps */
   children?:
-    | React.ReactNode
-    | ((renderProps: TagRenderProps) => React.ReactNode);
+    React.ReactNode | ((renderProps: TagRenderProps) => React.ReactNode);
 
   /** Additional CSS classes for the tag */
   className?: string;
@@ -123,8 +126,10 @@ export interface TagRemoveButtonIconProps {
  * Props for the TagGroup.ItemRemoveButton component.
  * Renders a button to remove the tag from the group.
  */
-export interface TagGroupItemRemoveButtonProps
-  extends Omit<TagGroupPrimitivesTypes.RemoveButtonProps, 'asChild'> {
+export interface TagGroupItemRemoveButtonProps extends Omit<
+  TagGroupPrimitivesTypes.RemoveButtonProps,
+  'asChild'
+> {
   /** Custom icon or content for the remove button */
   children?: React.ReactNode;
 

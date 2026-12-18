@@ -5,7 +5,7 @@ import {
   Button,
   useBottomSheetAnimation,
   type BottomSheetRef,
-} from 'heroui-native';
+} from 'papple-native';
 import { useRef } from 'react';
 import { View } from 'react-native';
 import Animated, {

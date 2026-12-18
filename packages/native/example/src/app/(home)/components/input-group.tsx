@@ -7,7 +7,7 @@ import {
   Select,
   Separator,
   TextField,
-} from 'heroui-native';
+} from 'papple-native';
 import React, { useState } from 'react';
 import { Pressable, useWindowDimensions, View } from 'react-native';
 import { useReanimatedKeyboardAnimation } from 'react-native-keyboard-controller';

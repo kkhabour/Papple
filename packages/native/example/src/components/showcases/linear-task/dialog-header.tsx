@@ -1,4 +1,4 @@
-import { Dialog } from 'heroui-native';
+import { Dialog } from 'papple-native';
 import { type FC, type PropsWithChildren } from 'react';
 import { View } from 'react-native';
 import { AppText } from '../../app-text';

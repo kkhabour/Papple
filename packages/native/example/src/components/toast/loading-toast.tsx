@@ -6,7 +6,7 @@ import {
   Toast,
   useThemeColor,
   type ToastComponentProps,
-} from 'heroui-native';
+} from 'papple-native';
 import { useEffect } from 'react';
 import { View } from 'react-native';
 import { LinearTransition } from 'react-native-reanimated';

@@ -1,17 +1,17 @@
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 
-/** App Store link for the HeroUI Native app */
+/** App Store link for the Papple Native app */
 export const APP_STORE_URL =
   'https://apps.apple.com/us/app/heroui-native/id6757860059';
 
 /** Resolved bundle/package identifier per platform */
 const bundleInfo = Platform.select({
   ios: {
-    id: Constants.expoConfig?.ios?.bundleIdentifier ?? 'com.herouinative.app',
+    id: Constants.expoConfig?.ios?.bundleIdentifier ?? 'com.papplenative.app',
   },
   android: {
-    id: Constants.expoConfig?.android?.package ?? 'com.herouinative.android',
+    id: Constants.expoConfig?.android?.package ?? 'com.papplenative.android',
   },
 });
 

@@ -92,8 +92,10 @@ export type RadioIndicatorThumbAnimation = Animation<{
 /**
  * Props for Radio.IndicatorThumb component
  */
-export interface RadioIndicatorThumbProps
-  extends Omit<AnimatedProps<ViewProps>, 'children'> {
+export interface RadioIndicatorThumbProps extends Omit<
+  AnimatedProps<ViewProps>,
+  'children'
+> {
   /** Custom class name
    *
    * @note The following style properties are occupied by animations and cannot be set via className:

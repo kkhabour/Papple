@@ -31,7 +31,8 @@ export type ToastBackgroundProps = ViewProps & {
  * Props for the Toast.Root component
  */
 export interface ToastRootProps
-  extends ToastPrimitive.RootProps,
+  extends
+    ToastPrimitive.RootProps,
     ToastBaseConfig,
     Omit<ToastComponentProps, 'id'> {
   /**

@@ -2,11 +2,11 @@
  * Display names for the SubMenu components
  */
 export const DISPLAY_NAME = {
-  ROOT: 'HeroUINative.SubMenu.Root',
-  BACKGROUND: 'HeroUINative.SubMenu.Background',
-  TRIGGER: 'HeroUINative.SubMenu.Trigger',
-  TRIGGER_INDICATOR: 'HeroUINative.SubMenu.TriggerIndicator',
-  CONTENT: 'HeroUINative.SubMenu.Content',
+  ROOT: 'PappleNative.SubMenu.Root',
+  BACKGROUND: 'PappleNative.SubMenu.Background',
+  TRIGGER: 'PappleNative.SubMenu.Trigger',
+  TRIGGER_INDICATOR: 'PappleNative.SubMenu.TriggerIndicator',
+  CONTENT: 'PappleNative.SubMenu.Content',
 };
 
 /** Default icon size for the trigger indicator chevron */

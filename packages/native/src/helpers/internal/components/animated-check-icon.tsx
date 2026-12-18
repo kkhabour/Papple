@@ -72,4 +72,4 @@ export const AnimatedCheckIcon: React.FC<CheckIconProps> = ({
   );
 };
 
-AnimatedCheckIcon.displayName = 'HeroUINative.AnimatedCheckIcon';
+AnimatedCheckIcon.displayName = 'PappleNative.AnimatedCheckIcon';

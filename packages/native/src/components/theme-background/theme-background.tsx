@@ -2,7 +2,7 @@ import { forwardRef, type FC } from 'react';
 import { View } from 'react-native';
 import {
   useLibraryTheme,
-  type HeroUINativeTheme,
+  type PappleNativeTheme,
 } from '../../helpers/internal/hooks';
 import type { ViewRef } from '../../helpers/internal/types';
 import { GlassView } from '../glass-view';
@@ -19,7 +19,7 @@ import type {
  * without an entry render nothing.
  */
 const THEME_BACKGROUND_CONTENT: Partial<
-  Record<HeroUINativeTheme, FC<ThemeBackgroundContentProps>>
+  Record<PappleNativeTheme, FC<ThemeBackgroundContentProps>>
 > = {
   glass: GlassView,
 };

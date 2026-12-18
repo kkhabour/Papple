@@ -9,13 +9,13 @@ import {
  * Display names for Accordion components
  */
 export const DISPLAY_NAME = {
-  ROOT: 'HeroUINative.Accordion.Root',
-  BACKGROUND: 'HeroUINative.Accordion.Background',
-  ITEM: 'HeroUINative.Accordion.Item',
-  TRIGGER: 'HeroUINative.Accordion.Trigger',
-  INDICATOR: 'HeroUINative.Accordion.Indicator',
-  CONTENT: 'HeroUINative.Accordion.Content',
-  CHEVRON_DOWN_ICON: 'HeroUINative.Accordion.ChevronDownIcon',
+  ROOT: 'PappleNative.Accordion.Root',
+  BACKGROUND: 'PappleNative.Accordion.Background',
+  ITEM: 'PappleNative.Accordion.Item',
+  TRIGGER: 'PappleNative.Accordion.Trigger',
+  INDICATOR: 'PappleNative.Accordion.Indicator',
+  CONTENT: 'PappleNative.Accordion.Content',
+  CHEVRON_DOWN_ICON: 'PappleNative.Accordion.ChevronDownIcon',
 } as const;
 
 /**

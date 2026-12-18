@@ -136,14 +136,15 @@ export type AccordionItemRenderProps = {
 /**
  * Props for the Accordion.Item component
  */
-export interface AccordionItemProps
-  extends Omit<AnimatedProps<PrimitiveItemProps>, 'children'> {
+export interface AccordionItemProps extends Omit<
+  AnimatedProps<PrimitiveItemProps>,
+  'children'
+> {
   /**
    * Children elements to be rendered inside the accordion item, or a render function
    */
   children?:
-    | React.ReactNode
-    | ((props: AccordionItemRenderProps) => React.ReactNode);
+    React.ReactNode | ((props: AccordionItemRenderProps) => React.ReactNode);
   /**
    * Additional CSS classes
    */
@@ -185,8 +186,7 @@ export type AccordionIndicatorAnimation = Animation<{
 /**
  * Props for the Accordion.Indicator component
  */
-export interface AccordionIndicatorProps
-  extends AnimatedProps<PrimitiveIndicatorProps> {
+export interface AccordionIndicatorProps extends AnimatedProps<PrimitiveIndicatorProps> {
   /**
    * Custom indicator content, if not provided defaults to animated chevron
    */

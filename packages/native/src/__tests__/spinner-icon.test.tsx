@@ -25,7 +25,7 @@ jest.mock('react-native-svg', () => ({
 }));
 
 jest.mock('../components/spinner/spinner.constants', () => ({
-  DISPLAY_NAME: { ICON: 'HeroUINative.Spinner.Icon' },
+  DISPLAY_NAME: { ICON: 'PappleNative.Spinner.Icon' },
 }));
 
 type AnyElement = ReactElement<Record<string, unknown>>;

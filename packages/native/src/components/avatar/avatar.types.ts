@@ -41,11 +41,7 @@ export type AvatarVariant = 'default' | 'soft';
  * Available color variants for the Avatar component
  */
 export type AvatarColor =
-  | 'accent'
-  | 'default'
-  | 'success'
-  | 'warning'
-  | 'danger';
+  'accent' | 'default' | 'success' | 'warning' | 'danger';
 
 /**
  * Props for the Avatar root component
@@ -197,8 +193,10 @@ export type AvatarFallbackAnimation = Animation<{
  * Props for the Avatar fallback component
  * Extends primitive fallback props with styled variants
  */
-export interface AvatarFallbackProps
-  extends Omit<AnimatedProps<PrimitiveFallbackProps>, 'entering'> {
+export interface AvatarFallbackProps extends Omit<
+  AnimatedProps<PrimitiveFallbackProps>,
+  'entering'
+> {
   /**
    * Delay in milliseconds before the fallback is shown
    * @default 0

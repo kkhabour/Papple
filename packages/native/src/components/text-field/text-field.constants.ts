@@ -2,5 +2,5 @@
  * Display names for TextField components
  */
 export const DISPLAY_NAME = {
-  ROOT: 'HeroUINative.TextField.Root',
+  ROOT: 'PappleNative.TextField.Root',
 };

@@ -4,14 +4,14 @@ import type { SheetDetent } from '@lodev09/react-native-true-sheet';
  * Display names for BottomSheet components
  */
 export const DISPLAY_NAME = {
-  ROOT: 'HeroUINative.BottomSheet.Root',
-  CONTENT: 'HeroUINative.BottomSheet.Content',
-  HEADER: 'HeroUINative.BottomSheet.Header',
-  BODY: 'HeroUINative.BottomSheet.Body',
-  FOOTER: 'HeroUINative.BottomSheet.Footer',
-  CLOSE: 'HeroUINative.BottomSheet.Close',
-  TITLE: 'HeroUINative.BottomSheet.Title',
-  DESCRIPTION: 'HeroUINative.BottomSheet.Description',
+  ROOT: 'PappleNative.BottomSheet.Root',
+  CONTENT: 'PappleNative.BottomSheet.Content',
+  HEADER: 'PappleNative.BottomSheet.Header',
+  BODY: 'PappleNative.BottomSheet.Body',
+  FOOTER: 'PappleNative.BottomSheet.Footer',
+  CLOSE: 'PappleNative.BottomSheet.Close',
+  TITLE: 'PappleNative.BottomSheet.Title',
+  DESCRIPTION: 'PappleNative.BottomSheet.Description',
 };
 
 /**

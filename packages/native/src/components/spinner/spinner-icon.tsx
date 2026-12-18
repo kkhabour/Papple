@@ -11,7 +11,7 @@ export function SpinnerIcon(props: SpinnerIconProps) {
    * the document, so fixed ids make every spinner use the first one's color.
    * React's id characters (`:`, `«`, `»`) are stripped to keep `url(#…)` valid.
    */
-  const gradientId = `heroui-spinner-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  const gradientId = `papple-spinner-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const fill0Id = `${gradientId}-fill0`;
   const fill1Id = `${gradientId}-fill1`;
 

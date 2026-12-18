@@ -5,7 +5,7 @@ Displays a list of options for the user to pick from—triggered by a button.
 ## Import
 
 ```tsx
-import { Select } from 'heroui-native';
+import { Select } from 'papple-native';
 ```
 
 ## Anatomy
@@ -367,7 +367,7 @@ const [isOpen, setIsOpen] = useState(false);
 ## Example
 
 ```tsx
-import { Select, Separator } from 'heroui-native';
+import { Select, Separator } from 'papple-native';
 import React, { useState } from 'react';
 
 type SelectOption = {
@@ -408,7 +408,7 @@ export default function SelectExample() {
 }
 ```
 
-You can find more examples in the [GitHub repository](<https://github.com/heroui-inc/heroui-native/blob/main/example/src/app/(home)/components/select.tsx>).
+You can find more examples in the [GitHub repository](<https://github.com/kkhabour/Papple/blob/main/packages/native/example/src/app/(home)/components/select.tsx>).
 
 ## API Reference
 
@@ -712,7 +712,7 @@ When using a render function for `children`, the following props are provided:
 Hook to access the Select root context. Returns the select state and control functions.
 
 ```tsx
-import { useSelect } from 'heroui-native';
+import { useSelect } from 'papple-native';
 
 const {
   isOpen,
@@ -754,7 +754,7 @@ const {
 Hook to access the Select animation state values within custom components or compound components.
 
 ```tsx
-import { useSelectAnimation } from 'heroui-native';
+import { useSelectAnimation } from 'papple-native';
 
 const { selectState, progress, isDragging, isGestureReleaseAnimationRunning } =
   useSelectAnimation();
@@ -782,7 +782,7 @@ const { selectState, progress, isDragging, isGestureReleaseAnimationRunning } =
 Hook to access the Select Item context. Returns the item's value and label.
 
 ```tsx
-import { useSelectItem } from 'heroui-native';
+import { useSelectItem } from 'papple-native';
 
 const { itemValue, label } = useSelectItem();
 ```

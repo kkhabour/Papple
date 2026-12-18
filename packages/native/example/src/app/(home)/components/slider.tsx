@@ -7,7 +7,7 @@ import {
   Label,
   Slider,
   type BottomSheetRef,
-} from 'heroui-native';
+} from 'papple-native';
 import { useRef } from 'react';
 import { View } from 'react-native';
 import type { UsageVariant } from '../../../components/component-presentation/types';

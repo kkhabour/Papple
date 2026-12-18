@@ -5,7 +5,7 @@ Displays temporary notification messages that appear at the top or bottom of the
 ## Import
 
 ```tsx
-import { Toast, useToast } from 'heroui-native';
+import { Toast, useToast } from 'papple-native';
 ```
 
 ## Anatomy
@@ -47,7 +47,7 @@ const { toast } = useToast();
 toast.show({
   variant: 'success',
   label: 'You have upgraded your plan',
-  description: 'You can continue using HeroUI Chat',
+  description: 'You can continue using Papple Chat',
   icon: <Icon name="check" />,
   actionLabel: 'Close',
   onActionPress: ({ hide }) => hide(),
@@ -110,7 +110,7 @@ toast.show({
 ## Example
 
 ```tsx
-import { Button, Toast, useToast, useThemeColor } from 'heroui-native';
+import { Button, Toast, useToast, useThemeColor } from 'papple-native';
 import { View } from 'react-native';
 
 export default function ToastExample() {
@@ -124,7 +124,7 @@ export default function ToastExample() {
           toast.show({
             variant: 'success',
             label: 'You have upgraded your plan',
-            description: 'You can continue using HeroUI Chat',
+            description: 'You can continue using Papple Chat',
             actionLabel: 'Close',
             onActionPress: ({ hide }) => hide(),
           })
@@ -156,11 +156,11 @@ export default function ToastExample() {
 }
 ```
 
-You can find more examples in the [GitHub repository](<https://github.com/heroui-inc/heroui-native/blob/main/example/src/app/(home)/components/toast.tsx>).
+You can find more examples in the [GitHub repository](<https://github.com/kkhabour/Papple/blob/main/packages/native/example/src/app/(home)/components/toast.tsx>).
 
 ## Global Configuration
 
-Configure toast behavior globally using `HeroUINativeProvider` config prop. Global configs serve as defaults for all toasts unless overridden locally.
+Configure toast behavior globally using `PappleNativeProvider` config prop. Global configs serve as defaults for all toasts unless overridden locally.
 
 > **Note**: For complete provider configuration options, see the [Provider documentation](../../providers/hero-ui-native/provider.md).
 
@@ -169,7 +169,7 @@ Configure toast behavior globally using `HeroUINativeProvider` config prop. Glob
 Insets control the distance of toast sides from screen edges. Insets are added to safe area insets. To set all toasts to have a side distance of 20px from screen edges, configure insets:
 
 ```tsx
-<HeroUINativeProvider
+<PappleNativeProvider
   config={{
     toast: {
       insets: {
@@ -182,7 +182,7 @@ Insets control the distance of toast sides from screen edges. Insets are added t
   }}
 >
   {children}
-</HeroUINativeProvider>
+</PappleNativeProvider>
 ```
 
 ### Content Wrapper with KeyboardAvoidingView
@@ -194,7 +194,7 @@ import {
   KeyboardAvoidingView,
   KeyboardProvider,
 } from 'react-native-keyboard-controller';
-import { HeroUINativeProvider } from 'heroui-native';
+import { PappleNativeProvider } from 'papple-native';
 import { useCallback } from 'react';
 
 function AppContent() {
@@ -214,7 +214,7 @@ function AppContent() {
 
   return (
     <KeyboardProvider>
-      <HeroUINativeProvider
+      <PappleNativeProvider
         config={{
           toast: {
             contentWrapper,
@@ -222,7 +222,7 @@ function AppContent() {
         }}
       >
         {children}
-      </HeroUINativeProvider>
+      </PappleNativeProvider>
     </KeyboardProvider>
   );
 }
@@ -233,7 +233,7 @@ function AppContent() {
 Set global defaults for variant, placement, animation, and swipe behavior:
 
 ```tsx
-<HeroUINativeProvider
+<PappleNativeProvider
   config={{
     toast: {
       defaultProps: {
@@ -245,7 +245,7 @@ Set global defaults for variant, placement, animation, and swipe behavior:
   }}
 >
   {children}
-</HeroUINativeProvider>
+</PappleNativeProvider>
 ```
 
 ### Limiting the Number of Toasts
@@ -253,7 +253,7 @@ Set global defaults for variant, placement, animation, and swipe behavior:
 By default every toast is kept until it is dismissed: `maxVisibleToasts` only controls how many are drawn, and the rest wait behind the stack and come back when the toasts in front of them are dismissed. Set `maxToasts` to drop the oldest toasts instead. With `maxToasts: 1`, every new toast replaces the previous one:
 
 ```tsx
-<HeroUINativeProvider
+<PappleNativeProvider
   config={{
     toast: {
       maxToasts: 1,
@@ -261,7 +261,7 @@ By default every toast is kept until it is dismissed: `maxVisibleToasts` only co
   }}
 >
   {children}
-</HeroUINativeProvider>
+</PappleNativeProvider>
 ```
 
 A toast dropped by the limit is dismissed as if `toast.hide(id)` had been called: it plays its exit animation, its auto-dismiss timer is cleared and its `onHide` callback runs.
@@ -348,7 +348,7 @@ For inherited props including `isDisabled` and all Button props, see [Button API
 
 ### ToastProviderProps
 
-Props for configuring toast behavior globally via `HeroUINativeProvider` config prop.
+Props for configuring toast behavior globally via `PappleNativeProvider` config prop.
 
 | prop                                         | type                                                | default | description                                                                                                                                                                                                      |
 | -------------------------------------------- | --------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -387,7 +387,7 @@ Insets for spacing from screen edges. Values are added to safe area insets.
 
 ### useToast
 
-Hook to access toast functionality. Must be used within a `ToastProvider` (provided by `HeroUINativeProvider`).
+Hook to access toast functionality. Must be used within a `ToastProvider` (provided by `PappleNativeProvider`).
 
 | return value     | type           | description                              |
 | ---------------- | -------------- | ---------------------------------------- |
@@ -449,4 +449,4 @@ While a toast is being dragged, its auto-dismiss timer is paused and resumes wit
 
 ### Element Inspector (iOS)
 
-Toast uses FullWindowOverlay on iOS. To enable the React Native element inspector during development, set `disableFullWindowOverlay={true}` on `ToastProvider` (via `config.toast` when using HeroUINativeProvider). Tradeoff: toasts will not appear above native modals when disabled.
+Toast uses FullWindowOverlay on iOS. To enable the React Native element inspector during development, set `disableFullWindowOverlay={true}` on `ToastProvider` (via `config.toast` when using PappleNativeProvider). Tradeoff: toasts will not appear above native modals when disabled.

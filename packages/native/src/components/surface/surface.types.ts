@@ -6,10 +6,7 @@ import type { AnimationRootDisableAll } from '../../helpers/internal/types';
  * Variant options for the Surface component
  */
 export type SurfaceVariant =
-  | 'default'
-  | 'secondary'
-  | 'tertiary'
-  | 'transparent';
+  'default' | 'secondary' | 'tertiary' | 'transparent';
 
 /**
  * Props for the Surface.Background sub-component.

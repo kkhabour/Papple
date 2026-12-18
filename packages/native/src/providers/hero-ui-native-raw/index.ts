@@ -1,2 +1,2 @@
-export { default as HeroUINativeProviderRaw } from './provider';
+export { default as PappleNativeProviderRaw } from './provider';
 export * from './types';

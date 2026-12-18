@@ -5,7 +5,7 @@ Coordinates multiple skeleton loading placeholders with centralized animation co
 ## Import
 
 ```tsx
-import { SkeletonGroup } from 'heroui-native';
+import { SkeletonGroup } from 'papple-native';
 ```
 
 ## Anatomy
@@ -117,7 +117,7 @@ Apply Reanimated transitions when the group appears or disappears.
 ## Example
 
 ```tsx
-import { Card, SkeletonGroup, Avatar } from 'heroui-native';
+import { Card, SkeletonGroup, Avatar } from 'papple-native';
 import { useState } from 'react';
 import { Text, View, Image } from 'react-native';
 
@@ -183,7 +183,7 @@ export default function SkeletonGroupExample() {
 }
 ```
 
-You can find more examples in the [GitHub repository](<https://github.com/heroui-inc/heroui-native/blob/main/example/src/app/(home)/components/skeleton-group.tsx>).
+You can find more examples in the [GitHub repository](<https://github.com/kkhabour/Papple/blob/main/packages/native/example/src/app/(home)/components/skeleton-group.tsx>).
 
 ## API Reference
 

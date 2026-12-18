@@ -25,4 +25,4 @@ export const ChevronDownIcon: React.FC<ChevronDownIconProps> = ({
   );
 };
 
-ChevronDownIcon.displayName = 'HeroUINative.ChevronDownIcon';
+ChevronDownIcon.displayName = 'PappleNative.ChevronDownIcon';

@@ -185,8 +185,7 @@ export interface MenuContentPopoverProps
 /**
  * Menu Content props for 'bottom-sheet' presentation
  */
-export interface MenuContentBottomSheetProps
-  extends BaseBottomSheetContentProps {
+export interface MenuContentBottomSheetProps extends BaseBottomSheetContentProps {
   /**
    * Presentation mode for the menu
    */
@@ -197,8 +196,7 @@ export interface MenuContentBottomSheetProps
  * Menu Content component props
  */
 export type MenuContentProps =
-  | MenuContentPopoverProps
-  | MenuContentBottomSheetProps;
+  MenuContentPopoverProps | MenuContentBottomSheetProps;
 
 /**
  * Menu Close component props
@@ -215,8 +213,10 @@ export type MenuCloseProps = CloseButtonProps;
 /**
  * Menu Group component props
  */
-export interface MenuGroupProps
-  extends Omit<MenuPrimitivesTypes.GroupProps, 'asChild'> {
+export interface MenuGroupProps extends Omit<
+  MenuPrimitivesTypes.GroupProps,
+  'asChild'
+> {
   /**
    * Additional CSS class for the group container
    */
@@ -304,8 +304,10 @@ export interface MenuItemRenderProps {
 /**
  * Menu Item component props
  */
-export interface MenuItemProps
-  extends Omit<MenuPrimitivesTypes.ItemProps, 'children'> {
+export interface MenuItemProps extends Omit<
+  MenuPrimitivesTypes.ItemProps,
+  'children'
+> {
   /**
    * Additional CSS class for the item
    */

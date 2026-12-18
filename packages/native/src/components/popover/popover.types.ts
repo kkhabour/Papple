@@ -115,8 +115,10 @@ export interface PopoverPortalProps extends PopoverPrimitivesTypes.PortalProps {
 /**
  * Popover Overlay component props
  */
-export interface PopoverOverlayProps
-  extends Omit<PopoverPrimitivesTypes.OverlayProps, 'asChild'> {
+export interface PopoverOverlayProps extends Omit<
+  PopoverPrimitivesTypes.OverlayProps,
+  'asChild'
+> {
   /**
    * Additional CSS class for the overlay
    *
@@ -203,8 +205,7 @@ export interface PopoverContentPopoverProps
 /**
  * Popover Content props for 'bottom-sheet' presentation
  */
-export interface PopoverContentBottomSheetProps
-  extends BaseBottomSheetContentProps {
+export interface PopoverContentBottomSheetProps extends BaseBottomSheetContentProps {
   /**
    * Presentation mode for the popover
    */
@@ -215,8 +216,7 @@ export interface PopoverContentBottomSheetProps
  * Popover Content component props
  */
 export type PopoverContentProps =
-  | PopoverContentPopoverProps
-  | PopoverContentBottomSheetProps;
+  PopoverContentPopoverProps | PopoverContentBottomSheetProps;
 
 /**
  * Popover Close component props

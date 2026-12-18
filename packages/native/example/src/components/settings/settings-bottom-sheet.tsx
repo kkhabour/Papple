@@ -7,7 +7,7 @@ import {
   Radio,
   RadioGroup,
   Separator,
-} from 'heroui-native';
+} from 'papple-native';
 import { forwardRef, Fragment } from 'react';
 import { View } from 'react-native';
 import { useAppLocale } from '../../contexts/app-locale-context';

@@ -4,8 +4,8 @@ import { Easing } from 'react-native-reanimated';
  * Display name constants for the Skeleton component
  */
 export const DISPLAY_NAME = {
-  SKELETON: 'HeroUINative.Skeleton',
-  LINEAR_GRADIENT: 'HeroUINative.Skeleton.LinearGradient',
+  SKELETON: 'PappleNative.Skeleton',
+  LINEAR_GRADIENT: 'PappleNative.Skeleton.LinearGradient',
 };
 
 /**

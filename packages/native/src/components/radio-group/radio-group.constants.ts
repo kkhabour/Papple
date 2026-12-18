@@ -2,6 +2,6 @@
  * Display names for RadioGroup components
  */
 export const DISPLAY_NAME = {
-  RADIO_GROUP_ROOT: 'HeroUINative.RadioGroup.Root',
-  RADIO_GROUP_ITEM: 'HeroUINative.RadioGroup.Item',
+  RADIO_GROUP_ROOT: 'PappleNative.RadioGroup.Root',
+  RADIO_GROUP_ITEM: 'PappleNative.RadioGroup.Item',
 } as const;

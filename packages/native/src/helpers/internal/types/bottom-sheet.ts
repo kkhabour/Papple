@@ -10,8 +10,10 @@ import type { BottomSheetProps } from '../../../components/bottom-sheet/bottom-s
  * TrueSheet's own `presentation` (`'page' | 'form'`) is left out: the
  * components use `presentation` to pick the content mode.
  */
-export interface BaseBottomSheetContentProps
-  extends Omit<BottomSheetProps, 'name' | 'presentation'> {
+export interface BaseBottomSheetContentProps extends Omit<
+  BottomSheetProps,
+  'name' | 'presentation'
+> {
   /**
    * Additional CSS class for the sheet's content container
    */

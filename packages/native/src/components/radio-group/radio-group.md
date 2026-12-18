@@ -5,7 +5,7 @@ A set of radio buttons where only one option can be selected at a time.
 ## Import
 
 ```tsx
-import { RadioGroup } from 'heroui-native';
+import { RadioGroup } from 'papple-native';
 ```
 
 ## Anatomy
@@ -53,7 +53,7 @@ RadioGroup with simple string children automatically renders title and indicator
 Add descriptive text below each radio option for additional context.
 
 ```tsx
-import { RadioGroup, Radio, Label, Description } from 'heroui-native';
+import { RadioGroup, Radio, Label, Description } from 'papple-native';
 import { View } from 'react-native';
 
 <RadioGroup value={value} onValueChange={setValue}>
@@ -79,7 +79,7 @@ import { View } from 'react-native';
 Replace the default indicator thumb with custom content using `Radio` sub-components.
 
 ```tsx
-import { RadioGroup, Radio, Label } from 'heroui-native';
+import { RadioGroup, Radio, Label } from 'papple-native';
 
 <RadioGroup value={value} onValueChange={setValue}>
   <RadioGroup.Item value="custom">
@@ -106,7 +106,7 @@ import { RadioGroup, Radio, Label } from 'heroui-native';
 Use a render function on RadioGroup.Item to access state and customize the entire content.
 
 ```tsx
-import { RadioGroup, Radio, Label } from 'heroui-native';
+import { RadioGroup, Radio, Label } from 'papple-native';
 
 <RadioGroup value={value} onValueChange={setValue}>
   <RadioGroup.Item value="option1">
@@ -127,7 +127,7 @@ import { RadioGroup, Radio, Label } from 'heroui-native';
 Display validation errors below the radio group.
 
 ```tsx
-import { RadioGroup, FieldError } from 'heroui-native';
+import { RadioGroup, FieldError } from 'papple-native';
 
 function RadioGroupWithError() {
   const [value, setValue] = React.useState<string | undefined>(undefined);
@@ -154,7 +154,7 @@ import {
   RadioGroup,
   Separator,
   Surface,
-} from 'heroui-native';
+} from 'papple-native';
 import React from 'react';
 import { View } from 'react-native';
 
@@ -197,7 +197,7 @@ export default function RadioGroupExample() {
 }
 ```
 
-You can find more examples in the [GitHub repository](<https://github.com/heroui-inc/heroui-native/blob/main/example/src/app/(home)/components/radio-group.tsx>).
+You can find more examples in the [GitHub repository](<https://github.com/kkhabour/Papple/blob/main/packages/native/example/src/app/(home)/components/radio-group.tsx>).
 
 ## API Reference
 

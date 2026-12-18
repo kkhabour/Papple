@@ -7,7 +7,7 @@ import {
   PressableFeedback,
   Separator,
   useThemeColor,
-} from 'heroui-native';
+} from 'papple-native';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { View } from 'react-native';

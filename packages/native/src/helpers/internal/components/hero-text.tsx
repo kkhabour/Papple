@@ -16,7 +16,7 @@ export interface HeroTextProps extends RNTextProps {
 
 /**
  * HeroText component that automatically applies global text configuration
- * from HeroUINativeProvider.
+ * from PappleNativeProvider.
  *
  * This component is distinct from React Native's Text component and includes
  * a default 'hero-text' className (font-normal, base layer) that can be extended via the className prop.
@@ -39,9 +39,9 @@ export interface HeroTextProps extends RNTextProps {
  * ```
  *
  * @example
- * Global configuration in HeroUINativeProvider:
+ * Global configuration in PappleNativeProvider:
  * ```tsx
- * <HeroUINativeProvider config={{
+ * <PappleNativeProvider config={{
  *   textProps: {
  *     allowFontScaling: false,
  *     adjustsFontSizeToFit: false,
@@ -49,7 +49,7 @@ export interface HeroTextProps extends RNTextProps {
  *   }
  * }}>
  *   <App />
- * </HeroUINativeProvider>
+ * </PappleNativeProvider>
  * ```
  */
 export const HeroText = React.forwardRef<TextRef, HeroTextProps>(

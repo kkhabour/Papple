@@ -1,10 +1,10 @@
 # Styling
 
-HeroUI Native components provide flexible styling options: Tailwind CSS utilities, StyleSheet API, and render props for dynamic styling.
+Papple Native components provide flexible styling options: Tailwind CSS utilities, StyleSheet API, and render props for dynamic styling.
 
 ## Styling Principles
 
-HeroUI Native is built with `className` as the go-to styling solution. You can use Tailwind CSS classes via the `className` prop on all components.
+Papple Native is built with `className` as the go-to styling solution. You can use Tailwind CSS classes via the `className` prop on all components.
 
 **StyleSheet precedence:** The `style` prop (StyleSheet API) can be used and has precedence over `className` when both are provided. This allows you to override Tailwind classes when needed.
 
@@ -17,10 +17,10 @@ HeroUI Native is built with `className` as the go-to styling solution. You can u
 
 ## Basic Styling
 
-**Using className:** All HeroUI Native components accept `className` props:
+**Using className:** All Papple Native components accept `className` props:
 
 ```tsx
-import { Button } from 'heroui-native';
+import { Button } from 'papple-native';
 
 <Button className="bg-accent px-6 py-3 rounded-lg">
   <Button.Label>Custom Button</Button.Label>
@@ -30,7 +30,7 @@ import { Button } from 'heroui-native';
 **Using style:** Components also accept inline styles via the `style` prop:
 
 ```tsx
-import { Button } from 'heroui-native';
+import { Button } from 'papple-native';
 
 <Button style={{ backgroundColor: '#8B5CF6', paddingHorizontal: 24 }}>
   <Button.Label>Styled Button</Button.Label>
@@ -42,7 +42,7 @@ import { Button } from 'heroui-native';
 Use a render function to access component state and customize content dynamically:
 
 ```tsx
-import { RadioGroup, Label, cn } from 'heroui-native';
+import { RadioGroup, Label, cn } from 'papple-native';
 
 <RadioGroup value={value} onValueChange={setValue}>
   <RadioGroup.Item value="option1">
@@ -75,8 +75,8 @@ import { RadioGroup, Label, cn } from 'heroui-native';
 Create reusable custom components using [tailwind-variants](https://tailwind-variants.org/)—a Tailwind CSS first-class variant API:
 
 ```tsx
-import { Button } from 'heroui-native';
-import type { ButtonRootProps } from 'heroui-native';
+import { Button } from 'papple-native';
+import type { ButtonRootProps } from 'papple-native';
 import { tv, type VariantProps } from 'tailwind-variants';
 
 const customButtonVariants = tv({
@@ -140,12 +140,12 @@ export function CustomButton({
 
 ## Using Component classNames
 
-Each HeroUI Native component exports a `classNames` object that contains the same styling functions used internally by the component. This is particularly useful when you want to style your own custom components to match the appearance of HeroUI Native components.
+Each Papple Native component exports a `classNames` object that contains the same styling functions used internally by the component. This is particularly useful when you want to style your own custom components to match the appearance of Papple Native components.
 
 For example, you can style a custom `Link` component to look like a `Button`:
 
 ```tsx
-import { buttonClassNames, cn } from 'heroui-native';
+import { buttonClassNames, cn } from 'papple-native';
 import { Pressable, Text } from 'react-native';
 
 interface LinkProps {
@@ -192,7 +192,7 @@ Each component exports its `classNames` object. For example:
 **Usage pattern:**
 
 ```tsx
-import { buttonClassNames } from 'heroui-native';
+import { buttonClassNames } from 'papple-native';
 
 // Use with variant and size options
 const rootClasses = buttonClassNames.root({
@@ -207,18 +207,18 @@ const labelClasses = buttonClassNames.label({
 });
 ```
 
-The `classNames` functions accept the same variant props as the components themselves, allowing you to maintain visual consistency across your custom components and HeroUI Native components.
+The `classNames` functions accept the same variant props as the components themselves, allowing you to maintain visual consistency across your custom components and Papple Native components.
 
 ## Responsive Design
 
-HeroUI Native supports Tailwind's responsive breakpoint system via [Uniwind](https://docs.uniwind.dev/breakpoints). Use breakpoint prefixes like `sm:`, `md:`, `lg:`, and `xl:` to apply styles conditionally based on screen width.
+Papple Native supports Tailwind's responsive breakpoint system via [Uniwind](https://docs.uniwind.dev/breakpoints). Use breakpoint prefixes like `sm:`, `md:`, `lg:`, and `xl:` to apply styles conditionally based on screen width.
 
 **Mobile-first approach:** Start with mobile styles (no prefix), then use breakpoints to enhance for larger screens.
 
 ### Responsive Typography and Spacing
 
 ```tsx
-import { Button } from 'heroui-native';
+import { Button } from 'papple-native';
 import { View, Text } from 'react-native';
 
 <View className="px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
@@ -260,14 +260,14 @@ For custom breakpoints and more details, see the [Uniwind breakpoints documentat
 
 ## Utilities
 
-HeroUI Native provides utility functions to assist with styling components.
+Papple Native provides utility functions to assist with styling components.
 
 ### cn Utility
 
 The `cn` utility function merges Tailwind CSS classes with proper conflict resolution. It's particularly useful when combining conditional classes or merging classes from props:
 
 ```tsx
-import { cn } from 'heroui-native';
+import { cn } from 'papple-native';
 import { View } from 'react-native';
 
 function MyComponent({ className, isActive }) {
@@ -305,7 +305,7 @@ Retrieves theme color values from CSS variables. Supports both single color and 
 **Single color usage:**
 
 ```tsx
-import { useThemeColor } from 'heroui-native';
+import { useThemeColor } from 'papple-native';
 
 function MyComponent() {
   const accentColor = useThemeColor('accent');
@@ -322,7 +322,7 @@ function MyComponent() {
 **Multiple colors usage (more efficient):**
 
 ```tsx
-import { useThemeColor } from 'heroui-native';
+import { useThemeColor } from 'papple-native';
 
 function MyComponent() {
   const [accentColor, backgroundColor, dangerColor] = useThemeColor([

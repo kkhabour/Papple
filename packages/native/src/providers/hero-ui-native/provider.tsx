@@ -10,7 +10,7 @@ import { GlobalAnimationSettingsProvider } from '../animation-settings';
 import { TextComponentProvider } from '../text-component/provider';
 import { TextInputComponentProvider } from '../text-input-component/provider';
 import { ToastProvider } from '../toast/provider';
-import type { HeroUINativeProviderProps } from './types';
+import type { PappleNativeProviderProps } from './types';
 
 const TrueSheetProvider = TrueSheetPackage?.TrueSheetProvider;
 
@@ -28,12 +28,12 @@ function SheetProvider({ children }: { children: React.ReactNode }) {
 }
 
 /**
- * HeroUINativeProvider Component
+ * PappleNativeProvider Component
  *
  * @description
- * Main provider component for HeroUI Native that configures the application
+ * Main provider component for Papple Native that configures the application
  * with global settings. This component should wrap your entire application
- * or the section where you want to use HeroUI Native components.
+ * or the section where you want to use Papple Native components.
  *
  * Currently provides:
  * - Global animation settings
@@ -43,12 +43,12 @@ function SheetProvider({ children }: { children: React.ReactNode }) {
  * - Portal management for overlays
  * - TrueSheet provider for `BottomSheet` (when the package is installed)
  *
- * @param {HeroUINativeProviderProps} props - Provider configuration props
+ * @param {PappleNativeProviderProps} props - Provider configuration props
  * @param {ReactNode} props.children - Child components to wrap
- * @param {HeroUINativeConfig} [props.config] - Configuration object
+ * @param {PappleNativeConfig} [props.config] - Configuration object
  *
  */
-const HeroUINativeProvider: React.FC<HeroUINativeProviderProps> = ({
+const PappleNativeProvider: React.FC<PappleNativeProviderProps> = ({
   children,
   config = {},
 }) => {
@@ -98,4 +98,4 @@ const HeroUINativeProvider: React.FC<HeroUINativeProviderProps> = ({
   );
 };
 
-export default HeroUINativeProvider;
+export default PappleNativeProvider;

@@ -5,8 +5,7 @@ import type { AnyProps, Style } from './types';
 
 export function isTextChildren(
   children:
-    | React.ReactNode
-    | ((state: PressableStateCallbackType) => React.ReactNode)
+    React.ReactNode | ((state: PressableStateCallbackType) => React.ReactNode)
 ) {
   return Array.isArray(children)
     ? children.every((child) => typeof child === 'string')

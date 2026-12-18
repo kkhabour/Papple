@@ -31,10 +31,7 @@ export type ButtonVariant =
  * Feedback variant that determines which PressableFeedback compound parts are rendered
  */
 export type ButtonFeedbackVariant =
-  | 'scale-highlight'
-  | 'scale-ripple'
-  | 'scale'
-  | 'none';
+  'scale-highlight' | 'scale-ripple' | 'scale' | 'none';
 
 /**
  * Shared base props for the Button.Root component (common across all feedback variants)

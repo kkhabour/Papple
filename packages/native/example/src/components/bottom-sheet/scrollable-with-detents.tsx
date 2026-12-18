@@ -7,7 +7,7 @@ import {
   cn,
   Separator,
   type BottomSheetRef,
-} from 'heroui-native';
+} from 'papple-native';
 import { useRef } from 'react';
 import {
   ScrollView,

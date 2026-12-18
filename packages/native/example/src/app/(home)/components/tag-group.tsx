@@ -9,7 +9,7 @@ import {
   Label,
   TagGroup,
   useThemeColor,
-} from 'heroui-native';
+} from 'papple-native';
 import React, { useMemo, useState } from 'react';
 import { View } from 'react-native';
 import Animated, { LinearTransition } from 'react-native-reanimated';

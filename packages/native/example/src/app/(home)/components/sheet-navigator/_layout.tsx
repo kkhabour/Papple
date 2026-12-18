@@ -1,6 +1,6 @@
 import type { SheetDetent } from '@lodev09/react-native-true-sheet';
 import { Sheet } from '@lodev09/react-native-true-sheet/navigation/expo-router';
-import { useThemeColor } from 'heroui-native';
+import { useThemeColor } from 'papple-native';
 
 /* eslint-disable lingui/no-unlocalized-strings -- route names and TrueSheet detent values, not copy. */
 const BASE_ROUTE = 'index';

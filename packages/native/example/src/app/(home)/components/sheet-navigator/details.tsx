@@ -1,6 +1,6 @@
 import { useLingui } from '@lingui/react/macro';
 import { useRouter } from 'expo-router';
-import { Button } from 'heroui-native';
+import { Button } from 'papple-native';
 import { View } from 'react-native';
 import { AppText } from '../../../../components/app-text';
 

@@ -92,8 +92,10 @@ export interface AlertContentProps extends AlertPrimitiveTypes.ContentProps {
  * Props for the Alert.Title component.
  * Renders the alert heading with status-based text color.
  */
-export interface AlertTitleProps
-  extends Omit<AlertPrimitiveTypes.TitleProps, 'asChild'> {
+export interface AlertTitleProps extends Omit<
+  AlertPrimitiveTypes.TitleProps,
+  'asChild'
+> {
   /**
    * Title text content
    */
@@ -108,8 +110,10 @@ export interface AlertTitleProps
  * Props for the Alert.Description component.
  * Renders the alert body text with muted styling.
  */
-export interface AlertDescriptionProps
-  extends Omit<AlertPrimitiveTypes.DescriptionProps, 'asChild'> {
+export interface AlertDescriptionProps extends Omit<
+  AlertPrimitiveTypes.DescriptionProps,
+  'asChild'
+> {
   /**
    * Description text content
    */

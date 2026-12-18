@@ -1,11 +1,11 @@
 import { Easing } from 'react-native-reanimated';
 
 export const DISPLAY_NAME = {
-  SWITCH_ROOT: 'HeroUINative.Switch.Root',
-  SWITCH_THUMB: 'HeroUINative.Switch.Thumb',
-  SWITCH_START_CONTENT: 'HeroUINative.Switch.StartContent',
-  SWITCH_END_CONTENT: 'HeroUINative.Switch.EndContent',
-  SWITCH_BACKGROUND: 'HeroUINative.Switch.Background',
+  SWITCH_ROOT: 'PappleNative.Switch.Root',
+  SWITCH_THUMB: 'PappleNative.Switch.Thumb',
+  SWITCH_START_CONTENT: 'PappleNative.Switch.StartContent',
+  SWITCH_END_CONTENT: 'PappleNative.Switch.EndContent',
+  SWITCH_BACKGROUND: 'PappleNative.Switch.Background',
 } as const;
 
 export const ANIMATION_DURATION = 175;

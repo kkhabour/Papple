@@ -5,7 +5,7 @@ A compound search input for filtering and querying content.
 ## Import
 
 ```tsx
-import { SearchField } from 'heroui-native';
+import { SearchField } from 'papple-native';
 ```
 
 ## Anatomy
@@ -129,7 +129,7 @@ Set `isDisabled` on the root to disable all child components via context.
 ## Example
 
 ```tsx
-import { Description, Label, SearchField } from 'heroui-native';
+import { Description, Label, SearchField } from 'papple-native';
 import { useState } from 'react';
 import { View } from 'react-native';
 
@@ -152,7 +152,7 @@ export default function SearchFieldExample() {
 }
 ```
 
-You can find more examples in the [GitHub repository](<https://github.com/heroui-inc/heroui-native/blob/main/example/src/app/(home)/components/search-field.tsx>).
+You can find more examples in the [GitHub repository](<https://github.com/kkhabour/Papple/blob/main/packages/native/example/src/app/(home)/components/search-field.tsx>).
 
 ## API Reference
 
@@ -230,7 +230,7 @@ Automatically hidden when the controlled `value` is an empty string. Calls `onCh
 Hook to access the search field state from context. Must be used within a `SearchField` component.
 
 ```tsx
-import { useSearchField } from 'heroui-native';
+import { useSearchField } from 'papple-native';
 
 const { value, onChange, isDisabled, isInvalid, isRequired } = useSearchField();
 ```

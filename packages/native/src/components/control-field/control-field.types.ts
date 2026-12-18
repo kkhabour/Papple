@@ -16,8 +16,7 @@ export type ControlFieldRenderProps = Pick<
 export interface ControlFieldProps extends Omit<PressableProps, 'children'> {
   /** Content to render inside the form control, or a render function */
   children?:
-    | React.ReactNode
-    | ((props: ControlFieldRenderProps) => React.ReactNode);
+    React.ReactNode | ((props: ControlFieldRenderProps) => React.ReactNode);
 
   /** Custom class name for the root element */
   className?: string;
@@ -58,10 +57,9 @@ export interface ControlFieldIndicatorProps extends ViewProps {
 /**
  * Context value for form control components
  */
-export interface ControlFieldContextValue
-  extends Pick<
-    ControlFieldProps,
-    'isSelected' | 'onSelectedChange' | 'isDisabled' | 'isInvalid'
-  > {
+export interface ControlFieldContextValue extends Pick<
+  ControlFieldProps,
+  'isSelected' | 'onSelectedChange' | 'isDisabled' | 'isInvalid'
+> {
   isPressed: SharedValue<boolean>;
 }

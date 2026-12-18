@@ -5,7 +5,7 @@ Container component that provides visual feedback for press interactions with au
 ## Import
 
 ```tsx
-import { PressableFeedback } from 'heroui-native';
+import { PressableFeedback } from 'papple-native';
 ```
 
 ## Anatomy
@@ -146,7 +146,7 @@ You can also disable all animations while keeping a scale config (e.g. for toggl
 ## Example
 
 ```tsx
-import { PressableFeedback, Card, Button } from 'heroui-native';
+import { PressableFeedback, Card, Button } from 'papple-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, View, Text } from 'react-native';
@@ -199,7 +199,7 @@ export default function PressableFeedbackExample() {
 }
 ```
 
-You can find more examples in the [GitHub repository](<https://github.com/heroui-inc/heroui-native/blob/main/example/src/app/(home)/components/pressable-feedback.tsx>).
+You can find more examples in the [GitHub repository](<https://github.com/kkhabour/Papple/blob/main/packages/native/example/src/app/(home)/components/pressable-feedback.tsx>).
 
 ## API Reference
 

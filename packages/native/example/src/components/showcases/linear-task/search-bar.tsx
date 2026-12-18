@@ -1,5 +1,5 @@
 import FontAwesome from '@expo/vector-icons/FontAwesome';
-import { useThemeColor } from 'heroui-native';
+import { useThemeColor } from 'papple-native';
 import { type FC } from 'react';
 import { TextInput, View } from 'react-native';
 import { withUniwind } from 'uniwind';

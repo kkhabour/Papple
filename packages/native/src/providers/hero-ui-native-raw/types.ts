@@ -1,28 +1,28 @@
 import type { ReactNode } from 'react';
-import type { HeroUINativeConfig } from '../hero-ui-native/types';
+import type { PappleNativeConfig } from '../hero-ui-native/types';
 
 /**
- * Configuration object for HeroUINativeProviderRaw
+ * Configuration object for PappleNativeProviderRaw
  *
  * @description
- * A subset of {@link HeroUINativeConfig} containing only the configuration
+ * A subset of {@link PappleNativeConfig} containing only the configuration
  * options supported by the raw provider.
  */
-export type HeroUINativeConfigRaw = Pick<
-  HeroUINativeConfig,
+export type PappleNativeConfigRaw = Pick<
+  PappleNativeConfig,
   'textProps' | 'textInputProps' | 'animation' | 'devInfo' | 'isRTL'
 >;
 
 /**
- * Props for HeroUINativeProviderRaw component
+ * Props for PappleNativeProviderRaw component
  *
- * @interface HeroUINativeProviderRawProps
+ * @interface PappleNativeProviderRawProps
  *
  * @description
  * Props for the raw variant of the provider that includes only
- * a subset of functionality from {@link HeroUINativeProviderProps}.
+ * a subset of functionality from {@link PappleNativeProviderProps}.
  */
-export interface HeroUINativeProviderRawProps {
+export interface PappleNativeProviderRawProps {
   /**
    * Child components to render within the raw provider
    */
@@ -33,7 +33,7 @@ export interface HeroUINativeProviderRawProps {
    *
    * @description
    * A subset of configuration options supported by the raw provider.
-   * See {@link HeroUINativeConfigRaw} for available options.
+   * See {@link PappleNativeConfigRaw} for available options.
    */
-  config?: HeroUINativeConfigRaw;
+  config?: PappleNativeConfigRaw;
 }

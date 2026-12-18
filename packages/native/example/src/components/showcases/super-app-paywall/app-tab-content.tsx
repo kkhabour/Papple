@@ -1,4 +1,4 @@
-import { Checkbox, cn, ControlField } from 'heroui-native';
+import { Checkbox, cn, ControlField } from 'papple-native';
 import { StyleSheet, View } from 'react-native';
 import { useAppTheme } from '../../../contexts/app-theme-context';
 import { AppText } from '../../app-text';

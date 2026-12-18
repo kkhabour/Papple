@@ -1,6 +1,6 @@
 import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react/macro';
-import { Separator, Surface } from 'heroui-native';
+import { Separator, Surface } from 'papple-native';
 import { View } from 'react-native';
 import { AppText } from '../../../components/app-text';
 import type { UsageVariant } from '../../../components/component-presentation/types';
@@ -17,7 +17,7 @@ const SeparatorInActionContent = () => {
           className="text-base font-medium text-foreground"
           maxFontSizeMultiplier={1.4}
         >
-          HeroUI Native
+          Papple Native
         </AppText>
         {/* eslint-enable lingui/no-unlocalized-strings */}
         <AppText className="text-sm text-muted" maxFontSizeMultiplier={1.4}>
