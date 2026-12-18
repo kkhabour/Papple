@@ -85,7 +85,41 @@ function Probe({ name }: { name: string }) {
   );
 }
 
+function CheckboxForm() {
+  const [notify, setNotify] = React.useState(false);
+  const [changes, setChanges] = React.useState(0);
+  return (
+    <form>
+      <Checkbox name="terms" value="accepted" required label="Accept terms" />
+      <Checkbox
+        name="notify"
+        label="Email me"
+        checked={notify}
+        onChange={(event) => {
+          setNotify(event.currentTarget.checked);
+          setChanges((n) => n + 1);
+        }}
+      />
+      <output>{changes}</output>
+      <Checkbox name="locked" label="Managed by team" disabled defaultChecked />
+      <Checkbox
+        name="all"
+        label="All items"
+        ref={(node) => {
+          if (node) node.indeterminate = true;
+        }}
+      />
+    </form>
+  );
+}
+
 const probe = new URLSearchParams(location.search).get("probe");
 createRoot(document.getElementById("root")!).render(
-  probe ? <Probe name={probe} /> : <App />,
+  probe === "CheckboxForm" ? (
+    <CheckboxForm />
+  ) : probe ? (
+    <Probe name={probe} />
+  ) : (
+    <App />
+  ),
 );

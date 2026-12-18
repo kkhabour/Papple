@@ -10,7 +10,9 @@
   ],
   "files": [
     "lib",
-    "styles.css"
+    "styles.css",
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSE-HeroUI.txt"
   ],
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",

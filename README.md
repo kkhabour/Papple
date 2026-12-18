@@ -49,4 +49,4 @@ Follow the [independent component review](REVIEW.md) for every control. Run `npm
 
 Papple is in development. Follow the [250-component plan](PLAN.md) and [measurement guide](PERFORMANCE.md). Use the source here until packages are published. No API keys or hosted services are needed for examples.
 
-MIT © Papple contributors.
+MIT © Papple contributors. See the [third-party notices](packages/ui/THIRD_PARTY_NOTICES.md) for adapted material.

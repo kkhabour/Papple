@@ -85,3 +85,201 @@ fieldset.pp-stack {
   padding: 6px;
   border-radius: 6px;
 }
+/* Checkbox styles adapted for native state selectors from HeroUI 3.2.9.
+ * Copyright 2025 NextUI Inc. See packages/ui/THIRD_PARTY_NOTICES.md. */
+:is(.dark, [data-theme="dark"]) .pp-cb {
+  color-scheme: dark;
+}
+:is(.light, [data-theme="light"]) .pp-cb {
+  color-scheme: light;
+}
+.pp-cb {
+  --pp-cb-accent: oklch(0.6204 0.195 253.83);
+  --pp-cb-hover: oklab(0.65747 -0.0488747 -0.168557);
+  --pp-cb-on-accent: oklch(0.9911 0 0);
+  --pp-cb-text: light-dark(oklch(0.2103 0.0059 285.89), oklch(0.9911 0 0));
+  --pp-cb-surface: light-dark(oklch(1 0 0), oklch(0.2103 0.0059 285.89));
+  --pp-cb-hover-border: light-dark(
+    oklab(0.2103 0.00161537 -0.00567456 / 0.1),
+    oklab(0.9911 0 0 / 0.1)
+  );
+  --pp-cb-offset: light-dark(oklch(0.9702 0 0), oklch(0.12 0.005 285.823));
+  --pp-cb-line: light-dark(oklch(0.9 0.004 286.32), oklch(0.28 0.006 286.033));
+  --pp-cb-shadow:
+    0 0 0 1px light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.14)),
+    0 1px 2px light-dark(rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.4));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.pp-cb,
+.pp-cb *,
+.pp-cb ::before {
+  box-sizing: border-box;
+  border: 0 solid var(--pp-cb-line);
+}
+.pp-cb > label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--pp-cb-text);
+  cursor: inherit;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.pp-cb > label > span:first-child {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.pp-cb input {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.pp-cb [data-slot="checkbox-control"] {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  overflow: hidden;
+  border-radius: 6px;
+  border-color: #0000;
+  background: var(--pp-cb-surface);
+  box-shadow:
+    0 0 #0000,
+    0 0 #0000,
+    0 0 #0000,
+    0 0 #0000,
+    var(--pp-cb-shadow);
+  transition:
+    background-color 0.2s cubic-bezier(0, 0, 0.2, 1),
+    border-color 0.2s cubic-bezier(0, 0, 0.2, 1),
+    transform 0.1s cubic-bezier(0, 0, 0.2, 1);
+}
+.pp-cb [data-slot="checkbox-control"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  scale: 0.7;
+  border-radius: 6px;
+  background: var(--pp-cb-accent);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    scale 0.1s linear,
+    opacity 0.2s linear,
+    background-color 0.2s cubic-bezier(0, 0, 0.2, 1);
+}
+.pp-cb:has(:checked, :indeterminate) [data-slot="checkbox-control"] {
+  border-color: #0000;
+  color: var(--pp-cb-on-accent);
+}
+.pp-cb:has(:checked, :indeterminate) [data-slot="checkbox-control"]::before {
+  scale: 1;
+  opacity: 1;
+}
+.pp-cb:has(:checked, :indeterminate) [data-slot="checkbox-indicator"] {
+  border-color: var(--pp-cb-on-accent);
+}
+.pp-cb:hover [data-slot="checkbox-control"] {
+  border-color: var(--pp-cb-hover-border);
+}
+.pp-cb:hover [data-slot="checkbox-control"]::before {
+  background: var(--pp-cb-hover);
+}
+.pp-cb:has(:focus-visible) [data-slot="checkbox-control"] {
+  box-shadow:
+    0 0 #0000,
+    0 0 #0000,
+    0 0 0 2px var(--pp-cb-offset),
+    0 0 0 4px var(--pp-cb-accent),
+    var(--pp-cb-shadow);
+}
+.pp-cb [data-slot="checkbox-indicator"] {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+}
+.pp-cb svg {
+  width: 100%;
+  height: 100%;
+  transform: translateZ(0);
+  color: var(--pp-cb-on-accent);
+}
+.pp-cb [data-slot$="checkmark"] {
+  width: 10px;
+  height: 10px;
+  stroke-width: 2.5px;
+  stroke-dashoffset: 66;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.pp-cb:has(:checked:not(:indeterminate)) [data-slot$="checkmark"] {
+  stroke-dashoffset: 44;
+  transition: stroke-dashoffset 0.15s linear 15ms;
+}
+.pp-cb [data-slot$="indeterminate"] {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+  transition: opacity 0.2s linear;
+}
+.pp-cb:has(:indeterminate) [data-slot$="indeterminate"] {
+  opacity: 1;
+}
+.pp-cb:has(:disabled) {
+  opacity: 0.5;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-cb *,
+  .pp-cb ::before {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .pp-cb [data-slot="checkbox-control"] {
+    border: 1px solid CanvasText !important;
+  }
+  .pp-cb [data-slot="checkbox-control"]::before {
+    forced-color-adjust: none;
+    background: Highlight !important;
+  }
+  .pp-cb svg {
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+  .pp-cb:has(:focus-visible) [data-slot="checkbox-control"] {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .pp-cb:has(:disabled) [data-slot="checkbox-control"] {
+    border-color: GrayText !important;
+  }
+  .pp-cb:has(:disabled) [data-slot="checkbox-control"]::before {
+    background: GrayText !important;
+  }
+}

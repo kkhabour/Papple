@@ -54,8 +54,50 @@ export function Slider(p: FieldProps) {
 export function Switch(p: FieldProps) {
   return <Field type="checkbox" role="switch" {...p} />;
 }
-export function Checkbox(p: FieldProps) {
-  return <Field type="checkbox" {...p} />;
+// Indicator geometry adapted from HeroUI 3.2.9 for Papple's native input.
+// Copyright 2025 NextUI Inc. See packages/ui/THIRD_PARTY_NOTICES.md.
+export function Checkbox({ label, ...p }: FieldProps) {
+  return (
+    <div data-slot="checkbox" className="pp-cb">
+      <label data-slot="checkbox-content">
+        <span>
+          <input type="checkbox" {...p} />
+        </span>
+        <span data-slot="checkbox-control">
+          <span aria-hidden="true" data-slot="checkbox-indicator">
+            <svg
+              aria-hidden="true"
+              data-slot="checkbox-default-indicator--checkmark"
+              fill="none"
+              role="presentation"
+              stroke="currentColor"
+              strokeDasharray="22"
+              strokeDashoffset="66"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              viewBox="0 0 17 18"
+            >
+              <polyline points="1 9 7 14 15 4" />
+            </svg>
+            <svg
+              aria-hidden="true"
+              data-slot="checkbox-default-indicator--indeterminate"
+              fill="none"
+              role="presentation"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeWidth="3"
+              viewBox="0 0 24 24"
+            >
+              <line x1="21" x2="3" y1="12" y2="12" />
+            </svg>
+          </span>
+        </span>
+        {label}
+      </label>
+    </div>
+  );
 }
 export function PhoneField(p: FieldProps) {
   return <Field type="tel" {...p} />;
