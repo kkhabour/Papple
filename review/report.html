@@ -39,7 +39,7 @@
       <section aria-labelledby="component">
         <div class="heading">
           <h2 id="component"></h2>
-          <strong id="verdict"></strong>
+          <strong id="verdict"></strong><span id="independent"></span>
           <span id="summary"></span>
         </div>
         <p id="shared"></p>
@@ -151,8 +151,8 @@
       text("run", "HeroUI " + meta.hero + "   /   " + meta.date.slice(0, 10));
       text("overview", meta.self ? "Reference repeated against itself for calibration." :
         passed + " of " + results.length + " tested components match HeroUI. Each region must reach " + minimum + "/10.");
-      text("scope", "Isolated React package defaults in Chrome. Component tiles show the lowest visual score. Shared contrast issues block release. They do not count as a difference from HeroUI." +
-        (modes.length ? " Diagnostic run only (" + modes.join(", ") + "). No sign-off." : " A reviewer must still verify the results."));
+      text("scope", "Isolated React package defaults in Chrome. Component tiles show the lowest visual score. Shared accessibility issues are listed separately and still block release." +
+        (modes.length ? " Diagnostic run only (" + modes.join(", ") + "). No sign-off." : ""));
       text("method","Each visual score is ten times the fraction of matching pixels. "+(meta.threshold===0?"A single different red, green, blue or alpha value fails the region. The full viewport must match too.":"This earlier run used a color threshold of "+meta.threshold+".")+" Small offsets can move many pixels. The score covers this crop and state only.");
       text("rules", "The lowest region sets the visual score. The gate uses unrounded values and requires repeated captures to reach " +
         meta.repeatMinimum + "/10. Layout, type, motion, behavior and performance must also pass. Papple must add no accessibility failures. Release requires all accessibility checks to pass. Missing or unstable evidence blocks a verdict.");
@@ -181,13 +181,13 @@
         }));
         const contrast = issues.filter(msg => msg.includes("axe color-contrast")).length;
         text("shared", result.sharedFindings ? "Release blocked · Both libraries have the same text contrast issue in " +
-          result.sharedFindings + " findings. See accessibility results below." : "");
+          result.sharedFindings + " measurements. See accessibility results below." : "");
         const moving = (result.actions || []).filter(a => a.test.reducedMotionIssues?.length);
         if (moving.length) {
           const matched = animation?.score === 10;
           text("shared", [id("shared").textContent, "Release blocked · " +
             (matched ? "Both libraries animate" : "Papple animates") +
-            " in " + moving.length + " reduced-motion cases. " + moving[0].test.reducedMotionIssues[0]].filter(Boolean).join(" "));
+            " in " + moving.length + " reduced-motion cases. " + moving[0].test.reducedMotionIssues[0].replace("strokeDashoffset still animates with reduced motion", "Checkmark animation")].filter(Boolean).join(" "));
         }
         const reasons = [];
         if (performance && performance.score < 10) reasons.push("Performance budget missed");
@@ -224,6 +224,7 @@
         tabs.forEach((b, i) => b.setAttribute("aria-pressed", String(results[i] === result)));
         text("component", result.name);
         text("verdict", comparison(result));
+        text("independent", comparison(result) === "HEROUI MATCH" ? (result.reviewed ? "Independent review · 10/10" : "Independent review pending") : "");
         showScores(result);
         id("verdict").className = ["FAIL","BLOCKED"].includes(comparison(result)) ? "warning" : comparison(result) === "HEROUI MATCH" ? "matched" : "";
         const { rows, errors, bytes, budget } = result;

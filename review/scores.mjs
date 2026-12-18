@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { contracts, matrix } from "./contracts.mjs";
@@ -120,5 +121,44 @@ export function scores(result, meta, directory) {
         throw error;
     }
   }
-  return { animation, performance };
+  let reviewed = false;
+  if (
+    result.state === "READY FOR REVIEW" &&
+    animation?.score === 10 &&
+    performance?.score === 10
+  ) {
+    try {
+      const records = JSON.parse(
+        readFileSync(join(directory, "match.json"), "utf8"),
+      );
+      const digest = createHash("sha256")
+        .update(readFileSync(join(directory, "report.json")))
+        .digest("hex");
+      reviewed =
+        Array.isArray(records) &&
+        records.some(
+          (r) =>
+            r?.component === result.name &&
+            r.commit === meta.commit &&
+            r.candidate === digest &&
+            r.decision === "match" &&
+            typeof r.reviewer === "string" &&
+            typeof r.implementer === "string" &&
+            r.reviewer.trim() &&
+            r.implementer.trim() &&
+            r.reviewer.trim().toLowerCase() !==
+              r.implementer.trim().toLowerCase() &&
+            r.reviewerScore === 10 &&
+            r.samples === performance.samples &&
+            Math.abs(r.responseP95ms - performance.p95) < 0.005 &&
+            ["layout", "typeAndColor", "motion", "behavior", "docs"].every(
+              (k) => r.scores?.[k] === 10,
+            ),
+        );
+    } catch (error) {
+      if (error.code !== "ENOENT" && !(error instanceof SyntaxError))
+        throw error;
+    }
+  }
+  return { animation, performance, reviewed };
 }

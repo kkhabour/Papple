@@ -124,3 +124,6 @@ header {flex-wrap:wrap;padding-block:10px}
 
 .matched{color:light-dark(#087344,#83eab7)}
 #shared:not(:empty){margin-top:6px;color:light-dark(#875400,#ffcc7a)}
+
+#independent{font-size:13px;color:var(--muted)}
+#independent:empty{display:none}

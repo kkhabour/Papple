@@ -49,7 +49,7 @@ function available() {
     const versions = runs.map((run) => {
       const folderPath = join(folder, run.id);
       const files = readdirSync(folderPath)
-        .filter((file) => file.endsWith("-perf.json"))
+        .filter((file) => file === "match.json" || file.endsWith("-perf.json"))
         .sort();
       return [
         run.id,
