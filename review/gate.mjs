@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import { dirname, resolve } from "node:path";
+import { scores } from "./scores.mjs";
 import { PNG } from "pngjs";
 import { comparePixels } from "./diff.mjs";
 import { execFileSync } from "node:child_process";
@@ -31,6 +32,13 @@ try {
       approval: matches[0],
     });
     if (issues.length) throw Error(component + " · " + issues.join(" · "));
+    const report = JSON.parse(candidate);
+    const item = report.results.find((r) => r.name === component);
+    const measured = scores(item, report.meta, dirname(candidateFile));
+    if (measured.performance?.score !== 10)
+      throw Error(component + " needs a passing runtime and size measurement");
+    if (measured.animation && measured.animation.score !== 10)
+      throw Error(component + " has motion differences");
     for (const key of checks) {
       const path = resolve(dirname(approvalFile), matches[0].evidence[key]);
       const info = fs.statSync(path);

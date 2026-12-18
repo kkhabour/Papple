@@ -4,6 +4,12 @@ A component needs **10/10 in every region** and **10/10 in every independent rev
 
 The [catalog](catalog.json) defines the queue. Run `npm run review:status -- --list` to see every entry. A check in [PLAN.md](PLAN.md) means the example exists. Review and release have separate requirements.
 
+## Required checks before moving on
+
+Keep one component active until the full independent gate succeeds. A matching screenshot alone cannot unlock the next item. Use the pinned HeroUI npm release, inspect its published source and verify the rendered CSS against the official example. Record each region’s foreground and background colors for every state. Chrome resolves both to sRGB with alpha so that equivalent CSS color syntaxes compare equally. The exact viewport and region checks still cover shadows, gradients, opacity and antialiasing.
+
+For [Button](https://heroui.com/en/docs/react/components/button), inspect `@heroui/styles/dist/components/button.css` and `themes/default/variables.css`. Version 3.2.9 uses `--accent`, `--accent-hover` and `--accent-foreground`. Preserve these defaults. Report accessibility failures even when the reference has the same problem. Leave the component blocked until the checks pass.
+
 ## Run the comparison
 
 Use Node 22.12 or newer, npm and Chrome. A local developer can run the following commands from the repository root. The script builds the library and temporary production pages, serves them on loopback and closes its own server. It leaves the documentation server alone.

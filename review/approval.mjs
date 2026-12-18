@@ -1,6 +1,12 @@
 import { createHash } from "node:crypto";
 import { contracts, inventory, matrix } from "./contracts.mjs";
-import { verdict, repeatMinimum, required, threshold } from "./diff.mjs";
+import {
+  colorIssues,
+  verdict,
+  repeatMinimum,
+  required,
+  threshold,
+} from "./diff.mjs";
 import { partsFor } from "./session.mjs";
 
 export const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
@@ -74,6 +80,11 @@ export function assess({ name, head, candidate, calibration, approval }) {
                   b.height <= 0
                 );
               }),
+            ) ||
+            partsFor(name, a.action.split("/")[1]).some(
+              (part) =>
+                colorIssues(a.ref.boxes[part], a.test.boxes[part], part)
+                  .length > 0,
             ) ||
             !Array.isArray(a.ref.motion) ||
             !Array.isArray(a.test.motion),

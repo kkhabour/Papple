@@ -41,6 +41,21 @@ export function comparePixels(a, b) {
 }
 // Compare an identical screen rectangle in both captures. Never resize or
 // translate the smaller control to make a geometry difference disappear.
+export function colorIssues(a, b, part) {
+  const issues = [];
+  for (const key of ["foreground", "background"]) {
+    if (
+      ![a?.[key], b?.[key]].every(
+        (value) => typeof value === "string" && /^#[0-9a-f]{8}$/.test(value),
+      )
+    )
+      issues.push(part + " " + key + " missing color evidence");
+    else if (a[key] !== b[key])
+      issues.push(part + " " + key + " " + a[key] + " → " + b[key]);
+  }
+  return issues;
+}
+
 export function compareRegion(first, second, part, padding = 0) {
   const a = first.boxes[part],
     b = second.boxes[part];
@@ -65,7 +80,7 @@ export function compareRegion(first, second, part, padding = 0) {
   };
   const reference = crop(first.png),
     candidate = crop(second.png);
-  const issues = [];
+  const issues = colorIssues(a, b, part);
   for (const key of ["x", "y", "width", "height"]) {
     if (a[key] !== b[key])
       issues.push(part + " " + key + " " + a[key] + " → " + b[key] + " px");

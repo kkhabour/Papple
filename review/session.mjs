@@ -158,16 +158,38 @@ export async function session(browser, url, side, name, spec) {
     const boxes = await page.evaluate(
       ({ name, state, side }) => {
         const root = document.getElementById("subject");
+        const ctx = document
+          .createElement("canvas")
+          .getContext("2d", { willReadFrequently: true });
+        function rgba(css) {
+          ctx.clearRect(0, 0, 1, 1);
+          ctx.fillStyle = css;
+          ctx.fillRect(0, 0, 1, 1);
+          return (
+            "#" +
+            Array.from(ctx.getImageData(0, 0, 1, 1).data, (channel) =>
+              channel.toString(16).padStart(2, "0"),
+            ).join("")
+          );
+        }
         function box(e, typography = true) {
           if (!e) throw Error("Missing comparison target");
           const { x, y, width, height } = e.getBoundingClientRect();
-          const { fontFamily, fontSize, fontWeight, lineHeight } =
-            getComputedStyle(e);
+          const {
+            fontFamily,
+            fontSize,
+            fontWeight,
+            lineHeight,
+            color,
+            backgroundColor,
+          } = getComputedStyle(e);
           return {
             x,
             y,
             width,
             height,
+            foreground: rgba(color),
+            background: rgba(backgroundColor),
             ...(typography
               ? { fontFamily, fontSize, fontWeight, lineHeight }
               : {}),

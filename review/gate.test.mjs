@@ -103,7 +103,14 @@ function mock({ dirty = false, quick = false, empty = false } = {}) {
       : Object.fromEntries(
           partsFor(name, state).map((part) => [
             part,
-            { x: 1, y: 1, width: 20, height: 20 },
+            {
+              x: 1,
+              y: 1,
+              width: 20,
+              height: 20,
+              foreground: "#fcfcfcff",
+              background: "#0485f7ff",
+            },
           ]),
         );
   const actions = matrix(name).flatMap((s) =>
@@ -184,4 +191,15 @@ test("reviewer, build, calibration and evidence must match", () => {
   assert.ok(assess(mock({ quick: true })).length > 0);
   assert.ok(assess(mock({ dirty: true })).length > 0);
   assert.ok(assess(mock({ empty: true })).length > 0);
+});
+
+test("the gate rejects missing or different colors even if the pixel score is perfect", () => {
+  for (const value of [undefined, "#0485f6ff", "#0485f7fe"]) {
+    const input = mock();
+    const report = JSON.parse(input.candidate);
+    report.results[0].actions[0].test.boxes.whole.background = value;
+    input.candidate = JSON.stringify(report);
+    input.approval.candidate = hash(input.candidate);
+    assert.ok(assess(input).some((msg) => msg.includes("failed actions")));
+  }
 });

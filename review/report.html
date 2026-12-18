@@ -69,7 +69,7 @@
           <p class="hint">Red pixels mark differences. Each image uses the same crop and scale. Select an image to enlarge it.</p>
           <div class="columns">
             <div>
-              <h3>Layout and type</h3>
+              <h3>Colors, layout and type</h3>
               <table>
                 <thead><tr><th>Property</th><th>HeroUI</th><th class="candidate"></th></tr></thead>
                 <tbody id="geometry"></tbody>
@@ -158,11 +158,17 @@
         const { animation, performance, rows, issues, errors, bytes, budget } = result;
         const contrast = issues.filter(msg => msg.includes("axe color-contrast")).length;
         const reasons = [];
-        if (contrast) reasons.push("Text contrast failed " + contrast + " accessibility checks");
+        if (contrast) {
+          const shared = result.actions.filter(a => [a.ref,a.test].every(side =>
+            side.accessibility?.some(m => m.includes("axe color-contrast")))).length;
+          reasons.push("Text contrast failed " + contrast + " accessibility checks" +
+            (shared ? " · HeroUI also failed " + shared + " of those checks" : ""));
+        }
         if (bytes > budget) reasons.push("JavaScript exceeds its budget");
         if (animation && animation.passed < animation.total) reasons.push("Motion differs");
         if (rows.some(r => r.changed) || issues.some(m => m.includes("Full viewport pixels differ"))) reasons.push("Pixels differ");
-        if (rows.some(r => r.issues.length)) reasons.push("Layout or type differs");
+        if (rows.some(r => r.issues.some(m => / (foreground|background) /.test(m)))) reasons.push("Color mismatch or missing measurement");
+        if (rows.some(r => r.issues.some(m => !/ (foreground|background) /.test(m)))) reasons.push("Layout or type differs");
         if (issues.some(m => m.includes(" axe ") && !m.includes("axe color-contrast"))) reasons.push("Other accessibility checks failed");
         if (!reasons.length && !errors.length && result.state === "FAIL") reasons.push(issues[0] || "See recorded issues");
         text("reason", reasons.join(" · "));
@@ -250,11 +256,20 @@
         const action = actions.find((a) => a.action === scenario + "/" + state);
         const { ref, test, issues } = action;
         const a = ref.boxes[part], b = test.boxes[part];
-        const pretty = (v) => typeof v === "number" ? Number(v.toFixed(3)) + " px" : v;
+        const pretty = (v) => typeof v === "number" ? Number(v.toFixed(3)) + " px" :
+          /^#[a-f0-9]{6}ff$/.test(v) ? v.slice(0,7) : v;
         id("geometry").replaceChildren(...Object.keys(a).map((key) => {
           const tr = document.createElement("tr");
           if (row.issues.some((m) => m.startsWith(part + " " + key + " "))) tr.className = "warning";
           tr.append(element("th", key), element("td", pretty(a[key])), element("td", pretty(b[key])));
+          if (["foreground", "background"].includes(key)) {
+            for (const [i, value] of [a[key], b[key]].entries()) {
+              const chip = element("span", "");
+              chip.className = "color-chip";
+              chip.style.backgroundColor = value;
+              tr.children[i+1].prepend(chip);
+            }
+          }
           return tr;
         }));
         text("motion", "Recorded animations · HeroUI " + ref.motion.length + " · " + candidate + " " + test.motion.length +

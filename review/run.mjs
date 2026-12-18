@@ -128,8 +128,14 @@ try {
           if (!viewportMatch) issues.push("Full viewport pixels differ");
           if (!a.data.equals(a2.data) || !b.data.equals(b2.data))
             result.errors.push(action + " unstable full viewport");
-          if (!self && ["rest", "activated"].includes(state) && !spec.reduced)
-            issues.push(...(await pair[1].axe()));
+          if (!self && ["rest", "activated"].includes(state) && !spec.reduced) {
+            const [referenceAudit, candidateAudit] = await together((p) =>
+              p.axe(),
+            );
+            ref.accessibility = referenceAudit;
+            test.accessibility = candidateAudit;
+            issues.push(...candidateAudit);
+          }
           const [baselineChecks, candidateChecks] = await together((p) =>
             p.verify(state),
           );

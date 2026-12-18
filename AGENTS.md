@@ -1,7 +1,9 @@
 # Papple component reviews
 
-For component delivery, use the [component workflow](REVIEW.md). The project owner asks for an orchestrator, an implementer and a separate reviewer. Work on a single component until the pilot passes. Keep integration, implementation and approval separate.
+For component delivery, use the [component workflow](REVIEW.md). The project owner asks for an orchestrator, an implementer and a separate reviewer. Work on one component at a time. Start with Button. Do not assign, implement or review the next component until all checks for the current one pass and the independent review gate succeeds. Keep integration, implementation and approval separate.
 
+- For HeroUI matches, use the pinned official npm packages and inspect the corresponding HeroUI source and rendered CSS in Chrome. Check the published example, then compare against the same version in the isolated fixture. Match the exact colors, including text, fills and interactive states, as well as geometry, typography, motion and behavior. Never substitute a different palette or modify the reference to make a test pass. Keep HeroUI dependencies confined to review tooling.
+- A failure shared by HeroUI and Papple still blocks delivery. Show it separately from visual fidelity. No skipped checks, exemptions or rounded passes.
 - The orchestrator selects one item from `npm run review:status -- --list`, names the reference, freezes the fixture, states and budget, and assigns the code change to an implementation agent. Components with no reference stay blocked. Review changes to the measuring tools separately from changes they measure.
 - The implementer owns the component source, its usage examples and tests. Leave reference code, fixture inputs, scoring, budgets and baseline images alone. Hand over a clean commit and concrete reproduction steps. Never write the reviewer's approval.
 - A different agent reruns calibration and the candidate from the exact commit, reviews images and interactions and records evidence or returns a list of defects. The reviewer must not repair the implementation under review. Use the reviewer brief in REVIEW.md.
