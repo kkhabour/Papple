@@ -1,0 +1,22 @@
+{
+  "Button": {
+    "module": "base",
+    "desc": "Use a button to trigger an action, like saving a draft or sending an invitation.",
+    "api": ""
+  },
+  "ToggleButton": {
+    "module": "base",
+    "desc": "Switch a setting on or off and keep its current state visible.",
+    "api": ""
+  },
+  "ButtonGroup": {
+    "module": "base",
+    "desc": "Keep related actions together in a labeled group.",
+    "api": ""
+  },
+  "IconButton": {
+    "module": "base",
+    "desc": "Give an icon-only action a name that screen readers can announce.",
+    "api": ""
+  }
+}

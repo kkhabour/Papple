@@ -1,0 +1,1 @@
+{"compilerOptions":{"strict":true,"moduleResolution":"bundler","module":"esnext","target":"es2022","jsx":"react-jsx","types":["vite/client","node"],"skipLibCheck":true,"noEmit":true,"resolveJsonModule":true,"allowSyntheticDefaultImports":true},"include":["docs","src","vite.config.ts","tests"]}
