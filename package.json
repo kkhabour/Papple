@@ -21,6 +21,7 @@
     "review": "npm run build:lib && node review/run.mjs",
     "review:status": "node review/status.mjs",
     "review:test": "vitest run review",
+    "review:match": "node review/gate.mjs --match-only",
     "review:gate": "node review/gate.mjs",
     "review:report": "node review/report.mjs",
     "review:perf": "node review/benchmark.mjs",

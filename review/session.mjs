@@ -284,11 +284,28 @@ export async function session(browser, url, side, name, spec) {
     const audit = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
       .analyze();
-    return audit.violations.map((v) => {
-      const nodes = v.nodes.map((node) => {
-        const data = node.any.find(
-          (check) => check.data?.contrastRatio != null,
-        )?.data;
+    const findings = [];
+    for (const v of audit.violations) {
+      for (const node of v.nodes) {
+        const selector = node.target.join(" > ");
+        const data = node.any.find((c) => c.data?.contrastRatio != null)?.data;
+        let target;
+        if (
+          data &&
+          node.target.length === 1 &&
+          typeof node.target[0] === "string"
+        ) {
+          const locator = page.locator(node.target[0]);
+          if ((await locator.count()) === 1)
+            target = await locator.evaluate((e) => {
+              const r = e.getBoundingClientRect();
+              return {
+                role: e.getAttribute("role") || e.localName,
+                text: e.textContent.trim(),
+                box: [r.x, r.y, r.width, r.height],
+              };
+            });
+        }
         const ratio = data
           ? " " +
             data.contrastRatio +
@@ -296,10 +313,29 @@ export async function session(browser, url, side, name, spec) {
             data.expectedContrastRatio +
             ")"
           : "";
-        return node.target.join(" > ") + ratio;
-      });
-      return "axe " + v.id + " (" + v.impact + ") · " + nodes.join(", ");
-    });
+        findings.push({
+          rule: v.id,
+          impact: v.impact,
+          selector,
+          target,
+          ratio: data?.contrastRatio,
+          required: data?.expectedContrastRatio,
+          foreground: data?.fgColor,
+          background: data?.bgColor,
+          fontSize: data?.fontSize,
+          fontWeight: data?.fontWeight,
+          message:
+            "axe " +
+            v.id +
+            " (" +
+            v.impact +
+            ") · " +
+            (target?.text || selector) +
+            ratio,
+        });
+      }
+    }
+    return findings;
   }
   return { act, verify, shoot, axe, errors, close: () => context.close() };
 }

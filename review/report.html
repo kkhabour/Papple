@@ -42,6 +42,7 @@
           <strong id="verdict"></strong>
           <span id="summary"></span>
         </div>
+        <p id="shared"></p>
         <p id="reason" class="warning"></p>
         <div id="grades">
           <div><h3>Visual</h3><strong id="visual"></strong><p id="visual-note"></p></div>
@@ -141,15 +142,20 @@
       };
       const money = (bytes) => count(bytes) + " B";
       const modes = [meta.required !== 10 && "earlier scoring rules",meta.self && "calibration", meta.quick && "quick sample", meta.dirty && "uncommitted changes"].filter(Boolean);
-      const passed = results.filter((r) => r.state === "READY FOR REVIEW").length;
+      function comparison(r) {
+        if (r.state !== "READY FOR REVIEW" || r.sharedFindings === undefined) return r.state;
+        if (!r.performance || !r.animation) return "CHECKS PENDING";
+        return r.performance.score === 10 && r.animation.score === 10 ? "HEROUI MATCH" : "FAIL";
+      }
+      const passed = results.filter((r) => comparison(r) === "HEROUI MATCH").length;
       text("run", "HeroUI " + meta.hero + "   /   " + meta.date.slice(0, 10));
       text("overview", meta.self ? "Reference repeated against itself for calibration." :
-        passed + " of " + results.length + " tested components ready for independent review. Each region must reach " + minimum + "/10.");
-      text("scope", "Isolated React package defaults in Chrome. Component tiles show the lowest visual score. Accessibility is checked separately." +
+        passed + " of " + results.length + " tested components match HeroUI. Each region must reach " + minimum + "/10.");
+      text("scope", "Isolated React package defaults in Chrome. Component tiles show the lowest visual score. Shared contrast issues block release. They do not count as a difference from HeroUI." +
         (modes.length ? " Diagnostic run only (" + modes.join(", ") + "). No sign-off." : " A reviewer must still verify the results."));
       text("method","Each visual score is ten times the fraction of matching pixels. "+(meta.threshold===0?"A single different red, green, blue or alpha value fails the region. The full viewport must match too.":"This earlier run used a color threshold of "+meta.threshold+".")+" Small offsets can move many pixels. The score covers this crop and state only.");
       text("rules", "The lowest region sets the visual score. The gate uses unrounded values and requires repeated captures to reach " +
-        meta.repeatMinimum + "/10. Layout, type, motion, behavior, accessibility and JavaScript size must also pass. Missing or unstable evidence blocks a verdict.");
+        meta.repeatMinimum + "/10. Layout, type, motion, behavior and performance must also pass. Papple must add no accessibility failures. Release requires all accessibility checks to pass. Missing or unstable evidence blocks a verdict.");
       text("build", "Chrome " + meta.browser + " · " + meta.platform + " " + meta.arch + " · " + meta.date +
         " · " + meta.commit.slice(0, 12) + (meta.dirty ? " + local changes" : ""));
       document.querySelector(".candidate").textContent = candidate;
@@ -166,7 +172,7 @@
         const audits = (result.actions || []).filter(a => /-motion\/(rest|activated)$/.test(a.action));
         id("audits").hidden = !audits.length || meta.self;
         const findings = side => !Array.isArray(side.accessibility) ? "No recorded audit" :
-          side.accessibility.join(" · ") || "No violations reported";
+          side.accessibility.map(f => f.message || f).join(" · ") || "No violations reported";
         text("audit-title", "Accessibility findings by state · HeroUI and Papple");
         id("audit-list").replaceChildren(...audits.map(a => {
           const tr = element("tr", "");
@@ -174,10 +180,13 @@
           return tr;
         }));
         const contrast = issues.filter(msg => msg.includes("axe color-contrast")).length;
+        text("shared", result.sharedFindings ? "Release blocked · Both libraries have the same text contrast issue in " +
+          result.sharedFindings + " findings. See accessibility results below." : "");
         const reasons = [];
+        if (performance && performance.score < 10) reasons.push("Performance budget missed");
         if (contrast) {
           const shared = result.actions.filter(a => [a.ref,a.test].every(side =>
-            side.accessibility?.some(m => m.includes("axe color-contrast")))).length;
+            side.accessibility?.some(m => (m.message || m).includes("axe color-contrast")))).length;
           reasons.push("Text contrast failed " + contrast + " accessibility checks" +
             (shared ? " · HeroUI also failed " + shared + " of those checks" : ""));
         }
@@ -207,9 +216,9 @@
         document.dispatchEvent(new Event("componentchange"));
         tabs.forEach((b, i) => b.setAttribute("aria-pressed", String(results[i] === result)));
         text("component", result.name);
-        text("verdict", result.state);
+        text("verdict", comparison(result));
         showScores(result);
-        id("verdict").className = ["FAIL","BLOCKED"].includes(result.state) ? "warning" : "";
+        id("verdict").className = ["FAIL","BLOCKED"].includes(comparison(result)) ? "warning" : comparison(result) === "HEROUI MATCH" ? "matched" : "";
         const { rows, errors, bytes, budget } = result;
         const under = rows.filter((r) => r.score < minimum).length;
         text("summary", under + " of " + rows.length + " regions below " + minimum +
@@ -343,7 +352,7 @@
            open.onclick=()=>{choose(entry);id("catalog").open=false;tabs[results.indexOf(entry)].focus()};
            title.replaceChildren(open);
          }
-         const state=entry?.state || (item.contract?"Awaiting comparison":item.implemented?"Needs reference tests":"Planned");
+         const state=entry ? comparison(entry) : (item.contract?"Awaiting comparison":item.implemented?"Needs reference tests":"Planned");
          const size=element("td",entry?.budget?money(entry.bytes)+" / "+money(entry.budget):"—");
          if(entry?.bytes>entry?.budget)size.className="warning";
          tr.append(title,element("td",item.group),element("td",state),element("td",score(entry?.score)),element("td",score(entry?.animation?.score)),element("td",score(entry?.performance?.score)),size);

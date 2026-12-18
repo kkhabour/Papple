@@ -216,3 +216,42 @@ test("a missing audit or a shared violation blocks approval even if the summary 
     assert.ok(assess(input).some((msg) => msg.includes("failed actions")));
   }
 });
+
+test("match decisions distinguish identical contrast from production approval", () => {
+  const issue = {
+    rule: "color-contrast",
+    impact: "serious",
+    target: { role: "tab", text: "Home", box: [1, 1, 20, 20] },
+    ratio: 3.58,
+    required: "4.5:1",
+    foreground: "#fcfcfc",
+    background: "#0485f7",
+    fontSize: "14px",
+    fontWeight: "normal",
+  };
+  function check(ref, test, matchOnly = true) {
+    const input = mock();
+    const report = JSON.parse(input.candidate);
+    const a = report.results[0].actions[0];
+    a.ref.accessibility = ref;
+    a.test.accessibility = test;
+    input.candidate = JSON.stringify(report);
+    input.approval.candidate = hash(input.candidate);
+    input.approval.decision = matchOnly ? "match" : "approve";
+    return assess({ ...input, matchOnly });
+  }
+  assert.deepEqual(check([issue], [{ ...issue, selector: "#different" }]), []);
+  assert.ok(check([issue], [issue], false).length);
+  for (const test of [
+    undefined,
+    [issue, issue],
+    [{ ...issue, ratio: 3.57 }],
+    [{ ...issue, background: "#0485f6" }],
+    [{ ...issue, target: { ...issue.target, text: "away" } }],
+    [{ ...issue, rule: "button-name" }],
+  ]) {
+    assert.ok(check([issue], test).length);
+  }
+  assert.ok(check([], [issue]).length);
+  assert.ok(check(undefined, []).length);
+});

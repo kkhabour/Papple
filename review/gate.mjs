@@ -6,8 +6,10 @@ import { comparePixels } from "./diff.mjs";
 import { execFileSync } from "node:child_process";
 import { assess, selectNames, checks } from "./approval.mjs";
 
-const [name, candidateFile, calibrationFile, approvalFile] =
-  process.argv.slice(2);
+const args = process.argv.slice(2);
+const matchOnly = args[0] === "--match-only";
+if (matchOnly) args.shift();
+const [name, candidateFile, calibrationFile, approvalFile] = args;
 try {
   if (!name || !candidateFile || !calibrationFile || !approvalFile)
     throw Error(
@@ -30,6 +32,7 @@ try {
       candidate,
       calibration,
       approval: matches[0],
+      matchOnly,
     });
     if (issues.length) throw Error(component + " · " + issues.join(" · "));
     const report = JSON.parse(candidate);
@@ -71,7 +74,13 @@ try {
           throw Error("Capture mismatch " + row.key);
       }
     }
-    console.log("Reviewer record and measurements verified", component, head);
+    console.log(
+      matchOnly
+        ? "HeroUI match verified · no release approval"
+        : "Reviewer record and measurements verified",
+      component,
+      head,
+    );
   }
 } catch (error) {
   console.error("BLOCKED · " + error.message);

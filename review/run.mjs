@@ -1,3 +1,4 @@
+import { compareAudits } from "./accessibility.mjs";
 import { chromium } from "playwright";
 import { PNG } from "pngjs";
 import fs from "node:fs";
@@ -69,7 +70,14 @@ try {
   );
   meta.browser = browser.version();
   for (const name of queue) {
-    const result = { name, errors: [], issues: [], rows: [], actions: [] };
+    const result = {
+      name,
+      sharedFindings: 0,
+      errors: [],
+      issues: [],
+      rows: [],
+      actions: [],
+    };
     const specs = quick ? matrix(name).slice(0, 1) : matrix(name);
     const expected = specs.flatMap((s) =>
       s.states.flatMap((state) =>
@@ -134,7 +142,11 @@ try {
             );
             ref.accessibility = referenceAudit;
             test.accessibility = candidateAudit;
-            issues.push(...candidateAudit);
+            const comparison = compareAudits(referenceAudit, candidateAudit);
+            if (!comparison.complete)
+              result.errors.push(action + " missing accessibility audit");
+            result.sharedFindings += comparison.shared.length;
+            issues.push(...comparison.added.map((f) => f.message));
           }
           const [baselineChecks, candidateChecks] = await together((p) =>
             p.verify(state),
@@ -207,6 +219,9 @@ try {
       name,
       self ? "CALIBRATION" : quick ? "DIAGNOSTIC" : "COMPARISON",
       result.state,
+      result.sharedFindings
+        ? result.sharedFindings + " shared contrast findings · release blocked"
+        : "",
       result.score == null ? "—" : String(result.score),
       worst?.key,
       result.rows.length + "/" + expected.length,

@@ -1,3 +1,4 @@
+import { compareAudits } from "./accessibility.mjs";
 import { createHash } from "node:crypto";
 import { contracts, inventory, matrix } from "./contracts.mjs";
 import {
@@ -27,7 +28,14 @@ export const checks = [
 ];
 // The orchestrator verifies authorship separately. A local JSON file is a
 // record of the review, not authentication of the human or agent behind it.
-export function assess({ name, head, candidate, calibration, approval }) {
+export function assess({
+  name,
+  head,
+  candidate,
+  calibration,
+  approval,
+  matchOnly = false,
+}) {
   const problems = [];
   if (!Object.hasOwn(contracts, name))
     return ["No comparison contract for " + name];
@@ -74,7 +82,10 @@ export function assess({ name, head, candidate, calibration, approval }) {
               /-motion\/(rest|activated)$/.test(a.action) &&
               (!Array.isArray(a.ref?.accessibility) ||
                 !Array.isArray(a.test?.accessibility) ||
-                a.test.accessibility.length !== 0)) ||
+                (matchOnly
+                  ? compareAudits(a.ref.accessibility, a.test.accessibility)
+                      .added.length !== 0
+                  : a.test.accessibility.length !== 0))) ||
             [a.ref, a.test].some((side) =>
               partsFor(name, a.action.split("/")[1]).some((part) => {
                 const b = side?.boxes?.[part];
@@ -128,7 +139,7 @@ export function assess({ name, head, candidate, calibration, approval }) {
   if (
     approval.commit !== head ||
     approval.component !== name ||
-    approval.decision !== "approve"
+    approval.decision !== (matchOnly ? "match" : "approve")
   )
     problems.push("Missing approval for this component and commit");
   if (
