@@ -1,0 +1,3952 @@
+{
+  "Button": [
+    {
+      "key": "variant",
+      "optional": true,
+      "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"danger\" | \"tertiary\" | \"soft-danger\"",
+      "native": false
+    },
+    {
+      "key": "size",
+      "optional": true,
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "native": false
+    },
+    {
+      "key": "fullWidth",
+      "optional": true,
+      "type": "boolean",
+      "native": false
+    },
+    {
+      "key": "loading",
+      "optional": true,
+      "type": "boolean",
+      "native": false
+    },
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLButtonElement>",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "type",
+      "optional": true,
+      "type": "\"button\" | \"submit\" | \"reset\"",
+      "native": true
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLButtonElement, Element>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLButtonElement>",
+      "native": true
+    }
+  ],
+  "ToggleButton": [
+    {
+      "key": "variant",
+      "optional": true,
+      "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"danger\" | \"tertiary\" | \"soft-danger\"",
+      "native": false
+    },
+    {
+      "key": "size",
+      "optional": true,
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "native": false
+    },
+    {
+      "key": "fullWidth",
+      "optional": true,
+      "type": "boolean",
+      "native": false
+    },
+    {
+      "key": "loading",
+      "optional": true,
+      "type": "boolean",
+      "native": false
+    },
+    {
+      "key": "pressed",
+      "optional": true,
+      "type": "boolean",
+      "native": false
+    },
+    {
+      "key": "defaultPressed",
+      "optional": true,
+      "type": "boolean",
+      "native": false
+    },
+    {
+      "key": "onToggle",
+      "optional": true,
+      "type": "((v: boolean) => void)",
+      "native": false
+    },
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLButtonElement>",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "type",
+      "optional": true,
+      "type": "\"button\" | \"submit\" | \"reset\"",
+      "native": true
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLButtonElement, Element>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLButtonElement>",
+      "native": true
+    }
+  ],
+  "ButtonGroup": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "children",
+      "optional": false,
+      "type": "ReactNode",
+      "native": false
+    }
+  ],
+  "IconButton": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "variant",
+      "optional": true,
+      "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"danger\" | \"tertiary\" | \"soft-danger\"",
+      "native": false
+    },
+    {
+      "key": "size",
+      "optional": true,
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "native": false
+    },
+    {
+      "key": "fullWidth",
+      "optional": true,
+      "type": "boolean",
+      "native": false
+    },
+    {
+      "key": "loading",
+      "optional": true,
+      "type": "boolean",
+      "native": false
+    },
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLButtonElement>",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "type",
+      "optional": true,
+      "type": "\"button\" | \"submit\" | \"reset\"",
+      "native": true
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLButtonElement, Element>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLButtonElement>",
+      "native": true
+    }
+  ],
+  "Badge": [
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLSpanElement>",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLSpanElement, Element>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLSpanElement>",
+      "native": true
+    }
+  ],
+  "Card": [
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLElement>",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLElement, Element>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLElement>",
+      "native": true
+    }
+  ],
+  "Stack": [
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLDivElement>",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLDivElement, Element>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLDivElement>",
+      "native": true
+    }
+  ],
+  "Grid": [
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLDivElement>",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLDivElement, Element>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLDivElement>",
+      "native": true
+    }
+  ],
+  "Container": [
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLDivElement>",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLDivElement, Element>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLDivElement>",
+      "native": true
+    }
+  ],
+  "Panel": [
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLElement>",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLElement, Element>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLElement>",
+      "native": true
+    }
+  ],
+  "Heading": [
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLHeadingElement>",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLHeadingElement, Element>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLHeadingElement>",
+      "native": true
+    }
+  ],
+  "Text": [
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLSpanElement>",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLSpanElement, Element>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLSpanElement>",
+      "native": true
+    }
+  ],
+  "Kbd": [
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLElement>",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLElement, Element>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLElement>",
+      "native": true
+    }
+  ],
+  "Code": [
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLElement>",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLElement, Element>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLElement>",
+      "native": true
+    }
+  ],
+  "Quote": [
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLQuoteElement>",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLQuoteElement, Element>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLQuoteElement>",
+      "native": true
+    }
+  ],
+  "Banner": [
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLElement>",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLElement, Element>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLElement>",
+      "native": true
+    }
+  ],
+  "Link": [
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLAnchorElement>",
+      "native": true
+    },
+    {
+      "key": "href",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "type",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLAnchorElement, Element>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLAnchorElement>",
+      "native": true
+    }
+  ],
+  "Chip": [
+    {
+      "key": "children",
+      "optional": false,
+      "type": "ReactNode",
+      "native": false
+    },
+    {
+      "key": "onRemove",
+      "optional": true,
+      "type": "(() => void)",
+      "native": false
+    }
+  ],
+  "Avatar": [
+    {
+      "key": "name",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "src",
+      "optional": true,
+      "type": "string",
+      "native": false
+    }
+  ],
+  "AvatarGroup": [
+    {
+      "key": "names",
+      "optional": false,
+      "type": "string[]",
+      "native": false
+    },
+    {
+      "key": "limit",
+      "optional": true,
+      "type": "number",
+      "native": false
+    }
+  ],
+  "Spacer": [
+    {
+      "key": "size",
+      "optional": true,
+      "type": "number",
+      "native": false
+    }
+  ],
+  "Alert": [
+    {
+      "key": "children",
+      "optional": false,
+      "type": "ReactNode",
+      "native": false
+    }
+  ],
+  "EmptyState": [
+    {
+      "key": "children",
+      "optional": false,
+      "type": "ReactNode",
+      "native": false
+    },
+    {
+      "key": "title",
+      "optional": false,
+      "type": "string",
+      "native": false
+    }
+  ],
+  "Skeleton": [
+    {
+      "key": "width",
+      "optional": true,
+      "type": "number",
+      "native": false
+    },
+    {
+      "key": "height",
+      "optional": true,
+      "type": "number",
+      "native": false
+    }
+  ],
+  "Spinner": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    }
+  ],
+  "Progress": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "value",
+      "optional": false,
+      "type": "number",
+      "native": false
+    },
+    {
+      "key": "max",
+      "optional": true,
+      "type": "number",
+      "native": false
+    }
+  ],
+  "Meter": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "value",
+      "optional": false,
+      "type": "number",
+      "native": false
+    },
+    {
+      "key": "max",
+      "optional": true,
+      "type": "number",
+      "native": false
+    }
+  ],
+  "Tooltip": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "children",
+      "optional": false,
+      "type": "ReactNode",
+      "native": false
+    }
+  ],
+  "Disclosure": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "children",
+      "optional": false,
+      "type": "ReactNode",
+      "native": false
+    }
+  ],
+  "Accordion": [
+    {
+      "key": "sections",
+      "optional": false,
+      "type": "Record<string, ReactNode>",
+      "native": false
+    }
+  ],
+  "Toast": [
+    {
+      "key": "message",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "duration",
+      "optional": true,
+      "type": "number",
+      "native": false
+    }
+  ],
+  "Dialog": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "children",
+      "optional": false,
+      "type": "ReactNode",
+      "native": false
+    },
+    {
+      "key": "open",
+      "optional": true,
+      "type": "boolean",
+      "native": false
+    },
+    {
+      "key": "defaultOpen",
+      "optional": true,
+      "type": "boolean",
+      "native": false
+    },
+    {
+      "key": "onOpenChange",
+      "optional": true,
+      "type": "((open: boolean) => void)",
+      "native": false
+    },
+    {
+      "key": "closeLabel",
+      "optional": true,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "dismissable",
+      "optional": true,
+      "type": "boolean",
+      "native": false
+    }
+  ],
+  "Popover": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "children",
+      "optional": false,
+      "type": "ReactNode",
+      "native": false
+    }
+  ],
+  "Drawer": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "children",
+      "optional": false,
+      "type": "ReactNode",
+      "native": false
+    },
+    {
+      "key": "open",
+      "optional": true,
+      "type": "boolean",
+      "native": false
+    },
+    {
+      "key": "defaultOpen",
+      "optional": true,
+      "type": "boolean",
+      "native": false
+    },
+    {
+      "key": "onOpenChange",
+      "optional": true,
+      "type": "((open: boolean) => void)",
+      "native": false
+    },
+    {
+      "key": "closeLabel",
+      "optional": true,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "dismissable",
+      "optional": true,
+      "type": "boolean",
+      "native": false
+    }
+  ],
+  "TextField": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLInputElement, HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "autoComplete",
+      "optional": true,
+      "type": "HTMLInputAutoCompleteAttribute",
+      "native": true
+    },
+    {
+      "key": "max",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "min",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "multiple",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "placeholder",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "readOnly",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "required",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    }
+  ],
+  "SearchField": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLInputElement, HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "autoComplete",
+      "optional": true,
+      "type": "HTMLInputAutoCompleteAttribute",
+      "native": true
+    },
+    {
+      "key": "max",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "min",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "multiple",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "placeholder",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "readOnly",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "required",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    }
+  ],
+  "NumberField": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLInputElement, HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "autoComplete",
+      "optional": true,
+      "type": "HTMLInputAutoCompleteAttribute",
+      "native": true
+    },
+    {
+      "key": "max",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "min",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "multiple",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "placeholder",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "readOnly",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "required",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    }
+  ],
+  "PasswordField": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLInputElement, HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "autoComplete",
+      "optional": true,
+      "type": "HTMLInputAutoCompleteAttribute",
+      "native": true
+    },
+    {
+      "key": "max",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "min",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "multiple",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "placeholder",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "readOnly",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "required",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    }
+  ],
+  "FileInput": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLInputElement, HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "autoComplete",
+      "optional": true,
+      "type": "HTMLInputAutoCompleteAttribute",
+      "native": true
+    },
+    {
+      "key": "max",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "min",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "multiple",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "placeholder",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "readOnly",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "required",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    }
+  ],
+  "ColorPicker": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLInputElement, HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "autoComplete",
+      "optional": true,
+      "type": "HTMLInputAutoCompleteAttribute",
+      "native": true
+    },
+    {
+      "key": "max",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "min",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "multiple",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "placeholder",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "readOnly",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "required",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    }
+  ],
+  "DatePicker": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLInputElement, HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "autoComplete",
+      "optional": true,
+      "type": "HTMLInputAutoCompleteAttribute",
+      "native": true
+    },
+    {
+      "key": "max",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "min",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "multiple",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "placeholder",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "readOnly",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "required",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    }
+  ],
+  "TimePicker": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLInputElement, HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "autoComplete",
+      "optional": true,
+      "type": "HTMLInputAutoCompleteAttribute",
+      "native": true
+    },
+    {
+      "key": "max",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "min",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "multiple",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "placeholder",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "readOnly",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "required",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    }
+  ],
+  "Slider": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLInputElement, HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "autoComplete",
+      "optional": true,
+      "type": "HTMLInputAutoCompleteAttribute",
+      "native": true
+    },
+    {
+      "key": "max",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "min",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "multiple",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "placeholder",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "readOnly",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "required",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    }
+  ],
+  "Switch": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLInputElement, HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "autoComplete",
+      "optional": true,
+      "type": "HTMLInputAutoCompleteAttribute",
+      "native": true
+    },
+    {
+      "key": "max",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "min",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "multiple",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "placeholder",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "readOnly",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "required",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    }
+  ],
+  "Checkbox": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLInputElement, HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "autoComplete",
+      "optional": true,
+      "type": "HTMLInputAutoCompleteAttribute",
+      "native": true
+    },
+    {
+      "key": "max",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "min",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "multiple",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "placeholder",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "readOnly",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "required",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    }
+  ],
+  "PhoneField": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLInputElement, HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "autoComplete",
+      "optional": true,
+      "type": "HTMLInputAutoCompleteAttribute",
+      "native": true
+    },
+    {
+      "key": "max",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "min",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "multiple",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "placeholder",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "readOnly",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "required",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    }
+  ],
+  "EmailField": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLInputElement, HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "autoComplete",
+      "optional": true,
+      "type": "HTMLInputAutoCompleteAttribute",
+      "native": true
+    },
+    {
+      "key": "max",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "min",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "multiple",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "placeholder",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "readOnly",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "required",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    }
+  ],
+  "URLField": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLInputElement, HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "autoComplete",
+      "optional": true,
+      "type": "HTMLInputAutoCompleteAttribute",
+      "native": true
+    },
+    {
+      "key": "max",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "min",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "multiple",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "placeholder",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "readOnly",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "required",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    }
+  ],
+  "CurrencyField": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLInputElement, HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "autoComplete",
+      "optional": true,
+      "type": "HTMLInputAutoCompleteAttribute",
+      "native": true
+    },
+    {
+      "key": "max",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "min",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "multiple",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "placeholder",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "readOnly",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "required",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    }
+  ],
+  "OTPInput": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLInputElement, HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "autoComplete",
+      "optional": true,
+      "type": "HTMLInputAutoCompleteAttribute",
+      "native": true
+    },
+    {
+      "key": "max",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "min",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "multiple",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "placeholder",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "readOnly",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "required",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    }
+  ],
+  "ConsentField": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLInputElement, HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "autoComplete",
+      "optional": true,
+      "type": "HTMLInputAutoCompleteAttribute",
+      "native": true
+    },
+    {
+      "key": "max",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "min",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "multiple",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "placeholder",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "readOnly",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "required",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    }
+  ],
+  "Form": [
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLFormElement>",
+      "native": true
+    },
+    {
+      "key": "autoComplete",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLFormElement, Element>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLFormElement>",
+      "native": true
+    }
+  ],
+  "Fieldset": [
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLFieldSetElement>",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLFieldSetElement, Element>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLFieldSetElement>",
+      "native": true
+    }
+  ],
+  "FormField": [
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLLabelElement>",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLLabelElement, Element>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLLabelElement>",
+      "native": true
+    }
+  ],
+  "RequiredMark": [
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLSpanElement>",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLSpanElement, Element>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLSpanElement>",
+      "native": true
+    }
+  ],
+  "FieldError": [
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLSpanElement>",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLSpanElement, Element>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLSpanElement>",
+      "native": true
+    }
+  ],
+  "HelpText": [
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLElement>",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLElement, Element>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLElement>",
+      "native": true
+    }
+  ],
+  "TextArea": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLTextAreaElement>",
+      "native": true
+    },
+    {
+      "key": "autoComplete",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "placeholder",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "readOnly",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "required",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLTextAreaElement, HTMLTextAreaElement>",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLTextAreaElement>",
+      "native": true
+    }
+  ],
+  "RadioGroup": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "items",
+      "optional": false,
+      "type": "string[]",
+      "native": false
+    },
+    {
+      "key": "onSelect",
+      "optional": true,
+      "type": "((value: string) => void)",
+      "native": false
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": false
+    }
+  ],
+  "Select": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "items",
+      "optional": false,
+      "type": "string[]",
+      "native": false
+    },
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLSelectElement>",
+      "native": true
+    },
+    {
+      "key": "autoComplete",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "multiple",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "required",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLSelectElement, HTMLSelectElement>",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLSelectElement>",
+      "native": true
+    }
+  ],
+  "MultiSelect": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "items",
+      "optional": false,
+      "type": "string[]",
+      "native": false
+    },
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLSelectElement>",
+      "native": true
+    },
+    {
+      "key": "autoComplete",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "multiple",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "required",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLSelectElement, HTMLSelectElement>",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLSelectElement>",
+      "native": true
+    }
+  ],
+  "RangeSlider": [
+    {
+      "key": "max",
+      "optional": true,
+      "type": "number",
+      "native": false
+    },
+    {
+      "key": "min",
+      "optional": true,
+      "type": "number",
+      "native": false
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "((a: number, b: number) => void)",
+      "native": false
+    }
+  ],
+  "CharacterCount": [
+    {
+      "key": "text",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "max",
+      "optional": false,
+      "type": "number",
+      "native": false
+    }
+  ],
+  "TagInput": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "((tags: string[]) => void)",
+      "native": false
+    }
+  ],
+  "DropZone": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "onFiles",
+      "optional": true,
+      "type": "((files: File[]) => void)",
+      "native": false
+    }
+  ],
+  "Rating": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "onSelect",
+      "optional": true,
+      "type": "((n: number) => void)",
+      "native": false
+    }
+  ],
+  "Autocomplete": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "items",
+      "optional": false,
+      "type": "string[]",
+      "native": false
+    },
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLInputElement, HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLInputElement>",
+      "native": true
+    },
+    {
+      "key": "autoComplete",
+      "optional": true,
+      "type": "HTMLInputAutoCompleteAttribute",
+      "native": true
+    },
+    {
+      "key": "max",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "min",
+      "optional": true,
+      "type": "string | number",
+      "native": true
+    },
+    {
+      "key": "multiple",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "placeholder",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "readOnly",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "required",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    }
+  ],
+  "DateRangePicker": [
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "((start: string, end: string) => void)",
+      "native": false
+    }
+  ],
+  "SubmitButton": [
+    {
+      "key": "variant",
+      "optional": true,
+      "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"danger\" | \"tertiary\" | \"soft-danger\"",
+      "native": false
+    },
+    {
+      "key": "size",
+      "optional": true,
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "native": false
+    },
+    {
+      "key": "fullWidth",
+      "optional": true,
+      "type": "boolean",
+      "native": false
+    },
+    {
+      "key": "loading",
+      "optional": true,
+      "type": "boolean",
+      "native": false
+    },
+    {
+      "key": "ref",
+      "optional": true,
+      "type": "Ref<HTMLButtonElement>",
+      "native": true
+    },
+    {
+      "key": "disabled",
+      "optional": true,
+      "type": "boolean",
+      "native": true
+    },
+    {
+      "key": "name",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "type",
+      "optional": true,
+      "type": "\"button\" | \"submit\" | \"reset\"",
+      "native": true
+    },
+    {
+      "key": "value",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "defaultValue",
+      "optional": true,
+      "type": "string | number | readonly string[]",
+      "native": true
+    },
+    {
+      "key": "className",
+      "optional": true,
+      "type": "string",
+      "native": true
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": true
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "ChangeEventHandler<HTMLButtonElement, Element>",
+      "native": true
+    },
+    {
+      "key": "onClick",
+      "optional": true,
+      "type": "MouseEventHandler<HTMLButtonElement>",
+      "native": true
+    }
+  ],
+  "Table": [
+    {
+      "key": "headings",
+      "optional": false,
+      "type": "string[]",
+      "native": false
+    },
+    {
+      "key": "rows",
+      "optional": false,
+      "type": "ReactNode[][]",
+      "native": false
+    }
+  ],
+  "ReviewTable": [
+    {
+      "key": "rows",
+      "optional": false,
+      "type": "{ id: string; label: string; blocked?: boolean; }[]",
+      "native": false
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "((ids: string[]) => void)",
+      "native": false
+    }
+  ],
+  "MetricCard": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "value",
+      "optional": false,
+      "type": "ReactNode",
+      "native": false
+    },
+    {
+      "key": "children",
+      "optional": true,
+      "type": "ReactNode",
+      "native": false
+    }
+  ],
+  "MetricGroup": [
+    {
+      "key": "data",
+      "optional": false,
+      "type": "Record<string, number>",
+      "native": false
+    }
+  ],
+  "TrendChip": [
+    {
+      "key": "percent",
+      "optional": false,
+      "type": "number",
+      "native": false
+    }
+  ],
+  "NumberValue": [
+    {
+      "key": "value",
+      "optional": false,
+      "type": "number",
+      "native": false
+    },
+    {
+      "key": "locale",
+      "optional": true,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "currency",
+      "optional": true,
+      "type": "string",
+      "native": false
+    }
+  ],
+  "ListBox": [
+    {
+      "key": "items",
+      "optional": false,
+      "type": "string[]",
+      "native": false
+    },
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "onSelect",
+      "optional": true,
+      "type": "((value: string) => void)",
+      "native": false
+    }
+  ],
+  "Calendar": [
+    {
+      "key": "label",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "onSelect",
+      "optional": true,
+      "type": "((iso: string) => void)",
+      "native": false
+    }
+  ],
+  "Heatmap": [
+    {
+      "key": "values",
+      "optional": false,
+      "type": "number[]",
+      "native": false
+    }
+  ],
+  "FileTree": [
+    {
+      "key": "files",
+      "optional": false,
+      "type": "Record<string, string[]>",
+      "native": false
+    }
+  ],
+  "Kanban": [
+    {
+      "key": "tasks",
+      "optional": false,
+      "type": "string[]",
+      "native": false
+    },
+    {
+      "key": "stages",
+      "optional": false,
+      "type": "string[]",
+      "native": false
+    },
+    {
+      "key": "onMove",
+      "optional": true,
+      "type": "((task: string, stage: string) => void)",
+      "native": false
+    }
+  ],
+  "TagList": [
+    {
+      "key": "items",
+      "optional": false,
+      "type": "string[]",
+      "native": false
+    }
+  ],
+  "Checklist": [
+    {
+      "key": "items",
+      "optional": false,
+      "type": "string[]",
+      "native": false
+    },
+    {
+      "key": "onChange",
+      "optional": true,
+      "type": "((done: string[]) => void)",
+      "native": false
+    }
+  ],
+  "EmptyResults": [
+    {
+      "key": "query",
+      "optional": false,
+      "type": "string",
+      "native": false
+    },
+    {
+      "key": "onClear",
+      "optional": true,
+      "type": "(() => void)",
+      "native": false
+    }
+  ],
+  "AvatarList": [
+    {
+      "key": "items",
+      "optional": false,
+      "type": "string[]",
+      "native": false
+    }
+  ],
+  "DataSummary": [
+    {
+      "key": "values",
+      "optional": false,
+      "type": "number[]",
+      "native": false
+    }
+  ],
+  "DescriptionList": [
+    {
+      "key": "data",
+      "optional": false,
+      "type": "Record<string, ReactNode>",
+      "native": false
+    }
+  ],
+  "KeyValueTable": [
+    {
+      "key": "data",
+      "optional": false,
+      "type": "Record<string, ReactNode>",
+      "native": false
+    }
+  ],
+  "Leaderboard": [
+    {
+      "key": "data",
+      "optional": false,
+      "type": "Record<string, number>",
+      "native": false
+    }
+  ],
+  "ComparisonTable": [
+    {
+      "key": "data",
+      "optional": false,
+      "type": "Record<string, [ReactNode, ReactNode]>",
+      "native": false
+    }
+  ],
+  "DataList": [
+    {
+      "key": "items",
+      "optional": false,
+      "type": "string[]",
+      "native": false
+    }
+  ],
+  "Timeline": [
+    {
+      "key": "data",
+      "optional": false,
+      "type": "Record<string, string>",
+      "native": false
+    }
+  ],
+  "StatusList": [
+    {
+      "key": "data",
+      "optional": false,
+      "type": "Record<string, string>",
+      "native": false
+    }
+  ],
+  "ActivityFeed": [
+    {
+      "key": "data",
+      "optional": false,
+      "type": "Record<string, string>",
+      "native": false
+    }
+  ],
+  "EventLog": [
+    {
+      "key": "data",
+      "optional": false,
+      "type": "Record<string, string>",
+      "native": false
+    }
+  ]
+}

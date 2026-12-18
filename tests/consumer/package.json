@@ -1,0 +1,14 @@
+{
+  "name": "papple-consumer-test",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "react": "^19",
+    "react-dom": "^19",
+    "papple-ui": "file:./papple-ui-0.1.0.tgz"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19"
+  }
+}

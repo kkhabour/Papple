@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "declaration": true,
+    "noEmit": false,
+    "rootDir": "src",
+    "outDir": "packages/ui/lib",
+    "types": [
+      "react",
+      "react-dom"
+    ]
+  },
+  "include": [
+    "src/index.ts"
+  ]
+}

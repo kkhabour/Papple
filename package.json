@@ -1,15 +1,23 @@
 {
-  "name": "papple-ui",
+  "name": "papple-workspace",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "license": "MIT",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run check && npm run build:lib && vite build",
     "test": "vitest run",
     "check": "tsc --noEmit",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "build:lib": "tsc -p tsconfig.lib.json && node scripts/package.mjs",
+    "measure": "npm run build:lib && node scripts/measure.mjs",
+    "pack:ui": "npm run build:lib && npm pack ./packages/ui",
+    "format": "prettier --write docs src tests scripts vite.config.ts",
+    "consumer": "sh scripts/consumer.sh",
+    "bench": "node scripts/bench.mjs",
+    "api": "node scripts/api.mjs",
+    "shots": "node scripts/shots.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.0",
@@ -29,6 +37,7 @@
     "playwright": "latest",
     "playwright-core": "1.66.1",
     "prettier": "^3",
+    "ts-morph": "^28.0.0",
     "typescript": "7.1.2",
     "vite": "^8",
     "vitest": "5.1.2"

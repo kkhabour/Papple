@@ -73,31 +73,31 @@ Respond to a click, keyboard or touch input. Keep focus visible and labels reada
 
 Preserve record identity, formatting and empty states when input changes.
 
-- [ ] Table
-- [ ] ReviewTable
-- [ ] MetricCard
-- [ ] MetricGroup
-- [ ] TrendChip
-- [ ] NumberValue
-- [ ] ListBox
-- [ ] Timeline
-- [ ] StatusList
-- [ ] Calendar
-- [ ] Heatmap
-- [ ] ActivityFeed
-- [ ] DescriptionList
-- [ ] FileTree
-- [ ] Kanban
-- [ ] TagList
-- [ ] DataList
-- [ ] KeyValueTable
-- [ ] Leaderboard
-- [ ] ComparisonTable
-- [ ] Checklist
-- [ ] EventLog
-- [ ] EmptyResults
-- [ ] AvatarList
-- [ ] DataSummary
+- [x] Table
+- [x] ReviewTable
+- [x] MetricCard
+- [x] MetricGroup
+- [x] TrendChip
+- [x] NumberValue
+- [x] ListBox
+- [x] Timeline
+- [x] StatusList
+- [x] Calendar
+- [x] Heatmap
+- [x] ActivityFeed
+- [x] DescriptionList
+- [x] FileTree
+- [x] Kanban
+- [x] TagList
+- [x] DataList
+- [x] KeyValueTable
+- [x] Leaderboard
+- [x] ComparisonTable
+- [x] Checklist
+- [x] EventLog
+- [x] EmptyResults
+- [x] AvatarList
+- [x] DataSummary
 
 ## Charts (20)
 

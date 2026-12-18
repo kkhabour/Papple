@@ -10,3 +10,8 @@ dist/
 coverage/
 test-results/
 playwright-report/
+
+packages/ui/lib/
+packages/ui/styles.css
+packages/ui/LICENSE
+packages/ui/README.md

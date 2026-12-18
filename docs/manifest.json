@@ -348,5 +348,130 @@
     "module": "fields",
     "desc": "Submit a form and prevent a second click while it saves.",
     "api": ""
+  },
+  "Table": {
+    "module": "data",
+    "desc": "Give every data column a heading and keep wide tables scrollable.",
+    "api": ""
+  },
+  "ReviewTable": {
+    "module": "data",
+    "desc": "Select eligible records for review. Blocked records remain visible.",
+    "api": ""
+  },
+  "MetricCard": {
+    "module": "data",
+    "desc": "Pair one key figure with its label and optional context.",
+    "api": ""
+  },
+  "MetricGroup": {
+    "module": "data",
+    "desc": "Group several counts for a quick comparison.",
+    "api": ""
+  },
+  "TrendChip": {
+    "module": "data",
+    "desc": "Show a signed percentage change, including a flat result.",
+    "api": ""
+  },
+  "NumberValue": {
+    "module": "data",
+    "desc": "Format a number for a locale and optional currency.",
+    "api": ""
+  },
+  "ListBox": {
+    "module": "data",
+    "desc": "Choose one item from a list that stays open.",
+    "api": ""
+  },
+  "Calendar": {
+    "module": "data",
+    "desc": "Browse months and choose a day with the keyboard or pointer.",
+    "api": ""
+  },
+  "Heatmap": {
+    "module": "data",
+    "desc": "Compare daily totals by intensity. Focus a square to read its value.",
+    "api": ""
+  },
+  "FileTree": {
+    "module": "data",
+    "desc": "Explore folders and files without leaving the page.",
+    "api": ""
+  },
+  "Kanban": {
+    "module": "data",
+    "desc": "Move tasks between stages with a selection menu.",
+    "api": ""
+  },
+  "TagList": {
+    "module": "data",
+    "desc": "Display the topics associated with a record.",
+    "api": ""
+  },
+  "Checklist": {
+    "module": "data",
+    "desc": "Mark tasks complete and see the number remaining.",
+    "api": ""
+  },
+  "EmptyResults": {
+    "module": "data",
+    "desc": "Name the search that returned no matches and offer a reset.",
+    "api": ""
+  },
+  "AvatarList": {
+    "module": "data",
+    "desc": "List people by name with their initials.",
+    "api": ""
+  },
+  "DataSummary": {
+    "module": "data",
+    "desc": "Summarize a numeric series with the total and mean.",
+    "api": ""
+  },
+  "DescriptionList": {
+    "module": "data",
+    "desc": "Pair terms with their definitions.",
+    "api": ""
+  },
+  "KeyValueTable": {
+    "module": "data",
+    "desc": "Inspect named fields in a two-column table.",
+    "api": ""
+  },
+  "Leaderboard": {
+    "module": "data",
+    "desc": "Rank scores from highest to lowest.",
+    "api": ""
+  },
+  "ComparisonTable": {
+    "module": "data",
+    "desc": "Compare named values across two versions.",
+    "api": ""
+  },
+  "DataList": {
+    "module": "data",
+    "desc": "Filter a list by a case-insensitive search.",
+    "api": ""
+  },
+  "Timeline": {
+    "module": "data",
+    "desc": "Follow events in chronological order.",
+    "api": ""
+  },
+  "StatusList": {
+    "module": "data",
+    "desc": "Scan the current state of each service.",
+    "api": ""
+  },
+  "ActivityFeed": {
+    "module": "data",
+    "desc": "Show recent actions with the newest first.",
+    "api": ""
+  },
+  "EventLog": {
+    "module": "data",
+    "desc": "Present time-stamped events in a live log.",
+    "api": ""
   }
 }

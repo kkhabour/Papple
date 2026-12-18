@@ -1,1 +1,87 @@
-.pp-input,.pp-stack input:not([type=checkbox],[type=radio]),.sample>input,.pp-stack select,.pp-stack textarea{font:inherit;color:var(--pp-ink);background:var(--pp-surface);padding:10px 13px;border-radius:12px;border:1px solid var(--pp-line);min-height:40px;min-width:0;max-width:100%;box-sizing:border-box;accent-color:var(--pp-accent)}.pp-input[type=color]{min-width:90px!important;padding:4px!important}.pp-stack,.pp-row,.pp-input,.pp-check{accent-color:var(--pp-accent);min-width:0}.pp-check{margin:0;width:17px;height:17px}.pp-check[role=switch]{width:41px;height:24px;appearance:none;background:var(--pp-line);border-radius:20px;padding:3px;cursor:pointer}.pp-check[role=switch]:checked{background:var(--pp-accent)}.pp-check[role=switch]:before{display:block;content:"";width:18px;height:18px;background:white;border-radius:50%;box-shadow:0 1px 3px #0002}.pp-check[role=switch]:checked:before{transform:translateX(17px)}.pp-check[role=switch]:dir(rtl):checked:before{transform:translateX(-17px)}@media(prefers-reduced-motion:no-preference){.pp-check[role=switch]:before{transition:transform .16s}}.pp-stack fieldset,fieldset.pp-stack{border:none}.pp-stack label{max-width:100%}.pp-stack input,.pp-stack textarea,.pp-stack select{max-width:100%}.pp-input[type=file]{width:min(285px,100%)}.pp-input[type=file]::file-selector-button{background:var(--pp-chip);border:0;color:var(--pp-ink);padding:6px;border-radius:6px}
+.pp-input,
+.pp-stack input:not([type="checkbox"], [type="radio"]),
+.sample > input,
+.pp-stack select,
+.pp-stack textarea {
+  font: inherit;
+  color: var(--pp-ink);
+  background: var(--pp-surface);
+  padding: 10px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--pp-line);
+  min-height: 40px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  accent-color: var(--pp-accent);
+}
+.pp-input[type="color"] {
+  min-width: 90px !important;
+  padding: 4px !important;
+}
+.pp-stack,
+.pp-row,
+.pp-input,
+.pp-check {
+  accent-color: var(--pp-accent);
+  min-width: 0;
+}
+.pp-check {
+  margin: 0;
+  width: 17px;
+  height: 17px;
+}
+.pp-check[role="switch"] {
+  width: 41px;
+  height: 24px;
+  appearance: none;
+  background: var(--pp-line);
+  border-radius: 20px;
+  padding: 3px;
+  cursor: pointer;
+}
+.pp-check[role="switch"]:checked {
+  background: var(--pp-accent);
+}
+.pp-check[role="switch"]:before {
+  display: block;
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #0002;
+}
+.pp-check[role="switch"]:checked:before {
+  transform: translateX(17px);
+}
+.pp-check[role="switch"]:dir(rtl):checked:before {
+  transform: translateX(-17px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pp-check[role="switch"]:before {
+    transition: transform 0.16s;
+  }
+}
+.pp-stack fieldset,
+fieldset.pp-stack {
+  border: none;
+}
+.pp-stack label {
+  max-width: 100%;
+}
+.pp-stack input,
+.pp-stack textarea,
+.pp-stack select {
+  max-width: 100%;
+}
+.pp-input[type="file"] {
+  width: min(285px, 100%);
+}
+.pp-input[type="file"]::file-selector-button {
+  background: var(--pp-chip);
+  border: 0;
+  color: var(--pp-ink);
+  padding: 6px;
+  border-radius: 6px;
+}

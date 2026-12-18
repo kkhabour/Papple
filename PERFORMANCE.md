@@ -11,3 +11,13 @@ Measure from production consumer builds. Compare the same interaction on the sam
 | Missed refreshes during motion | 1% or less |
 
 Targets need validation on physical devices. Test with reduced motion and normal motion. Report size, responsiveness and missed frames separately. A fast server response alone tells us little about a slow paint.
+
+## Reproduce the measurements
+
+Run `npm run measure` for one isolated ES module export at a time. The script compiles the library, includes imported dependencies, and excludes React and React DOM as peers. It minifies with esbuild and compresses with gzip. The docs show the independent import cost. The stylesheet is shared by all controls. The sum of separate measurements overcounts shared modules.
+
+Run `npm run consumer` and `npm run bench` from the repository root. The test uses the packed distribution, a production Vite build, Playwright and local headless Chrome. It checks keyboard dismissal, disabled controls, the switch, selection, focus return and reduced motion. It runs axe on two states. These checks do not cover every component.
+
+On 18 December 2026 in headless Chrome 159 at 1280 × 800, 20 clicks after two warmups produced a 32.5 ms p95 from event timestamp to second animation callback. Four drawer entrances had a 16.8 ms p95 callback gap across 73 samples. No gap exceeded 50 ms. Screenshots and accessibility scans run outside that interval. This measures scheduling on one machine, not presentation time, dropped frames, mobile behavior or field INP. Repeat on target devices before making a release decision.
+
+A first experiment bundled React Aria popover code into the drawer and reached 33,625 gzip bytes. Isolating popovers and using the browser dialog for the drawer reduced that measurement to 765 bytes. Check [current numbers](docs/sizes.json) for later revisions.

@@ -1,0 +1,76 @@
+.pp-scroll {
+  max-width: 100%;
+  overflow: auto;
+}
+.pp-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+}
+.pp-table :is(td, th) {
+  padding: 10px 14px;
+  text-align: start;
+  border-bottom: 1px solid var(--pp-line);
+}
+.pp-table th {
+  background: var(--pp-surface);
+  font-weight: 550;
+}
+.pp-heat {
+  display: grid;
+  grid-template-columns: repeat(7, 22px);
+  gap: 4px;
+}
+.pp-heat button {
+  height: 22px;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.pp-Timeline {
+  list-style: disc;
+}
+.pp-Timeline ::marker {
+  color: var(--pp-accent);
+}
+.pp-ActivityFeed {
+  list-style: none;
+  padding: 0;
+}
+.pp-ActivityFeed li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--pp-line);
+}
+.react-aria-Calendar .pp-row {
+  justify-content: space-between;
+}
+.react-aria-Calendar .pp-row button {
+  background: var(--pp-chip);
+  color: inherit;
+  border: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 20px;
+  font-size: 18px;
+}
+.react-aria-Calendar h2 {
+  margin: 0;
+  font-size: 14px;
+}
+.react-aria-CalendarCell {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.react-aria-CalendarCell[data-selected] {
+  color: white;
+  background: var(--pp-accent);
+}
+.react-aria-CalendarCell[data-outside-month] {
+  color: var(--pp-muted);
+}
