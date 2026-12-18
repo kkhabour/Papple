@@ -23,8 +23,8 @@ On 18 December 2026 in headless Chrome 159 at 1280 × 800, 20 clicks after two w
 A first experiment bundled React Aria popover code into the drawer and reached 33,625 gzip bytes. Isolating popovers and using the browser dialog for the drawer reduced that measurement to 765 bytes. Check [current numbers](docs/sizes.json) for later revisions.
 
 
-## Button
+## Runtime scores for the six pilot controls
 
-After `npm run consumer`, run `node scripts/button-perf.mjs`. Chrome clicks the counter in the production consumer and captures its label. The probe checks that the count increases once and that the captured pixels change. It records time from the click event until capture returns, including screenshot overhead. This gives a conservative estimate of browser response. Hardware presentation time and field INP remain unmeasured.
+After `npm run consumer`, use `node scripts/component-perf.mjs --all` for the full set or pass a component name. Use `npm run review:perf -- .tmp/reviews/<run-id>` to build and attach the measurements to a clean comparison. `node scripts/button-perf.mjs` still measures Button. Chrome clicks the counter in the production consumer and captures its label. The probe checks that the count increases once and that the captured pixels change. It records time from the click event until capture returns, including screenshot overhead. This gives a conservative estimate of browser response. Hardware presentation time and field INP remain unmeasured.
 
-The test collects 20 observations after three warmups for each motion preference. It then measures frame intervals over six press and release cycles without screenshots. Estimated missed refreshes count whole intervals beyond the median cadence. See `.tmp/button-perf.json` for the samples and hardware.
+Tabs starts at pointer down and checks the newly selected panel. TextField starts at key down. Checkbox, Switch and Drawer use click events. Each probe requires changed pixels and the expected state. The test collects 20 observations after three warmups for each motion preference. It then measures frame intervals over twelve interactions without screenshots. Estimated missed refreshes count whole intervals beyond the median cadence. See `.tmp/<component>-perf.json` (lowercase name) for the samples and hardware.

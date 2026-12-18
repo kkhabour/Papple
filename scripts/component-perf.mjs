@@ -36,7 +36,7 @@ async function probe(p, component, reducedMotion) {
           }[component],
         )
         .first();
-  const event = text ? "keydown" : "click";
+  const event = text ? "keydown" : tabs ? "pointerdown" : "click";
   const trigger =
     button || tabs || drawer || text
       ? target
@@ -205,7 +205,7 @@ export async function measure(component) {
       hardware: os.cpus()[0].model,
       platform: os.platform(),
       browser: b.version(),
-      mode: "Packed production Vite consumer in headless Chrome at 1280×800, DPR 1. First changed screenshot after click (keydown for TextField) with state verification. Includes capture overhead and excludes hardware display latency. Callback cadence measured separately.",
+      mode: "Packed production Vite consumer in headless Chrome at 1280×800, DPR 1. First changed screenshot after click (pointerdown for Tabs, keydown for TextField) with state verification. Includes capture overhead and excludes hardware display latency. Callback cadence measured separately.",
       runs: [],
     };
     for (const reducedMotion of ["no-preference", "reduce"]) {
