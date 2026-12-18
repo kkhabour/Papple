@@ -1,0 +1,1251 @@
+/* ============================================================================
+   IMPORTS
+   ============================================================================ */
+
+@import "tailwindcss";
+@import "fumadocs-ui/css/black.css";
+@import "fumadocs-ui/css/preset.css";
+@import "@heroui/styles";
+@import "../styles/theme-presets.css";
+
+@keyframes float-stars {
+  0% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-40px) translateX(40px);
+  }
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+}
+
+@keyframes float-stars-reverse {
+  0% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(40px) translateX(-40px);
+  }
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+}
+
+/* ============================================================================
+   CSS VARIABLES - ROOT & THEMES
+   ============================================================================ */
+
+:root {
+  /* Brand Accent Colors (Optional Overrides) */
+  /* --accent: oklch(0.7 0.25 260); */
+  /* --accent-foreground: oklch(0.98 0 0); */
+  /* --accent: var(--color-blue-600); */
+  /* --accent-soft: var(--color-blue-100); */
+
+  /* Fumadocs UI Variables */
+  --fd-layout-width: 1400px;
+  --color-fd-background: var(--background);
+  --color-fd-foreground: var(--foreground);
+  --color-fd-primary: oklch(0.14 0 0);
+  --color-fd-secondary: #f9f9f9;
+  --color-fd-card: #f9f9f9;
+  --spacing-fd-container: 1120px;
+  --color-fd-border: oklch(0 0 0 / 10%);
+  --color-fd-accent: #f9f9f9;
+  --color-fd-muted-foreground: var(--color-neutral-500);
+  --color-backdrop: rgba(255, 255, 255, 0.4);
+  /* Fumadocs UI Animations */
+  --animate-fd-fade-in: custom-fade-in 200ms ease-out forwards;
+  --animate-fd-fade-out: custom-fade-out 150ms ease-out forwards;
+
+  /* Default font - can be overridden by theme builder */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Docs shell tokens. Mapped onto HeroUI theme variables so light mode and the
+     design themes (data-design-theme) keep working. */
+  --docs-sidebar-width: 264px;
+  --docs-main-width: 892px;
+  --docs-toc-width: 228px; /* 192px content + ps-4/pe-5 (pe matches the sidebar inset) */
+  --docs-fg: color-mix(in oklab, var(--foreground) 90%, var(--background));
+  --docs-fg-muted: var(--muted);
+  --docs-fg-subtle: color-mix(in oklab, var(--muted) 82%, var(--background));
+  --docs-fg-faint: color-mix(in oklab, var(--muted) 62%, var(--background));
+  --docs-item-hover: color-mix(in oklab, var(--foreground) 3%, var(--background));
+  --docs-item-active: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  /* Translucent so inline code keeps the same step on the page and inside callouts. */
+  --docs-code-inline: color-mix(in oklab, var(--foreground) 5%, transparent);
+  /* Related component cards */
+  --docs-card: color-mix(in oklab, var(--foreground) 3%, var(--background));
+  /* TOC Pro card; a step lighter than --docs-card in dark mode. */
+  --docs-promo: var(--docs-card);
+  --docs-control: var(--default);
+  --docs-control-hover: var(--default-hover);
+  --docs-control-open: color-mix(in oklab, var(--default) 80%, var(--foreground) 12%);
+  --docs-track: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --docs-divider: color-mix(in oklab, var(--foreground) 12%, transparent);
+  --docs-popover: var(--overlay);
+  /* Search dialog footer: a shade off the popover. */
+  --docs-search-footer: color-mix(in oklab, var(--foreground) 2.5%, var(--overlay));
+  /* Demo frame, code panel inside it, and standalone code blocks (same shade as the TOC promo) */
+  --docs-demo: var(--docs-card);
+  --docs-code: color-mix(in oklab, var(--foreground) 1.5%, var(--background));
+  --docs-line-number: color-mix(in oklab, var(--foreground) 24%, var(--background));
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme="light"],
+.light {
+}
+
+/* Dark Theme Variables */
+[data-theme="dark"],
+.dark {
+  /* Custom Values (Optional) */
+  /* --radius: 0.5rem; */
+  /* --cursor: default; */
+
+  /* Fumadocs UI Dark Theme */
+  --color-fd-primary: oklch(0.99 0 0);
+  --color-fd-card: rgba(40, 40, 40, 0.4);
+  --color-fd-secondary: #18181b;
+  --color-fd-accent: #2c2c2c;
+  --color-fd-popover: #383435;
+  --color-fd-border: rgba(255, 255, 255, 0.1);
+  --color-backdrop: rgba(0, 0, 0, 0.4);
+
+  /* Docs shell tokens (dark) */
+  --docs-item-hover: color-mix(in oklab, var(--foreground) 6%, var(--background));
+  --docs-item-active: color-mix(in oklab, var(--foreground) 11%, var(--background));
+  --docs-code-inline: color-mix(in oklab, var(--foreground) 9%, transparent);
+  --docs-card: color-mix(in oklab, var(--foreground) 6.5%, var(--background));
+  --docs-promo: color-mix(in oklab, var(--foreground) 10%, var(--background));
+  /* Demo and card frames; --docs-card's step is too faint around a page-background stage. */
+  --docs-demo: color-mix(in oklab, var(--foreground) 10%, var(--background));
+  --docs-track: color-mix(in oklab, var(--foreground) 6%, var(--background));
+  --docs-popover: color-mix(in oklab, var(--foreground) 8%, var(--background));
+  --docs-search-footer: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --docs-code: color-mix(in oklab, var(--foreground) 1.5%, var(--background));
+  --docs-line-number: color-mix(in oklab, var(--foreground) 22%, var(--background));
+}
+
+/* ============================================================================
+   HEROUI COMPONENT OVERRIDES
+   ============================================================================ */
+
+/* HeroUI Component Style Overrides */
+/* @utility button {
+  @apply rounded-sm;
+} */
+
+/* ============================================================================
+   FUMADOCS UI - NAVIGATION COMPONENTS
+   ============================================================================ */
+
+[data-theme-toggle] {
+  @apply border-none bg-default/80;
+
+  button {
+    @apply rounded-2xl;
+    cursor: var(--cursor-interactive);
+  }
+}
+
+/* Home Layout Navigation */
+#nd-home-layout {
+  #nd-nav {
+    @apply bg-background blur-none backdrop-blur-none;
+
+    [data-theme-toggle] {
+      margin-left: 4px;
+    }
+
+    > div {
+      border: none;
+    }
+
+    nav {
+      @apply px-6;
+    }
+  }
+}
+
+/* Main Navigation */
+#nd-nav {
+  border: none;
+  background-color: transparent;
+
+  /* Only affects the Docs/Components ul, not the search/theme toggle */
+  nav > ul {
+    padding-top: 4px;
+    gap: 0;
+  }
+
+  nav > ul > li > a,
+  nav > ul:last-of-type > li > a:last-of-type {
+    @apply ml-0 rounded-none border-none p-2;
+  }
+
+  li > a {
+    color: var(--muted);
+  }
+
+  [data-search-full] {
+    @apply rounded-field border-none bg-default/80;
+
+    kbd {
+      @apply border-none bg-surface px-1 font-sans text-xs font-medium text-muted;
+    }
+  }
+
+  [aria-label="GitHub"] {
+    @apply w-0 opacity-0;
+  }
+}
+
+/* ============================================================================
+   DOCS SHELL
+   ============================================================================ */
+
+#nd-notebook-layout {
+  transition: none;
+}
+
+/* Pills in the docs top bar, mobile bar and drawer. Unlayered so they win over
+   HeroUI button variant backgrounds. */
+.docs-pill {
+  border: none;
+  border-radius: 9999px;
+  background-color: var(--docs-control);
+  color: var(--docs-fg-muted);
+}
+
+.docs-pill .docs-pill-segment {
+  background-color: transparent;
+}
+
+.docs-pill-segment {
+  border-radius: 9999px;
+  color: var(--docs-fg-muted);
+  transition:
+    background-color 150ms var(--ease-smooth),
+    color 150ms var(--ease-smooth);
+
+  &:hover,
+  &[data-hovered="true"] {
+    background-color: var(--docs-control-hover);
+    color: var(--docs-fg);
+  }
+
+  &[data-open="true"],
+  &[aria-expanded="true"] {
+    background-color: var(--docs-control-open);
+    color: var(--docs-fg);
+  }
+
+  /* Primary label or icon (Copy prompt, prev / next) */
+  &[data-strong] {
+    color: var(--foreground);
+  }
+}
+
+/* Sidebar */
+#nd-sidebar,
+#nd-sidebar-mobile {
+  /* External links (meta.json `[icon][Title](https://…)`) get a trailing arrow */
+  a[rel="noreferrer noopener"]::after {
+    content: "";
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    background-color: currentColor;
+    mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 18L18 6m0 0H9m9 0v9" fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>')
+      center / contain no-repeat;
+    opacity: 0.45;
+  }
+
+  a[rel="noreferrer noopener"]:hover::after {
+    opacity: 0.8;
+  }
+
+  [data-sidebar-section]:first-child {
+    margin-top: 0;
+  }
+
+  /* Status frontmatter (new / updated / preview) renders a StatusChip as the item
+     icon; in the sidebar it reads as a muted tag in the right slot. */
+  a > .chip {
+    margin-inline-start: auto;
+    height: auto;
+    padding: 0 0 0 8px;
+    border: none;
+    background: none;
+    color: var(--docs-fg-faint);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    line-height: 1;
+    text-transform: uppercase;
+
+    * {
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      padding: 0;
+    }
+  }
+}
+
+/* Native sidebar scrollbar: hidden until hover/focus so it stays discoverable
+   without the delayed overlay thumb from Radix ScrollArea. */
+[data-docs-sidebar-viewport] {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+
+  &:hover,
+  &:focus-within {
+    scrollbar-color: var(--scrollbar) transparent;
+  }
+}
+
+/* Search results scroll shadow. fumadocs owns the scrolling `#fd-search-list` and its arrow-key
+   navigation only scrolls that listbox, so it can't be wrapped in <ScrollShadow>. This applies
+   ScrollShadow's scroll-driven fade to it instead, reusing its keyframes from @heroui/styles.
+   Engines without scroll timelines keep the plain list. */
+@supports (animation-timeline: scroll(self)) {
+  .docs-search-list #fd-search-list {
+    --scroll-shadow-size: 32px;
+
+    animation:
+      scroll-shadow-start-fade linear both,
+      scroll-shadow-end-fade linear both;
+    animation-timeline: scroll(self block), scroll(self block);
+    animation-range:
+      0 var(--scroll-shadow-size),
+      calc(100% - var(--scroll-shadow-size)) 100%;
+    /* The second layer keeps the scrollbar lane opaque so the thumb never fades. */
+    mask-image:
+      linear-gradient(
+        180deg,
+        transparent 0,
+        #000 var(--scroll-shadow-start-fade),
+        #000 calc(100% - var(--scroll-shadow-end-fade)),
+        transparent 100%
+      ),
+      linear-gradient(#000, #000);
+    mask-position:
+      left top,
+      right top;
+    mask-repeat: no-repeat;
+    mask-size:
+      100% 100%,
+      8px 100%;
+  }
+}
+
+/* Keep CJK phrases together so they wrap as a whole word instead of breaking between characters. 
+   Safe for non-CJK locales since `keep-all` behaves like `normal` for non-CJK text. */
+#nd-sidebar a,
+#nd-sidebar p,
+#nd-sidebar-mobile a,
+#nd-sidebar-mobile p {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* Soft pill on a tinted panel: "View code" and the TOC Pro card CTA. Light uses
+   surface, since default is about the same gray as the panel there. */
+.docs-soft-pill {
+  border: none;
+  background-color: var(--surface);
+  box-shadow: none;
+  color: var(--muted);
+  transition:
+    background-color 150ms var(--ease-smooth),
+    color 150ms var(--ease-smooth);
+
+  &:hover,
+  &[data-hovered="true"] {
+    background-color: color-mix(in oklab, var(--surface) 94%, var(--surface-foreground));
+    color: var(--surface-foreground);
+  }
+}
+
+:is(.dark, [data-theme="dark"]) .docs-soft-pill {
+  background-color: var(--default);
+
+  &:hover,
+  &[data-hovered="true"] {
+    background-color: var(--default-hover);
+    color: var(--default-foreground);
+  }
+}
+
+/* Inside a link card (`data-soft-pill-host`) the pill keeps its resting fill —
+   the hover tint matches the card in light mode — and hovering the card only
+   switches the text from muted to foreground, instantly. */
+[data-soft-pill-host] .docs-soft-pill {
+  transition: none;
+}
+
+[data-soft-pill-host]:hover .docs-soft-pill {
+  background-color: var(--surface);
+  color: var(--surface-foreground);
+}
+
+:is(.dark, [data-theme="dark"]) [data-soft-pill-host]:hover .docs-soft-pill {
+  background-color: var(--default);
+  color: var(--default-foreground);
+}
+
+/* Demo prop controls: the sliders toggle in the preview's corner and the panel
+   it opens beside the demo (`demo-controls.tsx`). */
+.docs-demo-controls-toggle {
+  color: var(--docs-fg-subtle);
+
+  &:hover,
+  &[data-hovered="true"],
+  &[data-open] {
+    background-color: var(--docs-control);
+    color: var(--docs-fg);
+  }
+}
+
+/*
+ * Demo + controls stage. Below md the panel stacks under the demo and only renders
+ * while open. From md, both share one grid cell: the panel stays mounted (hidden and
+ * inert while closed), so the stage is always as tall as the panel and opening it
+ * never pushes the page down. The demo eases aside to make room instead of jumping.
+ */
+.docs-demo-stage {
+  --docs-demo-panel-width: 240px;
+  --docs-demo-ease: cubic-bezier(0.23, 1, 0.32, 1);
+
+  display: grid;
+}
+
+/* The demo keeps the stage's min height (220px, or 340px for the hero) when the panel opens below it. */
+.docs-demo-stage,
+.docs-demo-stage__demo {
+  min-height: inherit;
+}
+
+.docs-demo-controls:not([data-open]) {
+  @media (max-width: 767px) {
+    display: none;
+  }
+}
+
+.docs-demo-controls[data-open] {
+  @media (max-width: 767px) {
+    animation: docs-demo-controls-in 200ms var(--docs-demo-ease);
+  }
+}
+
+@media (min-width: 768px) {
+  .docs-demo-stage {
+    grid-template-areas: "stage";
+
+    > * {
+      grid-area: stage;
+    }
+  }
+
+  .docs-demo-stage__demo {
+    transition: padding-inline-end 300ms var(--docs-demo-ease);
+  }
+
+  .preview[data-controls-open] .docs-demo-stage__demo {
+    padding-inline-end: var(--docs-demo-panel-width);
+  }
+
+  .docs-demo-stage__panel {
+    justify-self: end;
+    width: var(--docs-demo-panel-width);
+    transition:
+      opacity 200ms var(--docs-demo-ease),
+      transform 300ms var(--docs-demo-ease),
+      visibility 0s linear 0s;
+
+    &:not([data-open]) {
+      visibility: hidden;
+      opacity: 0;
+      transform: translateX(8px);
+      /* Hide only after the fade out. */
+      transition:
+        opacity 150ms ease-out,
+        transform 150ms ease-out,
+        visibility 0s linear 150ms;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-demo-stage__demo,
+  .docs-demo-stage__panel,
+  .docs-demo-stage__panel:not([data-open]),
+  .docs-demo-controls[data-open] {
+    transition: none;
+    animation: none;
+  }
+}
+
+@keyframes docs-demo-controls-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* Segmented control: a soft track with the selected option raised. */
+.docs-demo-segmented {
+  padding: 2px;
+  border-radius: 16px;
+  background-color: var(--docs-control);
+
+  .toggle-button {
+    --toggle-button-bg: transparent;
+    --toggle-button-bg-hover: transparent;
+    --toggle-button-bg-pressed: transparent;
+    --toggle-button-fg: var(--docs-fg-muted);
+    --toggle-button-bg-selected: var(--surface);
+    --toggle-button-bg-selected-hover: var(--surface);
+    --toggle-button-bg-selected-pressed: var(--surface);
+    --toggle-button-fg-selected: var(--foreground);
+
+    height: 28px;
+    border-radius: 14px;
+    font-size: 12px;
+
+    &:hover,
+    &[data-hovered="true"] {
+      --toggle-button-fg: var(--docs-fg);
+    }
+
+    &[data-selected="true"] {
+      box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+    }
+  }
+}
+
+:is(.dark, [data-theme="dark"]) .docs-demo-segmented .toggle-button {
+  --toggle-button-bg-selected: color-mix(in oklab, var(--default) 88%, var(--foreground));
+  --toggle-button-bg-selected-hover: var(--toggle-button-bg-selected);
+  --toggle-button-bg-selected-pressed: var(--toggle-button-bg-selected);
+}
+
+/* The page's first demo is the hero example */
+#nd-page .prose > .component-preview-container:first-of-type .preview {
+  min-height: 340px;
+}
+
+/* ============================================================================
+   FUMADOCS UI - TABLE OF CONTENTS
+   ============================================================================ */
+
+#nd-toc {
+  @apply transition-none;
+}
+
+[data-toc-popover] {
+  @apply z-20;
+
+  header {
+    padding: 0 0.5rem;
+    background: var(--background) !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* Below xl the TOC bar sits right under `#nd-nav-actions`, so drop the actions
+   bar's fade, which would paint over it. */
+@media (width < 80rem) {
+  #nd-notebook-layout:has([data-toc-popover]) #nd-nav-actions::after {
+    display: none;
+  }
+}
+
+/* ============================================================================
+   PROSE & CONTENT STYLES
+   ============================================================================ */
+
+/* Docs page typography: one text color for body, table cells, bold, links and
+   inline code, so inline marks read by weight and a light fill instead of
+   contrast jumps. Quotes stay muted.
+   Every rule skips `.not-prose` subtrees (component demos, code blocks), the
+   same way the fumadocs prose rules do, so component styles stay untouched.
+   Type scale: 15px body from tablet up, 16px on phones. Headings, tables and
+   inline code size in em, so they follow the body size at every breakpoint. */
+#nd-page .prose {
+  --tw-prose-bold: var(--docs-fg);
+
+  font-size: 16px;
+  line-height: 1.75;
+
+  @media (width >= 48rem) {
+    font-size: 15px;
+  }
+
+  :where(p, li, td):not(:where(.not-prose, .not-prose *)) {
+    color: var(--docs-fg);
+  }
+
+  :where(blockquote):not(:where(.not-prose, .not-prose *)) {
+    color: var(--docs-fg-muted);
+  }
+
+  :where(strong):not(:where(.not-prose, .not-prose *)) {
+    font-weight: 600;
+  }
+
+  :where(h2):not(:where(.not-prose, .not-prose *)) {
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--foreground);
+    font-size: 1.25em;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.4;
+  }
+
+  :where(h3):not(:where(.not-prose, .not-prose *)) {
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+    color: var(--foreground);
+    font-size: 1.125em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.45;
+  }
+
+  :where(table):not(:where(.not-prose, .not-prose *)) {
+    font-size: 1em;
+    line-height: 1.5;
+  }
+
+  > :is(h2, h3):first-child {
+    margin-top: 0;
+  }
+
+  :where(:not(pre) > code):not(:where(.not-prose *)) {
+    padding: 0.125em 0.3em;
+    border: none;
+    border-radius: 0.35em;
+    background: var(--docs-code-inline);
+    color: inherit;
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+  }
+
+  :where(:is(h2, h3, h4) code):not(:where(.not-prose *)) {
+    font-size: 0.9em;
+  }
+}
+
+/* Demos and other `.not-prose` blocks keep the 16px base they had before the
+   prose scale, so component previews never resize with the breakpoint. Layered,
+   so a text utility on the block itself still wins. */
+@layer base {
+  #nd-page .prose :where(.not-prose):not(:where(.not-prose *)) {
+    font-size: 1rem;
+    line-height: 1.75rem;
+  }
+}
+
+/* Prose links (neutral): body color, medium weight, a faint underline that
+   goes solid on hover / keyboard focus. No transition. */
+.prose :where(a:not([data-card])):not(:where(.not-prose, .not-prose *)) {
+  color: inherit;
+  font-weight: 500;
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 30%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: none;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Standalone code blocks (MDX fences, Usage imports): one flat panel. */
+#nd-page .shiki:not(:where(.preview *)) {
+  margin-block: 1rem;
+  border: none;
+  border-radius: 16px;
+  background: var(--docs-demo);
+  box-shadow: none;
+  font-size: 14px;
+
+  /* Filename bar: no divider and no extra top padding on the code, so the
+     title and code read as one panel. */
+  > div:has(> figcaption) {
+    border-bottom: none;
+
+    + .fd-scroll-container {
+      padding-top: 2px;
+    }
+  }
+
+  /* Lines carry the inline padding, so text starts 16px in and highlights span the panel.
+     The bottom padding gives back the reserved scrollbar track (see "Code block scrollbars"). */
+  .fd-scroll-container {
+    max-height: fit-content;
+    padding: 14px 0 calc(14px - var(--code-scrollbar-reserve, 0px));
+    background: transparent;
+  }
+
+  /* Untitled blocks: the copy button floats over the first line. Lines end clear of it at full
+     scroll, and the end fade keeps a solid zone behind it while there is more to scroll. */
+  &:not(:has(> div > figcaption)) {
+    .fd-scroll-container {
+      --code-fade-clear: 40px;
+    }
+
+    .line {
+      padding-inline-end: 48px;
+    }
+  }
+
+  pre {
+    font-family: var(--font-mono);
+    line-height: 1.75;
+  }
+
+  pre > code {
+    padding-inline: 0;
+  }
+
+  .line {
+    padding-inline: 16px;
+  }
+
+  li > code {
+    @apply bg-default;
+  }
+}
+
+[role="tabpanel"] .mdx-code-block {
+  padding: 0;
+}
+
+code {
+  @apply border-separator bg-transparent px-[3px];
+}
+
+/* Markdown tables (API reference, CSS classes): plain header, hairline row
+   dividers, first column flush with the text. */
+.prose-no-margin {
+  table {
+    @apply border-none bg-transparent;
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+
+  th,
+  td {
+    border: none;
+    border-bottom: 1px solid color-mix(in oklab, var(--foreground) 6%, transparent);
+    border-radius: 0;
+    background: transparent;
+    padding: 12px 16px 12px 0;
+    text-align: start;
+    vertical-align: top;
+  }
+
+  th {
+    padding-block: 10px;
+    color: var(--foreground);
+    font-weight: 500;
+  }
+
+  :is(th, td):last-child {
+    padding-inline-end: 0;
+  }
+}
+
+/* ============================================================================
+   CODE BLOCK STYLES
+   ============================================================================ */
+
+/* Tab groups (fumadocs Tabs, remark-npm installs): one flat panel, tabs on top. */
+#nd-page .prose div:has(> [role="tablist"]):has(> [role="tabpanel"]):not(:where(.not-prose *)) {
+  border: none;
+  border-radius: 16px;
+  background: var(--docs-demo);
+
+  /* Soft pill tabs; label text lines up with the code below (16px in). */
+  > [role="tablist"] {
+    gap: 2px;
+    padding: 8px 6px 0;
+  }
+
+  > [role="tablist"] > [role="tab"] {
+    height: 28px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 9999px;
+    color: var(--docs-fg-subtle);
+    font-size: 14px;
+
+    &:hover {
+      color: var(--docs-fg);
+    }
+
+    /* Same surface as the "View code" pill: white in light, default in dark. */
+    &[data-state="active"] {
+      background: var(--surface);
+      color: var(--foreground);
+    }
+
+    /* remark-npm tabs (fumadocs CodeBlockTabs) draw an underline indicator inside each tab. */
+    > div:empty {
+      display: none;
+    }
+  }
+
+  > [role="tabpanel"] {
+    background: transparent;
+  }
+
+  /* Code-only panels: the code fills the panel. fumadocs Tabs pad their panels, CodeBlockTabs don't. */
+  > [role="tabpanel"]:has(> figure.shiki:only-child) {
+    padding: 0;
+  }
+
+  > [role="tabpanel"] > figure.shiki:only-child {
+    margin: 0;
+    background: transparent;
+  }
+}
+
+:is(.dark, [data-theme="dark"])
+  #nd-page
+  .prose
+  div:has(> [role="tablist"]):has(> [role="tabpanel"])
+  > [role="tablist"]
+  > [role="tab"][data-state="active"] {
+  background: var(--default);
+}
+
+/* Demo code: the `.code-section` panel draws the background. */
+#nd-page .code-section .shiki {
+  margin: 0;
+  border-radius: 0;
+  background: transparent;
+
+  .fd-scroll-container {
+    padding: 16px 16px calc(16px - var(--code-scrollbar-reserve, 0px));
+  }
+}
+
+/* Code copy actions: with a precise pointer they stay hidden until the code panel (or its tab
+   group / demo code section) is hovered or holds focus, and while "Copied" shows. Touch screens
+   (phones, tablets) have no hover, so the button stays visible there. */
+@media (hover: hover) and (pointer: fine) {
+  #nd-page .code-actions {
+    opacity: 0;
+    transition: opacity 150ms ease-out;
+  }
+
+  #nd-page
+    :is(figure.shiki, .code-section, div:has(> [role="tablist"])):is(:hover, :focus-within)
+    .code-actions,
+  #nd-page .code-actions:has([data-checked]) {
+    opacity: 1;
+  }
+}
+
+/* Code block scrollbars (fumadocs `.fd-scroll-container`, drawn via ::-webkit-scrollbar): hidden
+   until the block is hovered or keyboard-focused. The thumb reads a custom property set on the
+   container itself: Chromium only repaints scrollbar parts when the element's own style changes,
+   so a `:hover::-webkit-scrollbar-thumb` rule would leave the thumb visible after the pointer leaves. */
+.fd-scroll-container {
+  --code-scrollbar-thumb: transparent;
+
+  &:is(:hover, :focus-visible) {
+    --code-scrollbar-thumb: var(--scrollbar);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--code-scrollbar-thumb);
+  }
+}
+
+/* Firefox has no ::-webkit-scrollbar; use the standard properties instead. */
+@supports not selector(::-webkit-scrollbar) {
+  .fd-scroll-container {
+    scrollbar-width: thin;
+    scrollbar-color: var(--code-scrollbar-thumb) transparent;
+  }
+}
+
+/* Chromium/Safari: docs code blocks always reserve fumadocs' 5px horizontal track, so a block
+   has the same bottom padding whether or not a line overflows. Padding rules subtract
+   --code-scrollbar-reserve to keep top and bottom even. */
+@supports selector(::-webkit-scrollbar) {
+  #nd-page .shiki:not(:where(.preview *)) .fd-scroll-container {
+    --code-scrollbar-reserve: 5px;
+    overflow-x: scroll;
+  }
+}
+
+/* Scroll shadow: code fades out at an edge only while there is more to scroll that way.
+   Driven by the block's own horizontal scroll, so a block that fits gets no fade. An overlaid
+   copy button sets --code-fade-clear to keep the text hidden behind it. Browsers without
+   scroll-driven animations keep the plain overflow. */
+@property --code-fade-start {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --code-fade-end {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes code-fade-start {
+  from {
+    --code-fade-start: 0;
+  }
+  to {
+    --code-fade-start: 1;
+  }
+}
+
+@keyframes code-fade-end {
+  from {
+    --code-fade-end: 1;
+  }
+  to {
+    --code-fade-end: 0;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  #nd-page .shiki:not(:where(.preview *)) .fd-scroll-container {
+    --code-fade-size: 32px;
+    mask-image:
+      linear-gradient(
+        to right,
+        transparent 0,
+        #000 calc(var(--code-fade-start) * var(--code-fade-size))
+      ),
+      linear-gradient(
+        to left,
+        transparent calc(var(--code-fade-end) * var(--code-fade-clear, 0px)),
+        #000 calc(var(--code-fade-end) * (var(--code-fade-clear, 0px) + var(--code-fade-size)))
+      );
+    mask-composite: intersect;
+    animation:
+      code-fade-start linear both,
+      code-fade-end linear both;
+    animation-timeline: scroll(self inline), scroll(self inline);
+    animation-range:
+      0 48px,
+      calc(100% - 48px) 100%;
+  }
+}
+
+.docs-code-block {
+  @apply m-0 rounded-none border-none bg-transparent;
+
+  .fd-scroll-container {
+    @apply rounded-none border-none bg-transparent! px-4 pt-4 pb-4;
+  }
+
+  .line {
+    @apply pl-0!;
+  }
+
+  [role="region"] {
+    max-height: 75vh;
+  }
+}
+
+.docs-code-block-line-numbers {
+  code {
+    counter-reset: step;
+    counter-increment: step 0;
+  }
+
+  code .line::before {
+    content: counter(step);
+    counter-increment: step;
+    width: 0.75rem;
+    margin-right: 1.25rem;
+    display: inline-block;
+    text-align: right;
+    color: var(--docs-line-number);
+  }
+}
+
+.shiki:not(.not-fumadocs-codeblock *) code .highlighted {
+  border-radius: 4px;
+  background-color: color-mix(in oklab, var(--foreground) 3.5%, transparent) !important;
+
+  &::after {
+    border-color: color-mix(in oklab, var(--foreground) 15%, transparent);
+  }
+}
+
+/* ============================================================================
+   ANIMATIONS & KEYFRAMES
+   ============================================================================ */
+
+@keyframes shine {
+  0% {
+    translate: -100% 0;
+  }
+  100% {
+    translate: 100% 0;
+  }
+}
+
+@keyframes scrolling-banner {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - var(--gap) / 2));
+  }
+}
+
+@keyframes scrolling-banner-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-50% - var(--gap) / 2));
+  }
+}
+
+@keyframes custom-fade-in {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px) saturate(0%);
+    background-color: transparent;
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(8px) saturate(180%);
+    background-color: var(--color-backdrop);
+  }
+}
+
+@keyframes custom-fade-out {
+  from {
+    opacity: 1;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  to {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+  }
+}
+
+/* ============================================================================
+   UTILITY CLASSES
+   ============================================================================ */
+
+.animate-scrolling-banner {
+  animation: scrolling-banner var(--duration) linear infinite;
+}
+
+.animate-scrolling-banner-vertical {
+  animation: scrolling-banner-vertical var(--duration) linear infinite;
+}
+
+@utility animate-shine {
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      120deg,
+      transparent 10%,
+      rgba(255, 255, 255, 0.3) 45%,
+      rgba(255, 255, 255, 0.1) 55%,
+      transparent 90%
+    );
+    animation: shine 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  [data-theme="dark"] &::after,
+  .dark &::after {
+    background: linear-gradient(
+      120deg,
+      transparent 10%,
+      rgba(255, 255, 255, 0.1) 45%,
+      rgba(255, 255, 255, 0.04) 55%,
+      transparent 90%
+    );
+  }
+}
+
+@utility mask-to-t {
+  mask: linear-gradient(to top, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.8) 50%, rgba(0, 0, 0, 1) 100%);
+}
+
+@utility mask-to-bottom {
+  mask: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 20%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* ============================================================================
+   DEMO OVERRIDES
+   ============================================================================ */
+
+@layer components {
+  .range-calendar--custom-demo .range-calendar__cell {
+    @apply rounded-none;
+  }
+
+  .range-calendar--custom-demo .range-calendar__cell .range-calendar__cell-button {
+    @apply rounded-none;
+  }
+
+  .range-calendar--custom-demo
+    .range-calendar__cell[data-selected="true"]:not([data-outside-month="true"]) {
+    @apply rounded-none bg-muted/50;
+  }
+
+  .dark
+    .range-calendar--custom-demo
+    .range-calendar__cell[data-selected="true"]:not([data-outside-month="true"]) {
+    @apply bg-muted/35;
+  }
+
+  .range-calendar--custom-demo .range-calendar__cell[data-selected="true"]:is(td:first-child > *) {
+    @apply rounded-ss-none rounded-es-none;
+
+    &[data-selection-start="true"] {
+      @apply rounded-ss-none rounded-es-none;
+    }
+  }
+
+  .range-calendar--custom-demo .range-calendar__cell[data-selected="true"]:is(td:last-child > *) {
+    @apply rounded-se-none rounded-ee-none;
+
+    &[data-selection-end="true"] {
+      @apply rounded-se-none rounded-ee-none;
+    }
+  }
+
+  .range-calendar--custom-demo
+    .range-calendar__grid-body
+    td:has(> .range-calendar__cell[data-outside-month="true"])
+    + td
+    > .range-calendar__cell[data-selected="true"] {
+    @apply rounded-ss-none rounded-es-none;
+
+    &[data-selection-start="true"] {
+      @apply rounded-ss-none rounded-es-none;
+    }
+  }
+
+  .range-calendar--custom-demo
+    .range-calendar__grid-body
+    td:has(> .range-calendar__cell[data-selected="true"]):has(
+      + td > .range-calendar__cell[data-outside-month="true"]
+    )
+    > .range-calendar__cell[data-selected="true"] {
+    @apply rounded-se-none rounded-ee-none;
+
+    &[data-selection-end="true"] {
+      @apply rounded-se-none rounded-ee-none;
+    }
+  }
+
+  .range-calendar--custom-demo
+    .range-calendar__cell[data-selection-start="true"]:not([data-outside-month="true"]) {
+    @apply rounded-none;
+  }
+
+  .range-calendar--custom-demo
+    .range-calendar__cell[data-selection-end="true"]:not([data-outside-month="true"]) {
+    @apply rounded-none;
+  }
+
+  .range-calendar--custom-demo
+    .range-calendar__cell[data-selected="true"]
+    .range-calendar__cell-button {
+    @apply rounded-none;
+  }
+
+  .range-calendar--custom-demo
+    .range-calendar__cell[data-selection-start="true"]:not([data-outside-month="true"])
+    .range-calendar__cell-button,
+  .range-calendar--custom-demo
+    .range-calendar__cell[data-selection-end="true"]:not([data-outside-month="true"])
+    .range-calendar__cell-button {
+    @apply bg-foreground text-background;
+  }
+
+  .range-calendar--custom-demo
+    .range-calendar__cell[data-selection-start="true"][data-pressed="true"]:not(
+      [data-outside-month="true"]
+    )
+    .range-calendar__cell-button,
+  .range-calendar--custom-demo
+    .range-calendar__cell[data-selection-end="true"][data-pressed="true"]:not(
+      [data-outside-month="true"]
+    )
+    .range-calendar__cell-button {
+    @apply bg-foreground/90;
+  }
+
+  @media (hover: hover) {
+    .range-calendar--custom-demo
+      .range-calendar__cell[data-hovered="true"]:not([data-selected="true"])
+      .range-calendar__cell-button,
+    .range-calendar--custom-demo
+      .range-calendar__cell:hover:not([data-selected="true"])
+      .range-calendar__cell-button {
+      @apply rounded-none bg-muted/70;
+    }
+  }
+}
+
+@utility gradient-border {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    padding: var(--gradient-border-width, 1px);
+    background: var(--gradient-border);
+    pointer-events: none;
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+}
