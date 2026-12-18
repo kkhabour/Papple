@@ -1,0 +1,26 @@
+/* Only the host has shared styling. Each library supplies its own control CSS. */
+body {
+  margin: 0;
+  background: #f5f5f5;
+  color: #161619;
+  font: 400 14px/1.5 "Inter Variable", sans-serif;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] body {
+  background: #0c0c0e;
+  color: #f6f6f7;
+  color-scheme: dark;
+}
+
+#root {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+}
+
+#subject {
+  display: flex;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+}

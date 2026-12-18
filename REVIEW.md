@@ -1,0 +1,80 @@
+# How Papple reviews a component
+
+A component needs **at least 9.5 out of 10 for every measured region** and **at least 9.5 from an independent reviewer**. Both requirements apply to each component. A perfect Button cannot compensate for a broken Checkbox. Screen comparisons alone can miss a nonfunctional control.
+
+The [catalog](catalog.json) defines the queue. Run `npm run review:status -- --list` to see every entry. A check in [PLAN.md](PLAN.md) means the example exists. Review and release have separate requirements.
+
+## Run the comparison
+
+Use Node 22.12 or newer, npm and Chrome. A local developer can run the following commands from the repository root. The script builds the library and temporary production pages, serves them on loopback and closes its own server. It leaves the documentation server alone.
+
+```sh
+npm ci
+npm test
+npm run review:status
+npm run review -- Button --quick
+npm run review -- Button --self
+npm run review -- Button
+```
+
+Each comparison prints an evidence directory under `.tmp/reviews/`. Generate an offline HTML report with `npm run review:report -- <directory>`. The JSON includes state, geometry, motion and budget data. Open the report even when the command exits with a failure. Red pixels identify differences. The reviewer can move from the worst region to the full control and check the measurements.
+
+- `--quick` runs one desktop configuration. It diagnoses defects only.
+- `--self` compares two separate HeroUI pages to detect noise in the test. A full calibration is required for review.
+- Without component names, the command checks every registered contract. `npm run review -- --all` blocks when any planned entry lacks a contract. `npm run review:status -- --require-all` checks coverage alone.
+- With Playwright's Chromium, run `npx playwright install chromium` once and set `CHANNEL=chromium` for **both** comparisons. Pin the environment within a review. A browser or OS change requires a new baseline run.
+
+## Who does what
+
+| Owner | Work and handoff |
+| --- | --- |
+| Orchestrator | Select one component. Record the user task, target version, source URL, supported variants, scenarios, browsers and performance budget before implementation. Keep the contract in a separate reviewed change. |
+| Implementer | Use the public API, actual library styles and production imports. Implement behavior, document usage and edge cases, add tests and hand over a clean commit. |
+| Independent reviewer | Use a fresh checkout of that commit. Verify the reference, rerun both comparisons, inspect diffs, use pointer, keyboard and touch, run the consumer tests and document failures. |
+| Orchestrator | Check the reviewer's identity and evidence. Return failures with a reproduction, expected value, observed value and image. Verify the new commit again. Close the item only after the gate succeeds. |
+
+Start with Button to check form factors and motion, then Tabs to check a compound control and keyboard selection. Next cover Checkbox, Switch, TextField and Drawer. Broaden the queue after these six. Recheck dependents after changing tokens, CSS resets, overlay rules or shared components. When a reference changes, review its differences in a separate change.
+
+## Choose a reference
+
+1. For a direct match, use [HeroUI React](https://heroui.com/en/docs/react/components) and its published matching styles. The first six fixtures use version 3.2.9 and the default variant. Both libraries render identical labels and data with Inter in separate pages. Only the reference imports HeroUI and Tailwind. Confirm the state and anatomy against the public docs. Record any example-specific widths, wrapper styles and content changes separately.
+2. The documentation site has its own checks. Capture both catalogs and the page containing the component. Compare the header, navigation, titles, gutters, demo area, code expansion, focus paths and mobile layout. Compare Papple's demo against its packaged control to catch hidden styling overrides. Report shell differences separately from library measurements.
+3. For an original AI or developer tool without a matching component, agree on an independent design, interaction recording and task cases first. Build the reference from that specification. Record it as an original design review. Never compare Papple to itself and call it HeroUI parity.
+4. React Native needs a separate device runner, native references, touch and screen reader evidence. Browser emulation cannot approve native behavior. These and unregistered web targets remain blocked until the corresponding runner and scenarios exist.
+
+## Measurement rules
+
+The initial test matrix uses Chrome at 1440 × 900 with a mouse and keyboard, and 390 × 844 with emulated touch. Both use DPR 1, light and dark themes, and normal and reduced motion. [Contracts](review/contracts.mjs) define applicable states. The current fixtures exercise the default configuration. Add each supported size, variant, loading state, validation state, long text case and relevant RTL case before approving that expanded scope.
+
+| Check | Rule |
+| --- | --- |
+| Pixels | [Pixelmatch](https://github.com/mapbox/pixelmatch) counts differences with a per-pixel color tolerance of 0.05 and antialiasing included. Each score is ten times the fraction of matching pixels. The lowest raw score must reach 9.5. A score of 9.5 still permits 5% changed pixels. |
+| Region | Use matching screen coordinates covering both bounding boxes, no rescaling or image alignment. Include separate critical parts such as a checkbox indicator and selected tab, plus focus padding. Inspect shadows, backdrop, label, clipping and panel content separately. |
+| Stability | Capture both pages twice. Each repeat and each independent reference pair must score at least 9.95. Missing, duplicate, unstable and invalid captures block approval. [Playwright explains environment variation](https://playwright.dev/docs/test-snapshots). |
+| Layout | Measured anchors and dimensions must be within 1 CSS px. Compare measured font family, weight, size and line height. Inspect rendered glyphs and check fallback fonts and contrast. |
+| Behavior | Verify the resulting state and content. Include disabled controls, focus transfer and return, reversible actions and keyboard operations. Check the accessible names, announcements and focus order manually. Automated axe checks cover the initial and active candidate states in normal motion. |
+| Motion | Track [browser animations](https://developer.mozilla.org/en-US/docs/Web/API/Element/getAnimations), including pseudo-elements. Compare active properties, keyframes, easing, duration and delay within 16.7 ms for timing, input onset within 33.4 ms and target boxes within 2 px where measurable. For transform matrices only, allow 0.0001 per numeric coefficient for Chrome’s floating-point noise during interrupted taps. Check reduced motion separately. Inspect real-time motion and interruptions. Canvas, timers and direct frame updates need dedicated probes. |
+| Cost | Measure a minified gzip import from the built library with peers and shared CSS excluded. The pilot budgets are 3 KiB for simple inputs and 10 KiB for Tabs and Drawer. Run the [consumer and runtime checks](PERFORMANCE.md) separately. Require p95 response within 100 ms from at least 20 measured interactions after warmup. Record hardware, build, action, median, p95, frame timing and measurement method. A scheduling proxy alone cannot establish paint latency. |
+
+These are Papple's initial acceptance thresholds. Calibrate them on known-good and deliberately broken fixtures. Changing a tolerance requires a separate review. Use a clean checkout and a locked dependency tree. Keep reference styles outside the candidate. Do not hide mismatches with masks, oversized backgrounds or hand-aligned screenshots.
+
+## Agent briefs
+
+**Implementation brief**
+
+> Work on the assigned component and public API at the agreed commit. Use the frozen contract, including responsive sizing, keyboard behavior, loading and failure states. Test a real consumer, update usage instructions and give the orchestrator the commit, changed files, tests and known limitations. Return reference defects to the orchestrator without editing the measurements.
+
+**Review brief**
+
+> Independently reproduce the named component from the commit. Verify the reference and inputs before looking at the implementer's score. Run calibration, the full comparison and the packed consumer. Inspect the images and interact with each state. Give separate scores out of ten for visual layout, type and color, motion, behavior and documentation. Use the lowest as the reviewer score. Anchor every deduction in a named state and reproducible observation. Return missing evidence as blocked. Provide evidence for each check or return a repair list. Never change code or approve your own implementation.
+
+## Record the decision
+
+For a passing review, the independent reviewer fills an array of records using [the empty template](review/approval.example.json). Use the exact commit SHA, distinct reviewer and implementer IDs, and SHA-256 digests of the candidate and calibration JSON files. Record paths to real evidence. The orchestrator verifies the identity and opens the evidence. The local file records a decision and cannot authenticate a reviewer.
+
+```sh
+shasum -a 256 .tmp/reviews/<candidate>/report.json .tmp/reviews/<calibration>/report.json
+npm run review:gate -- Button .tmp/reviews/<candidate>/report.json .tmp/reviews/<calibration>/report.json .tmp/approvals.json
+```
+
+The gate rejects an incomplete matrix, a stale commit, quick runs, a dirty tree, self-approval, missing evidence or a failed measurement. Run it for each component. Replace the component with `--all` for a catalog-wide decision using full reports and an entry for each component. The scripts do not merge, publish, change branch protection or start agents by themselves.

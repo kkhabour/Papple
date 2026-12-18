@@ -2,6 +2,8 @@
 
 Papple is a free set of UI components for React and React Native. Try an example, copy the code, and check the cost before adding it to your app.
 
+The [review workflow](REVIEW.md) applies to every component below. Implementation checkmarks and independent acceptance are tracked separately. Use `npm run review:status -- --list` to see which items still need a reference or test contract.
+
 ## Delivery order
 
 1. Publish this catalog and start the local documentation app with npm. Check theme persistence, keyboard search and a working example on narrow and wide screens.

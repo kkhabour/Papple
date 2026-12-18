@@ -38,6 +38,8 @@ The library ships ES modules and TypeScript declarations. Import the CSS once. S
 
 ## Verify a change
 
+Follow the [independent component review](REVIEW.md) for every control. Run `npm run review:status` to see coverage. Run `npm run review -- Button` for an isolated package comparison. Each measured region and the independent review must reach 9.5/10.
+
 - Run `npm run build` to check types and build the library and docs.
 - With the site running, use `npm run verify` to exercise the catalog in Chrome. Use `npm run shots` to capture desktop and mobile screenshots.
 - Run `npm run consumer` to install the archive in a separate fixture. Run `npm run bench` to check the resulting production build in Chrome. See [how we measure](PERFORMANCE.md).

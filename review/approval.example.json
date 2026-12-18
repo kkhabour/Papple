@@ -1,0 +1,29 @@
+[
+  {
+    "component": "",
+    "commit": "",
+    "implementer": "",
+    "reviewer": "",
+    "candidate": "",
+    "calibration": "",
+    "scores": {
+      "layout": null,
+      "typeAndColor": null,
+      "motion": null,
+      "behavior": null,
+      "docs": null
+    },
+    "reviewerScore": null,
+    "decision": "blocked",
+    "samples": null,
+    "responseP95ms": null,
+    "evidence": {
+      "api": "",
+      "behavior": "",
+      "accessibility": "",
+      "docs": "",
+      "motion": "",
+      "performance": ""
+    }
+  }
+]

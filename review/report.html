@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'" />
+    <title>Papple · Visual comparison</title>
+    <style>/* CSS */</style>
+  </head>
+  <body>
+    <header>
+      <strong><span aria-hidden="true"><!-- MARK --></span>Papple</strong>
+      <span id="run"></span>
+    </header>
+    <main>
+      <h1>Visual comparison</h1>
+      <p id="overview"></p>
+      <p id="scope"></p>
+      <nav id="components" aria-label="Components and lowest pixel scores out of ten"></nav>
+      <section aria-labelledby="component">
+        <div class="heading">
+          <h2 id="component"></h2>
+          <strong id="verdict"></strong>
+          <span id="summary"></span>
+        </div>
+        <ul id="errors"></ul>
+        <div id="inspection">
+          <div class="controls">
+            <label>Screen and preferences<select id="scenario"></select></label>
+            <label>State<select id="state"></select></label>
+            <label>Region<select id="part"></select></label>
+            <div class="stepper">
+              <button id="worst">Lowest score</button>
+              <button id="back" aria-label="Previous comparison">←</button>
+              <span id="index"></span>
+              <button id="next" aria-label="Next comparison">→</button>
+            </div>
+          </div>
+          <div id="metrics" aria-live="polite">
+            <strong id="score"></strong><span id="pixels"></span><span id="repeat"></span>
+          </div>
+          <div id="captures"></div>
+          <p class="hint">Red pixels mark differences. Each image uses the same crop and scale. Select an image to enlarge it.</p>
+          <div class="columns">
+            <div>
+              <h3>Layout and type</h3>
+              <table>
+                <thead><tr><th>Property</th><th>HeroUI</th><th class="candidate"></th></tr></thead>
+                <tbody id="geometry"></tbody>
+              </table>
+            </div>
+            <div>
+              <h3>Motion and behavior</h3>
+              <p id="motion"></p>
+              <ul id="issues"></ul>
+              <details><summary>Recorded transitions and keyframes</summary><pre id="trace"></pre></details>
+            </div>
+          </div>
+          <details>
+            <summary id="rowCount"></summary>
+            <div class="scroll">
+              <table>
+                <thead><tr><th>State and region</th><th>Score</th><th>Pixels changed</th><th>Repeat</th></tr></thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+        <details id="more"><summary id="findingCount"></summary><ul id="findings"></ul></details>
+      </section>
+      <footer>
+        <h2>How to read the numbers</h2>
+        <p id="method"></p>
+        <p id="rules"></p>
+        <p>JavaScript costs cover a single minified, gzipped export. Shared CSS, React and React DOM are excluded. These measurements do not establish interaction latency or release readiness.</p>
+        <p id="build"></p>
+      </footer>
+    </main>
+    <dialog aria-labelledby="caption">
+      <div class="heading">
+        <h2 id="caption"></h2>
+        <form method="dialog"><button>Close</button></form>
+      </div>
+      <img id="large" alt="" />
+    </dialog>
+    <script id="data" type="application/json">/* DATA */</script>
+    <script>
+      const id = (key) => document.getElementById(key);
+      const { meta, results, images } = JSON.parse(id("data").textContent);
+      const candidate = meta.self ? "HeroUI repeat" : "Papple";
+      const minimum = meta.self ? meta.repeatMinimum : meta.required;
+      const score = (n) => Number.isFinite(n) ? n.toFixed(3) : "—";
+      const count = (n) => n.toLocaleString("en-US");
+      const text = (key, value) => { id(key).textContent = value; };
+      const element = (tag, label) => {
+        const node = document.createElement(tag);
+        node.textContent = label;
+        return node;
+      };
+      const list = (key, items) => id(key).replaceChildren(...items.map((item) => element("li", item)));
+      const select = (key, values, selected) => {
+        id(key).replaceChildren(...[...new Set(values)].map((v) =>
+          new Option(v.replaceAll("-", " · "), v, false, v === selected)));
+      };
+      const money = (bytes) => count(bytes) + " B";
+      const modes = [meta.self && "calibration", meta.quick && "quick sample", meta.dirty && "uncommitted changes"].filter(Boolean);
+      const passed = results.filter((r) => r.state === "READY FOR REVIEW").length;
+      text("run", "HeroUI " + meta.hero + "   /   " + meta.date.slice(0, 10));
+      text("overview", meta.self ? "Reference repeated against itself for calibration." :
+        passed + " of " + results.length + " tested components ready for independent review. Each region must reach " + minimum + "/10.");
+      text("scope", "Isolated React package defaults in Chrome. Scores measure matching pixels only." +
+        (modes.length ? " Diagnostic run only (" + modes.join(", ") + "). No sign-off." : " A reviewer must still verify the results."));
+      text("method", "Each score is ten times the fraction of matching pixels. Pixelmatch uses a color threshold of " +
+        meta.threshold + " and counts antialiasing differences. Even a small offset can move many pixels. A score describes this exact crop and state, not overall quality or perceived similarity.");
+      text("rules", "The lowest region sets the component score. The gate uses unrounded values and requires repeated captures to reach " +
+        meta.repeatMinimum + "/10. Layout shifts over 1 px, type differences, motion, behavior, accessibility findings and JavaScript budgets are checked separately. Missing or unstable evidence blocks a verdict.");
+      text("build", "Chrome " + meta.browser + " · " + meta.platform + " " + meta.arch + " · " + meta.date +
+        " · " + meta.commit.slice(0, 12) + (meta.dirty ? " + local changes" : ""));
+      document.querySelector(".candidate").textContent = candidate;
+      const tabs = results.map((result) => {
+        const b = element("button", result.name);
+        b.append(element("strong", score(result.score)));
+        b.onclick = () => choose(result);
+        id("components").append(b);
+        return b;
+      });
+      let current, position, lowest;
+      function choose(result) {
+        current = result;
+        tabs.forEach((b, i) => b.setAttribute("aria-pressed", String(results[i] === result)));
+        text("component", result.name);
+        text("verdict", result.state);
+        id("verdict").className = ["FAIL","BLOCKED"].includes(result.state) ? "warning" : "";
+        const { rows, errors, bytes, budget } = result;
+        const under = rows.filter((r) => r.score < minimum).length;
+        text("summary", under + " of " + rows.length + " regions below " + minimum +
+          (budget ? " · JS " + money(bytes) + " of " + money(budget) + (bytes > budget ? " (over budget)" : "") : ""));
+        list("errors", errors);
+        const allIssues = [...result.issues, ...rows.flatMap((r) => r.issues.map((msg) => r.key + " · " + msg))];
+        text("findingCount", "All recorded issues for " + result.name + " (" + allIssues.length + ")");
+        id("more").hidden = !allIssues.length;
+        list("findings", allIssues);
+        id("inspection").hidden = !rows.length;
+        if (!rows.length) return;
+        lowest = rows.reduce((n, r, i) => r.score < rows[n].score ? i : n, 0);
+        text("rowCount", "All " + rows.length + " comparisons for " + result.name);
+        id("rows").replaceChildren(...rows.map((r, i) => {
+          const tr = document.createElement("tr");
+          const name = document.createElement("td");
+          const b = element("button", r.key);
+          b.onclick = () => { show(i); id("scenario").focus(); };
+          name.append(b);
+          const value = element("td", score(r.score));
+          if (r.score < minimum) value.className = "warning";
+          tr.append(name, value, element("td", count(r.changed) + " / " + count(r.total)), element("td", score(r.repeat)));
+          return tr;
+        }));
+        show(lowest);
+      }
+
+      function show(index) {
+        const { rows, actions } = current;
+        position = (index + rows.length) % rows.length;
+        const row = rows[position];
+        const [scenario, state, part] = row.key.split("/");
+        const keys = rows.map((r) => r.key.split("/"));
+        select("scenario", keys.map((k) => k[0]), scenario);
+        select("state", keys.filter((k) => k[0] === scenario).map((k) => k[1]), state);
+        select("part", keys.filter((k) => k[0] === scenario && k[1] === state).map((k) => k[2]), part);
+        text("index", (position + 1) + " / " + rows.length);
+        text("score", score(row.score) + " / 10" + (row.score === rows[lowest].score ? " · Lowest" : ""));
+        id("score").className = row.score < minimum ? "warning" : "";
+        text("pixels", count(row.changed) + " of " + count(row.total) + " pixels differ (" + (100 * row.changed / row.total).toFixed(2) + "%)");
+        text("repeat", "Repeat " + score(row.repeat) + " / 10");
+        const labels = ["HeroUI", candidate, "Difference"];
+        id("captures").replaceChildren(...row.images.map((asset, n) => {
+          const title = labels[n] + " · " + current.name + " · " + row.key;
+          const b = element("button", labels[n]);
+          const img = new Image();
+          img.alt = "";
+          img.src = "data:image/png;base64," + images[asset];
+          b.append(img);
+          b.setAttribute("aria-label", "Enlarge " + title);
+          b.onclick = () => {
+            text("caption", title);
+            id("large").src = img.src;
+            id("large").alt = title;
+            document.querySelector("dialog").showModal();
+          };
+          return b;
+        }));
+        const action = actions.find((a) => a.action === scenario + "/" + state);
+        const { ref, test, issues } = action;
+        const a = ref.boxes[part], b = test.boxes[part];
+        const pretty = (v) => typeof v === "number" ? Number(v.toFixed(3)) + " px" : v;
+        id("geometry").replaceChildren(...Object.keys(a).map((key) => {
+          const tr = document.createElement("tr");
+          if (row.issues.some((m) => m.startsWith(part + " " + key + " "))) tr.className = "warning";
+          tr.append(element("th", key), element("td", pretty(a[key])), element("td", pretty(b[key])));
+          return tr;
+        }));
+        text("motion", "Recorded animations · HeroUI " + ref.motion.length + " · " + candidate + " " + test.motion.length +
+          (issues.length ? "" : ". No action issues recorded."));
+        list("issues", issues);
+        text("trace", JSON.stringify({reference: ref.motion, comparison: test.motion}, null, 2));
+      }
+      for (const key of ["scenario","state","part"]) {
+        id(key).onchange = () => {
+          const prefix = ["scenario","state","part"].map((k) => id(k).value);
+          for (let n = 3; n > 0; n--) {
+            const i = current.rows.findIndex((r) => r.key.split("/").slice(0,n).join("/") === prefix.slice(0,n).join("/"));
+            if (i >= 0) return show(i);
+          }
+        };
+      }
+      id("worst").onclick = () => show(lowest);
+      id("back").onclick = () => show(position - 1);
+      id("next").onclick = () => show(position + 1);
+      choose(results[0]);
+    </script>
+  </body>
+</html>
