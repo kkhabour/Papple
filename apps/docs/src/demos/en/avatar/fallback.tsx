@@ -1,5 +1,5 @@
 import {Person} from "@gravity-ui/icons";
-import {Avatar} from "@heroui/react";
+import {Avatar} from "@papple/react";
 
 export function Fallback() {
   return (

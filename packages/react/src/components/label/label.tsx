@@ -1,9 +1,9 @@
 "use client";
 
-import type {LabelVariants} from "@heroui/styles";
+import type {LabelVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 
-import {labelVariants} from "@heroui/styles";
+import {labelVariants} from "@papple/styles";
 import {useMemo} from "react";
 import {Label as LabelPrimitive} from "react-aria-components/Label";
 
@@ -32,7 +32,7 @@ const LabelRoot = ({
   );
 };
 
-LabelRoot.displayName = "HeroUI.Label";
+LabelRoot.displayName = "Papple.Label";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

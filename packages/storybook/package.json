@@ -1,5 +1,5 @@
 {
-  "name": "@heroui/storybook",
+  "name": "@papple/storybook",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -12,8 +12,8 @@
   },
   "dependencies": {
     "@gravity-ui/icons": "2.23.1",
-    "@heroui/react": "workspace:*",
-    "@heroui/styles": "workspace:*",
+    "@papple/react": "workspace:*",
+    "@papple/styles": "workspace:*",
     "@iconify/react": "6.0.4",
     "apcach": "0.6.4",
     "culori": "4.0.2",
@@ -24,7 +24,7 @@
     "tailwind-variants": "4.1.0"
   },
   "devDependencies": {
-    "@heroui/standard": "workspace:*",
+    "@papple/standard": "workspace:*",
     "@storybook/addon-a11y": "10.6.8",
     "@storybook/addon-docs": "10.6.8",
     "@storybook/icons": "2.2.0",

@@ -1,8 +1,8 @@
 "use client";
 
 import {QrCode} from "@gravity-ui/icons";
-import {Button, Disclosure} from "@heroui/react";
 import {Icon} from "@iconify/react";
+import {Button, Disclosure} from "@papple/react";
 import React from "react";
 
 export function Basic() {
@@ -14,14 +14,14 @@ export function Basic() {
         <Disclosure.Heading>
           <Button slot="trigger" variant="secondary">
             <QrCode />
-            Preview HeroUI Native
+            Preview Papple Native
             <Disclosure.Indicator />
           </Button>
         </Disclosure.Heading>
         <Disclosure.Content>
           <Disclosure.Body className="shadow-panel flex flex-col items-center rounded-3xl bg-surface p-4 text-center">
             <p className="text-sm text-muted">
-              Scan this QR code with your camera app to preview the HeroUI native components.
+              Scan this QR code with your camera app to preview the Papple native components.
             </p>
             <img
               alt="Expo Go QR Code"

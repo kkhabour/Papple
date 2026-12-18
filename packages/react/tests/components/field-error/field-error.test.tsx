@@ -1,4 +1,4 @@
-import {render, screen} from "@heroui/testing/helpers";
+import {render, screen} from "@papple/testing/helpers";
 
 import {FieldError} from "@/components/field-error";
 import {Input} from "@/components/input";

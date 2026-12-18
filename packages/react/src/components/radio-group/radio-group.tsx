@@ -1,9 +1,9 @@
 "use client";
 
-import type {RadioGroupVariants} from "@heroui/styles";
+import type {RadioGroupVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 
-import {radioGroupVariants} from "@heroui/styles";
+import {radioGroupVariants} from "@papple/styles";
 import React from "react";
 import {RadioGroup as RadioGroupPrimitive} from "react-aria-components/RadioGroup";
 
@@ -29,7 +29,7 @@ const RadioGroupRoot = ({children, className, variant, ...props}: RadioGroupRoot
   );
 };
 
-RadioGroupRoot.displayName = "HeroUI.RadioGroup";
+RadioGroupRoot.displayName = "Papple.RadioGroup";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

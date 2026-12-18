@@ -77,7 +77,7 @@ export function WebMCPProvider() {
         }
       } catch (error) {
         if (!didWarn) {
-          console.warn("Unable to register HeroUI WebMCP tools", error);
+          console.warn("Unable to register Papple WebMCP tools", error);
           didWarn = true;
         }
       }

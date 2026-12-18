@@ -28,9 +28,9 @@ export type {KbdRootProps, KbdAbbrProps, KbdContentProps, KbdRootProps as KbdPro
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {kbdVariants} from "@heroui/styles";
+export {kbdVariants} from "@papple/styles";
 
-export type {KbdVariants} from "@heroui/styles";
+export type {KbdVariants} from "@papple/styles";
 
 /* -------------------------------------------------------------------------------------------------
  * Constants

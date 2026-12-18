@@ -1,4 +1,4 @@
-import {render} from "@heroui/testing/browser";
+import {render} from "@papple/testing/browser";
 import {page} from "vitest/browser";
 
 import {Button} from "@/components/button";

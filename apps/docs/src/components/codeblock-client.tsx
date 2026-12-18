@@ -3,7 +3,7 @@
 import type {CodeBlockProps} from "fumadocs-ui/components/codeblock";
 
 import {ChevronDown} from "@gravity-ui/icons";
-import {Button} from "@heroui/react";
+import {Button} from "@papple/react";
 import * as React from "react";
 
 import {useDictionary} from "@/hooks/use-dictionary";

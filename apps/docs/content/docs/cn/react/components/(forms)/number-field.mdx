@@ -16,7 +16,7 @@ links:
 ## 组件结构
 
 ```tsx
-import {NumberField, Label, Description, FieldError} from '@heroui/react';
+import {NumberField, Label, Description, FieldError} from '@papple/react';
 
 export default () => (
   <NumberField>
@@ -160,7 +160,7 @@ NumberField 组件支持两种视觉变体：
 
 ## 样式参考
 
-HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
+Papple 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
 
 ### CSS 类
 
@@ -272,9 +272,9 @@ NumberField 需要与以下独立组件组合使用，请分别导入并直接�
 - **NumberField.Input** – 数字输入字段
 - **NumberField.IncrementButton** – 用于增加数值的按钮
 - **NumberField.DecrementButton** – 用于减少数值的按钮
-- **Label** – 字段标签组件（`@heroui/react`）
-- **Description** – 辅助说明文本组件（`@heroui/react`）
-- **FieldError** – 校验错误信息组件（`@heroui/react`）
+- **Label** – 字段标签组件（`@papple/react`）
+- **Description** – 辅助说明文本组件（`@papple/react`）
+- **FieldError** – 校验错误信息组件（`@papple/react`）
 
 这些组件各自拥有 props API。请直接在 NumberField 内组合使用：
 

@@ -1,6 +1,6 @@
 import type {UseDisclosureGroupNavigationProps} from "@/components/disclosure-group";
 
-import {render, screen, setupUser} from "@heroui/testing/helpers";
+import {render, screen, setupUser} from "@papple/testing/helpers";
 
 import {useDisclosureGroupNavigation} from "@/components/disclosure-group";
 

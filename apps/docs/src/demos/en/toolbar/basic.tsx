@@ -6,7 +6,7 @@ import {
   ToggleButton,
   ToggleButtonGroup,
   Toolbar,
-} from "@heroui/react";
+} from "@papple/react";
 
 export function Basic() {
   return (

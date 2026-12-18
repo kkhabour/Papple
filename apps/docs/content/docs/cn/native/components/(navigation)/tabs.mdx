@@ -16,7 +16,7 @@ links:
 ## 导入
 
 ```tsx
-import { Tabs } from 'heroui-native';
+import { Tabs } from 'papple-native';
 ```
 
 ## 结构
@@ -262,7 +262,7 @@ import {
   Label,
   Tabs,
   TextField,
-} from 'heroui-native';
+} from 'papple-native';
 import { useState } from 'react';
 import { View, Text } from 'react-native';
 import Animated, {
@@ -513,7 +513,7 @@ export default function TabsExample() {
 在自定义组件或复合子组件中读取 Tabs 根上下文。
 
 ```tsx
-import { useTabs } from 'heroui-native';
+import { useTabs } from 'papple-native';
 
 const CustomComponent = () => {
   const { value, onValueChange, nativeID } = useTabs();
@@ -538,7 +538,7 @@ const CustomComponent = () => {
 读取标签测量上下文，用于管理各触发器的位置与尺寸。
 
 ```tsx
-import { useTabsMeasurements } from 'heroui-native';
+import { useTabsMeasurements } from 'papple-native';
 
 const CustomIndicator = () => {
   const { measurements, variant } = useTabsMeasurements();
@@ -571,7 +571,7 @@ const CustomIndicator = () => {
 在自定义组件或复合子组件中读取单个 `Tabs.Trigger` 的上下文。
 
 ```tsx
-import { useTabsTrigger } from 'heroui-native';
+import { useTabsTrigger } from 'papple-native';
 
 const CustomLabel = () => {
   const { value, isSelected, nativeID } = useTabsTrigger();

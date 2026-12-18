@@ -41,6 +41,6 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {colorInputGroupVariants} from "@heroui/styles";
+export {colorInputGroupVariants} from "@papple/styles";
 
-export type {ColorInputGroupVariants} from "@heroui/styles";
+export type {ColorInputGroupVariants} from "@papple/styles";

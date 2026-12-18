@@ -1,6 +1,6 @@
-export const I18N_ADDON_ID = "heroui-i18n-addon";
-export const I18N_GLOBAL_TYPE_ID = "heroui-i18n";
-export const I18N_PARAM_KEY = "heroui-i18n";
+export const I18N_ADDON_ID = "papple-i18n-addon";
+export const I18N_GLOBAL_TYPE_ID = "papple-i18n";
+export const I18N_PARAM_KEY = "papple-i18n";
 
 export const LOCALES = [
   {

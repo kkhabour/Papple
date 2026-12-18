@@ -3,10 +3,10 @@
 import type {Booleanish} from "../../utils/assertion";
 import type {DOMRenderProps} from "../../utils/dom";
 import type {SurfaceVariants} from "../surface";
-import type {AutocompleteVariants} from "@heroui/styles";
+import type {AutocompleteVariants} from "@papple/styles";
 import type {ComponentPropsWithRef, ReactNode, RefObject} from "react";
 
-import {autocompleteVariants} from "@heroui/styles";
+import {autocompleteVariants} from "@papple/styles";
 import React, {createContext, use, useCallback, useRef, useState} from "react";
 import {mergeRefs} from "react-aria/mergeRefs";
 import {useIsHidden} from "react-aria/private/collections/Hidden";
@@ -94,7 +94,7 @@ const AutocompleteRoot = <T extends object = object, M extends "single" | "multi
   );
 };
 
-AutocompleteRoot.displayName = "HeroUI.Autocomplete";
+AutocompleteRoot.displayName = "Papple.Autocomplete";
 
 /* -------------------------------------------------------------------------------------------------
  * Autocomplete Trigger
@@ -156,7 +156,7 @@ const AutocompleteTrigger = ({
   );
 };
 
-AutocompleteTrigger.displayName = "HeroUI.Autocomplete.Trigger";
+AutocompleteTrigger.displayName = "Papple.Autocomplete.Trigger";
 
 /* -------------------------------------------------------------------------------------------------
  * Autocomplete Value
@@ -177,7 +177,7 @@ const AutocompleteValue = ({children, className, ...props}: AutocompleteValuePro
   );
 };
 
-AutocompleteValue.displayName = "HeroUI.Autocomplete.Value";
+AutocompleteValue.displayName = "Papple.Autocomplete.Value";
 
 /* -------------------------------------------------------------------------------------------------
  * Autocomplete Indicator
@@ -232,7 +232,7 @@ const AutocompleteIndicator = <E extends keyof React.JSX.IntrinsicElements = "sv
   );
 };
 
-AutocompleteIndicator.displayName = "HeroUI.Autocomplete.Indicator";
+AutocompleteIndicator.displayName = "Papple.Autocomplete.Indicator";
 
 /* -------------------------------------------------------------------------------------------------
  * Autocomplete Popover
@@ -296,7 +296,7 @@ const AutocompletePopover = ({
   );
 };
 
-AutocompletePopover.displayName = "HeroUI.Autocomplete.Popover";
+AutocompletePopover.displayName = "Papple.Autocomplete.Popover";
 
 /* -------------------------------------------------------------------------------------------------
  * Autocomplete Filter
@@ -311,7 +311,7 @@ const AutocompleteFilter = ({children, ...props}: AutocompleteFilterProps) => {
   );
 };
 
-AutocompleteFilter.displayName = "HeroUI.Autocomplete.Filter";
+AutocompleteFilter.displayName = "Papple.Autocomplete.Filter";
 
 /* -------------------------------------------------------------------------------------------------
  * Autocomplete Clear Button
@@ -373,7 +373,7 @@ const AutocompleteClearButton = <E extends keyof React.JSX.IntrinsicElements = "
   );
 };
 
-AutocompleteClearButton.displayName = "HeroUI.Autocomplete.ClearButton";
+AutocompleteClearButton.displayName = "Papple.Autocomplete.ClearButton";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

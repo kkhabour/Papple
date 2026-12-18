@@ -92,7 +92,7 @@ describe("Docs redirects", () => {
     ["/docs/frameworks/nextjs", "/docs/react/getting-started/frameworks"],
     ["/docs/customization/create-theme", "/docs/react/getting-started/theming"],
     ["/docs/customization/theme", "/docs/react/getting-started/theming"],
-    ["/docs/guide/nextui-to-heroui", "/docs/react/migration"],
+    ["/docs/guide/nextui-to-papple", "/docs/react/migration"],
   ])("maps legacy %s into the React docs namespace", async (source, destination) => {
     const redirects = await getRedirects();
 
@@ -112,7 +112,7 @@ describe("Docs redirects", () => {
 });
 
 describe("Leaked and placeholder paths", () => {
-  it.each(["/en/src/uniwind.d.ts", "/en/node_modules/heroui-native/lib"])(
+  it.each(["/en/src/uniwind.d.ts", "/en/node_modules/papple-native/lib"])(
     "returns 410 for %s",
     (pathname) => {
       const response = proxy(new NextRequest(`https://heroui.com${pathname}`));

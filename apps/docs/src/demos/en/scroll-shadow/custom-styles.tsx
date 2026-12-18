@@ -1,4 +1,4 @@
-import {ScrollShadow} from "@heroui/react";
+import {ScrollShadow} from "@papple/react";
 
 const entries = [
   "Reviewed quarterly goals with the design team.",

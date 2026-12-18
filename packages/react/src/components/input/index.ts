@@ -24,6 +24,6 @@ export type {InputRootProps, InputRootProps as InputProps} from "./input";
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {inputVariants} from "@heroui/styles";
+export {inputVariants} from "@papple/styles";
 
-export type {InputVariants} from "@heroui/styles";
+export type {InputVariants} from "@papple/styles";

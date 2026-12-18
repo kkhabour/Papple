@@ -1,6 +1,6 @@
 import type {ReactNode} from "react";
 
-import {render} from "@heroui/testing/browser";
+import {render} from "@papple/testing/browser";
 
 import {Description} from "@/components/description";
 import {Label} from "@/components/label";
@@ -12,7 +12,7 @@ import "@/styles.css";
 const ICON_SIZE = 16;
 const LONG_WORD = "Entlassungsanfragebearbeitung";
 
-// Inline sizes: the compiled stylesheet only ships the utilities HeroUI itself uses.
+// Inline sizes: the compiled stylesheet only ships the utilities Papple itself uses.
 const Icon = () => <svg aria-hidden data-testid="icon" height={ICON_SIZE} width={ICON_SIZE} />;
 
 const Column = ({children}: {children: ReactNode}) => (

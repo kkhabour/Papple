@@ -1,6 +1,6 @@
 "use client";
 
-import {Tabs} from "@heroui/react";
+import {Tabs} from "@papple/react";
 
 import {useDictionary} from "@/hooks/use-dictionary";
 

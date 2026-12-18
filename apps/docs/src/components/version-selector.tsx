@@ -1,7 +1,7 @@
 "use client";
 
 import {ChevronDown} from "@gravity-ui/icons";
-import {Popover} from "@heroui/react";
+import {Popover} from "@papple/react";
 import {useState} from "react";
 
 import {useCurrentFramework} from "@/hooks/use-current-framework";

@@ -1,5 +1,5 @@
-import {render} from "@heroui/testing/browser";
-import {isDocumentScrollLocked} from "@heroui/testing/helpers";
+import {render} from "@papple/testing/browser";
+import {isDocumentScrollLocked} from "@papple/testing/helpers";
 import {page, userEvent} from "vitest/browser";
 
 import {Modal} from "@/components/modal";
@@ -90,9 +90,9 @@ describe("Modal (browser)", () => {
     const containerMotion = animatedProperties(container);
     const backdropMotion = animatedProperties(backdrop);
 
-    expect(containerMotion.animation?.animationName).toMatch(/^heroui-overlay-enter-105/);
+    expect(containerMotion.animation?.animationName).toMatch(/^papple-overlay-enter-105/);
     expect(containerMotion.properties).toEqual(["opacity", "transform"]);
-    expect(backdropMotion.animation?.animationName).toBe("heroui-overlay-fade-in");
+    expect(backdropMotion.animation?.animationName).toBe("papple-overlay-fade-in");
     expect(backdropMotion.properties).toEqual(["opacity"]);
   });
 
@@ -129,7 +129,7 @@ describe("Modal (browser)", () => {
       ?.getAnimations()
       .find((item): item is CSSAnimation => item instanceof CSSAnimation);
 
-    expect(animation?.animationName).toBe("heroui-overlay-exit");
+    expect(animation?.animationName).toBe("papple-overlay-exit");
     expect(getComputedStyle(container!).animationFillMode).toBe("none");
     expect(animatedProperties(container!).properties).toEqual(["opacity", "transform"]);
   });

@@ -1,6 +1,6 @@
 "use client";
 
-import {Button, Spinner} from "@heroui/react";
+import {Button, Spinner} from "@papple/react";
 import React from "react";
 
 export function Loading() {

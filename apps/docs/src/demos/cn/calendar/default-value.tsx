@@ -1,7 +1,7 @@
 "use client";
 
-import {Calendar} from "@heroui/react";
 import {parseDate} from "@internationalized/date";
+import {Calendar} from "@papple/react";
 
 export function DefaultValue() {
   return (

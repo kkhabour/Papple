@@ -30,5 +30,5 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {listboxItemVariants} from "@heroui/styles";
-export type {ListBoxItemVariants} from "@heroui/styles";
+export {listboxItemVariants} from "@papple/styles";
+export type {ListBoxItemVariants} from "@papple/styles";

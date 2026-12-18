@@ -10,7 +10,7 @@ github:
   <span className="text-sm text-muted">May 26, 2026</span>
 </div>
 
-HeroUI Native v1.0.4 renames the `Text` typography primitive to `Typography` to free up React Native's `Text` name and align with semantic typography usage, while keeping the existing `Text` exports as deprecated aliases for a seamless upgrade. This release also refines soft-foreground color tokens across Alert, Avatar, Button, Chip, and Toast for better contrast on soft backgrounds, ships a new optional `heroui-native/styles/vibrant` palette, documents the iOS native-modal offset workaround for Menu, Popover, and Select, and upgrades the example app to Expo 56 / React Native 0.85.
+Papple Native v1.0.4 renames the `Text` typography primitive to `Typography` to free up React Native's `Text` name and align with semantic typography usage, while keeping the existing `Text` exports as deprecated aliases for a seamless upgrade. This release also refines soft-foreground color tokens across Alert, Avatar, Button, Chip, and Toast for better contrast on soft backgrounds, ships a new optional `papple-native/styles/vibrant` palette, documents the iOS native-modal offset workaround for Menu, Popover, and Select, and upgrades the example app to Expo 56 / React Native 0.85.
 
 ## Installation
 
@@ -19,28 +19,28 @@ Update to the latest version:
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
 <Tab value="npm">
   ```bash
-  npm i heroui-native
+  npm i papple-native
   ```
 </Tab>
 <Tab value="pnpm">
   ``` bash
-  pnpm add heroui-native
+  pnpm add papple-native
   ```
 </Tab>
 <Tab value="yarn">
   ```bash
-  yarn add heroui-native
+  yarn add papple-native
   ```
 </Tab>
 <Tab value="bun">
   ```bash
-  bun add heroui-native
+  bun add papple-native
   ```
 </Tab>
 </Tabs>
 
 <Callout type="info">
-  **Using AI assistants?** Simply prompt "Hey Cursor, update HeroUI Native to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [HeroUI Native MCP Server](/docs/native/getting-started/mcp-server).
+  **Using AI assistants?** Simply prompt "Hey Cursor, update Papple Native to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [Papple Native MCP Server](/docs/native/getting-started/mcp-server).
 </Callout>
 
 ## Try It on Your Device
@@ -54,7 +54,7 @@ Update to the latest version:
 The library's typography primitive has been renamed from `Text` to `Typography` to avoid clashing with React Native's built-in `Text` and to better describe its purpose as a semantic typography system. The component's API, variants, and behavior are unchanged: only the public name moves.
 
 ```tsx
-import { Typography } from "heroui-native";
+import { Typography } from "papple-native";
 import { View } from "react-native";
 
 export function Example() {
@@ -68,7 +68,7 @@ export function Example() {
       <Typography.Paragraph color="muted" type="body-sm">
         Smaller supporting text for captions or footnotes.
       </Typography.Paragraph>
-      <Typography.Code>npm install heroui-native</Typography.Code>
+      <Typography.Code>npm install papple-native</Typography.Code>
     </View>
   );
 }
@@ -83,27 +83,27 @@ export function Example() {
 - JSDoc and component docs updated to reference Typography and the new docs URL
 
 <Callout type="info">
-  **No migration required.** Existing `import { Text } from "heroui-native"` continues to work via deprecated re-exports. Migrate to `Typography` at your convenience before a future major release removes the deprecated aliases.
+  **No migration required.** Existing `import { Text } from "papple-native"` continues to work via deprecated re-exports. Migrate to `Typography` at your convenience before a future major release removes the deprecated aliases.
 </Callout>
 
 **Related PR:** [#417](https://github.com/heroui-inc/heroui-native/pull/417)
 
 ### Vibrant Theme Palette (Optional)
 
-A new optional `heroui-native/styles/vibrant` stylesheet is available for apps that prefer more saturated brand colors on soft variants. It keeps the readability improvements from the refined soft-foreground tokens while preserving high color saturation for icons and text on soft backgrounds.
+A new optional `papple-native/styles/vibrant` stylesheet is available for apps that prefer more saturated brand colors on soft variants. It keeps the readability improvements from the refined soft-foreground tokens while preserving high color saturation for icons and text on soft backgrounds.
 
 **Usage:**
 
 ```ts
 // Default refined soft-foreground palette
-import "heroui-native/styles";
+import "papple-native/styles";
 
 // Or, opt into the vibrant palette
-import "heroui-native/styles";
-import "heroui-native/styles/vibrant";
+import "papple-native/styles";
+import "papple-native/styles/vibrant";
 ```
 
-Import `heroui-native/styles/vibrant` after the base styles to override soft-foreground tokens with the more saturated values. No component code changes are required to opt in.
+Import `papple-native/styles/vibrant` after the base styles to override soft-foreground tokens with the more saturated values. No component code changes are required to opt in.
 
 **Related PR:** [#420](https://github.com/heroui-inc/heroui-native/pull/420)
 
@@ -117,7 +117,7 @@ The [Alert](/docs/native/components/alert), [Avatar](/docs/native/components/ava
 
 - Soft foreground tokens (`accent-soft-foreground`, `success-soft-foreground`, `warning-soft-foreground`, `danger-soft-foreground`, `default-soft-foreground`) are computed via `color-mix` in `theme.css` for improved readability on soft backgrounds
 - Alert, Avatar, Button, Chip, and Toast styles (and their internal hooks) consume the new soft-foreground tokens instead of raw semantic colors like `text-accent` or `text-success`
-- A new optional `heroui-native/styles/vibrant` export preserves saturated brand colors on soft variants for apps that want a more vivid look
+- A new optional `papple-native/styles/vibrant` export preserves saturated brand colors on soft variants for apps that want a more vivid look
 - Example app demos for Alert, Avatar, Button, Chip, and Toast were updated to match the refined color usage
 
 Component props and public APIs are unchanged: only the color values applied to soft variants. Apps relying on the default theme will see softer, more legible icon and label colors on soft variants out of the box.
@@ -144,7 +144,7 @@ The [`useThemeColor`](/docs/native/hooks/use-theme-color) hook now exposes addit
 **New Capability:**
 
 ```tsx
-import { useThemeColor } from "heroui-native";
+import { useThemeColor } from "papple-native";
 
 const colors = useThemeColor([
   "default-soft",
@@ -168,7 +168,7 @@ Apps using removed `useThemeColor` keys (`on-surface-*`) or the previous `overla
 
 ### `@gorhom/bottom-sheet` Peer Range Updated
 
-The peer dependency range for `@gorhom/bottom-sheet` has been bumped from `^5.2.8` to `^5.2.9`. Apps that use HeroUI Native's [BottomSheet](/docs/native/components/bottom-sheet) component (or any of `Menu` / `Popover` / `Select` with `presentation="bottom-sheet"`) should ensure they are on a compatible version:
+The peer dependency range for `@gorhom/bottom-sheet` has been bumped from `^5.2.8` to `^5.2.9`. Apps that use Papple Native's [BottomSheet](/docs/native/components/bottom-sheet) component (or any of `Menu` / `Popover` / `Select` with `presentation="bottom-sheet"`) should ensure they are on a compatible version:
 
 ```bash
 npm i @gorhom/bottom-sheet@^5.2.9
@@ -195,7 +195,7 @@ Additional housekeeping included in this upgrade:
 - Replaced deprecated `StyleSheet.absoluteFillObject` with `StyleSheet.absoluteFill` in input-otp and showcases
 - Migrated `useFocusEffect` / `useHeaderHeight` imports to `expo-router`
 - Removed unused `example/src/components/safe-area-view.tsx`, `eas.json`, and stale `newArchEnabled` / `edgeToEdgeEnabled` flags
-- Example app slug/bundle renamed to `heroui-native-oss`; Android `WithStateToggle` padding adjusted
+- Example app slug/bundle renamed to `papple-native-oss`; Android `WithStateToggle` padding adjusted
 
 **Related PR:** [#421](https://github.com/heroui-inc/heroui-native/pull/421)
 
@@ -215,7 +215,7 @@ The [Menu](/docs/native/components/menu), [Popover](/docs/native/components/popo
 
 ```tsx
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Popover } from "heroui-native";
+import { Popover } from "papple-native";
 
 const insets = useSafeAreaInsets();
 
@@ -250,7 +250,7 @@ The `Text` component and related exports are now **deprecated** in favor of `Typ
 
 ```tsx
 // Deprecated (still works)
-import { Text, textClassNames, type TextProps } from "heroui-native";
+import { Text, textClassNames, type TextProps } from "papple-native";
 
 <Text.Heading type="h1">Welcome</Text.Heading>;
 
@@ -259,7 +259,7 @@ import {
   Typography,
   typographyClassNames,
   type TypographyProps,
-} from "heroui-native";
+} from "papple-native";
 
 <Typography.Heading type="h1">Welcome</Typography.Heading>;
 ```

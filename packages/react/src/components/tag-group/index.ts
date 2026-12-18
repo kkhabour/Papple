@@ -30,6 +30,6 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {tagGroupVariants} from "@heroui/styles";
+export {tagGroupVariants} from "@papple/styles";
 
-export type {TagGroupVariants} from "@heroui/styles";
+export type {TagGroupVariants} from "@papple/styles";

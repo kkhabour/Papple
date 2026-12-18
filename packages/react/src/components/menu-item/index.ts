@@ -33,5 +33,5 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {menuItemVariants} from "@heroui/styles";
-export type {MenuItemVariants} from "@heroui/styles";
+export {menuItemVariants} from "@papple/styles";
+export type {MenuItemVariants} from "@papple/styles";

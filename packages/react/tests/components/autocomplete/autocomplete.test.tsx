@@ -1,6 +1,6 @@
 import type {Key} from "react-aria-components";
 
-import {User, act, cleanup, render, runAllTimers, screen, setupUser} from "@heroui/testing/helpers";
+import {User, act, cleanup, render, runAllTimers, screen, setupUser} from "@papple/testing/helpers";
 import {useFilter} from "react-aria-components/Autocomplete";
 
 import {Autocomplete} from "@/components/autocomplete";

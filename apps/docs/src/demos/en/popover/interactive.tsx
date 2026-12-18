@@ -1,6 +1,6 @@
 "use client";
 
-import {Avatar, Button, Popover} from "@heroui/react";
+import {Avatar, Button, Popover} from "@papple/react";
 import {useState} from "react";
 
 export function PopoverInteractive() {

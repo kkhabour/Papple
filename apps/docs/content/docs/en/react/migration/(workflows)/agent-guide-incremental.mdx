@@ -1,12 +1,12 @@
 ---
 title: Agent Migration Guide - Incremental Migration with Coexistence
-description: Incremental coexistence migration guide for AI assistants helping migrate HeroUI v2 to v3
+description: Incremental coexistence migration guide for AI assistants helping migrate Papple v2 to v3
 index: false
 ---
 
 ## Overview
 
-This guide is designed for AI assistants (agents) helping users migrate from HeroUI v2 to v3 using **incremental coexistence migration**. This approach allows v2 and v3 components to work side-by-side, enabling component-by-component migration while keeping the project functional.
+This guide is designed for AI assistants (agents) helping users migrate from Papple v2 to v3 using **incremental coexistence migration**. This approach allows v2 and v3 components to work side-by-side, enabling component-by-component migration while keeping the project functional.
 
 <Callout type="info">
   **Key Difference**: Unlike full migration, incremental coexistence migration allows the project to remain functional during migration. Both v2 and v3 components can coexist temporarily.
@@ -41,12 +41,12 @@ For detailed setup and migration instructions, see the [Incremental Migration Gu
 For projects using incremental coexistence strategies, agents should:
 
 1. **Identify the strategy**: Check if project uses pnpm aliases (Strategy A) or component packages (Strategy B)
-   - **Strategy A**: Look for aliases like `"@heroui-v3/react": "npm:@heroui/react@latest"` in package.json
-   - **Strategy B**: Look for component-specific packages like `@heroui/button`, `@heroui/card` alongside `@heroui/react`
+   - **Strategy A**: Look for aliases like `"@papple-v3/react": "npm:@papple/react@latest"` in package.json
+   - **Strategy B**: Look for component-specific packages like `@papple/button`, `@papple/card` alongside `@papple/react`
 
 2. **Verify setup**: Ensure the coexistence setup is correct:
-   - Strategy A: Both `@heroui/react` (v2) and `@heroui-v3/react` (v3 alias) are installed
-   - Strategy B: `@heroui/react` (v3) and component packages like `@heroui/button` (v2) are installed
+   - Strategy A: Both `@papple/react` (v2) and `@papple-v3/react` (v3 alias) are installed
+   - Strategy B: `@papple/react` (v3) and component packages like `@papple/button` (v2) are installed
    - CSS is configured for both versions (see CSS Configuration section)
 
 ## Component-by-Component Migration Guidance
@@ -58,8 +58,8 @@ For projects using incremental coexistence strategies, agents should:
    - Use `get_component_migration_guides` MCP tool to fetch component-specific guide
 
 2. **Update imports**
-   - Change imports from `@heroui/react` to `@heroui-v3/react`
-   - Example: `import {Button} from "@heroui/react"` → `import {Button} from "@heroui-v3/react"`
+   - Change imports from `@papple/react` to `@papple-v3/react`
+   - Example: `import {Button} from "@papple/react"` → `import {Button} from "@papple-v3/react"`
 
 3. **Update component code**
    - Follow component migration guide from `get_component_migration_guides` tool
@@ -82,12 +82,12 @@ For projects using incremental coexistence strategies, agents should:
    - Use `get_component_migration_guides` MCP tool to fetch component-specific guide
 
 2. **Remove component package**
-   - Remove the v2 component package from dependencies (e.g., `@heroui/button`)
+   - Remove the v2 component package from dependencies (e.g., `@papple/button`)
    - Update package.json
 
 3. **Update imports**
-   - Change imports from component package to `@heroui/react` (v3)
-   - Example: `import {Card} from "@heroui/card"` → `import {Card} from "@heroui/react"`
+   - Change imports from component package to `@papple/react` (v3)
+   - Example: `import {Card} from "@papple/card"` → `import {Card} from "@papple/react"`
 
 4. **Update component code**
    - Follow component migration guide from `get_component_migration_guides` tool
@@ -120,7 +120,7 @@ During coexistence, both v2 and v3 CSS systems will be loaded. Agents should:
    - Verify both CSS imports are present and in correct order
 
 2. **Guide conflict resolution**
-   - Ensure CSS import order: `tailwindcss` first, then `@heroui/styles`
+   - Ensure CSS import order: `tailwindcss` first, then `@papple/styles`
    - Check Tailwind config has v2 plugin configured
    - Verify v3 CSS is imported correctly
 
@@ -144,17 +144,17 @@ Use the `get_component_migration_guides` MCP tool to fetch detailed guides for e
 Once all components are migrated:
 
 1. **Remove v2 dependencies**
-   - Strategy A: Remove `@heroui/react`, `@heroui/theme`, and aliases
-   - Strategy B: Remove all remaining `@heroui/*` component packages
+   - Strategy A: Remove `@papple/react`, `@papple/theme`, and aliases
+   - Strategy B: Remove all remaining `@papple/*` component packages
    - If the project contains v2 removed components (Code, Image, Navbar, Ripple, Snippet, Spacer, User), inform the user they may ask to remove them later using the provided guides.
 
 2. **Update all imports**
-   - Strategy A: Change `@heroui-v3/react` → `@heroui/react`
-   - Strategy B: All imports should already be `@heroui/react` (v3)
+   - Strategy A: Change `@papple-v3/react` → `@papple/react`
+   - Strategy B: All imports should already be `@papple/react` (v3)
 
 3. **Update CSS configuration**
    - Remove v2 Tailwind plugin from config
-   - Keep only `@import "@heroui/styles";`
+   - Keep only `@import "@papple/styles";`
    - Remove v2 CSS imports
 
 4. **Complete styling migration**
@@ -185,7 +185,7 @@ Once all components are migrated:
 - Smaller projects that can migrate quickly
 - Projects where temporary broken state is acceptable
 - Teams that prefer all-at-once migration
-- Projects using unified `@heroui/react` package (Strategy A can work but full migration may be simpler)
+- Projects using unified `@papple/react` package (Strategy A can work but full migration may be simpler)
 
 ## Best Practices for Agents
 
@@ -246,7 +246,7 @@ Once all components are migrated:
 After completing migration:
 
 1. Remove v2 dependencies (already done in completion steps)
-2. Switch from Migration MCP to `heroui-react` MCP for v3 development
+2. Switch from Migration MCP to `papple-react` MCP for v3 development
 3. Update documentation references
 4. Run final verification
 5. Complete styling migration

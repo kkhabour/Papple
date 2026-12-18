@@ -1,5 +1,5 @@
-import {render} from "@heroui/testing/browser";
 import {CalendarDate} from "@internationalized/date";
+import {render} from "@papple/testing/browser";
 import {page} from "vitest/browser";
 
 import {I18nProvider} from "@/components/rac";

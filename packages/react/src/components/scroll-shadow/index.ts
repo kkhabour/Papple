@@ -28,9 +28,9 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {scrollShadowVariants} from "@heroui/styles";
+export {scrollShadowVariants} from "@papple/styles";
 
-export type {ScrollShadowVariants} from "@heroui/styles";
+export type {ScrollShadowVariants} from "@papple/styles";
 
 /* -------------------------------------------------------------------------------------------------
  * Hooks

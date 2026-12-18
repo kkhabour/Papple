@@ -5,9 +5,9 @@
  * them onto the element they configure:
  *
  * ```tsx
- * import type {ButtonProps} from "@heroui/react";
+ * import type {ButtonProps} from "@papple/react";
  *
- * import {Button} from "@heroui/react";
+ * import {Button} from "@papple/react";
  *
  * export function Basic(props: ButtonProps) {
  *   return <Button {...props}>Click me</Button>;

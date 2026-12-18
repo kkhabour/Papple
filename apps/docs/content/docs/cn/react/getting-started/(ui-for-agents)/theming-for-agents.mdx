@@ -1,10 +1,10 @@
 ---
 title: 主题
-description: 让编码代理通过 CSS 全局定制 HeroUI，并创建完整的主题
+description: 让编码代理通过 CSS 全局定制 Papple，并创建完整的主题
 icon: new
 ---
 
-`heroui-theming` skill 让你的编码代理学会在整个应用范围内重新设计 HeroUI 的样式，或者根据你描述的视觉风格构建一套完整的浅色与深色主题。
+`papple-theming` skill 让你的编码代理学会在整个应用范围内重新设计 Papple 的样式，或者根据你描述的视觉风格构建一套完整的浅色与深色主题。
 
 <Callout>
   **更喜欢可视化工具？** [主题构建器](/themes) 可以让你手动调整颜色、圆角和字体，并导出 CSS。当你想更进一步时再使用代理：重塑组件外观、添加新的变体，或打造完整的视觉风格。
@@ -12,7 +12,7 @@ icon: new
 
 ## 为什么可行
 
-HeroUI 将外观与行为放在不同的包中。`@heroui/react` 负责行为与无障碍；所有视觉内容都以纯 CSS 的形式存放在 `@heroui/styles` 中：
+Papple 将外观与行为放在不同的包中。`@papple/react` 负责行为与无障碍；所有视觉内容都以纯 CSS 的形式存放在 `@papple/styles` 中：
 
 - **主题 token**：CSS 变量，例如 `--accent`、`--radius` 和 `--surface-shadow`
 - **组件类名**：可读的 [BEM](https://bem.info/) 命名，例如 `.button`、`.button--primary` 和 `.card__header`
@@ -23,27 +23,27 @@ HeroUI 将外观与行为放在不同的包中。`@heroui/react` 负责行为与
 ## 安装 Skill
 
 ```bash
-curl -fsSL https://heroui.com/install | bash -s heroui-theming
+curl -fsSL https://heroui.com/install | bash -s papple-theming
 ```
 
 如果只想安装到单个项目，请在项目根目录下运行：
 
 ```bash
-curl -fsSL https://heroui.com/install | HEROUI_SKILL_SCOPE=project bash -s heroui-theming
+curl -fsSL https://heroui.com/install | PAPPLE_SKILL_SCOPE=project bash -s papple-theming
 ```
 
-你的代理会自动发现该 skill，你也可以通过 `/heroui-theming` 直接调用。支持的工具以及用于构建 UI 的 `heroui-react` skill，请参见 [Agent Skills](/docs/react/getting-started/agent-skills)。
+你的代理会自动发现该 skill，你也可以通过 `/papple-theming` 直接调用。支持的工具以及用于构建 UI 的 `papple-react` skill，请参见 [Agent Skills](/docs/react/getting-started/agent-skills)。
 
 ## 可以尝试的提示词
 
 ### 全局定制
 
 ```text
-Globally make all HeroUI buttons uppercase with wider letter spacing, and give every card a 1px border. Keep hover, pressed, focus, and disabled states working in light and dark mode.
+Globally make all Papple buttons uppercase with wider letter spacing, and give every card a 1px border. Keep hover, pressed, focus, and disabled states working in light and dark mode.
 ```
 
 ```text
-Change the HeroUI brand color to a deep violet, make everything less rounded, and flatten the shadows. Use theme tokens only.
+Change the Papple brand color to a deep violet, make everything less rounded, and flatten the shadows. Use theme tokens only.
 ```
 
 ```text
@@ -53,11 +53,11 @@ Add a "brand" button variant with a green background that I can use next to the 
 ### 创建主题
 
 ```text
-Create a HeroUI theme called "arcade": chunky and playful, thick dark outlines, hard offset shadows instead of soft ones, saturated candy colors, and buttons that press down like keys. Include light and dark variants.
+Create a Papple theme called "arcade": chunky and playful, thick dark outlines, hard offset shadows instead of soft ones, saturated candy colors, and buttons that press down like keys. Include light and dark variants.
 ```
 
 ```text
-Create a HeroUI theme called "ledger" for a finance dashboard: calm, dense, low contrast surfaces, hairline borders, almost no shadows, a single navy accent. Light and dark.
+Create a Papple theme called "ledger" for a finance dashboard: calm, dense, low contrast surfaces, hairline borders, almost no shadows, a single navy accent. Light and dark.
 ```
 
 ```text
@@ -73,16 +73,16 @@ We use the "<preset>" theme. Keep how its controls look, but switch it to our pa
 ### 不使用 React
 
 ```text
-Style this plain HTML page with HeroUI's CSS from the CDN. Use the button, card, input, and switch classes, and theme it with our brand color.
+Style this plain HTML page with Papple's CSS from the CDN. Use the button, card, input, and switch classes, and theme it with our brand color.
 ```
 
 ## 代理会生成什么
 
-小的改动会直接写入你的主 CSS 文件，位于 HeroUI 导入之后：
+小的改动会直接写入你的主 CSS 文件，位于 Papple 导入之后：
 
 ```css title="app/globals.css"
 @import "tailwindcss";
-@import "@heroui/styles";
+@import "@papple/styles";
 
 @layer theme {
   :root {
@@ -115,11 +115,11 @@ src/themes/arcade/
 
 ## 应用主题
 
-在 HeroUI 之后导入主题：
+在 Papple 之后导入主题：
 
 ```css title="app/globals.css"
 @import "tailwindcss";
-@import "@heroui/styles";
+@import "@papple/styles";
 @import "../themes/arcade/index.css";
 ```
 
@@ -157,7 +157,7 @@ src/themes/arcade/
 ### 结构
 
 ```
-skills/heroui-theming/
+skills/papple-theming/
 ├── SKILL.md              # Mental model, decision ladder, rules
 ├── LICENSE.txt           # Apache License 2.0
 ├── references/
@@ -176,5 +176,5 @@ skills/heroui-theming/
 - [颜色](/docs/react/getting-started/colors)：语义化调色板
 - [样式](/docs/react/getting-started/styling)：为单个组件设置样式的方式
 - [深色模式](/docs/react/getting-started/dark-mode)：主题切换配置
-- [DESIGN.md](/docs/react/getting-started/design-md)：为代理提供 HeroUI 的默认视觉语言
-- [Agent Skills](/docs/react/getting-started/agent-skills)：用于构建 UI 的 `heroui-react` skill
+- [DESIGN.md](/docs/react/getting-started/design-md)：为代理提供 Papple 的默认视觉语言
+- [Agent Skills](/docs/react/getting-started/agent-skills)：用于构建 UI 的 `papple-react` skill

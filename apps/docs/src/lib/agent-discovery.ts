@@ -32,14 +32,14 @@ export const REACT_MCP_API_URL = "https://mcp-api.heroui.com";
 export const NATIVE_MCP_API_URL = "https://native-mcp-api.heroui.com";
 
 export const AGENT_SKILL_DESCRIPTIONS: Record<string, string> = {
-  "heroui-migration":
-    "Migrate projects from HeroUI v2 and NextUI patterns to HeroUI v3 with current guides and examples.",
-  "heroui-native":
-    "Build React Native applications with HeroUI Native components, theme variables, and documentation lookup.",
-  "heroui-react":
-    "Build React applications with HeroUI v3 components, theming, styling, and documentation lookup.",
-  "heroui-theming":
-    "Customize HeroUI v3 globally and author complete light and dark themes with CSS tokens and BEM overrides, on React or any framework.",
+  "papple-migration":
+    "Migrate projects from Papple v2 and NextUI patterns to Papple v3 with current guides and examples.",
+  "papple-native":
+    "Build React Native applications with Papple Native components, theme variables, and documentation lookup.",
+  "papple-react":
+    "Build React applications with Papple v3 components, theming, styling, and documentation lookup.",
+  "papple-theming":
+    "Customize Papple v3 globally and author complete light and dark themes with CSS tokens and BEM overrides, on React or any framework.",
 };
 
 export function normalizeOrigin(origin: string): string {

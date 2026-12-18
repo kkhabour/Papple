@@ -1,6 +1,6 @@
 "use client";
 
-import {Breadcrumbs} from "@heroui/react";
+import {Breadcrumbs} from "@papple/react";
 
 export default function BreadcrumbsDisabled() {
   return (

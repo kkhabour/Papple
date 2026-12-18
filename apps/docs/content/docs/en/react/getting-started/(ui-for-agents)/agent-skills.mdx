@@ -1,26 +1,26 @@
 ---
 title: Agent Skills
-description: Enable AI assistants to build UIs with HeroUI v3 components
+description: Enable AI assistants to build UIs with Papple v3 components
 ---
 
-HeroUI Skills give your AI assistant comprehensive knowledge of HeroUI v3 components, patterns, and best practices.
+Papple Skills give your AI assistant comprehensive knowledge of Papple v3 components, patterns, and best practices.
 
 <DocsImage
   src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/agent-skills.jpg"
   darkSrc="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/agent-skills-dark.jpg"
-  alt="HeroUI v3 MCP Server"
+  alt="Papple v3 MCP Server"
 />
 
 ### Installation
 
 ```bash
-curl -fsSL https://heroui.com/install | bash -s heroui-react
+curl -fsSL https://heroui.com/install | bash -s papple-react
 ```
 
 Or using the skills package:
 
 ```bash
-npx skills add heroui-inc/heroui
+npx skills add papple-inc/papple
 ```
 
 <span className="text-sm text-muted">
@@ -29,21 +29,21 @@ Support Claude Code, Cursor, OpenCode and more.
 
 ### Install Scope
 
-By default the install script writes to your home directory, so the skill is available in every project. Add `HEROUI_SKILL_SCOPE=project` and rerun it from a project root to install there instead: useful when only some of your projects use HeroUI and you don't want the skill in every agent's context.
+By default the install script writes to your home directory, so the skill is available in every project. Add `PAPPLE_SKILL_SCOPE=project` and rerun it from a project root to install there instead: useful when only some of your projects use Papple and you don't want the skill in every agent's context.
 
 ```bash
-curl -fsSL https://heroui.com/install | HEROUI_SKILL_SCOPE=project bash -s heroui-react
+curl -fsSL https://heroui.com/install | PAPPLE_SKILL_SCOPE=project bash -s papple-react
 ```
 
 Each detected tool gets the directory it reads from, inside the project: `.claude/skills/` for Claude Code, `.cursor/skills/` for Cursor, `.opencode/skills/` for OpenCode, and `.agents/skills/` for Codex and Antigravity.
 
 ### Usage
 
-Skills are **automatically discovered** by your AI assistant, or call it directly using `/heroui-react` command.
+Skills are **automatically discovered** by your AI assistant, or call it directly using `/papple-react` command.
 
 Simply ask your AI assistant to:
-- Build components using HeroUI v3
-- Create pages with HeroUI components
+- Build components using Papple v3
+- Create pages with Papple components
 - Customize themes and styles
 - Access component documentation
 
@@ -53,19 +53,19 @@ Simply ask your AI assistant to:
 
 ### Docs That Match Your Version
 
-When your project has `@heroui/react` installed, the skill reads component docs and guides from `node_modules/@heroui/react/docs/`, so they match the version you are on. Without the package, or for anything it does not ship, the skill fetches the latest docs from heroui.com.
+When your project has `@papple/react` installed, the skill reads component docs and guides from `node_modules/@papple/react/docs/`, so they match the version you are on. Without the package, or for anything it does not ship, the skill fetches the latest docs from papple.com.
 
 ### What's Included
 
-- HeroUI v3 installation guide
-- All HeroUI v3 components with props, examples, and usage patterns
+- Papple v3 installation guide
+- All Papple v3 components with props, examples, and usage patterns
 - Theming and styling guidelines
 - Design principles and composition patterns
 
 ### Structure
 
 ```
-skills/heroui-react/
+skills/papple-react/
 ├── SKILL.md              # Main skill documentation
 ├── LICENSE.txt           # Apache License 2.0
 └── scripts/              # Utility scripts

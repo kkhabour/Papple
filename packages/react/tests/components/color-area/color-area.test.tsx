@@ -1,6 +1,6 @@
 import type {Color} from "react-aria-components";
 
-import {act, render, screen, setupUser} from "@heroui/testing/helpers";
+import {act, render, screen, setupUser} from "@papple/testing/helpers";
 
 import {ColorArea} from "@/components/color-area";
 

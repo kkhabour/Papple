@@ -1,4 +1,4 @@
-import {User, cleanup, render, runAllTimers, screen, setupUser} from "@heroui/testing/helpers";
+import {User, cleanup, render, runAllTimers, screen, setupUser} from "@papple/testing/helpers";
 
 import {ModalFixture} from "./fixtures";
 

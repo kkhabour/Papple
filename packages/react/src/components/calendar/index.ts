@@ -114,8 +114,8 @@ export type {YearPickerContextValue} from "../calendar-year-picker";
 /* -------------------------------------------------------------------------------------------------
 | * Variants
 | * -----------------------------------------------------------------------------------------------*/
-export {calendarVariants} from "@heroui/styles";
+export {calendarVariants} from "@papple/styles";
 
-export type {CalendarVariants} from "@heroui/styles";
+export type {CalendarVariants} from "@papple/styles";
 
 export type {CalendarSelectionMode} from "react-aria-components/Calendar";

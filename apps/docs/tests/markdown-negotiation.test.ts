@@ -112,7 +112,7 @@ describe("Markdown content negotiation", () => {
 
       const response = await getMarkdown(
         new NextRequest("https://heroui.com/agent-markdown", {
-          headers: {"x-heroui-markdown-path": `/cn/docs${BUTTON_PATH}`},
+          headers: {"x-papple-markdown-path": `/cn/docs${BUTTON_PATH}`},
         }),
       );
 
@@ -128,7 +128,7 @@ describe("Markdown content negotiation", () => {
 
       const response = await getMarkdown(
         new NextRequest("https://heroui.com/agent-markdown", {
-          headers: {"x-heroui-markdown-path": "/en/docs/react/components/missing"},
+          headers: {"x-papple-markdown-path": "/en/docs/react/components/missing"},
         }),
       );
 

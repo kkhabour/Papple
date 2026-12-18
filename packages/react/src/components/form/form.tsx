@@ -14,7 +14,7 @@ const FormRoot = ({...props}: FormRootProps) => {
   return <FormPrimitive {...props} />;
 };
 
-FormRoot.displayName = "HeroUI.Form";
+FormRoot.displayName = "Papple.Form";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

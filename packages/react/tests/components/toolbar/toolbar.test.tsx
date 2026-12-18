@@ -1,4 +1,4 @@
-import {render, screen, setupUser} from "@heroui/testing/helpers";
+import {render, screen, setupUser} from "@papple/testing/helpers";
 import {ToggleButtonGroupContext} from "react-aria-components/ToggleButtonGroup";
 
 import {Button} from "@/components/button";

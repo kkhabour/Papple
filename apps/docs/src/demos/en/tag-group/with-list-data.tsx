@@ -1,8 +1,8 @@
 "use client";
 
-import type {Key} from "@heroui/react";
+import type {Key} from "@papple/react";
 
-import {Avatar, Description, EmptyState, Label, Tag, TagGroup, useListData} from "@heroui/react";
+import {Avatar, Description, EmptyState, Label, Tag, TagGroup, useListData} from "@papple/react";
 
 export function TagGroupWithListData() {
   type User = {

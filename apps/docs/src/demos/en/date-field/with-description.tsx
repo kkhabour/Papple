@@ -1,6 +1,6 @@
 "use client";
 
-import {DateField, Description, Label} from "@heroui/react";
+import {DateField, Description, Label} from "@papple/react";
 
 export function WithDescription() {
   return (

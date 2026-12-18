@@ -18,28 +18,28 @@ Beta 12 新增三个核心表单组件（InputOTP、Label、Description）强化
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
 <Tab value="npm">
   ```bash
-  npm i heroui-native@beta
+  npm i papple-native@beta
   ```
 </Tab>
 <Tab value="pnpm">
   ``` bash
-  pnpm add heroui-native@beta
+  pnpm add papple-native@beta
   ```
 </Tab>
 <Tab value="yarn">
   ```bash
-  yarn add heroui-native@beta
+  yarn add papple-native@beta
   ```
 </Tab>
 <Tab value="bun">
   ```bash
-  bun add heroui-native@beta
+  bun add papple-native@beta
   ```
 </Tab>
 </Tabs>
 
 <Callout type="info">
-  **使用 AI 助手？** 直接提示「Hey Cursor，把 HeroUI Native 升级到最新版本」，助手会自动比对版本并完成必要修改。了解更多请参见 [HeroUI Native MCP 服务器](/docs/native/getting-started/mcp-server)。
+  **使用 AI 助手？** 直接提示「Hey Cursor，把 Papple Native 升级到最新版本」，助手会自动比对版本并完成必要修改。了解更多请参见 [Papple Native MCP 服务器](/docs/native/getting-started/mcp-server)。
 </Callout>
 
 ## 抢先体验
@@ -107,7 +107,7 @@ InputOTP 为双因素认证、验证码、PIN 等场景提供完整方案：独�
 **用法：**
 
 ```tsx
-import { InputOTP, Label, Description } from "heroui-native";
+import { InputOTP, Label, Description } from "papple-native";
 
 export function Example() {
   return (
@@ -159,7 +159,7 @@ Label 为表单字段提供无障碍标签，内置必填星号、校验态与�
 **用法：**
 
 ```tsx
-import { Label, TextField } from "heroui-native";
+import { Label, TextField } from "papple-native";
 
 export function Example() {
   return (
@@ -196,7 +196,7 @@ Description 为表单字段提供无障碍辅助说明，默认弱化样式，�
 **用法：**
 
 ```tsx
-import { Description, TextField } from "heroui-native";
+import { Description, TextField } from "papple-native";
 
 export function Example() {
   return (
@@ -276,24 +276,24 @@ Dialog、Bottom Sheet、Popover 等弹层组件已修复通过 `isOpen` 的受�
 
 ## API 增强
 
-### HeroUINativeProvider 的 devInfo 配置
+### PappleNativeProvider 的 devInfo 配置
 
-`HeroUINativeProvider` 现支持 `devInfo` 配置项，便于开发与调试。
+`PappleNativeProvider` 现支持 `devInfo` 配置项，便于开发与调试。
 
 **新能力：**
 
 ```tsx
-import { HeroUINativeProvider } from "heroui-native";
+import { PappleNativeProvider } from "papple-native";
 
 export function App() {
   return (
-    <HeroUINativeProvider
+    <PappleNativeProvider
       devInfo={{
         // 开发期配置项
       }}
     >
       {/* 应用内容 */}
-    </HeroUINativeProvider>
+    </PappleNativeProvider>
   );
 }
 ```
@@ -307,7 +307,7 @@ export function App() {
 **新能力：**
 
 ```tsx
-import { Checkbox, Radio, TextField, InputOTP } from "heroui-native";
+import { Checkbox, Radio, TextField, InputOTP } from "papple-native";
 
 <Checkbox variant="bordered" style={{ variant: "flat" }}>
   Option 1

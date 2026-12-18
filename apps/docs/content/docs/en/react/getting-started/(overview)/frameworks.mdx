@@ -1,6 +1,6 @@
 ---
 title: Frameworks
-description: Integrate HeroUI with your framework
+description: Integrate Papple with your framework
 icon: layers
 ---
 
@@ -11,33 +11,33 @@ icon: layers
 <Tabs items={["App Router", "Pages Router"]}>
   <Tab value="App Router">
     ```bash
-    npx heroui-cli@latest init -t app
+    npx papple-cli@latest init -t app
     ```
   </Tab>
   <Tab value="Pages Router">
     ```bash
-    npx heroui-cli@latest init -t pages
+    npx papple-cli@latest init -t pages
     ```
   </Tab>
 </Tabs>
 
 <Callout>
-  `-t` skips the template picker. You are still prompted for a project name and package manager - pass them directly to skip all prompts: `npx heroui-cli@latest init my-app -t app -p pnpm`. Then open your new folder and install dependencies (for example `pnpm install`).
+  `-t` skips the template picker. You are still prompted for a project name and package manager - pass them directly to skip all prompts: `npx papple-cli@latest init my-app -t app -p pnpm`. Then open your new folder and install dependencies (for example `pnpm install`).
 </Callout>
 
-### 2. Use your first HeroUI component
+### 2. Use your first Papple component
 
 <Tabs items={["App Router", "Pages Router"]}>
   <Tab value="App Router">
     Example: `app/page.tsx`
 
     ```tsx
-    import {Button} from "@heroui/react";
+    import {Button} from "@papple/react";
 
     export default function HomePage() {
       return (
         <main className="flex min-h-screen items-center justify-center">
-          <Button variant="tertiary">Hello HeroUI</Button>
+          <Button variant="tertiary">Hello Papple</Button>
         </main>
       );
     }
@@ -47,12 +47,12 @@ icon: layers
     Example: `pages/index.tsx`
 
     ```tsx
-    import {Button} from "@heroui/react";
+    import {Button} from "@papple/react";
 
     export default function HomePage() {
       return (
         <main className="flex min-h-screen items-center justify-center">
-          <Button variant="tertiary">Hello HeroUI</Button>
+          <Button variant="tertiary">Hello Papple</Button>
         </main>
       );
     }
@@ -61,7 +61,7 @@ icon: layers
 </Tabs>
 
 <Callout>
-  HeroUI v3 does not require a provider. Components work directly after installation and style import.
+  Papple v3 does not require a provider. Components work directly after installation and style import.
 </Callout>
 
 ### 3. Locale Setup (Optional)
@@ -73,7 +73,7 @@ In your root layout, determine the user's preferred language and set the `lang` 
 ```tsx
 // app/layout.tsx
 import {headers} from 'next/headers';
-import {isRTL} from '@heroui/react';
+import {isRTL} from '@papple/react';
 import {ClientProviders} from './provider';
 
 export default async function RootLayout({children}) {
@@ -100,7 +100,7 @@ Create `app/provider.tsx`. This should render an `I18nProvider` to set the local
 // app/provider.tsx
 "use client";
 
-import {I18nProvider} from '@heroui/react';
+import {I18nProvider} from '@papple/react';
 
 export function ClientProviders({lang, children}) {
   return (
@@ -118,24 +118,24 @@ If you are using a [Content Security Policy](https://developer.mozilla.org/en-US
 ### 1. Create a Vite project
 
 ```bash
-npx heroui-cli@latest init -t vite
+npx papple-cli@latest init -t vite
 ```
 
 <Callout>
-  `-t` skips the template picker. You are still prompted for a project name and package manager - pass them directly to skip all prompts: `npx heroui-cli@latest init my-app -t vite -p pnpm`. Then open your new folder and install dependencies (for example `pnpm install`).
+  `-t` skips the template picker. You are still prompted for a project name and package manager - pass them directly to skip all prompts: `npx papple-cli@latest init my-app -t vite -p pnpm`. Then open your new folder and install dependencies (for example `pnpm install`).
 </Callout>
 
-### 2. Use your first HeroUI component
+### 2. Use your first Papple component
 
 Example: `src/App.tsx`
 
 ```tsx
-import {Button} from "@heroui/react";
+import {Button} from "@papple/react";
 
 function App() {
   return (
     <main className="flex min-h-screen items-center justify-center">
-      <Button variant="tertiary">Hello HeroUI</Button>
+      <Button variant="tertiary">Hello Papple</Button>
     </main>
   );
 }
@@ -144,7 +144,7 @@ export default App;
 ```
 
 <Callout>
-  HeroUI v3 does not require a provider. Components work directly after installation and style import.
+  Papple v3 does not require a provider. Components work directly after installation and style import.
 </Callout>
 
 ## React Router
@@ -152,39 +152,39 @@ export default App;
 ### 1. Create a React Router project
 
 ```bash
-npx heroui-cli@latest init -t react-router
+npx papple-cli@latest init -t react-router
 ```
 
 <Callout>
-  `-t` skips the template picker. You are still prompted for a project name and package manager - pass them directly to skip all prompts: `npx heroui-cli@latest init my-app -t react-router -p pnpm`. Then open your new folder and install dependencies (for example `pnpm install`).
+  `-t` skips the template picker. You are still prompted for a project name and package manager - pass them directly to skip all prompts: `npx papple-cli@latest init my-app -t react-router -p pnpm`. Then open your new folder and install dependencies (for example `pnpm install`).
 </Callout>
 
-### 2. Use your first HeroUI component
+### 2. Use your first Papple component
 
 Example: `app/routes/_index.tsx`
 
 ```tsx
-import {Button} from "@heroui/react";
+import {Button} from "@papple/react";
 
 export default function Index() {
   return (
     <main className="flex min-h-screen items-center justify-center">
-      <Button variant="tertiary">Hello HeroUI</Button>
+      <Button variant="tertiary">Hello Papple</Button>
     </main>
   );
 }
 ```
 
 <Callout>
-  The template loads styles with `import "./tailwind.css";` in `app/root.tsx`. HeroUI v3 does not require a provider. Components work directly after installation and style import.
+  The template loads styles with `import "./tailwind.css";` in `app/root.tsx`. Papple v3 does not require a provider. Components work directly after installation and style import.
 </Callout>
 
 ## Other Frameworks
 
-`@heroui/react` requires React because its behavior is built on React Aria. The design system itself lives in `@heroui/styles`: a package with no React dependency that ships HeroUI's BEM classes and framework-agnostic variant functions. You can use it from Vue, Svelte, Angular, or plain HTML.
+`@papple/react` requires React because its behavior is built on React Aria. The design system itself lives in `@papple/styles`: a package with no React dependency that ships Papple's BEM classes and framework-agnostic variant functions. You can use it from Vue, Svelte, Angular, or plain HTML.
 
 <Callout type="warning">
-  This gives you HeroUI's visual design, not its behavior. Keyboard navigation, focus management, and ARIA attributes come from React Aria in `@heroui/react`, so you are responsible for them in your own components.
+  This gives you Papple's visual design, not its behavior. Keyboard navigation, focus management, and ARIA attributes come from React Aria in `@papple/react`, so you are responsible for them in your own components.
 </Callout>
 
 ### 1. Install the styles package
@@ -192,22 +192,22 @@ export default function Index() {
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
   <Tab value="npm">
     ```bash
-    npm i @heroui/styles
+    npm i @papple/styles
     ```
   </Tab>
   <Tab value="pnpm">
     ```bash
-    pnpm add @heroui/styles
+    pnpm add @papple/styles
     ```
   </Tab>
   <Tab value="yarn">
     ```bash
-    yarn add @heroui/styles
+    yarn add @papple/styles
     ```
   </Tab>
   <Tab value="bun">
     ```bash
-    bun add @heroui/styles
+    bun add @papple/styles
     ```
   </Tab>
 </Tabs>
@@ -220,16 +220,16 @@ export default function Index() {
 
     ```css
     @import "tailwindcss";
-    @import "@heroui/styles";
+    @import "@papple/styles";
     ```
 
-    This is the only option where Tailwind utility classes work alongside HeroUI classes.
+    This is the only option where Tailwind utility classes work alongside Papple classes.
   </Tab>
   <Tab value="Prebuilt CSS">
     Import the compiled stylesheet from your entry file. No Tailwind build required:
 
     ```ts
-    import "@heroui/styles/dist/heroui.min.css";
+    import "@papple/styles/dist/papple.min.css";
     ```
   </Tab>
   <Tab value="CDN">
@@ -242,10 +242,10 @@ export default function Index() {
 </Tabs>
 
 <Callout>
-  The prebuilt and CDN bundles contain HeroUI's component classes and theme tokens, but not Tailwind's utility classes. If you also want utilities like `flex` or `gap-4`, use the Tailwind CSS v4 option.
+  The prebuilt and CDN bundles contain Papple's component classes and theme tokens, but not Tailwind's utility classes. If you also want utilities like `flex` or `gap-4`, use the Tailwind CSS v4 option.
 </Callout>
 
-### 3. Use your first HeroUI component
+### 3. Use your first Papple component
 
 Apply the BEM classes directly, or generate them with a variant function for type safety.
 
@@ -253,46 +253,46 @@ Apply the BEM classes directly, or generate them with a variant function for typ
   <Tab value="Vue">
     ```vue
     <script setup lang="ts">
-    import {buttonVariants} from "@heroui/styles";
+    import {buttonVariants} from "@papple/styles";
 
     const buttonClass = buttonVariants({variant: "primary"});
     </script>
 
     <template>
-      <button :class="buttonClass">Hello HeroUI</button>
+      <button :class="buttonClass">Hello Papple</button>
 
       <!-- Or with BEM classes directly -->
-      <button class="button button--primary">Hello HeroUI</button>
+      <button class="button button--primary">Hello Papple</button>
     </template>
     ```
   </Tab>
   <Tab value="Svelte">
     ```svelte
     <script lang="ts">
-      import {buttonVariants} from "@heroui/styles";
+      import {buttonVariants} from "@papple/styles";
 
       const buttonClass = buttonVariants({variant: "primary"});
     </script>
 
-    <button class={buttonClass}>Hello HeroUI</button>
+    <button class={buttonClass}>Hello Papple</button>
 
     <!-- Or with BEM classes directly -->
-    <button class="button button--primary">Hello HeroUI</button>
+    <button class="button button--primary">Hello Papple</button>
     ```
   </Tab>
   <Tab value="Angular">
     ```ts
     import {Component} from "@angular/core";
-    import {buttonVariants} from "@heroui/styles";
+    import {buttonVariants} from "@papple/styles";
 
     @Component({
       selector: "app-example",
       standalone: true,
       template: `
-        <button [class]="buttonClass">Hello HeroUI</button>
+        <button [class]="buttonClass">Hello Papple</button>
 
         <!-- Or with BEM classes directly -->
-        <button class="button button--primary">Hello HeroUI</button>
+        <button class="button button--primary">Hello Papple</button>
       `,
     })
     export class ExampleComponent {
@@ -302,7 +302,7 @@ Apply the BEM classes directly, or generate them with a variant function for typ
   </Tab>
   <Tab value="HTML">
     ```html
-    <button class="button button--primary">Hello HeroUI</button>
+    <button class="button button--primary">Hello Papple</button>
     <button class="button button--secondary button--sm">Small</button>
     <button class="button button--danger" disabled>Delete</button>
     ```
@@ -311,11 +311,11 @@ Apply the BEM classes directly, or generate them with a variant function for typ
 
 Every component follows the same [BEM](https://bem.info/en/methodology/) convention: a block class, `--` modifiers for variants and sizes, and `__` elements for child parts. For `button`, the variants are `.button--primary`, `--secondary`, `--tertiary`, `--ghost`, `--outline`, `--danger`, and `--danger-soft`; the sizes are `.button--sm`, `--md`, and `--lg`; and `.button--icon-only` and `.button--full-width` are modifiers.
 
-See [Composition](/docs/react/getting-started/composition) for more on variant functions and applying HeroUI styles to arbitrary elements.
+See [Composition](/docs/react/getting-started/composition) for more on variant functions and applying Papple styles to arbitrary elements.
 
 ### 4. Interactive states
 
-HeroUI's CSS targets both native pseudo-classes and `data-*` attributes, so semantic HTML elements pick up hover, press, focus, and disabled styling with no JavaScript:
+Papple's CSS targets both native pseudo-classes and `data-*` attributes, so semantic HTML elements pick up hover, press, focus, and disabled styling with no JavaScript:
 
 ```css
 /* button.css */

@@ -1,8 +1,8 @@
 import type {DateValue} from "@internationalized/date";
 import type {ComponentProps} from "react";
 
-import {act, render, screen, setupUser} from "@heroui/testing/helpers";
 import {CalendarDate} from "@internationalized/date";
+import {act, render, screen, setupUser} from "@papple/testing/helpers";
 
 import {Calendar} from "@/components/calendar";
 

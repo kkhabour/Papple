@@ -1,26 +1,26 @@
 ---
 title: Agent Skills
-description: Enable AI assistants to build mobile UIs with HeroUI Native components
+description: Enable AI assistants to build mobile UIs with Papple Native components
 ---
 
-HeroUI Native Skills give your AI assistant comprehensive knowledge of HeroUI Native components, patterns, and best practices for React Native development.
+Papple Native Skills give your AI assistant comprehensive knowledge of Papple Native components, patterns, and best practices for React Native development.
 
 <DocsImage
   src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/agent-skills-native.jpg"
   darkSrc="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/agent-skills-native-dark.jpg"
-  alt="HeroUI Native Agent Skills"
+  alt="Papple Native Agent Skills"
 />
 
 ### Installation
 
 ```bash
-curl -fsSL https://heroui.com/install | bash -s heroui-native
+curl -fsSL https://heroui.com/install | bash -s papple-native
 ```
 
 Or using the skills package:
 
 ```bash
-npx skills add heroui-inc/heroui
+npx skills add papple-inc/papple
 ```
 
 <span className="text-sm text-muted">
@@ -29,21 +29,21 @@ Support Claude Code, Cursor, OpenCode and more.
 
 ### Install Scope
 
-By default the install script writes to your home directory, so the skill is available in every project. Add `HEROUI_SKILL_SCOPE=project` and rerun it from a project root to install there instead: useful when only some of your projects use HeroUI Native and you don't want the skill in every agent's context.
+By default the install script writes to your home directory, so the skill is available in every project. Add `PAPPLE_SKILL_SCOPE=project` and rerun it from a project root to install there instead: useful when only some of your projects use Papple Native and you don't want the skill in every agent's context.
 
 ```bash
-curl -fsSL https://heroui.com/install | HEROUI_SKILL_SCOPE=project bash -s heroui-native
+curl -fsSL https://heroui.com/install | PAPPLE_SKILL_SCOPE=project bash -s papple-native
 ```
 
 Each detected tool gets the directory it reads from, inside the project: `.claude/skills/` for Claude Code, `.cursor/skills/` for Cursor, `.opencode/skills/` for OpenCode, and `.agents/skills/` for Codex and Antigravity.
 
 ### Usage
 
-Skills are **automatically discovered** by your AI assistant, or call it directly using `/heroui-native` command.
+Skills are **automatically discovered** by your AI assistant, or call it directly using `/papple-native` command.
 
 Simply ask your AI assistant to:
-- Build mobile components using HeroUI Native
-- Create screens with HeroUI Native components
+- Build mobile components using Papple Native
+- Create screens with Papple Native components
 - Customize themes and styles
 - Access component documentation
 
@@ -53,15 +53,15 @@ Simply ask your AI assistant to:
 
 ### What's Included
 
-- HeroUI Native installation guide
-- All HeroUI Native components with props, examples, and usage patterns
+- Papple Native installation guide
+- All Papple Native components with props, examples, and usage patterns
 - Theming and styling guidelines with Uniwind
 - Design principles and composition patterns
 
 ### Structure
 
 ```
-skills/heroui-native/
+skills/papple-native/
 ├── SKILL.md              # Main skill documentation
 ├── LICENSE.txt           # Apache License 2.0
 └── scripts/              # Utility scripts

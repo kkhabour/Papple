@@ -2,11 +2,11 @@
 
 import type {StatelyToastQueue, ToastContentValue} from "./toast-queue";
 import type {DOMRenderProps} from "../../utils/dom";
-import type {ToastVariants} from "@heroui/styles";
+import type {ToastVariants} from "@papple/styles";
 import type {CSSProperties, ComponentPropsWithRef, ReactNode, Ref} from "react";
 import type {QueuedToast, ToastProps as ToastPrimitiveProps} from "react-aria-components/Toast";
 
-import {toastVariants} from "@heroui/styles";
+import {toastVariants} from "@papple/styles";
 import React, {
   createContext,
   use,
@@ -338,7 +338,7 @@ const Toast = <T extends object = ToastContentValue>({
   );
 };
 
-Toast.displayName = "HeroUI.Toast";
+Toast.displayName = "Papple.Toast";
 
 /* ------------------------------------------------------------------------------------------------
  * Toast Content
@@ -359,7 +359,7 @@ const ToastContent = ({children, className, ...rest}: ToastContentProps) => {
   );
 };
 
-ToastContent.displayName = "HeroUI.Toast.Content";
+ToastContent.displayName = "Papple.Toast.Content";
 
 /* ------------------------------------------------------------------------------------------------
  * Toast Indicator
@@ -419,7 +419,7 @@ const ToastIndicator = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-ToastIndicator.displayName = "HeroUI.Toast.Indicator";
+ToastIndicator.displayName = "Papple.Toast.Indicator";
 
 /* ------------------------------------------------------------------------------------------------
  * Toast Title
@@ -441,7 +441,7 @@ const ToastTitle = ({children, className, ...rest}: ToastTitleProps) => {
   );
 };
 
-ToastTitle.displayName = "HeroUI.Toast.Title";
+ToastTitle.displayName = "Papple.Toast.Title";
 
 /* ------------------------------------------------------------------------------------------------
  * Toast Description
@@ -463,7 +463,7 @@ const ToastDescription = ({children, className, ...rest}: ToastDescriptionProps)
   );
 };
 
-ToastDescription.displayName = "HeroUI.Toast.Description";
+ToastDescription.displayName = "Papple.Toast.Description";
 
 /* ------------------------------------------------------------------------------------------------
  * Toast Close Button
@@ -483,7 +483,7 @@ const ToastCloseButton = ({className, ...rest}: ToastCloseButtonProps) => {
   );
 };
 
-ToastCloseButton.displayName = "HeroUI.Toast.CloseButton";
+ToastCloseButton.displayName = "Papple.Toast.CloseButton";
 
 /* ------------------------------------------------------------------------------------------------
  * Toast Action Button
@@ -504,7 +504,7 @@ const ToastActionButton = ({children, className, ...rest}: ToastActionButtonProp
   );
 };
 
-ToastActionButton.displayName = "HeroUI.Toast.ActionButton";
+ToastActionButton.displayName = "Papple.Toast.ActionButton";
 
 /* ------------------------------------------------------------------------------------------------
  * Toast Region
@@ -944,7 +944,7 @@ const ToastProvider = <T extends object = ToastContentValue>({
   );
 };
 
-ToastProvider.displayName = "HeroUI.Toast.Provider";
+ToastProvider.displayName = "Papple.Toast.Provider";
 
 /* ------------------------------------------------------------------------------------------------
  * Exports

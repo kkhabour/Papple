@@ -1,4 +1,4 @@
-import {render} from "@heroui/testing/browser";
+import {render} from "@papple/testing/browser";
 import {page, userEvent} from "vitest/browser";
 
 import {Calendar} from "@/components/calendar";
@@ -57,7 +57,7 @@ describe("DatePicker (browser)", () => {
     const popover = document.querySelector<HTMLElement>(".date-picker__popover")!;
     const {animation, properties} = animatedProperties(popover);
 
-    expect(animation?.animationName).toMatch(/^heroui-overlay-enter-95/);
+    expect(animation?.animationName).toMatch(/^papple-overlay-enter-95/);
     expect(properties).toEqual(["opacity", "transform"]);
   });
 
@@ -78,7 +78,7 @@ describe("DatePicker (browser)", () => {
 
     const {animation, properties} = animatedProperties(popover);
 
-    expect(animation?.animationName).toBe("heroui-overlay-exit");
+    expect(animation?.animationName).toBe("papple-overlay-exit");
     expect(getComputedStyle(popover).animationFillMode).toBe("none");
     expect(properties).toEqual(["opacity", "transform"]);
   });

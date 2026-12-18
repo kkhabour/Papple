@@ -16,7 +16,7 @@ const STATUS_WITH_TEXT_REGEX =
   /<(StatusCheck|StatusCross|StatusWarning)\b[^>]*?(?<!\/)>([\s\S]*?)<\/\1>/g;
 // `<StatusCheck />` -> "✅"
 const STATUS_SELF_CLOSING_REGEX = /<(StatusCheck|StatusCross|StatusWarning)\b[^>]*\/>/g;
-// `<InlineIcon icon="globe" /> HeroUI` -> "HeroUI"
+// `<InlineIcon icon="globe" /> Papple` -> "Papple"
 const INLINE_ICON_REGEX = /<InlineIcon\b[^>]*\/>[ \t]?/g;
 const CODE_FENCE_REGEX = /^([ \t]*)(`{3,}|~{3,})[^\n]*\n(?:[\s\S]*?\n)?\1\2[`~]*[ \t]*$/gm;
 

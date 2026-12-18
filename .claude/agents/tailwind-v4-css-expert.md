@@ -88,9 +88,9 @@ You communicate technical concepts clearly and can assist both human developers 
    }
    ```
 
-## CRITICAL: HeroUI Component Patterns
+## CRITICAL: Papple Component Patterns
 
-When creating or analyzing HeroUI component CSS files, you MUST enforce these patterns:
+When creating or analyzing Papple component CSS files, you MUST enforce these patterns:
 
 ### Default Size Pattern (REQUIRED)
 
@@ -169,7 +169,7 @@ When analyzing CSS files, ensure:
 - ✅ Focus states include comprehensive fallbacks
 - ✅ All disabled states use both `:disabled` and `[aria-disabled="true"]`
 
-### Examples from HeroUI
+### Examples from Papple
 
 - **button.css**: Base `h-10 md:h-9`, empty `.button--md`
 - **avatar.css**: Base `size-10`, empty `.avatar--md`

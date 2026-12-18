@@ -214,7 +214,7 @@ async function replaceRelatedComponents(content: string): Promise<string> {
         // Plain Pro URL: tracking params are for docs visitors, not agents.
         ...pro.map(
           (comp) =>
-            `- **[${comp.title}](${comp.href.split("?")[0]})** (HeroUI Pro): ${comp.description}`,
+            `- **[${comp.title}](${comp.href.split("?")[0]})** (Papple Pro): ${comp.description}`,
         ),
       ].join("\n");
 

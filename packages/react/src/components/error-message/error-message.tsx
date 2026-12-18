@@ -1,10 +1,10 @@
 "use client";
 
-import type {ErrorMessageVariants} from "@heroui/styles";
+import type {ErrorMessageVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 import type {TextProps} from "react-aria-components/Text";
 
-import {errorMessageVariants} from "@heroui/styles";
+import {errorMessageVariants} from "@papple/styles";
 import {useMemo} from "react";
 import {Text} from "react-aria-components/Text";
 
@@ -31,7 +31,7 @@ const ErrorMessageRoot = ({children, className, ...rest}: ErrorMessageRootProps)
   );
 };
 
-ErrorMessageRoot.displayName = "HeroUI.ErrorMessage";
+ErrorMessageRoot.displayName = "Papple.ErrorMessage";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

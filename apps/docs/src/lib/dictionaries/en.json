@@ -100,10 +100,10 @@
   "proBanner": {
     "close": "Close",
     "default": {
-      "headerTitle": "HeroUI Pro is live",
+      "headerTitle": "Papple Pro is live",
       "headerDetail": "Components, templates & AI tooling",
       "heroLabel": "Now available",
-      "cardTitle": "Build faster with HeroUI Pro",
+      "cardTitle": "Build faster with Papple Pro",
       "cardDescription": "Components, templates, and AI tooling for React and React Native. Made for teams that care about the details.",
       "cta": "Explore Pro"
     },
@@ -112,7 +112,7 @@
       "headerCountdown": "{percent}% off ends in",
       "headerCountdownCompact": "{percent}% off in",
       "cardCountdown": "Ends in",
-      "cardTitle": "HeroUI Pro launch discount is live!",
+      "cardTitle": "Papple Pro launch discount is live!",
       "cardDescription": "More components, charts, advanced MCP & Skills, and a complete theme builder. Get your license now at a discounted price for a limited time.",
       "cta": "Get Pro deal"
     },
@@ -121,7 +121,7 @@
       "weekLabel": "Black Friday week",
       "headline": "{percent}% off",
       "endsIn": "Ends in",
-      "cardTitle": "Build faster with HeroUI Pro",
+      "cardTitle": "Build faster with Papple Pro",
       "cardDescription": "Components, templates, and AI tooling for React and React Native. Use the code at checkout.",
       "code": "Code",
       "copy": "Copy",
@@ -141,8 +141,8 @@
   },
   "themes": {
     "heading": "Theme Builder",
-    "metaTitle": "HeroUI Theme Builder – Customize React UI",
-    "metaDescription": "Customize HeroUI React themes visually. Tune colors, typography, and radius, preview components live, and copy production-ready HeroUI CSS variables.",
+    "metaTitle": "Papple Theme Builder – Customize React UI",
+    "metaDescription": "Customize Papple React themes visually. Tune colors, typography, and radius, preview components live, and copy production-ready Papple CSS variables.",
     "theme": "Theme",
     "custom": "Custom",
     "designTheme": "Design theme",
@@ -153,7 +153,7 @@
   },
   "themeBuilder": {
     "onboarding": {
-      "title": "Adapt HeroUI v3 to your brand",
+      "title": "Adapt Papple v3 to your brand",
       "description": "Customize colors, radius, and typography using a token system that keeps every component consistent and production-ready.",
       "moreComing": "More features and themes coming soon.",
       "continue": "Continue"
@@ -252,7 +252,7 @@
     },
     "allowNotifications": {
       "label": "Allow notifications",
-      "description": "Receive push notifications from HeroUI"
+      "description": "Receive push notifications from Papple"
     },
     "buttons": {
       "clickMe": "Click me"

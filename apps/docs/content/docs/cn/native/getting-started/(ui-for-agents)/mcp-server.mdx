@@ -1,21 +1,21 @@
 ---
 title: MCP 服务器
-description: 在 AI 助手中直接访问 HeroUI Native 文档
+description: 在 AI 助手中直接访问 Papple Native 文档
 ---
 
-HeroUI MCP 服务器让 AI 助手直接读取 HeroUI Native 组件文档，便于在 AI 驱动的开发流程中使用 HeroUI。
+Papple MCP 服务器让 AI 助手直接读取 Papple Native 组件文档，便于在 AI 驱动的开发流程中使用 Papple。
 
 <DocsImage
   src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native/hero-native-mcp-light-new.jpg"
   darkSrc="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/native/hero-native-mcp-dark-new.jpg"
-  alt="HeroUI Native MCP 服务器"
+  alt="Papple Native MCP 服务器"
 />
 
 
-当前 MCP 服务器支持 **heroui-native** 与 [stdio 传输](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#stdio)。npm 包名为 `@heroui/native-mcp`。源码见 [GitHub](https://github.com/heroui-inc/heroui-mcp)。
+当前 MCP 服务器支持 **papple-native** 与 [stdio 传输](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#stdio)。npm 包名为 `@papple/native-mcp`。源码见 [GitHub](https://github.com/heroui-inc/heroui-mcp)。
 
 <Callout>
-  随着 HeroUI Native 组件增加，MCP 中的可用内容也会同步扩展。
+  随着 Papple Native 组件增加，MCP 中的可用内容也会同步扩展。
 </Callout>
 
 ## 快速配置
@@ -39,9 +39,9 @@ HeroUI MCP 服务器让 AI 助手直接读取 HeroUI Native 组件文档，便�
 ```json title=".cursor/mcp.json"
 {
   "mcpServers": {
-    "heroui-native": {
+    "papple-native": {
       "command": "npx",
-      "args": ["-y", "@heroui/native-mcp@latest"]
+      "args": ["-y", "@papple/native-mcp@latest"]
     }
   }
 }
@@ -52,7 +52,7 @@ HeroUI MCP 服务器让 AI 助手直接读取 HeroUI Native 组件文档，便�
 **Claude Code：** 在终端执行：
 
 ```bash
-claude mcp add heroui-native -- npx -y @heroui/native-mcp@latest
+claude mcp add papple-native -- npx -y @papple/native-mcp@latest
 ```
 
 或手动写入项目的 `.mcp.json`：
@@ -60,9 +60,9 @@ claude mcp add heroui-native -- npx -y @heroui/native-mcp@latest
 ```json title=".mcp.json"
 {
   "mcpServers": {
-    "heroui-native": {
+    "papple-native": {
       "command": "npx",
-      "args": ["-y", "@heroui/native-mcp@latest"]
+      "args": ["-y", "@papple/native-mcp@latest"]
     }
   }
 }
@@ -77,9 +77,9 @@ claude mcp add heroui-native -- npx -y @heroui/native-mcp@latest
 ```json title=".windsurf/mcp.json"
 {
   "mcpServers": {
-    "heroui-native": {
+    "papple-native": {
       "command": "npx",
-      "args": ["-y", "@heroui/native-mcp@latest"]
+      "args": ["-y", "@papple/native-mcp@latest"]
     }
   }
 }
@@ -94,16 +94,16 @@ claude mcp add heroui-native -- npx -y @heroui/native-mcp@latest
 ```json title="settings.json"
 {
   "context_servers": {
-    "heroui-native": {
+    "papple-native": {
       "command": "npx",
-      "args": ["-y", "@heroui/native-mcp@latest"],
+      "args": ["-y", "@papple/native-mcp@latest"],
       "env": {}
     }
   }
 }
 ```
 
-重启 Zed 后，在 Agent 面板设置中确认 heroui-native 旁指示点为绿色，提示为「Server is active」。
+重启 Zed 后，在 Agent 面板设置中确认 papple-native 旁指示点为绿色，提示为「Server is active」。
 
 详见 [Zed MCP 文档](https://zed.dev/docs/ai/mcp)。
 
@@ -112,25 +112,25 @@ claude mcp add heroui-native -- npx -y @heroui/native-mcp@latest
 ```json title=".vscode/mcp.json"
 {
   "servers": {
-    "heroui-native": {
+    "papple-native": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@heroui/native-mcp@latest"]
+      "args": ["-y", "@papple/native-mcp@latest"]
     }
   }
 }
 ```
 
-打开 `.vscode/mcp.json`，在 heroui-native 旁点击 **Start**。
+打开 `.vscode/mcp.json`，在 papple-native 旁点击 **Start**。
 
 详见 [VS Code MCP 文档](https://code.visualstudio.com/docs/copilot/customization/mcp-servers)。
 
 **Codex：** 写入 `~/.codex/config.toml` 或项目内 `.codex/config.toml`：
 
 ```toml title="config.toml"
-[mcp_servers.heroui-native]
+[mcp_servers.papple-native]
 command = "npx"
-args = ["-y", "@heroui/native-mcp@latest"]
+args = ["-y", "@papple/native-mcp@latest"]
 ```
 
 重启 Codex，在 TUI 中运行 `/mcp` 校验服务器已激活。
@@ -143,9 +143,9 @@ args = ["-y", "@heroui/native-mcp@latest"]
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "heroui-native": {
+    "papple-native": {
       "type": "local",
-      "command": ["npx", "-y", "@heroui/native-mcp@latest"]
+      "command": ["npx", "-y", "@papple/native-mcp@latest"]
     }
   }
 }
@@ -159,18 +159,18 @@ args = ["-y", "@heroui/native-mcp@latest"]
 
 配置完成后，可向 AI 提问，例如：
 
-- "Help me install HeroUI Native in my Expo app"
-- "Show me all HeroUI Native components"
+- "Help me install Papple Native in my Expo app"
+- "Show me all Papple Native components"
 - "What props does the Button component have?"
 - "Give me an example of using the Card component"
 - "What are the theme variables for dark mode?"
 
 ### 自动升级
 
-MCP 也可协助将 HeroUI Native 升级到最新版本，例如：
+MCP 也可协助将 Papple Native 升级到最新版本，例如：
 
 ```bash
-"Hey Cursor, update HeroUI Native to the latest version"
+"Hey Cursor, update Papple Native to the latest version"
 ```
 
 助手通常会：
@@ -187,10 +187,10 @@ MCP 向 AI 暴露以下工具：
 
 | 工具 | 说明 |
 |------|------|
-| `list_components` | 列出全部 HeroUI Native 组件 |
+| `list_components` | 列出全部 Papple Native 组件 |
 | `get_component_docs` | 获取一个或多个组件的完整文档（结构、props、示例与用法模式） |
 | `get_theme_variables` | 读取颜色、排版、间距等主题变量，支持明暗模式 |
-| `get_docs` | 浏览 HeroUI Native 全部文档（指南与原则等）；安装说明可使用路径 `/docs/native/getting-started/quick-start` |
+| `get_docs` | 浏览 Papple Native 全部文档（指南与原则等）；安装说明可使用路径 `/docs/native/getting-started/quick-start` |
 
 
 ## 故障排除

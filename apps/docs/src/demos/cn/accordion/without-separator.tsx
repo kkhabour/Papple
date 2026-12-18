@@ -1,5 +1,5 @@
 import {ChevronDown, CreditCard, Receipt, ShoppingBag} from "@gravity-ui/icons";
-import {Accordion} from "@heroui/react";
+import {Accordion} from "@papple/react";
 
 const items = [
   {

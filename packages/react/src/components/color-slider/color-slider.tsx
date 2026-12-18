@@ -1,10 +1,10 @@
 "use client";
 
-import type {ColorSliderVariants} from "@heroui/styles";
+import type {ColorSliderVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 import type {ColorSliderRenderProps, ColorSpace} from "react-aria-components/ColorSlider";
 
-import {colorSliderVariants} from "@heroui/styles";
+import {colorSliderVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 import {
   ColorSlider as ColorSliderPrimitive,
@@ -83,7 +83,7 @@ function getValidColorSpace(channel: string, colorSpace?: ColorSpace): ColorSpac
 
   if (requiredSpace && colorSpace && colorSpace !== requiredSpace) {
     warnInDev(
-      `[HeroUI ColorSlider] Invalid combination: channel="${channel}" requires colorSpace="${requiredSpace}", ` +
+      `[Papple ColorSlider] Invalid combination: channel="${channel}" requires colorSpace="${requiredSpace}", ` +
         `but received colorSpace="${colorSpace}". Auto-correcting to "${requiredSpace}".`,
     );
 
@@ -93,7 +93,7 @@ function getValidColorSpace(channel: string, colorSpace?: ColorSpace): ColorSpac
   // Check if channel is HSL/HSB only (hue, saturation) but RGB was specified
   if (HSL_HSB_ONLY_CHANNELS.has(channel) && colorSpace === "rgb") {
     warnInDev(
-      `[HeroUI ColorSlider] Invalid combination: channel="${channel}" is not available in RGB color space. ` +
+      `[Papple ColorSlider] Invalid combination: channel="${channel}" is not available in RGB color space. ` +
         `Use colorSpace="hsl" or colorSpace="hsb" instead. Auto-correcting to "hsl".`,
     );
 
@@ -155,7 +155,7 @@ const ColorSliderRoot = ({
   );
 };
 
-ColorSliderRoot.displayName = "HeroUI.ColorSlider";
+ColorSliderRoot.displayName = "Papple.ColorSlider";
 
 /* -------------------------------------------------------------------------------------------------
  * ColorSlider Output
@@ -176,7 +176,7 @@ const ColorSliderOutput = ({children, className, ...props}: ColorSliderOutputPro
   );
 };
 
-ColorSliderOutput.displayName = "HeroUI.ColorSlider.Output";
+ColorSliderOutput.displayName = "Papple.ColorSlider.Output";
 
 /* -------------------------------------------------------------------------------------------------
  * ColorSlider Track
@@ -233,7 +233,7 @@ const ColorSliderTrack = ({children, className, style, ...props}: ColorSliderTra
   );
 };
 
-ColorSliderTrack.displayName = "HeroUI.ColorSlider.Track";
+ColorSliderTrack.displayName = "Papple.ColorSlider.Track";
 
 /* -------------------------------------------------------------------------------------------------
  * ColorSlider Thumb
@@ -259,7 +259,7 @@ const ColorSliderThumb = ({children, className, style, ...props}: ColorSliderThu
   );
 };
 
-ColorSliderThumb.displayName = "HeroUI.ColorSlider.Thumb";
+ColorSliderThumb.displayName = "Papple.ColorSlider.Thumb";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

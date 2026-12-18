@@ -1,6 +1,6 @@
 "use client";
 
-import type {ColorChannel, ColorSpace} from "@heroui/react";
+import type {ColorChannel, ColorSpace} from "@papple/react";
 
 import {
   ColorArea,
@@ -11,7 +11,7 @@ import {
   Label,
   ListBox,
   Select,
-} from "@heroui/react";
+} from "@papple/react";
 import {useState} from "react";
 
 export function WithFields() {

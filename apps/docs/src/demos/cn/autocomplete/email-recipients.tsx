@@ -1,6 +1,6 @@
 "use client";
 
-import type {Key} from "@heroui/react";
+import type {Key} from "@papple/react";
 
 import {
   Autocomplete,
@@ -12,7 +12,7 @@ import {
   Tag,
   TagGroup,
   useFilter,
-} from "@heroui/react";
+} from "@papple/react";
 import {useState} from "react";
 
 export function EmailRecipients() {

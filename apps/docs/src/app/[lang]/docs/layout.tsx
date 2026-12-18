@@ -4,19 +4,19 @@ import {ProBanner} from "@/app/[lang]/(home)/components/pro-banner";
 import {DocsActions, DocsMobileActions} from "@/components/docs-shell/docs-actions";
 import {FrameworksTabs} from "@/components/frameworks-tabs";
 import {DocsLayout} from "@/components/fumadocs/layouts/notebook";
-import {HeroUILogo} from "@/components/heroui-logo";
+import {PappleLogo} from "@/components/papple-logo";
 import {VersionSelector} from "@/components/version-selector";
 import {source} from "@/lib/source";
 
-/** The logo links to heroui.com, a separate Next.js zone, so it must stay a plain `<a>`. */
+/** The logo links to papple.com, a separate Next.js zone, so it must stay a plain `<a>`. */
 function HomeLink() {
   return (
     <a
-      aria-label="HeroUI home"
+      aria-label="Papple home"
       className="inline-flex shrink-0 items-center text-foreground"
       href="/"
     >
-      <HeroUILogo height={22} />
+      <PappleLogo height={22} />
     </a>
   );
 }

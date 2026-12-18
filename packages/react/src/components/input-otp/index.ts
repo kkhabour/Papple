@@ -36,9 +36,9 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {inputOTPVariants} from "@heroui/styles";
+export {inputOTPVariants} from "@papple/styles";
 
-export type {InputOTPVariants} from "@heroui/styles";
+export type {InputOTPVariants} from "@papple/styles";
 
 //  ===================================
 // Regular Expressions

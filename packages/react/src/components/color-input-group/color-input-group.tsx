@@ -1,11 +1,11 @@
 "use client";
 
 import type {DOMRenderProps} from "../../utils/dom";
-import type {ColorInputGroupVariants} from "@heroui/styles";
+import type {ColorInputGroupVariants} from "@papple/styles";
 import type {ComponentPropsWithRef, ReactNode} from "react";
 import type {InputProps as InputPrimitiveProps} from "react-aria-components/Input";
 
-import {colorInputGroupVariants} from "@heroui/styles";
+import {colorInputGroupVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 import {Group as GroupPrimitive} from "react-aria-components/Group";
 import {Input as InputPrimitive} from "react-aria-components/Input";
@@ -54,7 +54,7 @@ const ColorInputGroupRoot = ({
   );
 };
 
-ColorInputGroupRoot.displayName = "HeroUI.ColorInputGroup";
+ColorInputGroupRoot.displayName = "Papple.ColorInputGroup";
 
 /* -------------------------------------------------------------------------------------------------
  * ColorInputGroup Prefix
@@ -85,7 +85,7 @@ const ColorInputGroupPrefix = <E extends keyof React.JSX.IntrinsicElements = "di
   );
 };
 
-ColorInputGroupPrefix.displayName = "HeroUI.ColorInputGroup.Prefix";
+ColorInputGroupPrefix.displayName = "Papple.ColorInputGroup.Prefix";
 
 /* -------------------------------------------------------------------------------------------------
  * ColorInputGroup Input
@@ -106,7 +106,7 @@ const ColorInputGroupInput = ({className, ...props}: ColorInputGroupInputProps) 
   );
 };
 
-ColorInputGroupInput.displayName = "HeroUI.ColorInputGroup.Input";
+ColorInputGroupInput.displayName = "Papple.ColorInputGroup.Input";
 
 /* -------------------------------------------------------------------------------------------------
  * ColorInputGroup Suffix
@@ -137,7 +137,7 @@ const ColorInputGroupSuffix = <E extends keyof React.JSX.IntrinsicElements = "di
   );
 };
 
-ColorInputGroupSuffix.displayName = "HeroUI.ColorInputGroup.Suffix";
+ColorInputGroupSuffix.displayName = "Papple.ColorInputGroup.Suffix";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

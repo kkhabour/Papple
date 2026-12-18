@@ -1,9 +1,9 @@
 "use client";
 
-import type {InputVariants} from "@heroui/styles";
+import type {InputVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 
-import {inputVariants} from "@heroui/styles";
+import {inputVariants} from "@papple/styles";
 import React, {use, useMemo} from "react";
 import {Input as InputPrimitive} from "react-aria-components/Input";
 
@@ -28,7 +28,7 @@ const InputRoot = ({className, fullWidth, variant: variantProp, ...rest}: InputR
   return <InputPrimitive className={resolvedClassName} data-slot="input" {...rest} />;
 };
 
-InputRoot.displayName = "HeroUI.Input";
+InputRoot.displayName = "Papple.Input";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

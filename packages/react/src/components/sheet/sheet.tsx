@@ -1,11 +1,11 @@
 "use client";
 
 import type {SheetPlacement} from "./types";
-import type {SheetVariants} from "@heroui/styles";
+import type {SheetVariants} from "@papple/styles";
 import type {ComponentPropsWithRef, ReactElement, ReactNode} from "react";
 import type {SheetRenderProps} from "react-aria-components/Sheet";
 
-import {sheetVariants} from "@heroui/styles";
+import {sheetVariants} from "@papple/styles";
 import React, {Suspense, isValidElement, useCallback, useMemo, useRef, useState} from "react";
 import {mergeProps} from "react-aria/mergeProps";
 import {mergeRefs} from "react-aria/mergeRefs";
@@ -26,8 +26,8 @@ import {SheetContext, SheetSwipeDirectionContext, useSheetContext} from "./conte
 import {SheetLifecycle} from "./sheet-lifecycle";
 import {useSheetHandleDrag} from "./use-sheet-handle-drag";
 
-const STACK_ANIMATION = "heroui-sheet-scale-back";
-const BACKDROP_ANIMATION = "heroui-sheet-backdrop";
+const STACK_ANIMATION = "papple-sheet-scale-back";
+const BACKDROP_ANIMATION = "papple-sheet-backdrop";
 
 /* -------------------------------------------------------------------------------------------------
  * Types
@@ -545,16 +545,16 @@ export type {
   SheetCloseTriggerProps,
 };
 
-SheetRoot.displayName = "HeroUI.Sheet";
-SheetTrigger.displayName = "HeroUI.Sheet.Trigger";
-SheetClose.displayName = "HeroUI.Sheet.Close";
-SheetBackdrop.displayName = "HeroUI.Sheet.Backdrop";
-SheetContent.displayName = "HeroUI.Sheet.Content";
-SheetDialog.displayName = "HeroUI.Sheet.Dialog";
-SheetHeader.displayName = "HeroUI.Sheet.Header";
-SheetHeading.displayName = "HeroUI.Sheet.Heading";
-SheetBody.displayName = "HeroUI.Sheet.Body";
-SheetFooter.displayName = "HeroUI.Sheet.Footer";
-SheetHandle.displayName = "HeroUI.Sheet.Handle";
-SheetCloseTrigger.displayName = "HeroUI.Sheet.CloseTrigger";
-SheetNestedRoot.displayName = "HeroUI.Sheet.NestedRoot";
+SheetRoot.displayName = "Papple.Sheet";
+SheetTrigger.displayName = "Papple.Sheet.Trigger";
+SheetClose.displayName = "Papple.Sheet.Close";
+SheetBackdrop.displayName = "Papple.Sheet.Backdrop";
+SheetContent.displayName = "Papple.Sheet.Content";
+SheetDialog.displayName = "Papple.Sheet.Dialog";
+SheetHeader.displayName = "Papple.Sheet.Header";
+SheetHeading.displayName = "Papple.Sheet.Heading";
+SheetBody.displayName = "Papple.Sheet.Body";
+SheetFooter.displayName = "Papple.Sheet.Footer";
+SheetHandle.displayName = "Papple.Sheet.Handle";
+SheetCloseTrigger.displayName = "Papple.Sheet.CloseTrigger";
+SheetNestedRoot.displayName = "Papple.Sheet.NestedRoot";

@@ -2,10 +2,10 @@
 
 import type {AvatarGroupContextValue} from "./avatar-group-context";
 import type {DOMRenderProps} from "../../utils/dom";
-import type {AvatarGroupVariants, AvatarVariants} from "@heroui/styles";
+import type {AvatarGroupVariants, AvatarVariants} from "@papple/styles";
 import type {ReactElement, ReactNode} from "react";
 
-import {avatarGroupVariants} from "@heroui/styles";
+import {avatarGroupVariants} from "@papple/styles";
 import React, {Children, isValidElement, use, useMemo} from "react";
 
 import {composeSlotClassName} from "../../utils/compose";
@@ -52,7 +52,7 @@ const AvatarGroupCount = ({
   );
 };
 
-AvatarGroupCount.displayName = "HeroUI.AvatarGroup.Count";
+AvatarGroupCount.displayName = "Papple.AvatarGroup.Count";
 
 const isCountElement = (el: ReactElement) => el.type === AvatarGroupCount;
 
@@ -144,7 +144,7 @@ const AvatarGroupRoot = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-AvatarGroupRoot.displayName = "HeroUI.AvatarGroup";
+AvatarGroupRoot.displayName = "Papple.AvatarGroup";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

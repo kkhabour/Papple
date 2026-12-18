@@ -2,8 +2,8 @@
 
 import type {CalendarDate, DateValue} from "@internationalized/date";
 
-import {Button, Calendar} from "@heroui/react";
 import {getLocalTimeZone, isWeekend, today} from "@internationalized/date";
+import {Button, Calendar} from "@papple/react";
 import {useState} from "react";
 import {useLocale} from "react-aria-components";
 

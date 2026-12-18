@@ -9,7 +9,7 @@ import {describe, expect, it} from "vitest";
  * sync, so these tests pin every restated value to the theme CSS it came from and fail
  * the build when the theme moves and the document does not.
  *
- * The Native document describes `heroui-native`, whose CSS lives in another repository,
+ * The Native document describes `papple-native`, whose CSS lives in another repository,
  * so it cannot be checked here — it has to be re-verified against that repo by hand.
  */
 const readRepoFile = (relativePath: string): string =>

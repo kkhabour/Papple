@@ -1,10 +1,10 @@
 "use client";
 
 import type {LinkProps} from "../link";
-import type {BreadcrumbsVariants} from "@heroui/styles";
+import type {BreadcrumbsVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 
-import {breadcrumbsVariants} from "@heroui/styles";
+import {breadcrumbsVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 import {
   Breadcrumb as BreadcrumbPrimitive,
@@ -49,7 +49,7 @@ const BreadcrumbsRoot = ({children, className, separator, ...props}: Breadcrumbs
   );
 };
 
-BreadcrumbsRoot.displayName = "HeroUI.Breadcrumbs";
+BreadcrumbsRoot.displayName = "Papple.Breadcrumbs";
 
 /* -------------------------------------------------------------------------------------------------
  * Breadcrumbs Item
@@ -107,7 +107,7 @@ const BreadcrumbsItem = ({
   );
 };
 
-BreadcrumbsItem.displayName = "HeroUI.Breadcrumbs.Item";
+BreadcrumbsItem.displayName = "Papple.Breadcrumbs.Item";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

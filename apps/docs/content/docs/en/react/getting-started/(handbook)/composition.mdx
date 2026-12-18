@@ -4,32 +4,32 @@ description: Build flexible UI with component composition patterns
 icon: layers
 ---
 
-HeroUI uses composition patterns to create flexible, customizable components. Change the rendered element, compose components together, and maintain full control over markup.
+Papple uses composition patterns to create flexible, customizable components. Change the rendered element, compose components together, and maintain full control over markup.
 
 ## Framework-Agnostic Styles
 
-HeroUI's variant functions are available in the `@heroui/styles` package, which can be used independently of React. This enables Vue, Svelte, and other frameworks to use HeroUI's design system:
+Papple's variant functions are available in the `@papple/styles` package, which can be used independently of React. This enables Vue, Svelte, and other frameworks to use Papple's design system:
 
 ```tsx
-// Import directly from @heroui/styles (framework-agnostic)
-import { buttonVariants } from '@heroui/styles';
+// Import directly from @papple/styles (framework-agnostic)
+import { buttonVariants } from '@papple/styles';
 
-// Or import from @heroui/react (re-exports the same functions)
-import { buttonVariants } from '@heroui/react';
+// Or import from @papple/react (re-exports the same functions)
+import { buttonVariants } from '@papple/react';
 ```
 
-Both imports work identically. Use `@heroui/styles` when building for non-React frameworks or when you want to avoid pulling in React dependencies.
+Both imports work identically. Use `@papple/styles` when building for non-React frameworks or when you want to avoid pulling in React dependencies.
 
 ## Polymorphic Styling
 
-Apply HeroUI styles to any element using variant functions or BEM classes. Extend component styles to framework components, native HTML elements, or custom components with full type safety.
+Apply Papple styles to any element using variant functions or BEM classes. Extend component styles to framework components, native HTML elements, or custom components with full type safety.
 
 **Example: Styling a Link as a Button**
 
 You can use `buttonVariants` to style a Link component with button styles:
 
 ```tsx
-import { buttonVariants } from '@heroui/styles';
+import { buttonVariants } from '@papple/styles';
 import Link from 'next/link';
 
 // Style a Next.js Link as a primary button
@@ -62,11 +62,11 @@ import Link from 'next/link';
 
 **Working with Compound Components**
 
-When using a custom root element instead of HeroUI's Root component, child components cannot access context slots. You can manually pass `className` to child components using variant functions or BEM classes:
+When using a custom root element instead of Papple's Root component, child components cannot access context slots. You can manually pass `className` to child components using variant functions or BEM classes:
 
 ```tsx
-import { Link } from '@heroui/react';
-import { linkVariants } from '@heroui/styles';
+import { Link } from '@papple/react';
+import { linkVariants } from '@papple/styles';
 import NextLink from 'next/link';
 
 // With custom root - pass className manually
@@ -83,11 +83,11 @@ const slots = linkVariants();
 </NextLink>
 ```
 
-This approach works because HeroUI's variant functions and BEM classes can be applied to any element, giving you complete flexibility to style framework components, native elements, or custom components with HeroUI's design system.
+This approach works because Papple's variant functions and BEM classes can be applied to any element, giving you complete flexibility to style framework components, native elements, or custom components with Papple's design system.
 
 ## Direct Class Application
 
-The simplest way to style links or other elements is to apply HeroUI's [BEM](https://bem.info/en/methodology/) classes directly. This approach is straightforward and works with any framework or vanilla HTML.
+The simplest way to style links or other elements is to apply Papple's [BEM](https://bem.info/en/methodology/) classes directly. This approach is straightforward and works with any framework or vanilla HTML.
 
 **With Next.js Link:**
 ```tsx
@@ -111,17 +111,17 @@ import Link from 'next/link';
 - `.button--sm`, `.button--md`, `.button--lg`: Sizes
 - `.button--icon-only`: Icon-only button
 
-This approach works because HeroUI uses [BEM](https://bem.info/en/methodology/) classes that can be applied to any element. It's perfect when you don't need the component's interactive features (like `onPress` handlers) and just want the visual styling.
+This approach works because Papple uses [BEM](https://bem.info/en/methodology/) classes that can be applied to any element. It's perfect when you don't need the component's interactive features (like `onPress` handlers) and just want the visual styling.
 
 ## Using Variant Functions
 
-For more control and type safety, use variant functions to apply HeroUI styles to framework-specific components or custom elements. Variant functions are available from both `@heroui/styles` (framework-agnostic) and `@heroui/react` (re-exports).
+For more control and type safety, use variant functions to apply Papple styles to framework-specific components or custom elements. Variant functions are available from both `@papple/styles` (framework-agnostic) and `@papple/react` (re-exports).
 
 **With Next.js Link:**
 
 ```tsx
-import { Link } from '@heroui/react';
-import { linkVariants } from '@heroui/styles';
+import { Link } from '@papple/react';
+import { linkVariants } from '@papple/styles';
 import NextLink from 'next/link';
 
 const slots = linkVariants();
@@ -135,7 +135,7 @@ const slots = linkVariants();
 **With Button styles:**
 
 ```tsx
-import { buttonVariants } from '@heroui/styles';
+import { buttonVariants } from '@papple/styles';
 import Link from 'next/link';
 
 <Link
@@ -146,16 +146,16 @@ import Link from 'next/link';
 </Link>
 ```
 
-**Available variant functions:** Each component exports its variant function (`buttonVariants`, `chipVariants`, `linkVariants`, `spinnerVariants`, and more) from `@heroui/styles`. Use them to apply HeroUI's design system to any element while maintaining type safety.
+**Available variant functions:** Each component exports its variant function (`buttonVariants`, `chipVariants`, `linkVariants`, `spinnerVariants`, and more) from `@papple/styles`. Use them to apply Papple's design system to any element while maintaining type safety.
 
 ## Compound Components
 
-HeroUI components are built as compound components: they export multiple parts that work together. Use them in three flexible ways:
+Papple components are built as compound components: they export multiple parts that work together. Use them in three flexible ways:
 
 **Option 1: Compound pattern (recommended)**: Use the main component directly without `.Root` suffix:
 
 ```tsx
-import { Alert } from '@heroui/react';
+import { Alert } from '@papple/react';
 
 <Alert>
   <Alert.Icon />
@@ -170,7 +170,7 @@ import { Alert } from '@heroui/react';
 **Option 2: Compound pattern with .Root**: Use the `.Root` suffix if you prefer explicit naming:
 
 ```tsx
-import { Alert } from '@heroui/react';
+import { Alert } from '@papple/react';
 
 <Alert.Root>
   <Alert.Icon />
@@ -192,7 +192,7 @@ import {
   AlertTitle,
   AlertDescription,
   AlertClose
-} from '@heroui/react';
+} from '@papple/react';
 
 <AlertRoot>
   <AlertIcon />
@@ -207,7 +207,7 @@ import {
 **Mixed syntax:** Mix compound and named exports in the same component:
 
 ```tsx
-import { Alert, AlertTitle, AlertDescription } from '@heroui/react';
+import { Alert, AlertTitle, AlertDescription } from '@papple/react';
 
 <Alert>
   <Alert.Icon />
@@ -222,7 +222,7 @@ import { Alert, AlertTitle, AlertDescription } from '@heroui/react';
 **Simple components:** Simple components like `Button` work the same way - no `.Root` needed:
 
 ```tsx
-import { Button } from '@heroui/react';
+import { Button } from '@papple/react';
 
 // Recommended - no .Root needed
 <Button>Click me</Button>
@@ -231,7 +231,7 @@ import { Button } from '@heroui/react';
 <Button.Root>Click me</Button.Root>
 
 // Or named export
-import { ButtonRoot } from '@heroui/react';
+import { ButtonRoot } from '@papple/react';
 <ButtonRoot>Click me</ButtonRoot>
 ```
 
@@ -242,8 +242,8 @@ import { ButtonRoot } from '@heroui/react';
 You can combine variant functions from different components to create unique styles:
 
 ```tsx
-import { Link } from '@heroui/react';
-import { linkVariants, buttonVariants } from '@heroui/styles';
+import { Link } from '@papple/react';
+import { linkVariants, buttonVariants } from '@papple/styles';
 
 // Link styled with button variants
 const buttonStyles = buttonVariants({ variant: "tertiary", size: "md" });
@@ -252,17 +252,17 @@ const buttonStyles = buttonVariants({ variant: "tertiary", size: "md" });
   className={buttonStyles}
   href="https://heroui.com"
 >
-  HeroUI
+  Papple
 </Link>
 ```
 
 ## Custom Components
 
-Create your own components by composing HeroUI primitives:
+Create your own components by composing Papple primitives:
 
 ```tsx
-import { Button, Tooltip } from '@heroui/react';
-import { buttonVariants } from '@heroui/styles';
+import { Button, Tooltip } from '@papple/react';
+import { buttonVariants } from '@papple/styles';
 
 // Link button component using variant functions
 function LinkButton({ href, children, variant = "primary", ...props }) {
@@ -297,11 +297,11 @@ function IconButton({ icon, label, ...props }) {
 Create custom variants by extending the component's variant function:
 
 ```tsx
-import type { ButtonRootProps } from "@heroui/react";
+import type { ButtonRootProps } from "@papple/react";
 import type { VariantProps } from "tailwind-variants";
 
-import { Button } from "@heroui/react";
-import { buttonVariants, tv } from "@heroui/styles";
+import { Button } from "@papple/react";
+import { buttonVariants, tv } from "@papple/styles";
 
 const myButtonVariants = tv({
   extend: buttonVariants,
@@ -346,7 +346,7 @@ export function CustomVariants() {
 
 **Recommended - Named type imports:**
 ```tsx
-import type { ButtonRootProps, AvatarRootProps } from "@heroui/react";
+import type { ButtonRootProps, AvatarRootProps } from "@papple/react";
 
 type MyButtonProps = ButtonRootProps;
 type MyAvatarProps = AvatarRootProps;
@@ -354,7 +354,7 @@ type MyAvatarProps = AvatarRootProps;
 
 **Alternative - Object-style syntax:**
 ```tsx
-import { Button, Avatar } from "@heroui/react";
+import { Button, Avatar } from "@papple/react";
 
 type MyButtonProps = Button["RootProps"];
 type MyAvatarProps = Avatar["RootProps"];
@@ -369,7 +369,7 @@ Use the `render` prop on the following components to render a custom component i
 For example, you can render a [Motion](https://motion.dev/) button and use the state to drive an animation.
 
 ```tsx
-import {Button} from '@heroui/react';
+import {Button} from '@papple/react';
 import {motion} from 'motion/react';
 
 <Button
@@ -385,7 +385,7 @@ import {motion} from 'motion/react';
 The `render` prop is also useful for rendering link components from client-side routers, or reusing existing presentational components.
 
 ```tsx
-import {Link} from '@heroui/react';
+import {Link} from '@papple/react';
 import NextLink from 'next/link';
 
 <Link
@@ -409,7 +409,7 @@ Follow these rules to avoid breaking the behavior and accessibility of the compo
 
 Use variant functions for type-safe styling:
 ```tsx
-import { buttonVariants } from '@heroui/styles';
+import { buttonVariants } from '@papple/styles';
 import Link from 'next/link';
 
 <Link
@@ -433,7 +433,7 @@ import Link from 'next/link';
 
 Use variant functions:
 ```tsx
-import { buttonVariants } from '@heroui/styles';
+import { buttonVariants } from '@papple/styles';
 import { Link } from 'react-router-dom';
 
 <Link
@@ -455,10 +455,10 @@ import { Link } from 'react-router-dom';
 
 **With Vue, Svelte, or Other Frameworks:**
 
-Since `@heroui/styles` has no React dependencies, you can use it directly in any framework:
+Since `@papple/styles` has no React dependencies, you can use it directly in any framework:
 ```vue
 <script setup>
-import { buttonVariants } from '@heroui/styles';
+import { buttonVariants } from '@papple/styles';
 
 const primaryButton = buttonVariants({ variant: "primary" });
 </script>

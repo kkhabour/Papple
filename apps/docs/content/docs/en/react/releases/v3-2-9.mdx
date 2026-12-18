@@ -1,6 +1,6 @@
 ---
 title: v3.2.9
-description: React Aria 1.23, a 1px ring for card and field shadows, a translucent --fill token for tab tracks and secondary fields, tailwind-variants 4.1, fewer @heroui/react dependencies, bottom Sheets that clear the on-screen keyboard, overlay triggers that stay full size while open, and fixes for Autocomplete, Select, Dropdown, Tooltip, Checkbox, and InputGroup.
+description: React Aria 1.23, a 1px ring for card and field shadows, a translucent --fill token for tab tracks and secondary fields, tailwind-variants 4.1, fewer @papple/react dependencies, bottom Sheets that clear the on-screen keyboard, overlay triggers that stay full size while open, and fixes for Autocomplete, Select, Dropdown, Tooltip, Checkbox, and InputGroup.
 github:
   pull: 7062
 ---
@@ -9,7 +9,7 @@ github:
   <span className="text-sm text-muted">December 8, 2026</span>
 </div>
 
-Patch release: HeroUI moves to `react-aria-components@1.23.0` (`react-aria@3.54.0`), and `@heroui/react` drops four runtime dependencies and two peer dependencies. A new translucent `--fill` token backs the [Tabs](/docs/components/tabs) track and the `secondary` variant of every field, so they keep the same contrast on the page and inside a [Card](/docs/components/card). Cards, alerts, fields, and the selected tab now draw their edge with a 1px ring shadow, which replaces the soft drop shadow in light mode and gives dark mode an edge where it had no shadow. `@heroui/react` and `@heroui/styles` move to `tailwind-variants@4.1.0`. Fields low in a bottom [Sheet](/docs/components/sheet) now rise above the iOS on-screen keyboard, and the triggers of [Dropdown](/docs/components/dropdown), [Modal](/docs/components/modal), [Drawer](/docs/components/drawer), and [AlertDialog](/docs/components/alert-dialog) no longer stay shrunk while their overlay is open. This release also gives the [Autocomplete](/docs/components/autocomplete) indicator button a real hit area and slot, keeps the [Select](/docs/components/select) and Autocomplete chevron rotation on iOS Safari, keeps Select and Dropdown scrollbars inside the rounded popover, stops [Tooltip](/docs/components/tooltip) from splitting words, clears the border on an indeterminate [Checkbox](/docs/components/checkbox), and lets [InputGroup](/docs/components/input-group) shrink in narrow layouts and show its focus ring around composed inputs.
+Patch release: Papple moves to `react-aria-components@1.23.0` (`react-aria@3.54.0`), and `@papple/react` drops four runtime dependencies and two peer dependencies. A new translucent `--fill` token backs the [Tabs](/docs/components/tabs) track and the `secondary` variant of every field, so they keep the same contrast on the page and inside a [Card](/docs/components/card). Cards, alerts, fields, and the selected tab now draw their edge with a 1px ring shadow, which replaces the soft drop shadow in light mode and gives dark mode an edge where it had no shadow. `@papple/react` and `@papple/styles` move to `tailwind-variants@4.1.0`. Fields low in a bottom [Sheet](/docs/components/sheet) now rise above the iOS on-screen keyboard, and the triggers of [Dropdown](/docs/components/dropdown), [Modal](/docs/components/modal), [Drawer](/docs/components/drawer), and [AlertDialog](/docs/components/alert-dialog) no longer stay shrunk while their overlay is open. This release also gives the [Autocomplete](/docs/components/autocomplete) indicator button a real hit area and slot, keeps the [Select](/docs/components/select) and Autocomplete chevron rotation on iOS Safari, keeps Select and Dropdown scrollbars inside the rounded popover, stops [Tooltip](/docs/components/tooltip) from splitting words, clears the border on an indeterminate [Checkbox](/docs/components/checkbox), and lets [InputGroup](/docs/components/input-group) shrink in narrow layouts and show its focus ring around composed inputs.
 
 ## Installation
 
@@ -18,22 +18,22 @@ Update to the latest version:
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
   <Tab value="npm">
     ```bash
-    npm i @heroui/styles@latest @heroui/react@latest
+    npm i @papple/styles@latest @papple/react@latest
     ```
   </Tab>
   <Tab value="pnpm">
     ```bash
-    pnpm add @heroui/styles@latest @heroui/react@latest
+    pnpm add @papple/styles@latest @papple/react@latest
     ```
   </Tab>
   <Tab value="yarn">
     ```bash
-    yarn add @heroui/styles@latest @heroui/react@latest
+    yarn add @papple/styles@latest @papple/react@latest
     ```
   </Tab>
   <Tab value="bun">
     ```bash
-    bun add @heroui/styles@latest @heroui/react@latest
+    bun add @papple/styles@latest @papple/react@latest
     ```
   </Tab>
 </Tabs>
@@ -51,14 +51,14 @@ Update to the latest version:
 </Callout>
 
 <Callout type="info">
-  **Using AI assistants?** Simply prompt "Hey Cursor, update HeroUI to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [HeroUI MCP Server](/docs/ui-for-agents/mcp-server).
+  **Using AI assistants?** Simply prompt "Hey Cursor, update Papple to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [Papple MCP Server](/docs/ui-for-agents/mcp-server).
 </Callout>
 
 ## Dependencies
 
 - **React Aria**: Upgrade to `react-aria-components@1.23.0` and `react-aria@3.54.0`. React Aria Components 1.23's `Separator` now passes its default `hr` element type to `useSeparator`, which leaves out `role="separator"` because `<hr>` already has it, so [Separator](/docs/components/separator) now adds the role itself when a custom `render` replaces the `<hr>` ([#7081](https://github.com/heroui-inc/heroui/pull/7081)).
-- **Fewer dependencies**: `@heroui/react` drops `@radix-ui/react-avatar`, `@react-stately/utils`, `@react-types/shared`, and `@react-types/color`, and no longer lists `@react-aria/utils` or `@react-aria/ssr` as peer dependencies. Shared types now come from `react-aria-components` and `react-aria`, and [Avatar](/docs/components/avatar) implements Root, Image, and Fallback in-house, keeping `asChild`, `delayMs`, and `onLoadingStatusChange` ([#7068](https://github.com/heroui-inc/heroui/pull/7068)).
-- **tailwind-variants**: Bump `@heroui/react` and `@heroui/styles` to `tailwind-variants@4.1.0` ([#7061](https://github.com/heroui-inc/heroui/pull/7061)).
+- **Fewer dependencies**: `@papple/react` drops `@radix-ui/react-avatar`, `@react-stately/utils`, `@react-types/shared`, and `@react-types/color`, and no longer lists `@react-aria/utils` or `@react-aria/ssr` as peer dependencies. Shared types now come from `react-aria-components` and `react-aria`, and [Avatar](/docs/components/avatar) implements Root, Image, and Fallback in-house, keeping `asChild`, `delayMs`, and `onLoadingStatusChange` ([#7068](https://github.com/heroui-inc/heroui/pull/7068)).
+- **tailwind-variants**: Bump `@papple/react` and `@papple/styles` to `tailwind-variants@4.1.0` ([#7061](https://github.com/heroui-inc/heroui/pull/7061)).
 - **Tooling**: The repository now develops on Node 26 and pnpm 12. This only affects contributors; the published packages declare no Node or pnpm requirement ([#7066](https://github.com/heroui-inc/heroui/pull/7066), [#7043](https://github.com/heroui-inc/heroui/pull/7043)).
 
 ## Styles
@@ -112,8 +112,8 @@ To keep the 3.2.8 look, override both tokens in your theme. The `.dark` block br
 - **Prose typography**: Body copy, tables, bold text, links, and inline code share one text color, inline code chips are smaller and lighter, and links get a faint underline. Prose reads at 15px from tablet up and 16px on phones, with headings, tables, and code sized relative to it. Code blocks get tighter spacing and a scroll shadow under the copy button ([#7044](https://github.com/heroui-inc/heroui/pull/7044), [#7048](https://github.com/heroui-inc/heroui/pull/7048), [#7049](https://github.com/heroui-inc/heroui/pull/7049)).
 - **Page navigation**: The previous and next links follow the sidebar order across sections, so the last page of a section leads into the next one, and links that leave the current section name it ([#7050](https://github.com/heroui-inc/heroui/pull/7050)).
 - **Theming**: Rename the Theming with Agents page to [Theming](/docs/react/getting-started/theming-for-agents) under UI for Agents, and document `--fill` and the new ring shadows in the [Theming](/docs/react/getting-started/theming) and [Colors](/docs/react/getting-started/colors) handbook pages and the theme builder ([#7045](https://github.com/heroui-inc/heroui/pull/7045), [#7063](https://github.com/heroui-inc/heroui/pull/7063), [#7085](https://github.com/heroui-inc/heroui/pull/7085), [#7087](https://github.com/heroui-inc/heroui/pull/7087)).
-- **Form demos in overlays**: The "with form" demos for [Modal](/docs/components/modal), [Drawer](/docs/components/drawer), and [Sheet](/docs/components/sheet) now use a HeroUI [Form](/docs/components/form) with an `id`, submit it from the footer button through the `form` attribute, and close the overlay from `onSubmit` ([#7082](https://github.com/heroui-inc/heroui/pull/7082)).
-- **Agent skills**: The `heroui-react` and `heroui-native` skills tell agents to call the [HeroUI MCP Server](/docs/ui-for-agents/mcp-server)'s tools when it is connected, and keep the bundled scripts for standalone installs ([#7059](https://github.com/heroui-inc/heroui/pull/7059), [#7060](https://github.com/heroui-inc/heroui/pull/7060)).
+- **Form demos in overlays**: The "with form" demos for [Modal](/docs/components/modal), [Drawer](/docs/components/drawer), and [Sheet](/docs/components/sheet) now use a Papple [Form](/docs/components/form) with an `id`, submit it from the footer button through the `form` attribute, and close the overlay from `onSubmit` ([#7082](https://github.com/heroui-inc/heroui/pull/7082)).
+- **Agent skills**: The `papple-react` and `papple-native` skills tell agents to call the [Papple MCP Server](/docs/ui-for-agents/mcp-server)'s tools when it is connected, and keep the bundled scripts for standalone installs ([#7059](https://github.com/heroui-inc/heroui/pull/7059), [#7060](https://github.com/heroui-inc/heroui/pull/7060)).
 - **Card**: Shrink the demo links and clip overflowing images in the [Card](/docs/components/card) examples ([#7046](https://github.com/heroui-inc/heroui/pull/7046)).
 
 ## Links

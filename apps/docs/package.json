@@ -1,5 +1,5 @@
 {
-  "name": "@heroui/docs",
+  "name": "@papple/docs",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -25,7 +25,7 @@
     "@fumadocs/language": "0.2.21",
     "@gravity-ui/icons": "2.23.1",
     "@heroui/agent": "1.0.0-beta.14",
-    "@heroui/react": "workspace:*",
+    "@papple/react": "workspace:*",
     "@iconify-json/gravity-ui": "1.2.15",
     "@iconify/react": "6.0.4",
     "@internationalized/date": "3.12.4",
@@ -64,8 +64,8 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@heroui/standard": "workspace:*",
-    "@heroui/styles": "workspace:*",
+    "@papple/standard": "workspace:*",
+    "@papple/styles": "workspace:*",
     "@tailwindcss/postcss": "4.3.5",
     "@types/color-convert": "2.0.4",
     "@types/culori": "4.0.1",

@@ -89,4 +89,4 @@ export const Slot = ({children, ref, ...slotProps}: SlotProps) => {
   return <Component {...mergedProps} ref={mergedRef} />;
 };
 
-Slot.displayName = "HeroUI.Slot";
+Slot.displayName = "Papple.Slot";

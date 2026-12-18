@@ -1,6 +1,6 @@
 "use client";
 
-import {Button, Sheet} from "@heroui/react";
+import {Button, Sheet} from "@papple/react";
 
 const NESTED_DIALOG_HEIGHT = "h-[320px]";
 

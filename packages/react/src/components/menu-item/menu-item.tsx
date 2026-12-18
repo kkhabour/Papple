@@ -1,11 +1,11 @@
 "use client";
 
 import type {DOMRenderProps} from "../../utils/dom";
-import type {MenuItemVariants} from "@heroui/styles";
+import type {MenuItemVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 import type {MenuItemRenderProps} from "react-aria-components/Menu";
 
-import {menuItemVariants} from "@heroui/styles";
+import {menuItemVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 import {MenuItem as MenuItemPrimitive} from "react-aria-components/Menu";
 
@@ -49,7 +49,7 @@ const MenuItemRoot = ({children, className, variant, ...props}: MenuItemRootProp
   );
 };
 
-MenuItemRoot.displayName = "HeroUI.MenuItem";
+MenuItemRoot.displayName = "Papple.MenuItem";
 
 /* -------------------------------------------------------------------------------------------------
  * Menu Item Indicator
@@ -121,7 +121,7 @@ const MenuItemIndicator = <E extends keyof React.JSX.IntrinsicElements = "span">
   );
 };
 
-MenuItemIndicator.displayName = "HeroUI.MenuItem.Indicator";
+MenuItemIndicator.displayName = "Papple.MenuItem.Indicator";
 
 /* -------------------------------------------------------------------------------------------------
  * Menu Item Submenu Indicator
@@ -161,7 +161,7 @@ const MenuItemSubmenuIndicator = <E extends keyof React.JSX.IntrinsicElements = 
   );
 };
 
-MenuItemSubmenuIndicator.displayName = "HeroUI.MenuItem.SubmenuIndicator";
+MenuItemSubmenuIndicator.displayName = "Papple.MenuItem.SubmenuIndicator";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

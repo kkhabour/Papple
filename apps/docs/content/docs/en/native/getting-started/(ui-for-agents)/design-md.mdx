@@ -1,15 +1,15 @@
 ---
 title: DESIGN.md
-description: Give coding agents HeroUI Native's default visual language and mobile guidance
+description: Give coding agents Papple Native's default visual language and mobile guidance
 icon: preview
 ---
 
-HeroUI Native provides a ready-to-use [`DESIGN.md`](/native/DESIGN.md) for coding agents. Add it to your project so generated screens follow the default theme, semantic tokens, component patterns, and mobile design principles.
+Papple Native provides a ready-to-use [`DESIGN.md`](/native/DESIGN.md) for coding agents. Add it to your project so generated screens follow the default theme, semantic tokens, component patterns, and mobile design principles.
 
 <DocsImage
   src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/design-md-native.png"
   darkSrc="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/design-md-native-dark.png"
-  alt="HeroUI Native DESIGN.md"
+  alt="Papple Native DESIGN.md"
 />
 
 ## Add It to Your Project
@@ -37,12 +37,12 @@ Follow [DESIGN.md](./DESIGN.md) for all visual and interaction decisions.
 Then prompt your agent normally:
 
 ```text
-Build this screen with HeroUI Native. Follow the project instructions and preserve native accessibility, safe areas, and reduced-motion behavior.
+Build this screen with Papple Native. Follow the project instructions and preserve native accessibility, safe areas, and reduced-motion behavior.
 ```
 
 ## What's Included
 
-- HeroUI Native's default light and dark color roles
+- Papple Native's default light and dark color roles
 - Semantic Uniwind utilities and their CSS variable mappings
 - Mobile layout, safe-area, keyboard, typography, and touch guidance
 - The default radius scale and native elevation model
@@ -60,10 +60,10 @@ The document includes raw theme values for design handoff and visual QA, but ins
 | Touch accessibility | Preserve press behavior, comfortable targets, and VoiceOver/TalkBack semantics |
 | Intentional motion | Use component animation APIs and honor the device Reduce Motion setting |
 | Consistent geometry | Follow the shared radius scale and consistent Uniwind spacing |
-| Composition | Use HeroUI Native's compound parts, text slots, portals, and providers |
+| Composition | Use Papple Native's compound parts, text slots, portals, and providers |
 
 ## Source of Truth
 
-The public file describes the current open-source default theme. Its values come from HeroUI Native's [default theme variables](https://github.com/heroui-inc/heroui-native/blob/main/src/styles/variables.css) and [Uniwind token mappings](https://github.com/heroui-inc/heroui-native/blob/main/src/styles/theme.css).
+The public file describes the current open-source default theme. Its values come from Papple Native's [default theme variables](https://github.com/heroui-inc/heroui-native/blob/main/src/styles/variables.css) and [Uniwind token mappings](https://github.com/heroui-inc/heroui-native/blob/main/src/styles/theme.css).
 
 If you customize the theme, update your local `DESIGN.md` alongside `global.css` so agents receive the same decisions that users see. See [Theming](/docs/native/getting-started/theming), [Colors](/docs/native/getting-started/colors), and [Provider](/docs/native/getting-started/provider) for the complete customization model.

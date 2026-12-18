@@ -1,9 +1,9 @@
 "use client";
 
 import type {CatalogCategory, CatalogItem, ComponentsCatalog} from "@/lib/components-catalog";
-import type {Key} from "@heroui/react";
+import type {Key} from "@papple/react";
 
-import {SearchField, Tabs} from "@heroui/react";
+import {SearchField, Tabs} from "@papple/react";
 import {useDeferredValue, useMemo, useState} from "react";
 
 import {useDictionary} from "@/hooks/use-dictionary";

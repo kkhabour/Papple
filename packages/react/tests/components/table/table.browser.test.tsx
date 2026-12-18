@@ -1,4 +1,4 @@
-import {render} from "@heroui/testing/browser";
+import {render} from "@papple/testing/browser";
 import {page, userEvent} from "vitest/browser";
 
 import {Checkbox} from "@/components/checkbox";

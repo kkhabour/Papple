@@ -1,5 +1,5 @@
 import {Bold, Italic, Underline} from "@gravity-ui/icons";
-import {ToggleButton, ToggleButtonGroup, Toolbar} from "@heroui/react";
+import {ToggleButton, ToggleButtonGroup, Toolbar} from "@papple/react";
 
 const toggleClass =
   "rounded-lg data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground";

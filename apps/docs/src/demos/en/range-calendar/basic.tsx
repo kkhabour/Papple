@@ -1,8 +1,8 @@
 "use client";
 
-import type {RangeCalendarProps} from "@heroui/react";
+import type {RangeCalendarProps} from "@papple/react";
 
-import {RangeCalendar} from "@heroui/react";
+import {RangeCalendar} from "@papple/react";
 
 export function Basic(props: RangeCalendarProps) {
   return (

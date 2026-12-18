@@ -3,7 +3,7 @@
 import {ChevronDown} from "@gravity-ui/icons";
 import {useI18n} from "fumadocs-ui/contexts/i18n";
 
-import {HeroUIDocsAgentTrigger} from "@/components/ai/heroui-docs-agent-trigger";
+import {PappleDocsAgentTrigger} from "@/components/ai/papple-docs-agent-trigger";
 import {LanguageToggle} from "@/components/fumadocs/ui/language-toggle";
 import {SearchToggle} from "@/components/fumadocs/ui/search-toggle";
 import {GitHubLinkSmall} from "@/components/github-link";
@@ -44,7 +44,7 @@ export function DocsActions({
   return (
     <div className={cn("flex items-center gap-2", className)}>
       {compact ? null : <SearchToggle hideIfDisabled className={ICON_BUTTON} />}
-      {!compact && showAI ? <HeroUIDocsAgentTrigger className={ICON_BUTTON} /> : null}
+      {!compact && showAI ? <PappleDocsAgentTrigger className={ICON_BUTTON} /> : null}
       <GitHubLinkSmall className="docs-pill docs-pill-segment h-8 gap-1.5 px-3 text-xs font-medium [&_svg]:size-3.5" />
       <LanguagePill />
       <AppearancePill />
@@ -57,7 +57,7 @@ export function DocsMobileActions({showAI = true}: {showAI?: boolean}) {
   return (
     <div className="flex items-center gap-1.5">
       <SearchToggle hideIfDisabled className={ICON_BUTTON} />
-      {showAI ? <HeroUIDocsAgentTrigger className={ICON_BUTTON} /> : null}
+      {showAI ? <PappleDocsAgentTrigger className={ICON_BUTTON} /> : null}
     </div>
   );
 }

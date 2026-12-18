@@ -1,10 +1,10 @@
-import {Separator} from "@heroui/react";
+import {Separator} from "@papple/react";
 
 export function Basic() {
   return (
     <div className="max-w-md">
       <div className="space-y-1">
-        <h4 className="text-medium font-medium">HeroUI v3 组件</h4>
+        <h4 className="text-medium font-medium">Papple v3 组件</h4>
         <p className="text-small text-default-400">美观、快速、现代的 React UI 库。</p>
       </div>
       <Separator className="my-4" />

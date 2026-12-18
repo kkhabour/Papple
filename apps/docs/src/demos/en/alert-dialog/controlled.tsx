@@ -1,6 +1,6 @@
 "use client";
 
-import {AlertDialog, Button, useOverlayState} from "@heroui/react";
+import {AlertDialog, Button, useOverlayState} from "@papple/react";
 import React from "react";
 
 export function Controlled() {

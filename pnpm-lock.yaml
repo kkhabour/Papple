@@ -225,12 +225,12 @@ importers:
       '@eslint/js':
         specifier: 9.39.5
         version: 9.39.5
-      '@heroui/standard':
-        specifier: workspace:*
-        version: link:packages/standard
       '@next/eslint-plugin-next':
         specifier: 16.4.6
         version: 16.4.6(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))
+      '@papple/standard':
+        specifier: workspace:*
+        version: link:packages/standard
       '@rollup/plugin-babel':
         specifier: 6.1.0
         version: 6.1.0(@babel/core@7.29.13(supports-color@7.2.0))(@types/babel__core@7.20.5)(rollup@4.68.7)(supports-color@7.2.0)
@@ -360,9 +360,6 @@ importers:
       '@heroui/agent':
         specifier: 1.0.0-beta.14
         version: 1.0.0-beta.14(react@19.3.1)
-      '@heroui/react':
-        specifier: workspace:*
-        version: link:../../packages/react
       '@iconify-json/gravity-ui':
         specifier: 1.2.15
         version: 1.2.15
@@ -375,6 +372,9 @@ importers:
       '@lglab/react-qr-code':
         specifier: 1.9.0
         version: 1.9.0(react@19.3.1)
+      '@papple/react':
+        specifier: workspace:*
+        version: link:../../packages/react
       '@plausible-analytics/tracker':
         specifier: 0.4.7
         version: 0.4.7
@@ -472,10 +472,10 @@ importers:
         specifier: 4.6.7
         version: 4.6.7
     devDependencies:
-      '@heroui/standard':
+      '@papple/standard':
         specifier: workspace:*
         version: link:../../packages/standard
-      '@heroui/styles':
+      '@papple/styles':
         specifier: workspace:*
         version: link:../../packages/styles
       '@tailwindcss/postcss':
@@ -517,7 +517,7 @@ importers:
 
   packages/react:
     dependencies:
-      '@heroui/styles':
+      '@papple/styles':
         specifier: workspace:*
         version: link:../styles
       input-otp:
@@ -527,18 +527,18 @@ importers:
         specifier: 4.1.0
         version: 4.1.0
     devDependencies:
-      '@heroui/standard':
-        specifier: workspace:*
-        version: link:../standard
-      '@heroui/testing':
-        specifier: workspace:*
-        version: link:../testing
       '@iconify/react':
         specifier: 6.0.4
         version: 6.0.4(react@19.3.1)
       '@internationalized/date':
         specifier: 3.12.4
         version: 3.12.4
+      '@papple/standard':
+        specifier: workspace:*
+        version: link:../standard
+      '@papple/testing':
+        specifier: workspace:*
+        version: link:../testing
       '@react-stately/data':
         specifier: 3.16.1
         version: 3.16.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -598,15 +598,15 @@ importers:
       '@gravity-ui/icons':
         specifier: 2.23.1
         version: 2.23.1(react@19.3.1)
-      '@heroui/react':
-        specifier: workspace:*
-        version: link:../react
-      '@heroui/styles':
-        specifier: workspace:*
-        version: link:../styles
       '@iconify/react':
         specifier: 6.0.4
         version: 6.0.4(react@19.3.1)
+      '@papple/react':
+        specifier: workspace:*
+        version: link:../react
+      '@papple/styles':
+        specifier: workspace:*
+        version: link:../styles
       apcach:
         specifier: 0.6.4
         version: 0.6.4
@@ -629,7 +629,7 @@ importers:
         specifier: 4.1.0
         version: 4.1.0
     devDependencies:
-      '@heroui/standard':
+      '@papple/standard':
         specifier: workspace:*
         version: link:../standard
       '@storybook/addon-a11y':
@@ -690,7 +690,7 @@ importers:
         specifier: 1.4.0
         version: 1.4.0
     devDependencies:
-      '@heroui/standard':
+      '@papple/standard':
         specifier: workspace:*
         version: link:../standard
       '@tailwindcss/cli':
@@ -742,7 +742,7 @@ importers:
         specifier: 2.3.0
         version: 2.3.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.1)
     devDependencies:
-      '@heroui/standard':
+      '@papple/standard':
         specifier: workspace:*
         version: link:../standard
       '@types/react':

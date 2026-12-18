@@ -1,4 +1,4 @@
-import {Checkbox, Radio, RadioGroup, Spinner, Switch} from "@heroui/react";
+import {Checkbox, Radio, RadioGroup, Spinner, Switch} from "@papple/react";
 import React from "react";
 
 export function UIComponentsDemo() {

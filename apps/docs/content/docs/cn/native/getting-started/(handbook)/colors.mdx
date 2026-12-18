@@ -1,6 +1,6 @@
 ---
 title: 颜色
-description: HeroUI Native 的调色板与主题系统
+description: Papple Native 的调色板与主题系统
 icon: bucket-paint
 links:
   themes: true
@@ -9,9 +9,9 @@ links:
 
 import {ColorSectionSideBySide, ColorSectionStacked, ColorSectionFormField, ColorSectionPrimitive} from "@/components/color-section";
 
-HeroUI Native 的颜色体系围绕语义意图构建，而非堆砌视觉色板。系统不会暴露庞大的原始色表，而是定义一小套有意义的色彩角色，覆盖绝大多数界面需求。
+Papple Native 的颜色体系围绕语义意图构建，而非堆砌视觉色板。系统不会暴露庞大的原始色表，而是定义一小套有意义的色彩角色，覆盖绝大多数界面需求。
 
-系统中的多数颜色会由少量基础值自动派生。这样 HeroUI 能在保持对比度、层级与主题行为一致的同时，让整套体系易于理解与修改。
+系统中的多数颜色会由少量基础值自动派生。这样 Papple 能在保持对比度、层级与主题行为一致的同时，让整套体系易于理解与修改。
 
 颜色应首先传达用途与状态；视觉变化来自尺度、强调与上下文。
 
@@ -485,7 +485,7 @@ import { View, Text } from 'react-native';
 现在可以同时选取多种颜色，在需要一并处理相关色值时很有用：
 
 ```tsx
-import { useThemeColor } from 'heroui-native';
+import { useThemeColor } from 'papple-native';
 
 // 一次选取多种颜色
 const [accent, accentForeground, success, danger] = useThemeColor([

@@ -1,4 +1,4 @@
-import {Switch, SwitchGroup} from "@heroui/react";
+import {Switch, SwitchGroup} from "@papple/react";
 
 export function Group() {
   return (

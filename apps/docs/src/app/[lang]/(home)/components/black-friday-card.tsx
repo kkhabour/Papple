@@ -1,7 +1,7 @@
 "use client";
 
 import {Check, Copy} from "@gravity-ui/icons";
-import {Button, buttonVariants} from "@heroui/react";
+import {Button, buttonVariants} from "@papple/react";
 import {Calligraph} from "calligraph";
 import {AnimatePresence, motion, useReducedMotion} from "motion/react";
 import {useEffect, useState} from "react";
@@ -26,7 +26,7 @@ export interface BlackFridayOffer {
 
 const SALE_ENDS_AT = Date.UTC(2026, 11, 7);
 
-// UTC, same schedule as the heroui.com home card (heroui-pro apps/website). The day offer sits
+// UTC, same schedule as the papple.com home card (papple-pro apps/website). The day offer sits
 // inside the week and wins while it runs: same code and percent as the week (so week buyers paid
 // the same price), only the gold look and label change. The Stripe promotion code is switched on by
 // hand, so keep these dates in step with it.
@@ -97,7 +97,7 @@ const TONES = {
   },
 } satisfies Record<Tone, Record<string, string>>;
 
-// HeroUI's button fades its background in 100ms; the deal button eases a little slower, and the gold
+// Papple's button fades its background in 100ms; the deal button eases a little slower, and the gold
 // gradient brightens instead (gradients can't transition).
 const CTA_TRANSITION =
   "[transition:transform_250ms_var(--ease-smooth),background-color_200ms_var(--ease-out),filter_200ms_var(--ease-out)] motion-reduce:transition-none";
@@ -232,7 +232,7 @@ export function BlackFridayContent({
   const dict = useDictionary().proBanner;
   const copy = dict.blackFriday;
   const styles = TONES[offer.tone];
-  const href = `${PRO_URL}/pricing?utm_source=heroui.com&utm_medium=pro_banner&utm_campaign=${offer.campaign}`;
+  const href = `${PRO_URL}/pricing?utm_source=papple.com&utm_medium=pro_banner&utm_campaign=${offer.campaign}`;
 
   return (
     <>

@@ -1,9 +1,9 @@
 "use client";
 
-import type {NumberFieldVariants} from "@heroui/styles";
+import type {NumberFieldVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 
-import {numberFieldVariants} from "@heroui/styles";
+import {numberFieldVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 import {Button as ButtonPrimitive} from "react-aria-components/Button";
 import {Group as GroupPrimitive} from "react-aria-components/Group";
@@ -54,7 +54,7 @@ const NumberFieldRoot = ({
   );
 };
 
-NumberFieldRoot.displayName = "HeroUI.NumberField";
+NumberFieldRoot.displayName = "Papple.NumberField";
 
 /* -------------------------------------------------------------------------------------------------
  * NumberField Group
@@ -75,7 +75,7 @@ const NumberFieldGroup = ({children, className, ...props}: NumberFieldGroupProps
   );
 };
 
-NumberFieldGroup.displayName = "HeroUI.NumberField.Group";
+NumberFieldGroup.displayName = "Papple.NumberField.Group";
 
 /* -------------------------------------------------------------------------------------------------
  * NumberField Input
@@ -94,7 +94,7 @@ const NumberFieldInput = ({className, ...props}: NumberFieldInputProps) => {
   );
 };
 
-NumberFieldInput.displayName = "HeroUI.NumberField.Input";
+NumberFieldInput.displayName = "Papple.NumberField.Input";
 
 /* -------------------------------------------------------------------------------------------------
  * NumberField Increment Button
@@ -124,7 +124,7 @@ const NumberFieldIncrementButton = ({
   );
 };
 
-NumberFieldIncrementButton.displayName = "HeroUI.NumberField.IncrementButton";
+NumberFieldIncrementButton.displayName = "Papple.NumberField.IncrementButton";
 
 /* -------------------------------------------------------------------------------------------------
  * NumberField Decrement Button
@@ -154,7 +154,7 @@ const NumberFieldDecrementButton = ({
   );
 };
 
-NumberFieldDecrementButton.displayName = "HeroUI.NumberField.DecrementButton";
+NumberFieldDecrementButton.displayName = "Papple.NumberField.DecrementButton";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

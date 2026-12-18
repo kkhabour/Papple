@@ -18,28 +18,28 @@ Update to the latest version:
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
 <Tab value="npm">
   ```bash
-  npm i heroui-native@beta
+  npm i papple-native@beta
   ```
 </Tab>
 <Tab value="pnpm">
   ``` bash
-  pnpm add heroui-native@beta
+  pnpm add papple-native@beta
   ```
 </Tab>
 <Tab value="yarn">
   ```bash
-  yarn add heroui-native@beta
+  yarn add papple-native@beta
   ```
 </Tab>
 <Tab value="bun">
   ```bash
-  bun add heroui-native@beta
+  bun add papple-native@beta
   ```
 </Tab>
 </Tabs>
 
 <Callout type="info">
-  **Using AI assistants?** Simply prompt "Hey Cursor, update HeroUI Native to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [HeroUI Native MCP Server](/docs/native/getting-started/mcp-server).
+  **Using AI assistants?** Simply prompt "Hey Cursor, update Papple Native to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [Papple Native MCP Server](/docs/native/getting-started/mcp-server).
 </Callout>
 
 ## Try It on Your Device
@@ -80,7 +80,7 @@ The TextArea component provides a complete solution for multiline text input sce
 **Usage:**
 
 ```tsx
-import { Description, Label, TextArea, TextField } from "heroui-native";
+import { Description, Label, TextArea, TextField } from "papple-native";
 
 export function Example() {
   return (
@@ -121,7 +121,7 @@ The Input component is now available as a standalone component, providing single
 **Usage:**
 
 ```tsx
-import { Description, Input, Label, TextField } from "heroui-native";
+import { Description, Input, Label, TextField } from "papple-native";
 
 export function Example() {
   return (
@@ -161,7 +161,7 @@ The CloseButton component provides a reusable solution for closing dialogs, moda
 **Usage:**
 
 ```tsx
-import { CloseButton } from "heroui-native";
+import { CloseButton } from "papple-native";
 
 // Standalone usage
 <CloseButton onPress={handleClose} />
@@ -192,7 +192,7 @@ The Tabs component now includes a new `Separator` subcomponent that provides ani
 **Usage:**
 
 ```tsx
-import { Tabs } from "heroui-native";
+import { Tabs } from "papple-native";
 
 <Tabs value={activeTab} onValueChange={setActiveTab}>
   <Tabs.List>
@@ -228,7 +228,7 @@ The [Button](/docs/native/components/button) component now includes an `outline`
 **Usage:**
 
 ```tsx
-import { Button } from "heroui-native";
+import { Button } from "papple-native";
 
 <Button variant="outline">Outline Button</Button>
 ```
@@ -312,26 +312,26 @@ The library now provides granular exports for each component, allowing developer
 
 ```tsx
 // Granular imports - use when you need only a few components
-import { HeroUINativeProvider } from "heroui-native/provider";
-import { Button } from "heroui-native/button";
-import { Card } from "heroui-native/card";
+import { PappleNativeProvider } from "papple-native/provider";
+import { Button } from "papple-native/button";
+import { Card } from "papple-native/card";
 
 // General import - imports the whole library, use when you're using many components
-import { Button, Card } from "heroui-native";
+import { Button, Card } from "papple-native";
 ```
 
-Granular imports are ideal when you only need a few components, as they help keep your bundle size smaller. General imports from `heroui-native` will include the entire library, which is convenient when you're using many components throughout your app.
+Granular imports are ideal when you only need a few components, as they help keep your bundle size smaller. General imports from `papple-native` will include the entire library, which is convenient when you're using many components throughout your app.
 
 **Available granular exports:**
 
-- `heroui-native/provider` - Provider component
-- `heroui-native/[component-name]` - Individual components
-- `heroui-native/portal` - Portal utilities
-- `heroui-native/utils` - Utility functions
-- `heroui-native/hooks` - Custom hooks
+- `papple-native/provider` - Provider component
+- `papple-native/[component-name]` - Individual components
+- `papple-native/portal` - Portal utilities
+- `papple-native/utils` - Utility functions
+- `papple-native/hooks` - Custom hooks
 
 <Callout type="warning">
-  **Important**: To keep the bundle size under control, you must follow the pattern with granular imports consistently. Even one general import from `heroui-native` will break this optimization strategy.
+  **Important**: To keep the bundle size under control, you must follow the pattern with granular imports consistently. Even one general import from `papple-native` will break this optimization strategy.
 </Callout>
 
 **Related PR:** [#233](https://github.com/heroui-inc/heroui-native/pull/233)
@@ -343,7 +343,7 @@ All components now export their style class names, enabling developers to refere
 **New Capability:**
 
 ```tsx
-import { buttonClassNames } from "heroui-native";
+import { buttonClassNames } from "papple-native";
 
 // Access component class names programmatically
 const customStyles = {
@@ -457,12 +457,12 @@ Update all imports and usages:
 
 ```tsx
 // Before
-import { Divider } from "heroui-native";
+import { Divider } from "papple-native";
 
 <Divider />
 
 // After
-import { Separator } from "heroui-native";
+import { Separator } from "papple-native";
 
 <Separator />
 ```
@@ -526,7 +526,7 @@ Update all imports and usages:
 
 ```tsx
 // Before
-import { FormField, ErrorView, TextField } from "heroui-native";
+import { FormField, ErrorView, TextField } from "papple-native";
 
 <FormField>
   <TextField.Input />
@@ -534,7 +534,7 @@ import { FormField, ErrorView, TextField } from "heroui-native";
 </FormField>
 
 // After
-import { ControlField, FieldError, Input, TextField } from "heroui-native";
+import { ControlField, FieldError, Input, TextField } from "papple-native";
 
 <ControlField>
   <Input />
@@ -548,14 +548,14 @@ The `TextField.Input` subcomponent has been removed. Use the standalone `Input` 
 
 ```tsx
 // Before
-import { TextField } from "heroui-native";
+import { TextField } from "papple-native";
 
 <TextField>
   <TextField.Input placeholder="Enter text..." />
 </TextField>
 
 // After
-import { Input, TextField } from "heroui-native";
+import { Input, TextField } from "papple-native";
 
 <TextField>
   <Input placeholder="Enter text..." />
@@ -567,7 +567,7 @@ import { Input, TextField } from "heroui-native";
 `RadioGroup`, `TextField`, and `ControlField` now use `Label`, `Description`, and `FieldError` components directly, providing more flexible composition:
 
 ```tsx
-import { ControlField, Description, FieldError, Input, Label, RadioGroup, TextField } from "heroui-native";
+import { ControlField, Description, FieldError, Input, Label, RadioGroup, TextField } from "papple-native";
 
 // TextField with Label, Description, and FieldError
 <TextField>
@@ -608,7 +608,7 @@ Update any usage of `asChild` prop on Close components:
 
 ```tsx
 // Before
-import { Button, Dialog } from "heroui-native";
+import { Button, Dialog } from "papple-native";
 
 <Dialog>
   <Dialog.Close asChild>
@@ -617,7 +617,7 @@ import { Button, Dialog } from "heroui-native";
 </Dialog>
 
 // After
-import { Button, Dialog } from "heroui-native";
+import { Button, Dialog } from "papple-native";
 
 const [isOpen, setIsOpen] = useState(false);
 
@@ -671,7 +671,7 @@ This release includes fixes for the following issues:
 
 - **[Issue #219](https://github.com/heroui-inc/heroui-native/issues/219)**: Fixed Button `childrenToString()` returning `"[object Object]"` for multiple children. The function now properly handles React elements and complex children structures, preventing stringification issues when rendering button content.
 
-- **[Issue #232](https://github.com/heroui-inc/heroui-native/issues/232)**: Fixed HeroUINativeProvider breaking with the recently released Uniwind Pro. The provider now properly handles Uniwind Pro compatibility, ensuring smooth integration with the latest Uniwind version.
+- **[Issue #232](https://github.com/heroui-inc/heroui-native/issues/232)**: Fixed PappleNativeProvider breaking with the recently released Uniwind Pro. The provider now properly handles Uniwind Pro compatibility, ensuring smooth integration with the latest Uniwind version.
 
 - **[Issue #259](https://github.com/heroui-inc/heroui-native/issues/259)**: Fixed BottomSheet issue where opening quickly and starting a meeting would prevent it from opening again. The refactored animation system resolves this issue by improving the entering/exiting animation logic.
 

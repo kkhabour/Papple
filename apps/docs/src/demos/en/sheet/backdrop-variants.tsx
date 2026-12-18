@@ -1,6 +1,6 @@
 "use client";
 
-import {Button, Sheet} from "@heroui/react";
+import {Button, Sheet} from "@papple/react";
 
 export function BackdropVariants() {
   const variants = ["opaque", "blur", "transparent"] as const;

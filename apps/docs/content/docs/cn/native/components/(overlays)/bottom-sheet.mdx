@@ -16,7 +16,7 @@ links:
 
 ## 安装
 
-`BottomSheet` 需要 TrueSheet 包（HeroUI Native 的可选对等依赖）：
+`BottomSheet` 需要 TrueSheet 包（Papple Native 的可选对等依赖）：
 
 ```bash
 npx expo install @lodev09/react-native-true-sheet
@@ -27,7 +27,7 @@ npx expo install @lodev09/react-native-true-sheet
 ## 导入
 
 ```tsx
-import { BottomSheet, type BottomSheetRef } from 'heroui-native';
+import { BottomSheet, type BottomSheetRef } from 'papple-native';
 ```
 
 ## 结构
@@ -97,7 +97,7 @@ sheetRef.current?.resize(0); // move to the first detent
 
 控制弹层不一定需要 ref。为弹层设置唯一的 `name`，即可在任意位置（其他组件、store、导航监听器）通过 TrueSheet 的命令式 API 控制它：`present`、`resize`、`dismiss`、`dismissStack` 与 `dismissAll`。
 
-在组件内使用 `useTrueSheet()` hook。它在所有平台上都可用（在 Web 上需要 `TrueSheetProvider`，`HeroUINativeProvider` 已内置）：
+在组件内使用 `useTrueSheet()` hook。它在所有平台上都可用（在 Web 上需要 `TrueSheetProvider`，`PappleNativeProvider` 已内置）：
 
 ```tsx
 import { useTrueSheet } from '@lodev09/react-native-true-sheet';
@@ -251,7 +251,7 @@ export default function SheetLayout() {
 ## 示例
 
 ```tsx
-import { BottomSheet, Button, type BottomSheetRef } from 'heroui-native';
+import { BottomSheet, Button, type BottomSheetRef } from 'papple-native';
 import { useRef } from 'react';
 import { View } from 'react-native';
 

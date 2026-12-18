@@ -1,6 +1,6 @@
 import type {ReactNode} from "react";
 
-import {render} from "@heroui/testing/browser";
+import {render} from "@papple/testing/browser";
 import {page} from "vitest/browser";
 
 import {Tag} from "@/components/tag";
@@ -19,7 +19,7 @@ const sizes = ["sm", "md", "lg"] as const;
 
 // The padding keeps the tags clear of the viewport edges, where `elementFromPoint` returns null
 // for points that are inside the target but outside the document. It is inline because the
-// compiled stylesheet only ships the utilities HeroUI itself uses.
+// compiled stylesheet only ships the utilities Papple itself uses.
 const Padded = ({children}: {children: ReactNode}) => <div style={{padding: 24}}>{children}</div>;
 
 const RemovableTags = ({size}: {size: (typeof sizes)[number]}) => (

@@ -10,7 +10,7 @@ github:
   <span className="text-sm text-muted">April 15, 2026</span>
 </div>
 
-HeroUI Native v1.0.2 introduces the `asChild` slot pattern for PressableFeedback and Surface components, adds VoiceOver modal containment support across all portal-based overlay components, and fixes an Android-specific Button variant styling issue. This release also refines Input and Select visual styles and improves RadioGroup documentation with inline API references.
+Papple Native v1.0.2 introduces the `asChild` slot pattern for PressableFeedback and Surface components, adds VoiceOver modal containment support across all portal-based overlay components, and fixes an Android-specific Button variant styling issue. This release also refines Input and Select visual styles and improves RadioGroup documentation with inline API references.
 
 ## Installation
 
@@ -19,28 +19,28 @@ Update to the latest version:
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
 <Tab value="npm">
   ```bash
-  npm i heroui-native
+  npm i papple-native
   ```
 </Tab>
 <Tab value="pnpm">
   ``` bash
-  pnpm add heroui-native
+  pnpm add papple-native
   ```
 </Tab>
 <Tab value="yarn">
   ```bash
-  yarn add heroui-native
+  yarn add papple-native
   ```
 </Tab>
 <Tab value="bun">
   ```bash
-  bun add heroui-native
+  bun add papple-native
   ```
 </Tab>
 </Tabs>
 
 <Callout type="info">
-  **Using AI assistants?** Simply prompt "Hey Cursor, update HeroUI Native to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [HeroUI Native MCP Server](/docs/native/getting-started/mcp-server).
+  **Using AI assistants?** Simply prompt "Hey Cursor, update Papple Native to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [Papple Native MCP Server](/docs/native/getting-started/mcp-server).
 </Callout>
 
 ## Try It on Your Device
@@ -58,7 +58,7 @@ The [PressableFeedback](/docs/native/components/pressable-feedback) and [Surface
 **New capability:**
 
 ```tsx
-import { PressableFeedback, Surface } from "heroui-native";
+import { PressableFeedback, Surface } from "papple-native";
 
 // PressableFeedback merges press handling onto the child
 <PressableFeedback asChild onPress={() => console.log("pressed")}>
@@ -91,7 +91,7 @@ A new `unstable_accessibilityContainerViewIsModal` prop has been added to all po
 **New capability:**
 
 ```tsx
-import { Dialog } from "heroui-native";
+import { Dialog } from "papple-native";
 
 <Dialog>
   <Dialog.Portal unstable_accessibilityContainerViewIsModal>

@@ -15,7 +15,7 @@ links:
 ## 组件结构
 
 ```tsx
-import {Autocomplete, Label, Description, SearchField, ListBox} from "@heroui/react";
+import {Autocomplete, Label, Description, SearchField, ListBox} from "@papple/react";
 
 export default () => (
   <Autocomplete>
@@ -211,7 +211,7 @@ Autocomplete 通过 [Virtualizer](https://react-aria.adobe.com/Virtualizer) 支�
 
 ## 样式参考
 
-HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
+Papple 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
 
 ### CSS 类
 
@@ -327,7 +327,7 @@ Autocomplete 组件使用以下 CSS 类（[查看源码样式](https://github.co
 React Aria 的 `useFilter` hook 提供自动完成过滤函数。
 
 ```tsx
-import {useFilter} from "@heroui/react";
+import {useFilter} from "@papple/react";
 
 const {contains} = useFilter({sensitivity: "base"});
 

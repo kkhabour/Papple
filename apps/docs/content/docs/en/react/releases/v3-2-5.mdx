@@ -1,6 +1,6 @@
 ---
 title: v3.2.5
-description: Patch release that stacks Toast notifications with expand-on-hover, adds Select.ClearButton and a Tabs align variant, re-exports Pressable, Focusable, OverlayTriggerStateContext, and DisclosureStateContext from @heroui/react, and upgrades React Aria to 1.21.0, plus fixes for nested data-theme tokens, shadow DOM theming, native :focus-visible rings, overlay stacking, ScrollShadow, Table, Drawer, NumberField, Accordion, Label, and Tag.
+description: Patch release that stacks Toast notifications with expand-on-hover, adds Select.ClearButton and a Tabs align variant, re-exports Pressable, Focusable, OverlayTriggerStateContext, and DisclosureStateContext from @papple/react, and upgrades React Aria to 1.21.0, plus fixes for nested data-theme tokens, shadow DOM theming, native :focus-visible rings, overlay stacking, ScrollShadow, Table, Drawer, NumberField, Accordion, Label, and Tag.
 github:
   pull: 6792
 ---
@@ -9,7 +9,7 @@ github:
   <span className="text-sm text-muted">September 8, 2026</span>
 </div>
 
-Patch release: [Toast](/docs/components/toast) collapses notifications into a stack that expands on hover, [Select](/docs/components/select) gains a `ClearButton`, [Tabs](/docs/components/tabs) adds an `align` variant, `@heroui/react` re-exports `Pressable`, `Focusable`, `OverlayTriggerStateContext`, and `DisclosureStateContext`, and React Aria is upgraded to `1.21.0` (`react-aria@3.52.0`). Also fixes theme tokens in nested `data-theme` scopes and shadow DOM, native `:focus-visible` rings on exported variants, and modal-level overlays being covered by closing popovers, plus [ScrollShadow](/docs/components/scroll-shadow), [Table](/docs/components/table), [Drawer](/docs/components/drawer), [NumberField](/docs/components/number-field), [Accordion](/docs/components/accordion), [Label](/docs/components/label), and [Tag](/docs/components/tag).
+Patch release: [Toast](/docs/components/toast) collapses notifications into a stack that expands on hover, [Select](/docs/components/select) gains a `ClearButton`, [Tabs](/docs/components/tabs) adds an `align` variant, `@papple/react` re-exports `Pressable`, `Focusable`, `OverlayTriggerStateContext`, and `DisclosureStateContext`, and React Aria is upgraded to `1.21.0` (`react-aria@3.52.0`). Also fixes theme tokens in nested `data-theme` scopes and shadow DOM, native `:focus-visible` rings on exported variants, and modal-level overlays being covered by closing popovers, plus [ScrollShadow](/docs/components/scroll-shadow), [Table](/docs/components/table), [Drawer](/docs/components/drawer), [NumberField](/docs/components/number-field), [Accordion](/docs/components/accordion), [Label](/docs/components/label), and [Tag](/docs/components/tag).
 
 ## Installation
 
@@ -18,22 +18,22 @@ Update to the latest version:
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
   <Tab value="npm">
     ```bash
-    npm i @heroui/styles@latest @heroui/react@latest
+    npm i @papple/styles@latest @papple/react@latest
     ```
   </Tab>
   <Tab value="pnpm">
     ```bash
-    pnpm add @heroui/styles@latest @heroui/react@latest
+    pnpm add @papple/styles@latest @papple/react@latest
     ```
   </Tab>
   <Tab value="yarn">
     ```bash
-    yarn add @heroui/styles@latest @heroui/react@latest
+    yarn add @papple/styles@latest @papple/react@latest
     ```
   </Tab>
   <Tab value="bun">
     ```bash
-    bun add @heroui/styles@latest @heroui/react@latest
+    bun add @papple/styles@latest @papple/react@latest
     ```
   </Tab>
 </Tabs>
@@ -43,7 +43,7 @@ Update to the latest version:
 </Callout>
 
 <Callout type="info">
-  **Using AI assistants?** Simply prompt "Hey Cursor, update HeroUI to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [HeroUI MCP Server](/docs/ui-for-agents/mcp-server).
+  **Using AI assistants?** Simply prompt "Hey Cursor, update Papple to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [Papple MCP Server](/docs/ui-for-agents/mcp-server).
 </Callout>
 
 ## Features
@@ -68,9 +68,9 @@ Update to the latest version:
 
 ### Exports
 
-Libraries built on `@heroui/react` can import RAC primitives from HeroUI instead of `react-aria-components` directly. That keeps a single Vite-optimized instance so contexts stay shared and SSR markup matches the client.
+Libraries built on `@papple/react` can import RAC primitives from Papple instead of `react-aria-components` directly. That keeps a single Vite-optimized instance so contexts stay shared and SSR markup matches the client.
 
-- **RAC primitives**: Re-export `Pressable`, `Focusable`, `OverlayTriggerStateContext`, and `DisclosureStateContext` from `@heroui/react` ([#6828](https://github.com/heroui-inc/heroui/pull/6828)).
+- **RAC primitives**: Re-export `Pressable`, `Focusable`, `OverlayTriggerStateContext`, and `DisclosureStateContext` from `@papple/react` ([#6828](https://github.com/heroui-inc/heroui/pull/6828)).
 
 ## Bug Fixes
 
@@ -78,7 +78,7 @@ Libraries built on `@heroui/react` can import RAC primitives from HeroUI instead
 - **Toast**: Keep omitted `timeout` and `onClose` on `toast.update`, restart a running countdown on `reset`, require an exact hotkey modifier match, drop unused `viewTransitionName`, and re-measure stacked height when a toast's width changes ([#6829](https://github.com/heroui-inc/heroui/pull/6829), [#6830](https://github.com/heroui-inc/heroui/pull/6830), [#6831](https://github.com/heroui-inc/heroui/pull/6831), [#6834](https://github.com/heroui-inc/heroui/pull/6834), [#6832](https://github.com/heroui-inc/heroui/pull/6832)).
 - **Accordion**: Require both `:hover` and `data-hovered` for the default trigger hover background so a custom `hover:bg-*` no longer flashes the default color on mouse leave ([#6817](https://github.com/heroui-inc/heroui/pull/6817)).
 - **Theming**: Define missing nested `data-theme` tokens (`--surface-*-foreground`, `--field-placeholder`) and point overlay shadows at `--overlay-shadow` so scoped dark or light sections cascade into components ([#6803](https://github.com/heroui-inc/heroui/pull/6803)).
-- **Focus**: Replace the impossible `:focus-visible:not(:focus)` selector with native `:focus-visible` so keyboard focus rings apply to native anchors and buttons using HeroUI variants, while React Aria still uses `[data-focus-visible="true"]` ([#6805](https://github.com/heroui-inc/heroui/pull/6805)).
+- **Focus**: Replace the impossible `:focus-visible:not(:focus)` selector with native `:focus-visible` so keyboard focus rings apply to native anchors and buttons using Papple variants, while React Aria still uses `[data-focus-visible="true"]` ([#6805](https://github.com/heroui-inc/heroui/pull/6805)).
 - **Label**: Render `Label` as a `span` inside `Checkbox.Content`, `Switch.Content`, and `Radio.Content` so it no longer nests `<label>` elements or reuse the group label `id` ([#6807](https://github.com/heroui-inc/heroui/pull/6807)).
 - **Overlays**: Raise `Modal`, `AlertDialog`, and `Drawer` to the shared overlay z-index and disable pointer events on exiting popover-level overlays so closing `Dropdown` / `Select` / `Popover` layers no longer cover or intercept clicks on a newly opened modal ([#6798](https://github.com/heroui-inc/heroui/pull/6798)).
 - **Tag**: Expand the remove-button pressable area to 24×24 while keeping the 12×12 glyph, so taps on multi-select `Autocomplete` chips land reliably ([#6797](https://github.com/heroui-inc/heroui/pull/6797)).

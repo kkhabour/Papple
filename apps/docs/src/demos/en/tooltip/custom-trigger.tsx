@@ -1,5 +1,5 @@
 import {CircleCheckFill, CircleQuestion} from "@gravity-ui/icons";
-import {Avatar, Chip, Tooltip} from "@heroui/react";
+import {Avatar, Chip, Tooltip} from "@papple/react";
 
 export function TooltipCustomTrigger() {
   return (

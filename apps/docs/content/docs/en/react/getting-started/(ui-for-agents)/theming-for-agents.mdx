@@ -1,10 +1,10 @@
 ---
 title: Theming
-description: Let coding agents customize HeroUI globally and author complete themes with CSS
+description: Let coding agents customize Papple globally and author complete themes with CSS
 icon: new
 ---
 
-The `heroui-theming` skill teaches your coding agent to restyle HeroUI across your whole app, or to build a complete light and dark theme from a description of the look you want.
+The `papple-theming` skill teaches your coding agent to restyle Papple across your whole app, or to build a complete light and dark theme from a description of the look you want.
 
 <Callout>
   **Prefer a visual tool?** The [Theme Builder](/themes) lets you tune colors, radius, and fonts by hand and export the CSS. Use an agent when you want to go further: reshaped components, new variants, or a full visual identity.
@@ -12,7 +12,7 @@ The `heroui-theming` skill teaches your coding agent to restyle HeroUI across yo
 
 ## Why It Works
 
-HeroUI keeps its look and its behavior in separate packages. `@heroui/react` handles behavior and accessibility; everything visual lives in `@heroui/styles` as plain CSS:
+Papple keeps its look and its behavior in separate packages. `@papple/react` handles behavior and accessibility; everything visual lives in `@papple/styles` as plain CSS:
 
 - **Theme tokens**: CSS variables such as `--accent`, `--radius`, and `--surface-shadow`
 - **Component classes**: readable [BEM](https://bem.info/) names such as `.button`, `.button--primary`, and `.card__header`
@@ -23,27 +23,27 @@ An agent can read that CSS from your `node_modules`, see exactly which tokens an
 ## Install the Skill
 
 ```bash
-curl -fsSL https://heroui.com/install | bash -s heroui-theming
+curl -fsSL https://heroui.com/install | bash -s papple-theming
 ```
 
 To install it for a single project, run this from the project root:
 
 ```bash
-curl -fsSL https://heroui.com/install | HEROUI_SKILL_SCOPE=project bash -s heroui-theming
+curl -fsSL https://heroui.com/install | PAPPLE_SKILL_SCOPE=project bash -s papple-theming
 ```
 
-Your agent discovers the skill automatically, or you can call it with `/heroui-theming`. See [Agent Skills](/docs/react/getting-started/agent-skills) for supported tools and the `heroui-react` skill, which covers building UIs with the components.
+Your agent discovers the skill automatically, or you can call it with `/papple-theming`. See [Agent Skills](/docs/react/getting-started/agent-skills) for supported tools and the `papple-react` skill, which covers building UIs with the components.
 
 ## Prompts to Try
 
 ### Customize globally
 
 ```text
-Globally make all HeroUI buttons uppercase with wider letter spacing, and give every card a 1px border. Keep hover, pressed, focus, and disabled states working in light and dark mode.
+Globally make all Papple buttons uppercase with wider letter spacing, and give every card a 1px border. Keep hover, pressed, focus, and disabled states working in light and dark mode.
 ```
 
 ```text
-Change the HeroUI brand color to a deep violet, make everything less rounded, and flatten the shadows. Use theme tokens only.
+Change the Papple brand color to a deep violet, make everything less rounded, and flatten the shadows. Use theme tokens only.
 ```
 
 ```text
@@ -53,11 +53,11 @@ Add a "brand" button variant with a green background that I can use next to the 
 ### Create a theme
 
 ```text
-Create a HeroUI theme called "arcade": chunky and playful, thick dark outlines, hard offset shadows instead of soft ones, saturated candy colors, and buttons that press down like keys. Include light and dark variants.
+Create a Papple theme called "arcade": chunky and playful, thick dark outlines, hard offset shadows instead of soft ones, saturated candy colors, and buttons that press down like keys. Include light and dark variants.
 ```
 
 ```text
-Create a HeroUI theme called "ledger" for a finance dashboard: calm, dense, low contrast surfaces, hairline borders, almost no shadows, a single navy accent. Light and dark.
+Create a Papple theme called "ledger" for a finance dashboard: calm, dense, low contrast surfaces, hairline borders, almost no shadows, a single navy accent. Light and dark.
 ```
 
 ```text
@@ -73,16 +73,16 @@ The more you say about the feel (shape, depth, color, motion), the better the re
 ### Without React
 
 ```text
-Style this plain HTML page with HeroUI's CSS from the CDN. Use the button, card, input, and switch classes, and theme it with our brand color.
+Style this plain HTML page with Papple's CSS from the CDN. Use the button, card, input, and switch classes, and theme it with our brand color.
 ```
 
 ## What the Agent Produces
 
-Small changes go straight into your main CSS file, after the HeroUI import:
+Small changes go straight into your main CSS file, after the Papple import:
 
 ```css title="app/globals.css"
 @import "tailwindcss";
-@import "@heroui/styles";
+@import "@papple/styles";
 
 @layer theme {
   :root {
@@ -115,11 +115,11 @@ Themes can also define their own tokens, prefixed with the theme name (`--arcade
 
 ## Apply the Theme
 
-Import the theme after HeroUI:
+Import the theme after Papple:
 
 ```css title="app/globals.css"
 @import "tailwindcss";
-@import "@heroui/styles";
+@import "@papple/styles";
 @import "../themes/arcade/index.css";
 ```
 
@@ -157,7 +157,7 @@ It also carries the rules that keep a theme solid: read tokens and selectors fro
 ### Structure
 
 ```
-skills/heroui-theming/
+skills/papple-theming/
 ├── SKILL.md              # Mental model, decision ladder, rules
 ├── LICENSE.txt           # Apache License 2.0
 ├── references/
@@ -176,5 +176,5 @@ skills/heroui-theming/
 - [Colors](/docs/react/getting-started/colors) - The semantic color palette
 - [Styling](/docs/react/getting-started/styling) - Ways to style individual components
 - [Dark Mode](/docs/react/getting-started/dark-mode) - Theme switching setup
-- [DESIGN.md](/docs/react/getting-started/design-md) - Give agents HeroUI's default visual language
-- [Agent Skills](/docs/react/getting-started/agent-skills) - The `heroui-react` skill for building UIs
+- [DESIGN.md](/docs/react/getting-started/design-md) - Give agents Papple's default visual language
+- [Agent Skills](/docs/react/getting-started/agent-skills) - The `papple-react` skill for building UIs

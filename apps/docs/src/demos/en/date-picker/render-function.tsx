@@ -1,6 +1,6 @@
 "use client";
 
-import {Calendar, DateField, DatePicker, Label} from "@heroui/react";
+import {Calendar, DateField, DatePicker, Label} from "@papple/react";
 
 export function RenderFunction() {
   return (

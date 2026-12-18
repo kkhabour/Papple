@@ -1,4 +1,4 @@
-import {Typography} from "@heroui/react";
+import {Typography} from "@papple/react";
 
 const scale = [
   {
@@ -58,7 +58,7 @@ const scale = [
   {
     label: "code",
     meta: "14px / mono",
-    sample: "pnpm add @heroui/react",
+    sample: "pnpm add @papple/react",
     type: "code" as const,
   },
 ] as const;

@@ -1,6 +1,6 @@
 ---
 title: 框架集成
-description: 将 HeroUI 集成到你的框架中
+description: 将 Papple 集成到你的框架中
 icon: layers
 ---
 
@@ -11,33 +11,33 @@ icon: layers
 <Tabs items={["App Router", "Pages Router"]}>
   <Tab value="App Router">
     ```bash
-    npx heroui-cli@latest init -t app
+    npx papple-cli@latest init -t app
     ```
   </Tab>
   <Tab value="Pages Router">
     ```bash
-    npx heroui-cli@latest init -t pages
+    npx papple-cli@latest init -t pages
     ```
   </Tab>
 </Tabs>
 
 <Callout>
-  `-t` 会跳过模板选择步骤，但仍会提示你输入项目名称并选择包管理器，直接传入这两项即可跳过所有提示：`npx heroui-cli@latest init my-app -t app -p pnpm`。然后进入新创建的文件夹并安装依赖（例如 `pnpm install`）。
+  `-t` 会跳过模板选择步骤，但仍会提示你输入项目名称并选择包管理器，直接传入这两项即可跳过所有提示：`npx papple-cli@latest init my-app -t app -p pnpm`。然后进入新创建的文件夹并安装依赖（例如 `pnpm install`）。
 </Callout>
 
-### 2. 使用你的第一个 HeroUI 组件
+### 2. 使用你的第一个 Papple 组件
 
 <Tabs items={["App Router", "Pages Router"]}>
   <Tab value="App Router">
     示例：`app/page.tsx`
 
     ```tsx
-    import {Button} from "@heroui/react";
+    import {Button} from "@papple/react";
 
     export default function HomePage() {
       return (
         <main className="flex min-h-screen items-center justify-center">
-          <Button variant="tertiary">Hello HeroUI</Button>
+          <Button variant="tertiary">Hello Papple</Button>
         </main>
       );
     }
@@ -47,12 +47,12 @@ icon: layers
     示例：`pages/index.tsx`
 
     ```tsx
-    import {Button} from "@heroui/react";
+    import {Button} from "@papple/react";
 
     export default function HomePage() {
       return (
         <main className="flex min-h-screen items-center justify-center">
-          <Button variant="tertiary">Hello HeroUI</Button>
+          <Button variant="tertiary">Hello Papple</Button>
         </main>
       );
     }
@@ -61,7 +61,7 @@ icon: layers
 </Tabs>
 
 <Callout>
-  HeroUI v3 无需 Provider。安装并导入样式后，组件即可直接使用。
+  Papple v3 无需 Provider。安装并导入样式后，组件即可直接使用。
 </Callout>
 
 ### 3. 区域设置（可选）
@@ -73,7 +73,7 @@ icon: layers
 ```tsx
 // app/layout.tsx
 import {headers} from 'next/headers';
-import {isRTL} from '@heroui/react';
+import {isRTL} from '@papple/react';
 import {ClientProviders} from './provider';
 
 export default async function RootLayout({children}) {
@@ -100,7 +100,7 @@ export default async function RootLayout({children}) {
 // app/provider.tsx
 "use client";
 
-import {I18nProvider} from '@heroui/react';
+import {I18nProvider} from '@papple/react';
 
 export function ClientProviders({lang, children}) {
   return (
@@ -118,24 +118,24 @@ export function ClientProviders({lang, children}) {
 ### 1. 创建 Vite 项目
 
 ```bash
-npx heroui-cli@latest init -t vite
+npx papple-cli@latest init -t vite
 ```
 
 <Callout>
-  `-t` 会跳过模板选择步骤，但仍会提示你输入项目名称并选择包管理器，直接传入这两项即可跳过所有提示：`npx heroui-cli@latest init my-app -t vite -p pnpm`。然后进入新创建的文件夹并安装依赖（例如 `pnpm install`）。
+  `-t` 会跳过模板选择步骤，但仍会提示你输入项目名称并选择包管理器，直接传入这两项即可跳过所有提示：`npx papple-cli@latest init my-app -t vite -p pnpm`。然后进入新创建的文件夹并安装依赖（例如 `pnpm install`）。
 </Callout>
 
-### 2. 使用你的第一个 HeroUI 组件
+### 2. 使用你的第一个 Papple 组件
 
 示例：`src/App.tsx`
 
 ```tsx
-import {Button} from "@heroui/react";
+import {Button} from "@papple/react";
 
 function App() {
   return (
     <main className="flex min-h-screen items-center justify-center">
-      <Button variant="tertiary">Hello HeroUI</Button>
+      <Button variant="tertiary">Hello Papple</Button>
     </main>
   );
 }
@@ -144,7 +144,7 @@ export default App;
 ```
 
 <Callout>
-  HeroUI v3 无需 Provider。安装并导入样式后，组件即可直接使用。
+  Papple v3 无需 Provider。安装并导入样式后，组件即可直接使用。
 </Callout>
 
 ## React Router
@@ -152,39 +152,39 @@ export default App;
 ### 1. 创建 React Router 项目
 
 ```bash
-npx heroui-cli@latest init -t react-router
+npx papple-cli@latest init -t react-router
 ```
 
 <Callout>
-  `-t` 会跳过模板选择步骤，但仍会提示你输入项目名称并选择包管理器，直接传入这两项即可跳过所有提示：`npx heroui-cli@latest init my-app -t react-router -p pnpm`。然后进入新创建的文件夹并安装依赖（例如 `pnpm install`）。
+  `-t` 会跳过模板选择步骤，但仍会提示你输入项目名称并选择包管理器，直接传入这两项即可跳过所有提示：`npx papple-cli@latest init my-app -t react-router -p pnpm`。然后进入新创建的文件夹并安装依赖（例如 `pnpm install`）。
 </Callout>
 
-### 2. 使用你的第一个 HeroUI 组件
+### 2. 使用你的第一个 Papple 组件
 
 示例：`app/routes/_index.tsx`
 
 ```tsx
-import {Button} from "@heroui/react";
+import {Button} from "@papple/react";
 
 export default function Index() {
   return (
     <main className="flex min-h-screen items-center justify-center">
-      <Button variant="tertiary">Hello HeroUI</Button>
+      <Button variant="tertiary">Hello Papple</Button>
     </main>
   );
 }
 ```
 
 <Callout>
-  该模板在 `app/root.tsx` 中通过 `import "./tailwind.css";` 加载样式。HeroUI v3 无需 Provider，安装并导入样式后，组件即可直接使用。
+  该模板在 `app/root.tsx` 中通过 `import "./tailwind.css";` 加载样式。Papple v3 无需 Provider，安装并导入样式后，组件即可直接使用。
 </Callout>
 
 ## 其他框架
 
-`@heroui/react` 的交互行为基于 React Aria 构建，因此必须在 React 中使用。但设计系统本身位于 `@heroui/styles`：这是一个不依赖 React 的包，提供 HeroUI 的 BEM 类名和与框架无关的变体函数。你可以在 Vue、Svelte、Angular 或纯 HTML 中使用它。
+`@papple/react` 的交互行为基于 React Aria 构建，因此必须在 React 中使用。但设计系统本身位于 `@papple/styles`：这是一个不依赖 React 的包，提供 Papple 的 BEM 类名和与框架无关的变体函数。你可以在 Vue、Svelte、Angular 或纯 HTML 中使用它。
 
 <Callout type="warning">
-  这种方式只提供 HeroUI 的视觉样式，不包含交互行为。键盘导航、焦点管理和 ARIA 属性均由 `@heroui/react` 中的 React Aria 提供，因此在你自己的组件中需要自行实现。
+  这种方式只提供 Papple 的视觉样式，不包含交互行为。键盘导航、焦点管理和 ARIA 属性均由 `@papple/react` 中的 React Aria 提供，因此在你自己的组件中需要自行实现。
 </Callout>
 
 ### 1. 安装样式包
@@ -192,22 +192,22 @@ export default function Index() {
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
   <Tab value="npm">
     ```bash
-    npm i @heroui/styles
+    npm i @papple/styles
     ```
   </Tab>
   <Tab value="pnpm">
     ```bash
-    pnpm add @heroui/styles
+    pnpm add @papple/styles
     ```
   </Tab>
   <Tab value="yarn">
     ```bash
-    yarn add @heroui/styles
+    yarn add @papple/styles
     ```
   </Tab>
   <Tab value="bun">
     ```bash
-    bun add @heroui/styles
+    bun add @papple/styles
     ```
   </Tab>
 </Tabs>
@@ -220,16 +220,16 @@ export default function Index() {
 
     ```css
     @import "tailwindcss";
-    @import "@heroui/styles";
+    @import "@papple/styles";
     ```
 
-    只有这种方式才能让 Tailwind 工具类与 HeroUI 类名一起使用。
+    只有这种方式才能让 Tailwind 工具类与 Papple 类名一起使用。
   </Tab>
   <Tab value="预编译 CSS">
     在入口文件中导入已编译好的样式表，无需配置 Tailwind 构建：
 
     ```ts
-    import "@heroui/styles/dist/heroui.min.css";
+    import "@papple/styles/dist/papple.min.css";
     ```
   </Tab>
   <Tab value="CDN">
@@ -242,10 +242,10 @@ export default function Index() {
 </Tabs>
 
 <Callout>
-  预编译产物和 CDN 产物包含 HeroUI 的组件类名和主题令牌，但不包含 Tailwind 的工具类。如果你还需要使用 `flex`、`gap-4` 这类工具类，请选择 Tailwind CSS v4 方式。
+  预编译产物和 CDN 产物包含 Papple 的组件类名和主题令牌，但不包含 Tailwind 的工具类。如果你还需要使用 `flex`、`gap-4` 这类工具类，请选择 Tailwind CSS v4 方式。
 </Callout>
 
-### 3. 使用你的第一个 HeroUI 组件
+### 3. 使用你的第一个 Papple 组件
 
 你可以直接使用 BEM 类名，也可以通过变体函数生成类名以获得类型安全。
 
@@ -253,46 +253,46 @@ export default function Index() {
   <Tab value="Vue">
     ```vue
     <script setup lang="ts">
-    import {buttonVariants} from "@heroui/styles";
+    import {buttonVariants} from "@papple/styles";
 
     const buttonClass = buttonVariants({variant: "primary"});
     </script>
 
     <template>
-      <button :class="buttonClass">Hello HeroUI</button>
+      <button :class="buttonClass">Hello Papple</button>
 
       <!-- 或者直接使用 BEM 类名 -->
-      <button class="button button--primary">Hello HeroUI</button>
+      <button class="button button--primary">Hello Papple</button>
     </template>
     ```
   </Tab>
   <Tab value="Svelte">
     ```svelte
     <script lang="ts">
-      import {buttonVariants} from "@heroui/styles";
+      import {buttonVariants} from "@papple/styles";
 
       const buttonClass = buttonVariants({variant: "primary"});
     </script>
 
-    <button class={buttonClass}>Hello HeroUI</button>
+    <button class={buttonClass}>Hello Papple</button>
 
     <!-- 或者直接使用 BEM 类名 -->
-    <button class="button button--primary">Hello HeroUI</button>
+    <button class="button button--primary">Hello Papple</button>
     ```
   </Tab>
   <Tab value="Angular">
     ```ts
     import {Component} from "@angular/core";
-    import {buttonVariants} from "@heroui/styles";
+    import {buttonVariants} from "@papple/styles";
 
     @Component({
       selector: "app-example",
       standalone: true,
       template: `
-        <button [class]="buttonClass">Hello HeroUI</button>
+        <button [class]="buttonClass">Hello Papple</button>
 
         <!-- 或者直接使用 BEM 类名 -->
-        <button class="button button--primary">Hello HeroUI</button>
+        <button class="button button--primary">Hello Papple</button>
       `,
     })
     export class ExampleComponent {
@@ -302,7 +302,7 @@ export default function Index() {
   </Tab>
   <Tab value="HTML">
     ```html
-    <button class="button button--primary">Hello HeroUI</button>
+    <button class="button button--primary">Hello Papple</button>
     <button class="button button--secondary button--sm">Small</button>
     <button class="button button--danger" disabled>Delete</button>
     ```
@@ -311,11 +311,11 @@ export default function Index() {
 
 所有组件都遵循相同的 [BEM](https://bem.info/en/methodology/) 约定：一个块级类名、用 `--` 表示变体和尺寸的修饰符、用 `__` 表示子元素。以 `button` 为例，变体为 `.button--primary`、`--secondary`、`--tertiary`、`--ghost`、`--outline`、`--danger` 和 `--danger-soft`；尺寸为 `.button--sm`、`--md` 和 `--lg`；`.button--icon-only` 和 `.button--full-width` 则是修饰符。
 
-关于变体函数以及如何将 HeroUI 样式应用到任意元素，请参阅 [组合](/docs/react/getting-started/composition)。
+关于变体函数以及如何将 Papple 样式应用到任意元素，请参阅 [组合](/docs/react/getting-started/composition)。
 
 ### 4. 交互状态
 
-HeroUI 的 CSS 同时匹配原生伪类和 `data-*` 属性，因此语义化的 HTML 元素无需任何 JavaScript 即可获得悬停、按下、聚焦和禁用样式：
+Papple 的 CSS 同时匹配原生伪类和 `data-*` 属性，因此语义化的 HTML 元素无需任何 JavaScript 即可获得悬停、按下、聚焦和禁用样式：
 
 ```css
 /* button.css */

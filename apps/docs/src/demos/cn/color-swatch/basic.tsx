@@ -1,8 +1,8 @@
 "use client";
 
-import type {ColorSwatchProps} from "@heroui/react";
+import type {ColorSwatchProps} from "@papple/react";
 
-import {ColorSwatch} from "@heroui/react";
+import {ColorSwatch} from "@papple/react";
 
 export function ColorSwatchBasic(props: ColorSwatchProps) {
   return (

@@ -1,6 +1,6 @@
 ---
 title: RC 1
-description: Alert component, standalone Radio component, Select TriggerIndicator, HeroUINativeProviderRaw, disableFullWindowOverlay prop, styles prop expansion, theme surface refactor
+description: Alert component, standalone Radio component, Select TriggerIndicator, PappleNativeProviderRaw, disableFullWindowOverlay prop, styles prop expansion, theme surface refactor
 github:
   pull: 284
 ---
@@ -9,7 +9,7 @@ github:
   <span className="text-sm text-muted">February 12, 2026</span>
 </div>
 
-RC 1 marks the first Release Candidate for HeroUI Native, signaling that the library is approaching production readiness. This release introduces the Alert compound component with accessibility-first design and status variants, extracts Radio into a standalone component with dual-mode operation, and adds the animated Select.TriggerIndicator subcomponent. It also delivers a lightweight HeroUINativeProviderRaw for bundle optimization, a new `disableFullWindowOverlay` prop for iOS debugging, unified `styles` prop support across six components, and a theme refactor that replaces calculated surface colors with explicit theme-defined variables. Several critical bug fixes - including InputOTP in BottomSheet, toast text clipping, and element inspector compatibility - round out the release.
+RC 1 marks the first Release Candidate for Papple Native, signaling that the library is approaching production readiness. This release introduces the Alert compound component with accessibility-first design and status variants, extracts Radio into a standalone component with dual-mode operation, and adds the animated Select.TriggerIndicator subcomponent. It also delivers a lightweight PappleNativeProviderRaw for bundle optimization, a new `disableFullWindowOverlay` prop for iOS debugging, unified `styles` prop support across six components, and a theme refactor that replaces calculated surface colors with explicit theme-defined variables. Several critical bug fixes - including InputOTP in BottomSheet, toast text clipping, and element inspector compatibility - round out the release.
 
 ## Installation
 
@@ -18,28 +18,28 @@ Update to the latest version:
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
 <Tab value="npm">
   ```bash
-  npm i heroui-native
+  npm i papple-native
   ```
 </Tab>
 <Tab value="pnpm">
   ``` bash
-  pnpm add heroui-native
+  pnpm add papple-native
   ```
 </Tab>
 <Tab value="yarn">
   ```bash
-  yarn add heroui-native
+  yarn add papple-native
   ```
 </Tab>
 <Tab value="bun">
   ```bash
-  bun add heroui-native
+  bun add papple-native
   ```
 </Tab>
 </Tabs>
 
 <Callout type="info">
-  **Using AI assistants?** Simply prompt "Hey Cursor, update HeroUI Native to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [HeroUI Native MCP Server](/docs/native/getting-started/mcp-server).
+  **Using AI assistants?** Simply prompt "Hey Cursor, update Papple Native to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [Papple Native MCP Server](/docs/native/getting-started/mcp-server).
 </Callout>
 
 ## Try It on Your Device
@@ -78,7 +78,7 @@ The Alert component provides accessible alert messaging with built-in support fo
 **Usage:**
 
 ```tsx
-import { Alert } from "heroui-native";
+import { Alert } from "papple-native";
 
 export function Example() {
   return (
@@ -116,7 +116,7 @@ The [Select](/docs/native/components/select) component now includes a `TriggerIn
 **Usage:**
 
 ```tsx
-import { Select } from "heroui-native";
+import { Select } from "papple-native";
 
 <Select>
   <Select.Trigger>
@@ -197,7 +197,7 @@ Six components now support the unified `styles` prop for slot-based styling, pro
 **New Capability:**
 
 ```tsx
-import { Accordion, Label } from "heroui-native";
+import { Accordion, Label } from "papple-native";
 
 // Apply styles to specific slots
 <Label styles={{ text: { fontSize: 18 }, asterisk: { color: "red" } }} isRequired>
@@ -233,7 +233,7 @@ Portal-based components now support a `disableFullWindowOverlay` prop that enabl
 **New Capability:**
 
 ```tsx
-import { Dialog } from "heroui-native";
+import { Dialog } from "papple-native";
 
 // Enable element inspector support on iOS
 <Dialog>
@@ -248,25 +248,25 @@ import { Dialog } from "heroui-native";
 
 On iOS, `FullWindowOverlay` uses a separate native window that blocks the React Native element inspector. Setting `disableFullWindowOverlay` to `true` renders content in the main window instead, enabling the inspector during development. The tradeoff is that overlays will no longer appear above native modals or the keyboard. This prop has no effect on Android.
 
-For Toast, the prop is passed via `config.toast` when using `HeroUINativeProvider`.
+For Toast, the prop is passed via `config.toast` when using `PappleNativeProvider`.
 
 **Related PR:** [#283](https://github.com/heroui-inc/heroui-native/pull/283)
 
-### HeroUINativeProviderRaw
+### PappleNativeProviderRaw
 
-A new lightweight provider variant, `HeroUINativeProviderRaw`, excludes `ToastProvider` and `PortalHost` to give consumers full control over which dependencies are bundled.
+A new lightweight provider variant, `PappleNativeProviderRaw`, excludes `ToastProvider` and `PortalHost` to give consumers full control over which dependencies are bundled.
 
 **New Capability:**
 
 ```tsx
-import { HeroUINativeProviderRaw } from "heroui-native/provider-raw";
+import { PappleNativeProviderRaw } from "papple-native/provider-raw";
 
 // Lightweight provider without Toast and Portal dependencies
 export function App() {
   return (
-    <HeroUINativeProviderRaw>
+    <PappleNativeProviderRaw>
       {/* Your app content */}
-    </HeroUINativeProviderRaw>
+    </PappleNativeProviderRaw>
   );
 }
 ```
@@ -282,7 +282,7 @@ The `Select.Trigger` component now supports a `variant` prop with `"default"` an
 **New Capability:**
 
 ```tsx
-import { Button, Select } from "heroui-native";
+import { Button, Select } from "papple-native";
 
 // Default variant (pre-styled trigger)
 <Select>
@@ -312,7 +312,7 @@ The [ControlField](/docs/native/components/control-field) component now supports
 **New Capability:**
 
 ```tsx
-import { ControlField } from "heroui-native";
+import { ControlField } from "papple-native";
 
 <ControlField>
   <ControlField.Indicator variant="radio" />
@@ -400,7 +400,7 @@ Replace all `RadioGroup.Indicator` and `RadioGroup.IndicatorThumb` usages with t
 
 ```tsx
 // Before
-import { RadioGroup } from "heroui-native";
+import { RadioGroup } from "papple-native";
 
 <RadioGroup>
   <RadioGroup.Item value="option1">
@@ -412,7 +412,7 @@ import { RadioGroup } from "heroui-native";
 </RadioGroup>
 
 // After
-import { Radio, RadioGroup } from "heroui-native";
+import { Radio, RadioGroup } from "papple-native";
 
 <RadioGroup>
   <RadioGroup.Item value="option1">
@@ -456,7 +456,7 @@ The following documentation pages have been updated to reflect the changes in th
 - [Bottom Sheet](/docs/native/components/bottom-sheet) - Added disableFullWindowOverlay documentation
 - [Dialog](/docs/native/components/dialog) - Added disableFullWindowOverlay documentation
 - [Popover](/docs/native/components/popover) - Added disableFullWindowOverlay documentation
-- [Provider](/docs/native/getting-started/provider) - HeroUINativeProviderRaw documentation and provider hierarchy
+- [Provider](/docs/native/getting-started/provider) - PappleNativeProviderRaw documentation and provider hierarchy
 - [Theming](/docs/native/getting-started/theming) - Updated surface variable structure and examples
 - [Accordion](/docs/native/components/accordion) - Added styles prop documentation
 - [Avatar](/docs/native/components/avatar) - Added styles prop documentation

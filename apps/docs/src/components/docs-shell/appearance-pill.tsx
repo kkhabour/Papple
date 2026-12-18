@@ -11,7 +11,7 @@ import {
   Switch,
   Tooltip,
   buttonVariants,
-} from "@heroui/react";
+} from "@papple/react";
 import LinkRoot from "fumadocs-core/link";
 import Image from "next/image";
 import {useTheme} from "next-themes";

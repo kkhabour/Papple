@@ -51,6 +51,6 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {searchFieldVariants} from "@heroui/styles";
+export {searchFieldVariants} from "@papple/styles";
 
-export type {SearchFieldVariants} from "@heroui/styles";
+export type {SearchFieldVariants} from "@papple/styles";

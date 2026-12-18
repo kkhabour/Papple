@@ -18,7 +18,7 @@ async function generateTypes() {
   // automatic runtime the `React` imports that only exist for JSX become unused
   // locals, and the inherited noUnusedLocals then fails the emit.
   const tsconfigBuild = {
-    extends: "@heroui/standard/tsconfig/react.json",
+    extends: "@papple/standard/tsconfig/react.json",
     compilerOptions: {
       noEmit: false,
       emitDeclarationOnly: true,

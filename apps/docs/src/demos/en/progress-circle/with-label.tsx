@@ -1,4 +1,4 @@
-import {Label, ProgressCircle} from "@heroui/react";
+import {Label, ProgressCircle} from "@papple/react";
 
 export function WithLabel() {
   return (

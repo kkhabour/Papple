@@ -1,9 +1,9 @@
 "use client";
 
-import type {ButtonVariants} from "@heroui/styles";
+import type {ButtonVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 
-import {buttonVariants} from "@heroui/styles";
+import {buttonVariants} from "@papple/styles";
 import {use, useMemo} from "react";
 import {Button as ButtonPrimitive} from "react-aria-components/Button";
 
@@ -69,7 +69,7 @@ const ButtonRoot = ({
   );
 };
 
-ButtonRoot.displayName = "HeroUI.Button";
+ButtonRoot.displayName = "Papple.Button";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

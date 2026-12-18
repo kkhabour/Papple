@@ -1,7 +1,7 @@
 "use client";
 
 import {Eye, EyeSlash} from "@gravity-ui/icons";
-import {Button, InputGroup, Label, TextField} from "@heroui/react";
+import {Button, InputGroup, Label, TextField} from "@papple/react";
 import {useState} from "react";
 
 export function PasswordWithToggle() {

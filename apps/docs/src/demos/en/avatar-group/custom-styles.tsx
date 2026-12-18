@@ -1,5 +1,5 @@
 import {Person} from "@gravity-ui/icons";
-import {Avatar, AvatarGroup} from "@heroui/react";
+import {Avatar, AvatarGroup} from "@papple/react";
 
 const assignees = [
   {

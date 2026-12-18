@@ -4,7 +4,7 @@ import type {DOMRenderProps} from "../../utils/dom";
 import type {ComponentPropsWithRef, ReactNode} from "react";
 import type {RadioButtonRenderProps, RadioFieldRenderProps} from "react-aria-components/RadioGroup";
 
-import {radioVariants} from "@heroui/styles";
+import {radioVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 import {LabelContext} from "react-aria-components/Label";
 import {
@@ -50,7 +50,7 @@ const RadioRoot = ({children, className, ...props}: RadioRootProps) => {
   );
 };
 
-RadioRoot.displayName = "HeroUI.Radio";
+RadioRoot.displayName = "Papple.Radio";
 
 /* -------------------------------------------------------------------------------------------------
  * Radio.Content — the clickable `RadioButton` label wrapping the control + `Label`.
@@ -76,7 +76,7 @@ const RadioContent = ({children, className, ...props}: RadioContentProps) => {
   );
 };
 
-RadioContent.displayName = "HeroUI.Radio.Content";
+RadioContent.displayName = "Papple.Radio.Content";
 
 /* -----------------------------------------------------------------------------------------------*/
 
@@ -105,7 +105,7 @@ const RadioControl = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-RadioControl.displayName = "HeroUI.Radio.Control";
+RadioControl.displayName = "Papple.Radio.Control";
 
 /* -----------------------------------------------------------------------------------------------*/
 
@@ -138,7 +138,7 @@ const RadioIndicator = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-RadioIndicator.displayName = "HeroUI.Radio.Indicator";
+RadioIndicator.displayName = "Papple.Radio.Indicator";
 
 /* ----------------------------------------------------------------------------------------------*/
 

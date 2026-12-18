@@ -8,7 +8,7 @@ description:
   <span className="text-sm text-muted">2026 年 11 月 18 日</span>
 </div>
 
-HeroUI Native v1.1.1 通过 [`@lodev09/react-native-true-sheet`](https://sheet.lodev09.com) 以原生底部弹层取代 `@gorhom/bottom-sheet`：iOS 上使用 sheet presentation controller，Android 上使用原生底部弹层。`BottomSheet` 现在通过 ref 控制，并新增 `Content`、`Header`、`Body` 与 `Footer` 部件；Popover、Select 与 Menu 中的 `presentation="bottom-sheet"` 也使用同一原生弹层。本版本还重构了 Toast 核心，使连续弹出的提示保持流畅；新增 `maxToasts`；使用原生 `backgroundImage` 渐变绘制 ScrollShadow 的渐隐效果；并修复了 Dialog、Select 与 Switch 的问题。
+Papple Native v1.1.1 通过 [`@lodev09/react-native-true-sheet`](https://sheet.lodev09.com) 以原生底部弹层取代 `@gorhom/bottom-sheet`：iOS 上使用 sheet presentation controller，Android 上使用原生底部弹层。`BottomSheet` 现在通过 ref 控制，并新增 `Content`、`Header`、`Body` 与 `Footer` 部件；Popover、Select 与 Menu 中的 `presentation="bottom-sheet"` 也使用同一原生弹层。本版本还重构了 Toast 核心，使连续弹出的提示保持流畅；新增 `maxToasts`；使用原生 `backgroundImage` 渐变绘制 ScrollShadow 的渐隐效果；并修复了 Dialog、Select 与 Switch 的问题。
 
 ## 安装
 
@@ -17,22 +17,22 @@ HeroUI Native v1.1.1 通过 [`@lodev09/react-native-true-sheet`](https://sheet.l
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
 <Tab value="npm">
   ```bash
-  npm i heroui-native
+  npm i papple-native
   ```
 </Tab>
 <Tab value="pnpm">
   ``` bash
-  pnpm add heroui-native
+  pnpm add papple-native
   ```
 </Tab>
 <Tab value="yarn">
   ```bash
-  yarn add heroui-native
+  yarn add papple-native
   ```
 </Tab>
 <Tab value="bun">
   ```bash
-  bun add heroui-native
+  bun add papple-native
   ```
 </Tab>
 </Tabs>
@@ -45,7 +45,7 @@ npx expo install @lodev09/react-native-true-sheet
 ```
 
 <Callout type="info">
-  **使用 AI 助手？** 直接提示「Hey Cursor，把 HeroUI Native 升级到最新版本」，助手会自动比对版本并完成必要修改。了解更多请参见 [HeroUI Native MCP 服务器](/docs/native/getting-started/mcp-server)。
+  **使用 AI 助手？** 直接提示「Hey Cursor，把 Papple Native 升级到最新版本」，助手会自动比对版本并完成必要修改。了解更多请参见 [Papple Native MCP 服务器](/docs/native/getting-started/mcp-server)。
 </Callout>
 
 ## 真机体验
@@ -160,7 +160,7 @@ const sheetRef = useRef<BottomSheetRef>(null);
 **用法：**
 
 ```tsx
-import { BottomSheet, Button, type BottomSheetRef } from 'heroui-native';
+import { BottomSheet, Button, type BottomSheetRef } from 'papple-native';
 import { useRef } from 'react';
 
 export function Example() {
@@ -195,9 +195,9 @@ Toast 核心围绕外部 store 重构，并在 UI 线程上进行堆叠布局，
 Toast provider 配置新增可选的 `maxToasts` 选项，超出上限时会移除最早的提示。设置 `maxToasts: 1` 时，每个新提示都会替换上一个：
 
 ```tsx
-<HeroUINativeProvider config={{ toast: { maxToasts: 1 } }}>
+<PappleNativeProvider config={{ toast: { maxToasts: 1 } }}>
   {children}
-</HeroUINativeProvider>
+</PappleNativeProvider>
 ```
 
 ### ScrollShadow 无需渐变库

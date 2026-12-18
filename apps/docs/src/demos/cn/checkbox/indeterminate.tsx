@@ -1,6 +1,6 @@
 "use client";
 
-import {Checkbox, Description} from "@heroui/react";
+import {Checkbox, Description} from "@papple/react";
 import {useState} from "react";
 
 export function Indeterminate() {

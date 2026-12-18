@@ -1,4 +1,4 @@
-import {Button, Card, CloseButton} from "@heroui/react";
+import {Button, Card, CloseButton} from "@papple/react";
 
 export function Horizontal() {
   return (

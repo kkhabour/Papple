@@ -1,7 +1,7 @@
 "use client";
 
 import {Gear} from "@gravity-ui/icons";
-import {Button, Modal} from "@heroui/react";
+import {Button, Modal} from "@papple/react";
 
 export function CustomTrigger() {
   return (

@@ -1,6 +1,6 @@
 "use client";
 
-import {Button, Sheet} from "@heroui/react";
+import {Button, Sheet} from "@papple/react";
 
 export function Placements() {
   const placements = ["bottom", "top", "left", "right"] as const;

@@ -1,9 +1,9 @@
 "use client";
 
 import type {DOMRenderProps} from "../../utils/dom";
-import type {SkeletonVariants} from "@heroui/styles";
+import type {SkeletonVariants} from "@papple/styles";
 
-import {skeletonVariants} from "@heroui/styles";
+import {skeletonVariants} from "@papple/styles";
 import React from "react";
 
 import {useCSSVariable} from "../../hooks/use-css-variable";
@@ -39,7 +39,7 @@ const SkeletonRoot = <E extends keyof React.JSX.IntrinsicElements = "div">({
   return <dom.div className={resolvedClassName} {...(props as any)} />;
 };
 
-SkeletonRoot.displayName = "HeroUI.Skeleton";
+SkeletonRoot.displayName = "Papple.Skeleton";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

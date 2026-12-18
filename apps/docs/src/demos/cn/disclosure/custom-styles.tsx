@@ -1,7 +1,7 @@
 "use client";
 
 import {ShoppingBag} from "@gravity-ui/icons";
-import {Button, Disclosure} from "@heroui/react";
+import {Button, Disclosure} from "@papple/react";
 import {useState} from "react";
 
 export function CustomStyles() {

@@ -1,4 +1,4 @@
-import {Input, Label} from "@heroui/react";
+import {Input, Label} from "@papple/react";
 
 export function Basic() {
   return (

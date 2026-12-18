@@ -1,10 +1,10 @@
 ---
 title: Avatar
-description: Avatar 从 HeroUI v2 到 v3 的迁移指南。
+description: Avatar 从 Papple v2 到 v3 的迁移指南。
 ---
 
 <Callout type="info">
-  完整的 API 参考、样式指南与高级示例请参阅 [v3 Avatar 文档](/docs/react/components/avatar)。本指南只关注从 HeroUI v2 的迁移。
+  完整的 API 参考、样式指南与高级示例请参阅 [v3 Avatar 文档](/docs/react/components/avatar)。本指南只关注从 Papple v2 的迁移。
 </Callout>
 
 ## 结构变化
@@ -12,7 +12,7 @@ description: Avatar 从 HeroUI v2 到 v3 的迁移指南。
 在 v2 中，`Avatar` 是单个组件，通过 props 传入图片地址、姓名、后备内容等：
 
 ```tsx
-import { Avatar } from "@heroui/react";
+import { Avatar } from "@papple/react";
 
 export default function App() {
   return (
@@ -28,7 +28,7 @@ export default function App() {
 在 v3 中，`Avatar` 采用显式子组件的复合组件模式：
 
 ```tsx
-import { Avatar } from "@heroui/react";
+import { Avatar } from "@papple/react";
 
 export default function App() {
   return (
@@ -133,7 +133,7 @@ export default function App() {
 **v3：** `AvatarGroup` 再次作为独立组件提供。包裹复合 `Avatar` 子组件，通过 Context 继承 `size` / `color` / `variant`，并支持 `max`、`isGrid`、`overlap`（默认 `"clip"`，或 `"ring"`）。v2 的 `total` 已移除，已知服务端总量时渲染显式的 `AvatarGroup.Count`（会抑制 `max` 的自动计数）。`isBordered` 已移除；可用 Tailwind 或 `overlap="ring"`。参见 [AvatarGroup 文档](/docs/react/components/avatar-group)。
 
 ```tsx
-import { Avatar, AvatarGroup } from "@heroui/react";
+import { Avatar, AvatarGroup } from "@papple/react";
 
 <AvatarGroup max={3} size="md">
   <Avatar>
@@ -211,7 +211,7 @@ import { Avatar, AvatarGroup } from "@heroui/react";
 <Tabs items={["v2", "v3"]}>
   <Tab value="v2">
     ```tsx
-    import { Avatar, AvatarGroup } from "@heroui/react";
+    import { Avatar, AvatarGroup } from "@papple/react";
 
     <AvatarGroup isBordered>
       <Avatar src="https://example.com/1.jpg" />
@@ -222,7 +222,7 @@ import { Avatar, AvatarGroup } from "@heroui/react";
   </Tab>
   <Tab value="v3">
     ```tsx
-    import { Avatar, AvatarGroup } from "@heroui/react";
+    import { Avatar, AvatarGroup } from "@papple/react";
 
     <AvatarGroup>
       <Avatar>
@@ -247,7 +247,7 @@ import { Avatar, AvatarGroup } from "@heroui/react";
 <Tabs items={["v2", "v3"]}>
   <Tab value="v2">
     ```tsx
-    import { Avatar, AvatarGroup } from "@heroui/react";
+    import { Avatar, AvatarGroup } from "@papple/react";
 
     <AvatarGroup max={3}>
       <Avatar src="https://example.com/1.jpg" />
@@ -260,7 +260,7 @@ import { Avatar, AvatarGroup } from "@heroui/react";
   </Tab>
   <Tab value="v3">
     ```tsx
-    import { Avatar, AvatarGroup } from "@heroui/react";
+    import { Avatar, AvatarGroup } from "@papple/react";
 
     <AvatarGroup max={3}>
       <Avatar>
@@ -293,7 +293,7 @@ import { Avatar, AvatarGroup } from "@heroui/react";
 <Tabs items={["v2", "v3"]}>
   <Tab value="v2">
     ```tsx
-    import { Avatar, AvatarGroup } from "@heroui/react";
+    import { Avatar, AvatarGroup } from "@papple/react";
 
     <AvatarGroup max={3} total={12}>
       <Avatar src="https://example.com/1.jpg" />
@@ -304,7 +304,7 @@ import { Avatar, AvatarGroup } from "@heroui/react";
   </Tab>
   <Tab value="v3">
     ```tsx
-    import { Avatar, AvatarGroup } from "@heroui/react";
+    import { Avatar, AvatarGroup } from "@papple/react";
 
     <AvatarGroup max={3} overlap="clip">
       <Avatar>

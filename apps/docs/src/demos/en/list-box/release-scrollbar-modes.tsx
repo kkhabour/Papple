@@ -1,4 +1,4 @@
-import {ListBox, Surface} from "@heroui/react";
+import {ListBox, Surface} from "@papple/react";
 
 type ScrollbarMode = {
   id: string;
@@ -8,8 +8,8 @@ type ScrollbarMode = {
 
 const modes: ScrollbarMode[] = [
   {
-    id: "heroui",
-    label: "HeroUI thin",
+    id: "papple",
+    label: "Papple thin",
     scrollbar: "thin",
   },
   {

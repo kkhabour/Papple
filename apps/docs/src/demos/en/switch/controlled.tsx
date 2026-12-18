@@ -1,6 +1,6 @@
 "use client";
 
-import {Switch} from "@heroui/react";
+import {Switch} from "@papple/react";
 import React from "react";
 
 export function Controlled() {

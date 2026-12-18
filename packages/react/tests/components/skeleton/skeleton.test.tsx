@@ -1,4 +1,4 @@
-import {render, screen} from "@heroui/testing/helpers";
+import {render, screen} from "@papple/testing/helpers";
 
 import {Skeleton} from "@/components/skeleton";
 

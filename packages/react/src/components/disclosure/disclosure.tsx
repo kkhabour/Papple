@@ -2,11 +2,11 @@
 
 import type {Booleanish} from "../../utils/assertion";
 import type {DOMRenderProps} from "../../utils/dom";
-import type {DisclosureVariants} from "@heroui/styles";
+import type {DisclosureVariants} from "@papple/styles";
 import type {ComponentPropsWithRef, ReactNode} from "react";
 import type {ButtonProps} from "react-aria-components/Button";
 
-import {disclosureVariants} from "@heroui/styles";
+import {disclosureVariants} from "@papple/styles";
 import React, {createContext, use, useRef} from "react";
 import {Button} from "react-aria-components/Button";
 import {
@@ -53,7 +53,7 @@ const DisclosureRoot = ({children, className, ...props}: DisclosureRootProps) =>
   );
 };
 
-DisclosureRoot.displayName = "HeroUI.Disclosure";
+DisclosureRoot.displayName = "Papple.Disclosure";
 
 /* -------------------------------------------------------------------------------------------------
  * Disclosure Heading
@@ -74,7 +74,7 @@ const DisclosureHeading = ({className, ...props}: DisclosureHeadingProps) => {
   );
 };
 
-DisclosureHeading.displayName = "HeroUI.Disclosure.Heading";
+DisclosureHeading.displayName = "Papple.Disclosure.Heading";
 
 /* -------------------------------------------------------------------------------------------------
  * Disclosure Trigger
@@ -98,7 +98,7 @@ const DisclosureTrigger = ({className, ...props}: DisclosureTriggerProps) => {
   );
 };
 
-DisclosureTrigger.displayName = "HeroUI.Disclosure.Trigger";
+DisclosureTrigger.displayName = "Papple.Disclosure.Trigger";
 
 /* -------------------------------------------------------------------------------------------------
  * Disclosure Content
@@ -123,7 +123,7 @@ const DisclosureContent = ({children, className, ...props}: DisclosureContentPro
   );
 };
 
-DisclosureContent.displayName = "HeroUI.Disclosure.Content";
+DisclosureContent.displayName = "Papple.Disclosure.Content";
 
 /* -------------------------------------------------------------------------------------------------
  * Disclosure Body
@@ -150,7 +150,7 @@ const DisclosureBody = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-DisclosureBody.displayName = "HeroUI.Disclosure.Body";
+DisclosureBody.displayName = "Papple.Disclosure.Body";
 
 /* -------------------------------------------------------------------------------------------------
  * Disclosure Indicator
@@ -197,7 +197,7 @@ const DisclosureIndicator = <E extends keyof React.JSX.IntrinsicElements = "svg"
   );
 };
 
-DisclosureIndicator.displayName = "HeroUI.Disclosure.Indicator";
+DisclosureIndicator.displayName = "Papple.Disclosure.Indicator";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

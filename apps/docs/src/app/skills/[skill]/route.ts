@@ -15,11 +15,11 @@ export async function GET(_: Request, {params}: {params: Promise<{skill: string}
 
     // Normalize skill names
     if (skillName === "react") {
-      skillName = "heroui-react";
+      skillName = "papple-react";
     }
 
     if (skillName === "native") {
-      skillName = "heroui-native";
+      skillName = "papple-native";
     }
 
     // Validate skill name

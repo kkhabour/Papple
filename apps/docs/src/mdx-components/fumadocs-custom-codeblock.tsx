@@ -3,7 +3,7 @@
 import type {CodeBlockProps} from "fumadocs-ui/components/codeblock";
 import type {ComponentProps, RefObject} from "react";
 
-import {buttonVariants} from "@heroui/react";
+import {buttonVariants} from "@papple/react";
 import {CodeBlock} from "fumadocs-ui/components/codeblock";
 import {useCopyButton} from "fumadocs-ui/utils/use-copy-button";
 import {useRef} from "react";

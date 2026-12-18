@@ -1,9 +1,9 @@
 "use client";
 
-import type {TextAreaVariants} from "@heroui/styles";
+import type {TextAreaVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 
-import {textAreaVariants} from "@heroui/styles";
+import {textAreaVariants} from "@papple/styles";
 import React, {use, useMemo} from "react";
 import {TextArea as TextAreaPrimitive} from "react-aria-components/TextArea";
 
@@ -28,7 +28,7 @@ const TextAreaRoot = ({className, fullWidth, variant, ...rest}: TextAreaRootProp
   return <TextAreaPrimitive className={resolvedClassName} data-slot="textarea" {...rest} />;
 };
 
-TextAreaRoot.displayName = "HeroUI.TextArea";
+TextAreaRoot.displayName = "Papple.TextArea";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

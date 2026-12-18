@@ -1,4 +1,4 @@
-import {ProgressCircle} from "@heroui/react";
+import {ProgressCircle} from "@papple/react";
 
 const colors = ["default", "accent", "success", "warning", "danger"] as const;
 

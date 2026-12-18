@@ -1,6 +1,6 @@
-import type {NumberFieldProps} from "@heroui/react";
+import type {NumberFieldProps} from "@papple/react";
 
-import {Label, NumberField} from "@heroui/react";
+import {Label, NumberField} from "@papple/react";
 
 export function Basic(props: NumberFieldProps) {
   return (

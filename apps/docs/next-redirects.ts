@@ -163,7 +163,7 @@ export async function getRedirects(): Promise<Redirect[]> {
   // the application-level permanent status to take effect.
   redirects.push({
     destination: "https://heroui.com/:path*",
-    has: [{type: "host", value: "www.heroui.com"}],
+    has: [{type: "host", value: "www.papple.com"}],
     permanent: true,
     source: "/:path*",
   });
@@ -175,8 +175,8 @@ export async function getRedirects(): Promise<Redirect[]> {
     source: "/en",
   });
 
-  // HeroUI Agents product page lives on heroui.pro. Docs and npm still link to
-  // heroui.com/agents, so send those legacy paths to the live product URL.
+  // Papple Agents product page lives on papple.pro. Docs and npm still link to
+  // papple.com/agents, so send those legacy paths to the live product URL.
   const agentsProductUrl = "https://heroui.pro/agents";
 
   redirects.push(
@@ -453,7 +453,7 @@ export async function getRedirects(): Promise<Redirect[]> {
       },
       {
         destination: "/docs/react/migration",
-        source: "/docs/guide/nextui-to-heroui",
+        source: "/docs/guide/nextui-to-papple",
       },
     ]),
     ...localizedDocsRedirect(

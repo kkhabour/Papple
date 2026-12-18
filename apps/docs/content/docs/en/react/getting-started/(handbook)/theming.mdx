@@ -1,13 +1,13 @@
 ---
 title: Theming
-description: Customize HeroUI's design system with CSS variables and global styles
+description: Customize Papple's design system with CSS variables and global styles
 icon: palette
 links:
   themes: true
   tailwind: theme
 ---
 
-HeroUI uses CSS variables and [BEM](https://bem.info/en/methodology/) classes for theming. Customize everything from colors to component styles using standard CSS.
+Papple uses CSS variables and [BEM](https://bem.info/en/methodology/) classes for theming. Customize everything from colors to component styles using standard CSS.
 
 <Callout type="info">
   **Want to create your own theme?** Try the [Theme Builder](/themes) to visually customize colors, radius, fonts, and more - then export the CSS to use in your project.
@@ -15,7 +15,7 @@ HeroUI uses CSS variables and [BEM](https://bem.info/en/methodology/) classes fo
 
 ## How It Works
 
-HeroUI's theming system is built on top of [Tailwind CSS v4](https://tailwindcss.com/docs/theme)'s theme. When you import `@heroui/styles`, it uses Tailwind's built-in color palettes, maps them to semantic variables, automatically switches between light and dark themes, and uses CSS layers and the `@theme` directive for organization.
+Papple's theming system is built on top of [Tailwind CSS v4](https://tailwindcss.com/docs/theme)'s theme. When you import `@papple/styles`, it uses Tailwind's built-in color palettes, maps them to semantic variables, automatically switches between light and dark themes, and uses CSS layers and the `@theme` directive for organization.
 
 **Naming pattern:**
 - Colors without a suffix are backgrounds (e.g., `--accent`)
@@ -99,7 +99,7 @@ export function ThemeSwitch() {
 ```css
 /* app/globals.css */
 @import "tailwindcss";
-@import "@heroui/styles";
+@import "@papple/styles";
 
 :root {
   /* Override any color variable */
@@ -110,7 +110,7 @@ export function ThemeSwitch() {
 
 > **Note**: See [Colors](/docs/react/getting-started/colors) for the complete color palette and visual reference.
 
-> **Dark mode**: For a complete setup guide with `next-themes` and HeroUI's `useTheme` hook, see [Dark Mode](/docs/react/getting-started/dark-mode).
+> **Dark mode**: For a complete setup guide with `next-themes` and Papple's `useTheme` hook, see [Dark Mode](/docs/react/getting-started/dark-mode).
 
 **Create your own theme:**
 
@@ -278,7 +278,7 @@ Use your theme:
 @layer theme, base, components, utilities;
 
 @import "tailwindcss";
-@import "@heroui/styles";
+@import "@papple/styles";
 
 @import "./src/themes/ocean.css" layer(theme); /* [!code highlight]*/
 ```
@@ -327,7 +327,7 @@ Apply your theme:
 
 ```css
 @import "tailwindcss";
-@import "@heroui/styles";
+@import "@papple/styles";
 ```
 
 **Selective import:** Import only what you need:
@@ -338,38 +338,38 @@ Apply your theme:
 
 /* Base requirements */
 @import "tailwindcss";
-@import "@heroui/styles/base" layer(base);
+@import "@papple/styles/base" layer(base);
 /* OR specific base file */
-@import "@heroui/styles/base/base.css" layer(base);
+@import "@papple/styles/base/base.css" layer(base);
 
 /* Theme variables */
-@import "@heroui/styles/themes/shared/theme.css" layer(theme);
-@import "@heroui/styles/themes/default" layer(theme);
+@import "@papple/styles/themes/shared/theme.css" layer(theme);
+@import "@papple/styles/themes/default" layer(theme);
 /* OR specific theme files */
-@import "@heroui/styles/themes/default/index.css" layer(theme);
-@import "@heroui/styles/themes/default/variables.css" layer(theme);
+@import "@papple/styles/themes/default/index.css" layer(theme);
+@import "@papple/styles/themes/default/variables.css" layer(theme);
 
 /* Components (all components) */
-@import "@heroui/styles/components" layer(components);
+@import "@papple/styles/components" layer(components);
 /* OR specific component files */
-@import "@heroui/styles/components/index.css" layer(components);
-@import "@heroui/styles/components/button.css" layer(components);
-@import "@heroui/styles/components/accordion.css" layer(components);
+@import "@papple/styles/components/index.css" layer(components);
+@import "@papple/styles/components/button.css" layer(components);
+@import "@papple/styles/components/accordion.css" layer(components);
 
 /* Utilities (optional) */
-@import "@heroui/styles/utilities" layer(utilities);
+@import "@papple/styles/utilities" layer(utilities);
 
 /* Variants (optional) */
-@import "@heroui/styles/variants" layer(utilities);
+@import "@papple/styles/variants" layer(utilities);
 ```
 
-> **Note**: Directory imports (e.g., `@heroui/styles/components`) automatically resolve to their `index.css` file. Use explicit file paths (e.g., `@heroui/styles/components/button.css`) to import individual component styles.
+> **Note**: Directory imports (e.g., `@papple/styles/components`) automatically resolve to their `index.css` file. Use explicit file paths (e.g., `@papple/styles/components/button.css`) to import individual component styles.
 
 **Headless mode:** Build your own styles from scratch:
 
 ```css
 @import "tailwindcss";
-@import "@heroui/styles/base/base.css";
+@import "@papple/styles/base/base.css";
 
 /* Your custom styles */
 .button {
@@ -410,7 +410,7 @@ Now use it in your components:
 
 ## Variables Reference
 
-HeroUI defines three types of variables in [`variables.css`](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/themes/default/variables.css):
+Papple defines three types of variables in [`variables.css`](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/themes/default/variables.css):
 
 1. **Base Variables**: Non-changing values like `--white`, `--black`, spacing, and typography
 2. **Theme Variables**: Colors that change between light/dark themes, plus scrollbar tokens (`--scrollbar-thumb`, `--scrollbar-width`, etc.)
@@ -600,13 +600,13 @@ The `secondary` variant of each field and the Tabs track use `--fill` instead: `
 
 ## Scrollbars
 
-HeroUI applies a shared scrollbar style to component scroll areas (tables, popovers, drawers, and similar). Scrollbars use standard CSS properties (`scrollbar-width`, `scrollbar-color`, `scrollbar-gutter`): no `::-webkit-scrollbar` overrides.
+Papple applies a shared scrollbar style to component scroll areas (tables, popovers, drawers, and similar). Scrollbars use standard CSS properties (`scrollbar-width`, `scrollbar-color`, `scrollbar-gutter`): no `::-webkit-scrollbar` overrides.
 
 **Modes**: set `data-scrollbar` on `<html>`, a component root, or a scroll slot:
 
 | Mode | `data-scrollbar` | Behavior |
 |------|------------------|----------|
-| HeroUI thin | *(unset)* or `thin` | Thin thumb from theme tokens |
+| Papple thin | *(unset)* or `thin` | Thin thumb from theme tokens |
 | OS / browser | `default` | Native scrollbars (`auto`) |
 | Hidden | `none` | No visible scrollbar (`scrollbar-width: none`) |
 
@@ -614,7 +614,7 @@ HeroUI applies a shared scrollbar style to component scroll areas (tables, popov
 <!-- Native scrollbars everywhere -->
 <html data-scrollbar="default">
 
-<!-- Restore HeroUI scrollbars in one subtree -->
+<!-- Restore Papple scrollbars in one subtree -->
 <main data-scrollbar="thin">
   ...
 </main>
@@ -658,13 +658,13 @@ HeroUI applies a shared scrollbar style to component scroll areas (tables, popov
 <Calendar.YearPickerGrid data-scrollbar="none" />
 ```
 
-**Custom overflow areas**: use the `scrollbar`, `scrollbar-thin`, `scrollbar-default`, or `scrollbar-none` utilities from `@heroui/styles` on your own elements. See [Styling](/docs/react/getting-started/styling) for class-based overrides.
+**Custom overflow areas**: use the `scrollbar`, `scrollbar-thin`, `scrollbar-default`, or `scrollbar-none` utilities from `@papple/styles` on your own elements. See [Styling](/docs/react/getting-started/styling) for class-based overrides.
 
-> **Note**: Some components hide scrollbars by default (date picker popovers, color picker, secondary tabs). Nested scroll slots (e.g. the calendar year picker inside a date picker) keep HeroUI scrollbars because `scrollbar-none` only affects the element it is applied to, not descendants using `@apply scrollbar`.
+> **Note**: Some components hide scrollbars by default (date picker popovers, color picker, secondary tabs). Nested scroll slots (e.g. the calendar year picker inside a date picker) keep Papple scrollbars because `scrollbar-none` only affects the element it is applied to, not descendants using `@apply scrollbar`.
 
 ## Vibrant Palette
 
-By default, HeroUI uses accessible soft foreground colors that mix the semantic color with the foreground for better contrast. If you prefer more saturated, vibrant soft foreground colors, add the `data-vibrant-palette` attribute to your root element:
+By default, Papple uses accessible soft foreground colors that mix the semantic color with the foreground for better contrast. If you prefer more saturated, vibrant soft foreground colors, add the `data-vibrant-palette` attribute to your root element:
 
 ```html
 <html data-vibrant-palette="true">

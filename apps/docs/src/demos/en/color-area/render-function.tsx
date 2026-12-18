@@ -1,6 +1,6 @@
 "use client";
 
-import {ColorArea} from "@heroui/react";
+import {ColorArea} from "@papple/react";
 
 export function RenderFunction() {
   return (

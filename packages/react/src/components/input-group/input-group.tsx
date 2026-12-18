@@ -1,9 +1,9 @@
 "use client";
 
-import type {InputGroupVariants} from "@heroui/styles";
+import type {InputGroupVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 
-import {inputGroupVariants} from "@heroui/styles";
+import {inputGroupVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 import {Group as GroupPrimitive} from "react-aria-components/Group";
 import {Input as InputPrimitive} from "react-aria-components/Input";
@@ -72,7 +72,7 @@ const InputGroupRoot = ({
   );
 };
 
-InputGroupRoot.displayName = "HeroUI.InputGroup";
+InputGroupRoot.displayName = "Papple.InputGroup";
 
 /* -------------------------------------------------------------------------------------------------
  * InputGroup Input
@@ -91,7 +91,7 @@ const InputGroupInput = ({className, ...props}: InputGroupInputProps) => {
   );
 };
 
-InputGroupInput.displayName = "HeroUI.InputGroup.Input";
+InputGroupInput.displayName = "Papple.InputGroup.Input";
 
 /* -------------------------------------------------------------------------------------------------
  * InputGroup Prefix
@@ -112,7 +112,7 @@ const InputGroupPrefix = ({children, className, ...props}: InputGroupPrefixProps
   );
 };
 
-InputGroupPrefix.displayName = "HeroUI.InputGroup.Prefix";
+InputGroupPrefix.displayName = "Papple.InputGroup.Prefix";
 
 /* -------------------------------------------------------------------------------------------------
  * InputGroup TextArea
@@ -131,7 +131,7 @@ const InputGroupTextArea = ({className, ...props}: InputGroupTextAreaProps) => {
   );
 };
 
-InputGroupTextArea.displayName = "HeroUI.InputGroup.TextArea";
+InputGroupTextArea.displayName = "Papple.InputGroup.TextArea";
 
 /* -------------------------------------------------------------------------------------------------
  * InputGroup Suffix
@@ -152,7 +152,7 @@ const InputGroupSuffix = ({children, className, ...props}: InputGroupSuffixProps
   );
 };
 
-InputGroupSuffix.displayName = "HeroUI.InputGroup.Suffix";
+InputGroupSuffix.displayName = "Papple.InputGroup.Suffix";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

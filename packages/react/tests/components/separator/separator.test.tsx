@@ -1,4 +1,4 @@
-import {render, screen} from "@heroui/testing/helpers";
+import {render, screen} from "@papple/testing/helpers";
 import {createRef} from "react";
 import {SeparatorContext} from "react-aria-components/Separator";
 

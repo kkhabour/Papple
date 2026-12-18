@@ -6,7 +6,7 @@ import React, {Children, createContext, forwardRef, isValidElement, useContext} 
 
 import {Logger} from "./logger";
 
-const logger = new Logger({prefix: "HeroUI"});
+const logger = new Logger({prefix: "Papple"});
 
 /** Dev-only registry for duplicate slot name warnings. */
 let registry: Set<string> | undefined;
@@ -36,7 +36,7 @@ export const createCollectionSlot = <T extends object>(name: string) => {
   }
 
   // String key required — React drops Symbol keys from element props / cloneElement.
-  const key = `$$heroui.collection.${name}`;
+  const key = `$$papple.collection.${name}`;
   const SlotContext = createContext<T | undefined>(undefined);
 
   const inject = (children: ReactNode, value: T): ReactNode => {
@@ -70,7 +70,7 @@ export const createCollectionSlot = <T extends object>(name: string) => {
     );
   };
 
-  Injector.displayName = `HeroUI.CollectionSlot(${name})`;
+  Injector.displayName = `Papple.CollectionSlot(${name})`;
 
   type WithSlotProps<P> = P & {children?: ReactNode};
 
@@ -127,7 +127,7 @@ export const createCollectionSlot = <T extends object>(name: string) => {
       },
     );
 
-    Wrapped.displayName = `HeroUI.withCollectionSlot(${Primitive.displayName || Primitive.name || name})`;
+    Wrapped.displayName = `Papple.withCollectionSlot(${Primitive.displayName || Primitive.name || name})`;
 
     return Wrapped;
   };

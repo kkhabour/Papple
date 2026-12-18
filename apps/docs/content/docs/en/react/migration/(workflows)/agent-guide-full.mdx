@@ -1,15 +1,15 @@
 ---
 title: Agent Migration Guide - Full Migration
-description: Full migration guide for AI assistants helping migrate HeroUI v2 to v3
+description: Full migration guide for AI assistants helping migrate Papple v2 to v3
 index: false
 ---
 
 ## Overview
 
-This guide is designed for AI assistants (agents) helping users migrate from HeroUI v2 to v3. It implements a **full migration approach** that analyzes the project first and migrates components in manageable batches rather than all at once.
+This guide is designed for AI assistants (agents) helping users migrate from Papple v2 to v3. It implements a **full migration approach** that analyzes the project first and migrates components in manageable batches rather than all at once.
 
 <Callout type="warning">
-  **Critical Constraint**: HeroUI v2 and v3 **should not coexist** in the same project. The project will be broken during migration. Always work in a feature branch and migrate all component code before switching dependencies.
+  **Critical Constraint**: Papple v2 and v3 **should not coexist** in the same project. The project will be broken during migration. Always work in a feature branch and migrate all component code before switching dependencies.
 </Callout>
 
 ## Key Principles
@@ -33,17 +33,17 @@ For detailed step-by-step instructions, see the [Full Migration Guide](/docs/rea
 
 - Dependency updates
 - Theming configuration changes
-- Removing HeroUIProvider
+- Removing PappleProvider
 - Component imports and migration
 - Hooks migration
 - Styling migration
 - Testing
 
-**Agent Note**: Dependency updates (React 19, Tailwind v4) can be done before switching HeroUI (won't break project). However, the HeroUI package switch should only happen AFTER all component code is migrated.
+**Agent Note**: Dependency updates (React 19, Tailwind v4) can be done before switching Papple (won't break project). However, the Papple package switch should only happen AFTER all component code is migrated.
 
 ## Hooks Migration
 
-HeroUI v2 provided component hooks (like `useSwitch`, `useInput`, `useCheckbox`, etc.) and utility hooks like `useDisclosure`. HeroUI v3 removes most component hooks in favor of compound components, and replaces `useDisclosure` with `useOverlayState`.
+Papple v2 provided component hooks (like `useSwitch`, `useInput`, `useCheckbox`, etc.) and utility hooks like `useDisclosure`. Papple v3 removes most component hooks in favor of compound components, and replaces `useDisclosure` with `useOverlayState`.
 
 **When to migrate hooks:**
 
@@ -52,7 +52,7 @@ HeroUI v2 provided component hooks (like `useSwitch`, `useInput`, `useCheckbox`,
 
 **Migration Strategy:**
 
-1. **Identify hook usage**: Search codebase for imports from `@heroui/react` that include hook names (`useSwitch`, `useInput`, `useCheckbox`, `useRadio`, `useDisclosure`, etc.)
+1. **Identify hook usage**: Search codebase for imports from `@papple/react` that include hook names (`useSwitch`, `useInput`, `useCheckbox`, `useRadio`, `useDisclosure`, etc.)
 2. **Replace component hooks**: Use compound components instead of hooks with prop getters (done during component migration)
 3. **Replace useDisclosure**: Migrate to `useOverlayState` for overlay state management (use `get_hooks_migration_guide` MCP tool)
 4. **Reference guides**: Use `get_hooks_migration_guide` MCP tool for hooks migration, `get_component_migration_guides` for component-specific guides
@@ -66,7 +66,7 @@ See the [Full Migration Guide](/docs/react/migration/full-migration#step-5-updat
 <include>../index.mdx#step-6-component-migration-reference</include>
 
 <Callout type="info">
-  **Removed/In-Progress/Planned Components**: For components marked as <StatusCross>Removed</StatusCross>, <InlineIcon icon="arrows-rotate-right" /> In Progress, or <InlineIcon icon="list-check" /> Planned, replace them with standard HTML elements during migration. You can migrate back to HeroUI components once they become available in v3.
+  **Removed/In-Progress/Planned Components**: For components marked as <StatusCross>Removed</StatusCross>, <InlineIcon icon="arrows-rotate-right" /> In Progress, or <InlineIcon icon="list-check" /> Planned, replace them with standard HTML elements during migration. You can migrate back to Papple components once they become available in v3.
 </Callout>
 
 Use the `get_component_migration_guides` MCP tool to fetch detailed guides for each component.
@@ -107,28 +107,28 @@ See the [Full Migration Guide](/docs/react/migration/full-migration#step-9-styli
 
 1. **Create migration branch**
    - Create a feature branch for migration work
-   - Example: `git checkout -b migrate/heroui-v3`
+   - Example: `git checkout -b migrate/papple-v3`
 
 2. **Verify Migration MCP is configured**
    - Check that Migration MCP server is connected
-   - Ensure `heroui-react` MCP is NOT connected (to avoid confusion)
+   - Ensure `papple-react` MCP is NOT connected (to avoid confusion)
    - Verify MCP tools are available
 
 3. **Analyze the project and create a migration plan**
    - Use `get_migration_workflow` to fetch this guide
-   - Scan for HeroUI v2 imports, identify all components and usage
+   - Scan for Papple v2 imports, identify all components and usage
    - Map component dependencies
    - Create a phased migration plan (e.g., 3-5 components per phase, by-dependency strategy)
 
 ### Phase 1: Dependency Preparation (Before Code Changes)
 
-These steps can be done before switching HeroUI dependencies and won't break the project:
+These steps can be done before switching Papple dependencies and won't break the project:
 
 1. **Update React to v19** (if not already)
-   - This can be done before switching HeroUI
+   - This can be done before switching Papple
 
 2. **Update Tailwind CSS to v4** (if not already)
-   - This can be done before switching HeroUI
+   - This can be done before switching Papple
 
 3. **<InlineIcon icon="hand-stop" /> CHECKPOINT: Stop and wait for user approval**
    - **DO NOT proceed to next phase automatically**
@@ -169,12 +169,12 @@ For each component group in the migration plan:
 **Critical**: Only proceed when ALL components have been migrated to v3 API patterns.
 
 1. **Update dependencies**
-   - Remove `@heroui/react` and `@heroui/theme` (v2)
-   - Install `@heroui/react` and `@heroui/styles` (v3)
+   - Remove `@papple/react` and `@papple/theme` (v2)
+   - Install `@papple/react` and `@papple/styles` (v3)
    - Remove `framer-motion` if present
-   - Update CSS imports (add `@import "@heroui/styles";`)
-   - Remove HeroUIProvider from app root
-   - Update Tailwind config (remove `heroui()` plugin)
+   - Update CSS imports (add `@import "@papple/styles";`)
+   - Remove PappleProvider from app root
+   - Update Tailwind config (remove `papple()` plugin)
 
 2. **Fix remaining issues**
    - Run typecheck/lint if available (do NOT build)
@@ -312,7 +312,7 @@ For each component group in the migration plan:
 After completing migration:
 
 1. Remove v2 dependencies (already done in dependency switch)
-2. Switch from Migration MCP to `heroui-react` MCP for v3 development
+2. Switch from Migration MCP to `papple-react` MCP for v3 development
 3. Update documentation references
 4. Run final verification
 5. Merge migration branch to main

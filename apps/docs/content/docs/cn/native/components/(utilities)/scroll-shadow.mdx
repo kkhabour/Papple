@@ -16,7 +16,7 @@ links:
 ## 导入
 
 ```tsx
-import { ScrollShadow } from 'heroui-native';
+import { ScrollShadow } from 'papple-native';
 ```
 
 ## 结构
@@ -110,7 +110,7 @@ const scrollHandler = useAnimatedScrollHandler({
 ## 示例
 
 ```tsx
-import { ScrollShadow, Surface } from 'heroui-native';
+import { ScrollShadow, Surface } from 'papple-native';
 import { FlatList, ScrollView, Text, View } from 'react-native';
 
 export default function ScrollShadowExample() {
@@ -215,7 +215,7 @@ ScrollShadow 动画配置，可为：
 | ---------------- | ------------------------------ | ---------------------------------------- |
 | `0.87` 及以上    | `backgroundImage`              | 稳定 API，推荐使用                       |
 | `0.81` - `0.86`  | `experimental_backgroundImage` | 使用这些版本提供的实验性 API             |
-| 低于 `0.81`      | 不支持                         | 低于 HeroUI Native 要求的最低 React Native 版本 |
+| 低于 `0.81`      | 不支持                         | 低于 Papple Native 要求的最低 React Native 版本 |
 
 版本仅从 `Platform.constants.reactNativeVersion` 读取一次，无需任何配置。
 

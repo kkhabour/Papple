@@ -34,6 +34,6 @@ export type {MenuRootProps, MenuRootProps as MenuProps} from "./menu";
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {menuVariants} from "@heroui/styles";
+export {menuVariants} from "@papple/styles";
 
-export type {MenuVariants} from "@heroui/styles";
+export type {MenuVariants} from "@papple/styles";

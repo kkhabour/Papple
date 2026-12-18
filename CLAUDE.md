@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository Overview
 
-HeroUI v3 is a modern React UI library built with Tailwind CSS v4, using a pnpm monorepo structure managed by Turborepo.
+Papple v3 is a modern React UI library built with Tailwind CSS v4, using a pnpm monorepo structure managed by Turborepo.
 
 ### Key Technical Stack
 
@@ -50,13 +50,13 @@ pnpm lint
 pnpm test
 
 # Filter by file name (e.g. button.test.tsx)
-pnpm --filter @heroui/react exec vitest run button
+pnpm --filter @papple/react exec vitest run button
 
 # Coverage (jsdom floors only — not a depth bar)
 pnpm test:coverage
 
 # Changed-set (local jsdom only; not a merge gate)
-pnpm --filter @heroui/react test:changed
+pnpm --filter @papple/react test:changed
 
 # Check formatting
 pnpm run format
@@ -68,23 +68,23 @@ pnpm run format:fix
 pnpm typecheck
 ```
 
-### Behavioral tests (`@heroui/react`)
+### Behavioral tests (`@papple/react`)
 
 - Suites: `packages/react/tests/components/<name>/` — `*.test.tsx` (jsdom), `*.ssr.test.tsx` (Client SSR via `ssrSmoke()`, not RSC), `*.browser.test.tsx` (Playwright for high-risk portals/overlays; not universal), optional `fixtures.tsx`
-- Harness: `@heroui/testing/helpers` (`render`, `setupUser`, `runAllTimers`, `ssrSmoke`, `User`); browser `render` from `@heroui/testing/browser`. Sources via `@/`. Pattern testers: `user.createTester(...)` — do not import `createTester` directly
-- Query/assert: role/label/text first; HeroUI `data-*` + light BEM + documented `data-slot` on compound parts; no colors, full class lists, or RAC internals
+- Harness: `@papple/testing/helpers` (`render`, `setupUser`, `runAllTimers`, `ssrSmoke`, `User`); browser `render` from `@papple/testing/browser`. Sources via `@/`. Pattern testers: `user.createTester(...)` — do not import `createTester` directly
+- Query/assert: role/label/text first; Papple `data-*` + light BEM + documented `data-slot` on compound parts; no colors, full class lists, or RAC internals
 - Timers: fake timers per-suite only; wire `advanceTimers` into `setupUser` + `User`
 - Naming: `describe("Component")`; nested concern; `it` as `supports…` / `calls…` / `exposes…` / `renders…`. SSR: `"Component SSR"`; browser: `"Component (browser)"`
 - Intentional skips: internals (`rac`, `icons`), non-exported helpers (`color-input-group`, `date-input-group`), in-progress `calendar-year-picker`, parent-covered parts (`list-box-item`, `menu-item`, …), Toast SSR (client portal — jsdom + browser). Public `input-group` has its own suite. SSR/browser are risk-based
-- Browser setup (once locally): `pnpm --filter @heroui/testing exec playwright install chromium` before `pnpm test`. PR QA uses the same command with `--with-deps`, then `pnpm test:browser` + `pnpm test:coverage`. Release CI installs Chromium and runs `pnpm test`
-- Commands: `pnpm test` (jsdom + browser, needs Chromium); filter with `pnpm --filter @heroui/react exec vitest run <name>`
+- Browser setup (once locally): `pnpm --filter @papple/testing exec playwright install chromium` before `pnpm test`. PR QA uses the same command with `--with-deps`, then `pnpm test:browser` + `pnpm test:coverage`. Release CI installs Chromium and runs `pnpm test`
+- Commands: `pnpm test` (jsdom + browser, needs Chromium); filter with `pnpm --filter @papple/react exec vitest run <name>`
 - Coverage: jsdom-only floors — green ≠ depth. Browser suites contribute nothing to the coverage number. Floors are a ratchet kept ~1pt under the measured run: raise them as coverage improves, never lower them to go green. `test:changed`: local jsdom shortcut only, not a merge gate
 - SSR/browser suites are risk-based — see "When a component needs an SSR or browser suite" in `AGENTS.md`. Add a browser suite when correctness depends on real layout, pointer capture, portal focus containment, or transitions; do not fake geometry in jsdom to chase coverage
 
 ### Package-Specific Commands
 
 - For a specific package and its build dependencies, run `pnpm exec turbo build --filter=<package-name>` from the root. The root `pnpm build` script already filters to styles and React; use `build:docs` / `build:storybook` for those apps.
-- Main packages: `@heroui/react`, `@heroui/styles`, `@heroui/docs`, `@heroui/storybook`
+- Main packages: `@papple/react`, `@papple/styles`, `@papple/docs`, `@papple/storybook`
 
 ## Git Commit Convention
 
@@ -127,14 +127,14 @@ git commit -m "ci: add Claude Code GitHub Action workflow"
 ├── apps/
 │   └── docs/          # Documentation site (Next.js + Fumadocs)
 ├── packages/
-│   ├── react/         # Main UI component library (@heroui/react)
-│   ├── styles/        # CSS styles & variants (@heroui/styles)
+│   ├── react/         # Main UI component library (@papple/react)
+│   ├── styles/        # CSS styles & variants (@papple/styles)
 │   │   ├── components/     # Per-component .css files (flat, e.g. button.css)
 │   │   ├── themes/         # Theme variables
 │   │   └── src/components/ # Per-component .styles.ts (tailwind-variants)
 │   ├── standard/      # Shared ESLint, Prettier, TypeScript configs
 │   ├── storybook/     # Storybook configuration
-│   └── testing/       # Shared test harness (@heroui/testing)
+│   └── testing/       # Shared test harness (@papple/testing)
 ├── turbo.json         # Turborepo configuration
 └── pnpm-workspace.yaml # Workspace definition
 ```
@@ -150,7 +150,7 @@ component-name/
 └── index.ts               # Barrel exports
 ```
 
-Styling lives in `@heroui/styles`, not next to the component:
+Styling lives in `@papple/styles`, not next to the component:
 
 ```
 packages/styles/src/components/component-name/component-name.styles.ts  # tv() props → BEM class names
@@ -161,7 +161,7 @@ packages/styles/components/component-name.css                           # BEM cl
 
 ### CSS Class Naming Convention
 
-**IMPORTANT**: HeroUI v3 uses BEM (Block Element Modifier) style for CSS classes to ensure predictable and maintainable styling:
+**IMPORTANT**: Papple v3 uses BEM (Block Element Modifier) style for CSS classes to ensure predictable and maintainable styling:
 
 - **Block**: The main component class (e.g., `button`, `card`, `alert`)
 - **Modifier**: Variations of the component using double dashes (e.g., `button--primary`, `button--lg`, `button--icon-only`)
@@ -215,7 +215,7 @@ This ensures components work properly without explicit size classes:
 
 ### Core Component Design Principles
 
-**IMPORTANT**: HeroUI v3 follows a compound component pattern similar to Radix UI, built on top of React Aria Components primitives. This enables maximum flexibility and customization for users.
+**IMPORTANT**: Papple v3 follows a compound component pattern similar to Radix UI, built on top of React Aria Components primitives. This enables maximum flexibility and customization for users.
 
 ### React Aria Components Integration
 
@@ -245,7 +245,7 @@ export * from "./component-name";
 export {Component, type ComponentProps} from "./component";
 
 // Always export variants
-export {componentVariants, type ComponentVariants} from "@heroui/styles";
+export {componentVariants, type ComponentVariants} from "@papple/styles";
 ```
 
 #### 3. **Component Structure for Compound Components**:
@@ -287,7 +287,7 @@ export {ComponentRoot, ComponentItem};
 
 1. **Styling with Tailwind Variants**:
    - Styles defined in `.styles.ts` files using `tv()` function from `tailwind-variants`
-   - **IMPORTANT**: Always import from `tailwind-variants`, never from `@heroui/standard` (the workspace package for shared tooling configs)
+   - **IMPORTANT**: Always import from `tailwind-variants`, never from `@papple/standard` (the workspace package for shared tooling configs)
    - **CRITICAL**: tailwind-variants already includes `twMerge` functionality, so NEVER manually use `twMerge`
    - **RULE**: Variant mappings belong in `.styles.ts` files under `packages/styles/src/components/`; BEM declarations belong in `packages/styles/components/*.css`. Keep component styling out of implementation files
    - Component implementation files (`.tsx`) should only contain logic and React Aria primitives
@@ -303,7 +303,7 @@ export {ComponentRoot, ComponentItem};
 2. **Component Features**:
    - Built on React Aria Components for accessibility
    - Accept `ref` as a regular prop (React 19) — do not use `forwardRef`
-   - Display names follow: `HeroUI.ComponentName` or `HeroUI.Component.SubPart`
+   - Display names follow: `Papple.ComponentName` or `Papple.Component.SubPart`
    - Support render props from React Aria when available
 
 3. **Type Exports**:
@@ -361,7 +361,7 @@ export {ComponentRoot, ComponentItem};
 
 6. **Composition Pattern with Existing Components**:
 
-   **CRITICAL**: HeroUI follows a composition-based approach. Components should reuse existing primitives rather than creating component-specific versions.
+   **CRITICAL**: Papple follows a composition-based approach. Components should reuse existing primitives rather than creating component-specific versions.
 
    **Key Principles**:
    - **DO NOT** create component-specific Label, Description, or FieldError components
@@ -437,7 +437,7 @@ export {ComponentRoot, ComponentItem};
    - Review the plan for completeness and accuracy
    - Make necessary corrections or adjustments
    - Ensure all edge cases are considered
-   - Confirm the plan aligns with HeroUI patterns and conventions
+   - Confirm the plan aligns with Papple patterns and conventions
 
 4. **Execution Phase**:
    - Start executing the plan step by step
@@ -504,7 +504,7 @@ This workflow ensures thorough understanding, proper planning, and high-quality 
    - Move `<component-name>.styles.ts` to `packages/styles/src/components/<component-name>/`; replace utility-based variants with BEM mappings and use `componentNameVariants` / `ComponentNameVariants` naming.
    - Add the styles directory's `index.ts` and export it from `packages/styles/src/components/index.ts`.
    - Create `packages/styles/components/<component-name>.css` and register it in `packages/styles/components/index.css`, after any shared primitives it overrides.
-   - Update component imports and React barrel re-exports to use `@heroui/styles` instead of the generated local styles path.
+   - Update component imports and React barrel re-exports to use `@papple/styles` instead of the generated local styles path.
    - Replace generated `forwardRef` with React 19 ref-as-prop handling, choose the appropriate React Aria primitive, and forward remaining DOM/ARIA/event props.
    - Add documented `data-slot` hooks, named compound exports where appropriate, current Storybook examples, and behavioral tests (SSR/browser when the risk criteria apply).
 
@@ -519,7 +519,7 @@ This workflow ensures thorough understanding, proper planning, and high-quality 
    Development package exports point to source. Building produces `dist/`; React's `prepack` hook runs `clean-package` and `scripts/update-exports.mjs` to generate published exports during `pnpm pack`. The `postpack` hook restores the development manifest.
 
    **Implementation Steps**:
-   - Study existing HeroUI components (accordion, alert) to understand the compound pattern
+   - Study existing Papple components (accordion, alert) to understand the compound pattern
    - Use React Aria Components as the foundation for accessibility
    - Transform React Aria's API to match Radix UI patterns:
      - Single component → Multiple exported parts (Item, Trigger, Content, etc.)
@@ -541,7 +541,7 @@ This workflow ensures thorough understanding, proper planning, and high-quality 
      <Checkbox value="1">Option 1</Checkbox>
    </CheckboxGroup>
 
-   // HeroUI: Compose shared primitives with the group's RAC onChange callback
+   // Papple: Compose shared primitives with the group's RAC onChange callback
    <CheckboxGroup value={selected} onChange={setSelected}>
      <Label>Options</Label>
      <Checkbox value="1">
@@ -588,14 +588,14 @@ This workflow ensures thorough understanding, proper planning, and high-quality 
      AccordionIndicator,
      AccordionBody,
    };
-   export {accordionVariants, type AccordionVariants} from "@heroui/styles";
+   export {accordionVariants, type AccordionVariants} from "@papple/styles";
    ```
 
    **IMPORTANT**: Use named exports, including `.Root`. Also expose the compound props type namespace (`Accordion.Props`, `Accordion.ItemProps`, etc.); see `packages/react/src/components/accordion/index.ts` for the complete implementation.
 
 2. **Testing**:
    - Follow Behavioral tests conventions above (semantics-first, `setupUser`, `data-*` state hooks)
-   - Run `pnpm test` for jsdom + browser; filter with `pnpm --filter @heroui/react exec vitest run <name>`
+   - Run `pnpm test` for jsdom + browser; filter with `pnpm --filter @papple/react exec vitest run <name>`
    - Place tests under `packages/react/tests/components/<name>/` (`*.test.tsx` / `*.ssr.test.tsx` / `*.browser.test.tsx`, optional `fixtures.tsx`)
    - Prefer arrow functions for harness helpers and test fixtures
 
@@ -603,7 +603,7 @@ This workflow ensures thorough understanding, proper planning, and high-quality 
    - Read [apps/docs/AGENTS.md](apps/docs/AGENTS.md) and applicable nested guidance before editing the docs app. Consult the relevant bundled Next.js guide under `apps/docs/node_modules/next/dist/docs/` before writing code.
    - Docs live in `apps/docs/content/`
    - Uses MDX format
-   - HeroUI components are pre-imported
+   - Papple components are pre-imported
 
 4. **Version Management**:
    - Uses [bumpp](https://github.com/antfu/bumpp) for version bumping
@@ -613,7 +613,7 @@ This workflow ensures thorough understanding, proper planning, and high-quality 
 
 ## Icon Library
 
-**IMPORTANT**: HeroUI uses Iconify with gravity-ui as the default icon set.
+**IMPORTANT**: Papple uses Iconify with gravity-ui as the default icon set.
 
 ## Important Notes
 
@@ -785,7 +785,7 @@ The Grep MCP searches for **literal code patterns**, not keywords. Use actual co
 
 3. **Monorepo Configurations**:
    - Search: `'pnpm-workspace.yaml'` with path='pnpm-workspace.yaml'
-   - Study monorepo setups similar to HeroUI
+   - Study monorepo setups similar to Papple
 
 4. **Tailwind CSS v4 Patterns**:
    - Search: `'@import "tailwindcss"'` with language=['CSS']
@@ -806,7 +806,7 @@ The Grep MCP searches for **literal code patterns**, not keywords. Use actual co
 
 ### For style-migrator and tailwind-v4-css-expert Agents
 
-When working with HeroUI CSS components, follow these critical patterns:
+When working with Papple CSS components, follow these critical patterns:
 
 #### Default Size Implementation
 

@@ -1,10 +1,10 @@
 "use client";
 
-import type {DescriptionVariants} from "@heroui/styles";
+import type {DescriptionVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 import type {TextProps} from "react-aria-components/Text";
 
-import {descriptionVariants} from "@heroui/styles";
+import {descriptionVariants} from "@papple/styles";
 import {useMemo} from "react";
 import {Text} from "react-aria-components/Text";
 
@@ -31,7 +31,7 @@ const DescriptionRoot = ({children, className, ...rest}: DescriptionRootProps) =
   );
 };
 
-DescriptionRoot.displayName = "HeroUI.Description";
+DescriptionRoot.displayName = "Papple.Description";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

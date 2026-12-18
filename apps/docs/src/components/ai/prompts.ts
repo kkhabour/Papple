@@ -6,20 +6,20 @@
 interface SetupPromptConfig {
   /** Docs path segment used for resource links, e.g. `react`. */
   docsPath: string;
-  /** Skill / MCP server / install identifier, e.g. `heroui-react`. */
+  /** Skill / MCP server / install identifier, e.g. `papple-react`. */
   id: string;
-  /** One-line summary of what is being built, e.g. ``UIs with HeroUI v3 (`@heroui/react`)``. */
+  /** One-line summary of what is being built, e.g. ``UIs with Papple v3 (`@papple/react`)``. */
   intro: string;
   /** Sentence describing what the MCP server exposes. */
   mcpAccess: string;
-  /** MCP npm package, e.g. `@heroui/react-mcp`. */
+  /** MCP npm package, e.g. `@papple/react-mcp`. */
   mcpPackage: string;
-  /** Short marketing name, e.g. `HeroUI` or `HeroUI Native`. */
+  /** Short marketing name, e.g. `Papple` or `Papple Native`. */
   productName: string;
 }
 
 /**
- * Builds the official HeroUI AI setup prompt from a framework config. The prompt
+ * Builds the official Papple AI setup prompt from a framework config. The prompt
  * body is identical across frameworks; only the values in {@link SetupPromptConfig}
  * change, which keeps the React and Native prompts from drifting apart.
  */
@@ -31,7 +31,7 @@ function buildSetupPrompt({
   mcpPackage,
   productName,
 }: SetupPromptConfig): string {
-  return `These are official instructions from HeroUI to set up a good AI development environment for building ${intro}.
+  return `These are official instructions from Papple to set up a good AI development environment for building ${intro}.
 
 Complete all of the following steps yourself by running the commands directly. Do not ask the user to run any of these commands.
 
@@ -50,7 +50,7 @@ curl -fsSL https://heroui.com/install | bash -s ${id}
 Or using the skills package:
 
 \`\`\`
-npx skills add heroui-inc/heroui
+npx skills add papple-inc/papple
 \`\`\`
 
 ## 2. Register the ${productName} MCP server
@@ -134,20 +134,20 @@ These instructions are published at https://heroui.com/docs/${docsPath}/getting-
 
 export const REACT_SETUP_PROMPT = buildSetupPrompt({
   docsPath: "react",
-  id: "heroui-react",
-  intro: "UIs with HeroUI v3 (`@heroui/react`)",
+  id: "papple-react",
+  intro: "UIs with Papple v3 (`@papple/react`)",
   mcpAccess: "component docs, source code, CSS, and theme variables",
-  mcpPackage: "@heroui/react-mcp",
-  productName: "HeroUI",
+  mcpPackage: "@papple/react-mcp",
+  productName: "Papple",
 });
 
 export const NATIVE_SETUP_PROMPT = buildSetupPrompt({
   docsPath: "native",
-  id: "heroui-native",
-  intro: "mobile UIs with HeroUI Native (`heroui-native`)",
+  id: "papple-native",
+  intro: "mobile UIs with Papple Native (`papple-native`)",
   mcpAccess: "component docs, theme variables, and setup guides",
-  mcpPackage: "@heroui/native-mcp",
-  productName: "HeroUI Native",
+  mcpPackage: "@papple/native-mcp",
+  productName: "Papple Native",
 });
 
 interface PagePromptOptions {
@@ -162,9 +162,9 @@ interface PagePromptOptions {
 
 const FRAMEWORK_INTRO = {
   native:
-    "I'm building with HeroUI Native (`heroui-native`), a React Native component library styled with Tailwind CSS v4 through Uniwind.",
+    "I'm building with Papple Native (`papple-native`), a React Native component library styled with Tailwind CSS v4 through Uniwind.",
   react:
-    "I'm building with HeroUI v3 (`@heroui/react`), a React component library built on React Aria and Tailwind CSS v4.",
+    "I'm building with Papple v3 (`@papple/react`), a React component library built on React Aria and Tailwind CSS v4.",
 } as const;
 
 /**
@@ -184,5 +184,5 @@ Before writing code, read its documentation: ${markdownUrl}
 
 - Use only the props and parts the documentation lists.
 - Compose it from its documented compound parts.
-- Style it with Tailwind CSS classes and HeroUI theme variables.`;
+- Style it with Tailwind CSS classes and Papple theme variables.`;
 }

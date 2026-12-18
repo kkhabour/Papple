@@ -2,10 +2,10 @@
 
 import type {DOMRenderProps} from "../../utils/dom";
 import type {SurfaceVariants} from "../surface";
-import type {AlertVariants} from "@heroui/styles";
+import type {AlertVariants} from "@papple/styles";
 import type {ReactNode} from "react";
 
-import {alertVariants} from "@heroui/styles";
+import {alertVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 
 import {composeSlotClassName} from "../../utils/compose";
@@ -57,7 +57,7 @@ const AlertRoot = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-AlertRoot.displayName = "HeroUI.Alert";
+AlertRoot.displayName = "Papple.Alert";
 
 /* ------------------------------------------------------------------------------------------------
  * Alert Indicator
@@ -103,7 +103,7 @@ const AlertIndicator = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-AlertIndicator.displayName = "HeroUI.Alert.Indicator";
+AlertIndicator.displayName = "Papple.Alert.Indicator";
 
 /* ------------------------------------------------------------------------------------------------
  * Alert Content
@@ -133,7 +133,7 @@ const AlertContent = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-AlertContent.displayName = "HeroUI.Alert.Content";
+AlertContent.displayName = "Papple.Alert.Content";
 
 /* ------------------------------------------------------------------------------------------------
  * Alert Title
@@ -164,7 +164,7 @@ const AlertTitle = <E extends keyof React.JSX.IntrinsicElements = "p">({
   );
 };
 
-AlertTitle.displayName = "HeroUI.Alert.Title";
+AlertTitle.displayName = "Papple.Alert.Title";
 
 /* ------------------------------------------------------------------------------------------------
  * Alert Description
@@ -195,7 +195,7 @@ const AlertDescription = <E extends keyof React.JSX.IntrinsicElements = "span">(
   );
 };
 
-AlertDescription.displayName = "HeroUI.Alert.Description";
+AlertDescription.displayName = "Papple.Alert.Description";
 
 /* ------------------------------------------------------------------------------------------------
  * Exports

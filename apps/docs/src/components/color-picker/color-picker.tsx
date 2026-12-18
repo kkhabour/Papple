@@ -3,7 +3,7 @@
 import type {ColorFormat, ColorPickerProps} from "./types";
 
 import {Shuffle} from "@gravity-ui/icons";
-import {Button, InputGroup, ListBox, Popover, Select, TextField} from "@heroui/react";
+import {Button, InputGroup, ListBox, Popover, Select, TextField} from "@papple/react";
 import React, {useState} from "react";
 import {ColorPicker as AriaColorPicker, parseColor} from "react-aria-components";
 

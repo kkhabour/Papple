@@ -1,19 +1,19 @@
 "use client";
 
 import {ChevronDown, ChevronUp} from "@gravity-ui/icons";
-import {Accordion, Button, useDisclosureGroupNavigation} from "@heroui/react";
+import {Accordion, Button, useDisclosureGroupNavigation} from "@papple/react";
 import React from "react";
 
 const items = [
   {
     content:
-      "了解 HeroUI 的基础知识，以及如何将其集成到你的 React 项目中。本节涵盖安装、配置和你的第一个组件。",
+      "了解 Papple 的基础知识，以及如何将其集成到你的 React 项目中。本节涵盖安装、配置和你的第一个组件。",
     id: "getting-started",
     title: "快速开始",
   },
   {
     content:
-      "理解 HeroUI 背后的核心概念，包括复合组件模式、使用 Tailwind CSS 进行样式设计，以及无障碍特性。",
+      "理解 Papple 背后的核心概念，包括复合组件模式、使用 Tailwind CSS 进行样式设计，以及无障碍特性。",
     id: "core-concepts",
     title: "核心概念",
   },

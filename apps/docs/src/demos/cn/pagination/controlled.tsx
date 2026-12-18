@@ -1,6 +1,6 @@
 "use client";
 
-import {Pagination} from "@heroui/react";
+import {Pagination} from "@papple/react";
 import {useState} from "react";
 
 export function PaginationControlled() {

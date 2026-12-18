@@ -1,8 +1,8 @@
 import {dirname, join} from "node:path";
 import {fileURLToPath} from "node:url";
 
-import {browserConfig} from "@heroui/testing/configs/browser";
-import {uiConfig} from "@heroui/testing/configs/react";
+import {browserConfig} from "@papple/testing/configs/browser";
+import {uiConfig} from "@papple/testing/configs/react";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import {defineConfig, mergeConfig} from "vitest/config";

@@ -32,7 +32,7 @@ function createContext() {
     navigate,
     page: () => ({
       locale: "en",
-      page: {description: "", heading: "Introduction", title: "HeroUI"},
+      page: {description: "", heading: "Introduction", title: "Papple"},
       platform: "react",
       route: {hash: "", pathname: "/en/docs/react/getting-started", query: {}},
     }),
@@ -59,11 +59,11 @@ beforeEach(() => {
   window.history.replaceState({}, "", "/en/docs/react/getting-started");
 });
 
-describe("HeroUI docs theme client tools", () => {
+describe("Papple docs theme client tools", () => {
   it("applies a named preset immediately without approval or navigation", async () => {
     const {context, navigate} = createContext();
     const onChange = vi.fn();
-    const setTheme = docsAgentTools.find(({name}) => name === "set_heroui_theme");
+    const setTheme = docsAgentTools.find(({name}) => name === "set_papple_theme");
 
     window.addEventListener(DESIGN_THEME_CHANGE_EVENT, onChange);
 
@@ -80,7 +80,7 @@ describe("HeroUI docs theme client tools", () => {
     expect(onChange).toHaveBeenCalledOnce();
     expect(navigate).not.toHaveBeenCalled();
 
-    const readTheme = docsAgentTools.find(({name}) => name === "get_heroui_theme");
+    const readTheme = docsAgentTools.find(({name}) => name === "get_papple_theme");
     const current = await readTheme?.execute({}, context, execution);
 
     expect(current).toMatchObject({isThemeBuilder: false, preset: "uber"});
@@ -88,7 +88,7 @@ describe("HeroUI docs theme client tools", () => {
 
   it("applies browser-local appearance values and only navigates for builder edits", async () => {
     const {context, navigate} = createContext();
-    const setTheme = docsAgentTools.find(({name}) => name === "set_heroui_theme");
+    const setTheme = docsAgentTools.find(({name}) => name === "set_papple_theme");
 
     const localResult = await setTheme?.execute(
       {colorScheme: "dark", preset: "sky", vibrantPalette: true},

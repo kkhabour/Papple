@@ -1,6 +1,6 @@
 "use client";
 
-import type {AvatarVariants, avatarGroupVariants} from "@heroui/styles";
+import type {AvatarVariants, avatarGroupVariants} from "@papple/styles";
 
 import {createContext} from "react";
 

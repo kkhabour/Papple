@@ -1,8 +1,8 @@
 {
-  "name": "@heroui/standard",
+  "name": "@papple/standard",
   "private": true,
   "version": "0.0.0",
-  "description": "Standardized code style & lint rules for HeroUI.",
+  "description": "Standardized code style & lint rules for Papple.",
   "publishConfig": {
     "access": "public"
   }

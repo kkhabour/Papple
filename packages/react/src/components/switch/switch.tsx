@@ -1,11 +1,11 @@
 "use client";
 
 import type {DOMRenderProps} from "../../utils/dom";
-import type {SwitchVariants} from "@heroui/styles";
+import type {SwitchVariants} from "@papple/styles";
 import type {ComponentPropsWithRef, ReactNode} from "react";
 import type {SwitchButtonRenderProps, SwitchFieldRenderProps} from "react-aria-components/Switch";
 
-import {switchVariants} from "@heroui/styles";
+import {switchVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 import {LabelContext} from "react-aria-components/Label";
 import {
@@ -49,7 +49,7 @@ const SwitchRoot = ({children, className, size, ...props}: SwitchRootProps) => {
   );
 };
 
-SwitchRoot.displayName = "HeroUI.Switch";
+SwitchRoot.displayName = "Papple.Switch";
 
 /* -------------------------------------------------------------------------------------------------
  * Switch.Content — the clickable `SwitchButton` label wrapping the control + `Label`.
@@ -75,7 +75,7 @@ const SwitchContent = ({children, className, ...props}: SwitchContentProps) => {
   );
 };
 
-SwitchContent.displayName = "HeroUI.Switch.Content";
+SwitchContent.displayName = "Papple.Switch.Content";
 
 /* -----------------------------------------------------------------------------------------------*/
 
@@ -104,7 +104,7 @@ const SwitchControl = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-SwitchControl.displayName = "HeroUI.Switch.Control";
+SwitchControl.displayName = "Papple.Switch.Control";
 
 /* -----------------------------------------------------------------------------------------------*/
 
@@ -133,7 +133,7 @@ const SwitchThumb = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-SwitchThumb.displayName = "HeroUI.Switch.Thumb";
+SwitchThumb.displayName = "Papple.Switch.Thumb";
 
 /* -----------------------------------------------------------------------------------------------*/
 
@@ -162,7 +162,7 @@ const SwitchIcon = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-SwitchIcon.displayName = "HeroUI.Switch.Icon";
+SwitchIcon.displayName = "Papple.Switch.Icon";
 
 /* ----------------------------------------------------------------------------------------------*/
 

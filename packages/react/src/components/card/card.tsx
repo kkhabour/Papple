@@ -2,10 +2,10 @@
 
 import type {DOMRenderProps} from "../../utils/dom";
 import type {SurfaceVariants} from "../surface";
-import type {CardVariants} from "@heroui/styles";
+import type {CardVariants} from "@papple/styles";
 import type {ReactNode} from "react";
 
-import {cardVariants} from "@heroui/styles";
+import {cardVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 
 import {composeSlotClassName} from "../../utils/compose";
@@ -65,7 +65,7 @@ const CardRoot = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-CardRoot.displayName = "HeroUI.Card";
+CardRoot.displayName = "Papple.Card";
 
 /* -------------------------------------------------------------------------------------------------
  * Card Header
@@ -92,7 +92,7 @@ const CardHeader = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-CardHeader.displayName = "HeroUI.Card.Header";
+CardHeader.displayName = "Papple.Card.Header";
 
 /* -------------------------------------------------------------------------------------------------
  * Card Title
@@ -123,7 +123,7 @@ const CardTitle = <E extends keyof React.JSX.IntrinsicElements = "h3">({
   );
 };
 
-CardTitle.displayName = "HeroUI.Card.Title";
+CardTitle.displayName = "Papple.Card.Title";
 
 /* -------------------------------------------------------------------------------------------------
  * Card Description
@@ -154,7 +154,7 @@ const CardDescription = <E extends keyof React.JSX.IntrinsicElements = "p">({
   );
 };
 
-CardDescription.displayName = "HeroUI.Card.Description";
+CardDescription.displayName = "Papple.Card.Description";
 
 /* -------------------------------------------------------------------------------------------------
  * Card Content
@@ -181,7 +181,7 @@ const CardContent = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-CardContent.displayName = "HeroUI.Card.Content";
+CardContent.displayName = "Papple.Card.Content";
 
 /* -------------------------------------------------------------------------------------------------
  * Card Footer
@@ -208,7 +208,7 @@ const CardFooter = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-CardFooter.displayName = "HeroUI.Card.Footer";
+CardFooter.displayName = "Papple.Card.Footer";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

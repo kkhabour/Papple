@@ -15,18 +15,18 @@
  * keyframes (`var(--x)`) can keep WebKit from running the animation on the
  * compositor, so each scale / direction combination is spelled out instead.
  *
- * Enter keyframes are named `heroui-overlay-enter-<scale>[-<offset>]`:
+ * Enter keyframes are named `papple-overlay-enter-<scale>[-<offset>]`:
  *   scale   90 / 95 / 100 / 105 -> scale(0.9) / 0.95 / 1 / 1.05
  *   offset  y / ny / x / nx -> translate 0.25rem / -0.25rem on the Y / X axis
  */
 
-@keyframes heroui-overlay-fade-in {
+@keyframes papple-overlay-fade-in {
   from {
     opacity: 0;
   }
 }
 
-@keyframes heroui-overlay-fade-out {
+@keyframes papple-overlay-fade-out {
   to {
     opacity: 0;
   }
@@ -34,7 +34,7 @@
 
 /* Both ends are set. An implicit `transform: none` start does not interpolate on WebKit,
    so the close animation never becomes `running` and the overlay unmounts immediately. */
-@keyframes heroui-overlay-exit {
+@keyframes papple-overlay-exit {
   from {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
@@ -45,112 +45,112 @@
   }
 }
 
-@keyframes heroui-overlay-enter-90 {
+@keyframes papple-overlay-enter-90 {
   from {
     opacity: 0;
     transform: translate3d(0, 0, 0) scale(0.9);
   }
 }
 
-@keyframes heroui-overlay-enter-90-y {
+@keyframes papple-overlay-enter-90-y {
   from {
     opacity: 0;
     transform: translate3d(0, 0.25rem, 0) scale(0.9);
   }
 }
 
-@keyframes heroui-overlay-enter-90-ny {
+@keyframes papple-overlay-enter-90-ny {
   from {
     opacity: 0;
     transform: translate3d(0, -0.25rem, 0) scale(0.9);
   }
 }
 
-@keyframes heroui-overlay-enter-90-x {
+@keyframes papple-overlay-enter-90-x {
   from {
     opacity: 0;
     transform: translate3d(0.25rem, 0, 0) scale(0.9);
   }
 }
 
-@keyframes heroui-overlay-enter-90-nx {
+@keyframes papple-overlay-enter-90-nx {
   from {
     opacity: 0;
     transform: translate3d(-0.25rem, 0, 0) scale(0.9);
   }
 }
 
-@keyframes heroui-overlay-enter-95 {
+@keyframes papple-overlay-enter-95 {
   from {
     opacity: 0;
     transform: translate3d(0, 0, 0) scale(0.95);
   }
 }
 
-@keyframes heroui-overlay-enter-95-y {
+@keyframes papple-overlay-enter-95-y {
   from {
     opacity: 0;
     transform: translate3d(0, 0.25rem, 0) scale(0.95);
   }
 }
 
-@keyframes heroui-overlay-enter-95-ny {
+@keyframes papple-overlay-enter-95-ny {
   from {
     opacity: 0;
     transform: translate3d(0, -0.25rem, 0) scale(0.95);
   }
 }
 
-@keyframes heroui-overlay-enter-95-x {
+@keyframes papple-overlay-enter-95-x {
   from {
     opacity: 0;
     transform: translate3d(0.25rem, 0, 0) scale(0.95);
   }
 }
 
-@keyframes heroui-overlay-enter-95-nx {
+@keyframes papple-overlay-enter-95-nx {
   from {
     opacity: 0;
     transform: translate3d(-0.25rem, 0, 0) scale(0.95);
   }
 }
 
-@keyframes heroui-overlay-enter-105 {
+@keyframes papple-overlay-enter-105 {
   from {
     opacity: 0;
     transform: translate3d(0, 0, 0) scale(1.05);
   }
 }
 
-@keyframes heroui-overlay-enter-105-y {
+@keyframes papple-overlay-enter-105-y {
   from {
     opacity: 0;
     transform: translate3d(0, 0.25rem, 0) scale(1.05);
   }
 }
 
-@keyframes heroui-overlay-enter-105-ny {
+@keyframes papple-overlay-enter-105-ny {
   from {
     opacity: 0;
     transform: translate3d(0, -0.25rem, 0) scale(1.05);
   }
 }
 
-@keyframes heroui-overlay-enter-100-y {
+@keyframes papple-overlay-enter-100-y {
   from {
     opacity: 0;
     transform: translate3d(0, 0.25rem, 0) scale(1);
   }
 }
 
-@keyframes heroui-overlay-enter-100-ny {
+@keyframes papple-overlay-enter-100-ny {
   from {
     opacity: 0;
     transform: translate3d(0, -0.25rem, 0) scale(1);
   }
 }
 
-@keyframes heroui-overlay-enter-100 {
+@keyframes papple-overlay-enter-100 {
   from {
     opacity: 0;
     transform: translate3d(0, 0, 0) scale(1);

@@ -2,12 +2,12 @@
 
 import type {DOMRenderProps} from "../../utils/dom";
 import type {SurfaceVariants} from "../surface";
-import type {ComboBoxVariants} from "@heroui/styles";
+import type {ComboBoxVariants} from "@papple/styles";
 import type {ComponentPropsWithRef, ReactElement, ReactNode} from "react";
 import type {ButtonProps} from "react-aria-components/Button";
 import type {ComboBoxValueRenderProps} from "react-aria-components/ComboBox";
 
-import {comboBoxVariants} from "@heroui/styles";
+import {comboBoxVariants} from "@papple/styles";
 import React, {Children, createContext, isValidElement, use} from "react";
 import {useIsHidden} from "react-aria/private/collections/Hidden";
 import {Button} from "react-aria-components/Button";
@@ -91,7 +91,7 @@ const ComboBoxRoot = <T extends object = object, M extends "single" | "multiple"
   );
 };
 
-ComboBoxRoot.displayName = "HeroUI.ComboBox";
+ComboBoxRoot.displayName = "Papple.ComboBox";
 
 /* -------------------------------------------------------------------------------------------------
  * ComboBox InputGroup
@@ -133,7 +133,7 @@ const ComboBoxInputGroup = <E extends keyof React.JSX.IntrinsicElements = "div">
   );
 };
 
-ComboBoxInputGroup.displayName = "HeroUI.ComboBox.InputGroup";
+ComboBoxInputGroup.displayName = "Papple.ComboBox.InputGroup";
 
 /* -------------------------------------------------------------------------------------------------
  * ComboBox Value
@@ -160,7 +160,7 @@ const ComboBoxValue = <T extends object = object>({
   );
 };
 
-ComboBoxValue.displayName = "HeroUI.ComboBox.Value";
+ComboBoxValue.displayName = "Papple.ComboBox.Value";
 
 /* -------------------------------------------------------------------------------------------------
  * ComboBox Trigger
@@ -234,7 +234,7 @@ const ComboBoxTrigger = ({children, className, ...props}: ComboBoxTriggerProps) 
   );
 };
 
-ComboBoxTrigger.displayName = "HeroUI.ComboBox.Trigger";
+ComboBoxTrigger.displayName = "Papple.ComboBox.Trigger";
 
 /* -------------------------------------------------------------------------------------------------
  * ComboBox Popover
@@ -281,7 +281,7 @@ const ComboBoxPopover = ({
   );
 };
 
-ComboBoxPopover.displayName = "HeroUI.ComboBox.Popover";
+ComboBoxPopover.displayName = "Papple.ComboBox.Popover";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

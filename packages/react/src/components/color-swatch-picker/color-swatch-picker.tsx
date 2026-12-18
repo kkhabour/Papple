@@ -1,11 +1,11 @@
 "use client";
 
 import type {DOMRenderProps} from "../../utils/dom";
-import type {ColorSwatchPickerVariants} from "@heroui/styles";
+import type {ColorSwatchPickerVariants} from "@papple/styles";
 import type {CSSProperties, ComponentPropsWithRef} from "react";
 import type {ColorSwatchPickerItemRenderProps} from "react-aria-components/ColorSwatchPicker";
 
-import {colorSwatchPickerVariants} from "@heroui/styles";
+import {colorSwatchPickerVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 import {
   ColorSwatchPickerItem as ColorSwatchPickerItemPrimitive,
@@ -67,7 +67,7 @@ const ColorSwatchPickerRoot = ({
   );
 };
 
-ColorSwatchPickerRoot.displayName = "HeroUI.ColorSwatchPicker";
+ColorSwatchPickerRoot.displayName = "Papple.ColorSwatchPicker";
 
 /* -------------------------------------------------------------------------------------------------
 | * ColorSwatchPicker Item
@@ -99,7 +99,7 @@ const ColorSwatchPickerItem = ({children, className, ...props}: ColorSwatchPicke
   );
 };
 
-ColorSwatchPickerItem.displayName = "HeroUI.ColorSwatchPicker.Item";
+ColorSwatchPickerItem.displayName = "Papple.ColorSwatchPicker.Item";
 
 /* -------------------------------------------------------------------------------------------------
 | * ColorSwatchPicker Swatch
@@ -118,7 +118,7 @@ const ColorSwatchPickerSwatch = ({className, ...props}: ColorSwatchPickerSwatchP
   );
 };
 
-ColorSwatchPickerSwatch.displayName = "HeroUI.ColorSwatchPicker.Swatch";
+ColorSwatchPickerSwatch.displayName = "Papple.ColorSwatchPicker.Swatch";
 
 /* -------------------------------------------------------------------------------------------------
 | * ColorSwatchPicker Indicator
@@ -192,7 +192,7 @@ const ColorSwatchPickerIndicator = <E extends keyof React.JSX.IntrinsicElements 
   );
 };
 
-ColorSwatchPickerIndicator.displayName = "HeroUI.ColorSwatchPicker.Indicator";
+ColorSwatchPickerIndicator.displayName = "Papple.ColorSwatchPicker.Indicator";
 
 /* -------------------------------------------------------------------------------------------------
 | * Exports

@@ -6,7 +6,7 @@ import type {ComponentProps, ReactNode} from "react";
 
 import {useTranslations} from "@fuma-translate/react";
 import {ArrowLeft, ArrowRight, ChevronDown, ChevronRight} from "@gravity-ui/icons";
-import {Tooltip} from "@heroui/react";
+import {Tooltip} from "@papple/react";
 import {getBreadcrumbItemsFromPath} from "fumadocs-core/breadcrumb";
 import {usePathname} from "fumadocs-core/framework";
 import Link from "fumadocs-core/link";

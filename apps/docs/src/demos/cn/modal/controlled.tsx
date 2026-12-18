@@ -1,7 +1,7 @@
 "use client";
 
 import {CircleCheck} from "@gravity-ui/icons";
-import {Button, Modal, useOverlayState} from "@heroui/react";
+import {Button, Modal, useOverlayState} from "@papple/react";
 import React from "react";
 
 export function Controlled() {

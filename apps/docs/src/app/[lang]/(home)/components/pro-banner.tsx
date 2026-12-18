@@ -1,6 +1,6 @@
 "use client";
 
-import {Button, CloseButton, buttonVariants} from "@heroui/react";
+import {Button, CloseButton, buttonVariants} from "@papple/react";
 import {Calligraph} from "calligraph";
 import {AnimatePresence, motion} from "motion/react";
 import {useCallback, useEffect, useState, useSyncExternalStore} from "react";
@@ -31,7 +31,7 @@ const DISCOUNT_CAMPAIGN = "launch_discount";
 const DEFAULT_CAMPAIGN = "pro_default";
 
 export const getProHref = (medium: string, campaign: string) =>
-  `${PRO_URL}?utm_source=heroui.com&utm_medium=${medium}&utm_campaign=${campaign}`;
+  `${PRO_URL}?utm_source=papple.com&utm_medium=${medium}&utm_campaign=${campaign}`;
 
 const withPercent = (template: string, percent: number | undefined) =>
   template.replace("{percent}", String(percent ?? 0));
@@ -186,9 +186,9 @@ export function HeaderBanner() {
   );
 }
 
-const PRO_BANNER_DISMISSED_KEY = "heroui-pro-banner-dismissed-session";
+const PRO_BANNER_DISMISSED_KEY = "papple-pro-banner-dismissed-session";
 const MOBILE_AGENT_QUERY = "(max-width: 639px)";
-const OPEN_AGENT_SELECTOR = '[data-heroui-agent][data-open="true"]';
+const OPEN_AGENT_SELECTOR = '[data-papple-agent][data-open="true"]';
 
 const subscribeToDismissed = (callback: () => void) => {
   window.addEventListener("storage", callback);

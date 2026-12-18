@@ -1,6 +1,6 @@
 "use client";
 
-import {Input, Surface, TextArea} from "@heroui/react";
+import {Input, Surface, TextArea} from "@papple/react";
 
 export function WithFormComponents() {
   return (

@@ -1,4 +1,4 @@
-import {Separator} from "@heroui/react";
+import {Separator} from "@papple/react";
 
 export function CustomStyles() {
   return (

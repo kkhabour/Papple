@@ -1,6 +1,6 @@
 "use client";
 
-import {Label, TimeField} from "@heroui/react";
+import {Label, TimeField} from "@papple/react";
 
 export function RenderFunction() {
   return (

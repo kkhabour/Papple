@@ -1,4 +1,4 @@
-import {Avatar} from "@heroui/react";
+import {Avatar} from "@papple/react";
 
 export function Sizes() {
   return (

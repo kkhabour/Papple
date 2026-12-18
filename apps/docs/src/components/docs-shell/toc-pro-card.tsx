@@ -7,7 +7,7 @@ import {SHOW_BANNER} from "@/app/[lang]/(home)/components/pro-constants";
 import {useDictionary} from "@/hooks/use-dictionary";
 import {cn} from "@/utils/cn";
 
-/** HeroUI Pro promo at the bottom of the "On this page" column. The whole card is the link. */
+/** Papple Pro promo at the bottom of the "On this page" column. The whole card is the link. */
 export function TocProCard({className}: {className?: string}) {
   const dict = useDictionary().proBanner;
   const {campaign, hasLiveDiscount} = useProOffer();

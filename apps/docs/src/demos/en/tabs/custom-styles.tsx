@@ -1,4 +1,4 @@
-import {Tabs} from "@heroui/react";
+import {Tabs} from "@papple/react";
 
 const listClassName = [
   "rounded-xl border border-accent/10 bg-accent-soft/30 p-1",

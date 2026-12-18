@@ -1,5 +1,5 @@
 import type {ToastContentValue, ToastVariants} from "./index";
-import type {HeroUIToastOptions} from "./toast-queue";
+import type {PappleToastOptions} from "./toast-queue";
 import type {Meta} from "@storybook/react";
 
 import {Icon} from "@iconify/react";
@@ -21,7 +21,7 @@ import {
 
 type Placement = NonNullable<ToastVariants["placement"]>;
 
-interface ToastStoryProps extends Omit<HeroUIToastOptions, "variant"> {
+interface ToastStoryProps extends Omit<PappleToastOptions, "variant"> {
   placement?: Placement;
 }
 
@@ -63,7 +63,7 @@ const Template = () => {
                 onPress: () => toast.close(id),
                 variant: "tertiary",
               },
-              description: "Bob sent you an invitation to join HeroUI team",
+              description: "Bob sent you an invitation to join Papple team",
               indicator: <Icon icon="gravity-ui:persons" />,
               variant: "default",
             });
@@ -94,7 +94,7 @@ const Template = () => {
                 className: "bg-success text-success-foreground",
                 onPress: () => toast.close(id),
               },
-              description: "You can continue using HeroUI Chat",
+              description: "You can continue using Papple Chat",
             });
           }}
         >

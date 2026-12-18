@@ -15,7 +15,7 @@ links:
 ## Anatomy
 
 ```tsx
-import {TimeField, Label, Description, FieldError} from '@heroui/react';
+import {TimeField, Label, Description, FieldError} from '@papple/react';
 
 export default () => (
   <TimeField>
@@ -132,7 +132,7 @@ TimeField has minimal default styling. Override the `.time-field` class to custo
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
+Papple follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
 ### CSS Classes
 
@@ -222,19 +222,19 @@ TimeField inherits all props from React Aria's [TimeField](https://react-aria.ad
 
 TimeField works with these separate components that should be imported and used directly:
 
-- **Label** - Field label component from `@heroui/react`
+- **Label** - Field label component from `@papple/react`
 - **TimeField.Group** - Time input group component (documented below)
-- **TimeField.Input** - Input component with segmented editing from `@heroui/react`
+- **TimeField.Input** - Input component with segmented editing from `@papple/react`
 - **TimeField.Segment** - Individual time segment (hour, minute, second, etc.)
 - **TimeField.Prefix** / **TimeField.Suffix** - Prefix and suffix slots for the input group
-- **Description** - Helper text component from `@heroui/react`
-- **FieldError** - Validation error message from `@heroui/react`
+- **Description** - Helper text component from `@papple/react`
+- **FieldError** - Validation error message from `@papple/react`
 
 Each of these components has its own props API. Use them directly within TimeField for composition:
 
 ```tsx
 import {parseTime} from '@internationalized/date';
-import {TimeField, Label, Description, FieldError} from '@heroui/react';
+import {TimeField, Label, Description, FieldError} from '@papple/react';
 
 <TimeField
   isRequired

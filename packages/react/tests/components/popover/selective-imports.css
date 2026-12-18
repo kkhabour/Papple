@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @import "tailwindcss";
-@import "@heroui/styles/base" layer(base);
-@import "@heroui/styles/themes/default" layer(theme);
-@import "@heroui/styles/components/popover.css" layer(components);
-@import "@heroui/styles/utilities";
+@import "@papple/styles/base" layer(base);
+@import "@papple/styles/themes/default" layer(theme);
+@import "@papple/styles/components/popover.css" layer(components);
+@import "@papple/styles/utilities";

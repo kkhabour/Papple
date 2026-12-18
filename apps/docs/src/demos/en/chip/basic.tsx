@@ -1,4 +1,4 @@
-import {Chip} from "@heroui/react";
+import {Chip} from "@papple/react";
 
 export function ChipBasic() {
   return (

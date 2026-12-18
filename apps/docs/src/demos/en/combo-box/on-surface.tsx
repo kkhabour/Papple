@@ -1,6 +1,6 @@
 "use client";
 
-import {Button, ComboBox, FieldError, Form, Input, Label, ListBox, Surface} from "@heroui/react";
+import {Button, ComboBox, FieldError, Form, Input, Label, ListBox, Surface} from "@papple/react";
 
 export function OnSurface() {
   const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {

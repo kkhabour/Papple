@@ -33,6 +33,6 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {badgeVariants} from "@heroui/styles";
+export {badgeVariants} from "@papple/styles";
 
-export type {BadgeVariants} from "@heroui/styles";
+export type {BadgeVariants} from "@papple/styles";

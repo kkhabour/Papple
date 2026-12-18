@@ -1,6 +1,6 @@
 import type {ComponentProps} from "react";
 
-import {render} from "@heroui/testing/browser";
+import {render} from "@papple/testing/browser";
 import {page, userEvent} from "vitest/browser";
 
 import {Accordion} from "@/components/accordion";

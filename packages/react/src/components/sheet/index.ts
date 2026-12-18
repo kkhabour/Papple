@@ -91,6 +91,6 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {sheetVariants} from "@heroui/styles";
+export {sheetVariants} from "@papple/styles";
 
-export type {SheetVariants} from "@heroui/styles";
+export type {SheetVariants} from "@papple/styles";

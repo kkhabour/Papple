@@ -9,7 +9,7 @@ import {
   ListBox,
   ListBoxLoadMoreItem,
   Spinner,
-} from "@heroui/react";
+} from "@papple/react";
 import {useAsyncList} from "@react-stately/data";
 
 interface Character {

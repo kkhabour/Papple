@@ -37,7 +37,7 @@ export interface ToastQueueOptions {
 /* ------------------------------------------------------------------------------------------------
  * Toast Queue
  * --------------------------------------------------------------------------------------------- */
-// The underlying react-stately queue passed to ToastRegion (not the HeroUI wrapper).
+// The underlying react-stately queue passed to ToastRegion (not the Papple wrapper).
 export type StatelyToastQueue<T extends object = ToastContentValue> = ToastQueuePrimitiveType<T>;
 
 // Runtime shape of react-stately's unexported Timer. Neither resume() nor reset() guards against an already-running timeout, which guardTimer() compensates for.
@@ -237,7 +237,7 @@ class ExitAwareToastQueue<T extends object> extends ToastQueuePrimitive<T> {
         ExitAwareToastQueue.didWarnMissingNotify = true;
         // eslint-disable-next-line no-console
         console.warn(
-          "[HeroUI Toast] react-stately no longer exposes updateVisibleToasts; " +
+          "[Papple Toast] react-stately no longer exposes updateVisibleToasts; " +
             "toast updates fall back to a partial re-render.",
         );
       }
@@ -434,7 +434,7 @@ export interface ToastContentValue {
   isLoading?: boolean | undefined;
 }
 
-export interface HeroUIToastOptions {
+export interface PappleToastOptions {
   description?: ReactNode;
   // null hides the indicator.
   indicator?: ReactNode;
@@ -458,7 +458,7 @@ export interface ToastPromiseOptions<T = unknown> {
 }
 
 function createToastFunction(queue: ToastQueue<ToastContentValue>) {
-  const createContent = (message: ReactNode, options?: HeroUIToastOptions): ToastContentValue => ({
+  const createContent = (message: ReactNode, options?: PappleToastOptions): ToastContentValue => ({
     title: message,
     description: options?.description,
     indicator: options?.indicator,
@@ -467,7 +467,7 @@ function createToastFunction(queue: ToastQueue<ToastContentValue>) {
     isLoading: options?.isLoading,
   });
 
-  const createAddOptions = (options?: HeroUIToastOptions) => ({
+  const createAddOptions = (options?: PappleToastOptions) => ({
     timeout: options?.timeout ?? DEFAULT_TOAST_TIMEOUT,
     onClose: options?.onClose,
   });
@@ -476,35 +476,35 @@ function createToastFunction(queue: ToastQueue<ToastContentValue>) {
   // current countdown and the current onClose for anything the caller left out. So
   // only forward keys that were actually passed, rather than resolving defaults the
   // way createAddOptions does.
-  const createUpdateOptions = (options?: HeroUIToastOptions) => ({
+  const createUpdateOptions = (options?: PappleToastOptions) => ({
     ...(options && "timeout" in options ? {timeout: options.timeout} : null),
     ...(options && "onClose" in options ? {onClose: options.onClose} : null),
   });
 
-  const toastFn = (message: ReactNode, options?: HeroUIToastOptions): string => {
+  const toastFn = (message: ReactNode, options?: PappleToastOptions): string => {
     return queue.add(createContent(message, options), createAddOptions(options));
   };
 
-  toastFn.success = (message: ReactNode, options?: Omit<HeroUIToastOptions, "variant">): string => {
+  toastFn.success = (message: ReactNode, options?: Omit<PappleToastOptions, "variant">): string => {
     return toastFn(message, {...options, variant: "success"});
   };
 
-  toastFn.danger = (message: ReactNode, options?: Omit<HeroUIToastOptions, "variant">): string => {
+  toastFn.danger = (message: ReactNode, options?: Omit<PappleToastOptions, "variant">): string => {
     return toastFn(message, {...options, variant: "danger"});
   };
 
   // Maps to the accent variant.
-  toastFn.info = (message: ReactNode, options?: Omit<HeroUIToastOptions, "variant">): string => {
+  toastFn.info = (message: ReactNode, options?: Omit<PappleToastOptions, "variant">): string => {
     return toastFn(message, {...options, variant: "accent"});
   };
 
-  toastFn.warning = (message: ReactNode, options?: Omit<HeroUIToastOptions, "variant">): string => {
+  toastFn.warning = (message: ReactNode, options?: Omit<PappleToastOptions, "variant">): string => {
     return toastFn(message, {...options, variant: "warning"});
   };
 
   // Updates a toast in place (same key, same stack position); falls back to a new toast when the id no longer exists.
   // Omitting timeout keeps the existing countdown; omitting onClose keeps the existing handler.
-  toastFn.update = (id: string, message: ReactNode, options?: HeroUIToastOptions): string => {
+  toastFn.update = (id: string, message: ReactNode, options?: PappleToastOptions): string => {
     const content = createContent(message, options);
 
     if (queue.update(id, content, createUpdateOptions(options))) {

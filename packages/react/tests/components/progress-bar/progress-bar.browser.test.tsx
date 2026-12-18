@@ -1,4 +1,4 @@
-import {render} from "@heroui/testing/browser";
+import {render} from "@papple/testing/browser";
 import {cdp} from "vitest/browser";
 
 import {ProgressBar} from "@/components/progress-bar";

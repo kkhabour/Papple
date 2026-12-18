@@ -1,4 +1,4 @@
-import {Switch} from "@heroui/react";
+import {Switch} from "@papple/react";
 
 export function DefaultSelected() {
   return (

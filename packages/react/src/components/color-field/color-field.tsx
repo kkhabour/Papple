@@ -1,10 +1,10 @@
 "use client";
 
-import type {ColorFieldVariants} from "@heroui/styles";
+import type {ColorFieldVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 import type {Color} from "react-aria-components/ColorArea";
 
-import {colorFieldVariants} from "@heroui/styles";
+import {colorFieldVariants} from "@papple/styles";
 import React from "react";
 import {ColorField as ColorFieldPrimitive} from "react-aria-components/ColorField";
 
@@ -32,7 +32,7 @@ function ColorFieldRoot({children, className, fullWidth, ...props}: ColorFieldRo
   );
 }
 
-ColorFieldRoot.displayName = "HeroUI.ColorField";
+ColorFieldRoot.displayName = "Papple.ColorField";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

@@ -21,6 +21,6 @@ export type {MenuSectionRootProps, MenuSectionRootProps as MenuSectionProps} fro
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {menuSectionVariants} from "@heroui/styles";
+export {menuSectionVariants} from "@papple/styles";
 
-export type {MenuSectionVariants} from "@heroui/styles";
+export type {MenuSectionVariants} from "@papple/styles";

@@ -12,7 +12,7 @@ import {
   Label,
   TextArea,
   TextField,
-} from "@heroui/react";
+} from "@papple/react";
 
 export function Basic() {
   const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {

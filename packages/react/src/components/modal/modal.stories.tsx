@@ -37,7 +37,7 @@ export const Default = () => {
               <Modal.Icon className="bg-default text-foreground">
                 <Icon className="size-5" icon="gravity-ui:rocket" />
               </Modal.Icon>
-              <Modal.Heading>Welcome to HeroUI</Modal.Heading>
+              <Modal.Heading>Welcome to Papple</Modal.Heading>
             </Modal.Header>
             <Modal.Body>
               <p>

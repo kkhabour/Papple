@@ -4,10 +4,10 @@ import {init} from "@plausible-analytics/tracker";
 import {useEffect} from "react";
 
 /**
- * Where these docs are counted: heroui.com, with its landing (heroui-inc/heroui-pro), in HeroUI's
- * self-hosted Plausible. Other hosts (docs.heroui.com, previews, `next dev`) count nothing.
+ * Where these docs are counted: papple.com, with its landing (papple-inc/papple-pro), in Papple's
+ * self-hosted Plausible. Other hosts (docs.papple.com, previews, `next dev`) count nothing.
  */
-const PLAUSIBLE_DOMAIN = "heroui.com";
+const PLAUSIBLE_DOMAIN = "papple.com";
 
 /**
  * The query parameters Plausible reads for sources and campaigns. The rest of a URL's query never
@@ -26,8 +26,8 @@ const SOURCE_PARAMS = new Set([
 let started = false;
 
 /**
- * Starts Plausible's tracker once on heroui.com: pageviews (client-side navigations included),
- * outbound link clicks and file downloads, all cookieless. It sends to `/pulse` on heroui.com,
+ * Starts Plausible's tracker once on papple.com: pageviews (client-side navigations included),
+ * outbound link clicks and file downloads, all cookieless. It sends to `/pulse` on papple.com,
  * which the landing app answers and passes on to Plausible. Pages shown in another page's frame
  * aren't counted.
  */

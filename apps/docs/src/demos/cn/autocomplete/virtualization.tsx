@@ -1,6 +1,6 @@
 "use client";
 
-import type {Key} from "@heroui/react";
+import type {Key} from "@papple/react";
 
 import {
   Autocomplete,
@@ -12,7 +12,7 @@ import {
   SearchField,
   Virtualizer,
   useFilter,
-} from "@heroui/react";
+} from "@papple/react";
 import {useMemo, useState} from "react";
 
 interface User {

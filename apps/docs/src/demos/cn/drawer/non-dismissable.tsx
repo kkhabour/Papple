@@ -1,4 +1,4 @@
-import {Button, Drawer} from "@heroui/react";
+import {Button, Drawer} from "@papple/react";
 
 export function NonDismissable() {
   return (

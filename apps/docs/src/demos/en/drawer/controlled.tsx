@@ -1,6 +1,6 @@
 "use client";
 
-import {Button, Drawer, useOverlayState} from "@heroui/react";
+import {Button, Drawer, useOverlayState} from "@papple/react";
 import React from "react";
 
 export function Controlled() {

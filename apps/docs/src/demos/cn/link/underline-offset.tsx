@@ -1,4 +1,4 @@
-import {Link} from "@heroui/react";
+import {Link} from "@papple/react";
 
 export function LinkUnderlineOffset() {
   return (

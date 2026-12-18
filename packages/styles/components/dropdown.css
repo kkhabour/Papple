@@ -73,23 +73,23 @@
 
   /* Entering animations */
   &[data-entering="true"] {
-    animation: heroui-overlay-enter-90 150ms var(--ease-smooth);
+    animation: papple-overlay-enter-90 150ms var(--ease-smooth);
 
     /* Placement-specific translations */
     &[data-placement="top"] {
-      animation-name: heroui-overlay-enter-90-y;
+      animation-name: papple-overlay-enter-90-y;
     }
 
     &[data-placement="bottom"] {
-      animation-name: heroui-overlay-enter-90-ny;
+      animation-name: papple-overlay-enter-90-ny;
     }
 
     &[data-placement="left"] {
-      animation-name: heroui-overlay-enter-90-x;
+      animation-name: papple-overlay-enter-90-x;
     }
 
     &[data-placement="right"] {
-      animation-name: heroui-overlay-enter-90-nx;
+      animation-name: papple-overlay-enter-90-nx;
     }
   }
 
@@ -100,7 +100,7 @@
      and jump to the last keyframe, so the menu disappears instead of closing. */
   &[data-exiting="true"],
   &[data-exiting="true"][data-placement] {
-    animation: heroui-overlay-exit 100ms var(--ease-smooth);
+    animation: papple-overlay-exit 100ms var(--ease-smooth);
     /* Stays non-interactive while closing, even if the exit animation is interrupted. */
     @apply pointer-events-none;
   }

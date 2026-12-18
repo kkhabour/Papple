@@ -1,10 +1,10 @@
 "use client";
 
-import type {DateFieldVariants} from "@heroui/styles";
+import type {DateFieldVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 import type {DateValue} from "react-aria-components/Calendar";
 
-import {dateFieldVariants} from "@heroui/styles";
+import {dateFieldVariants} from "@papple/styles";
 import React from "react";
 import {DateField as DateFieldPrimitive} from "react-aria-components/DateField";
 
@@ -37,7 +37,7 @@ function DateFieldRoot<T extends DateValue>({
   );
 }
 
-DateFieldRoot.displayName = "HeroUI.DateField";
+DateFieldRoot.displayName = "Papple.DateField";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

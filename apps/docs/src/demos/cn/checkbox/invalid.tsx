@@ -1,4 +1,4 @@
-import {Checkbox, FieldError} from "@heroui/react";
+import {Checkbox, FieldError} from "@papple/react";
 
 export function Invalid() {
   return (

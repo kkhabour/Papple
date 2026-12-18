@@ -1,10 +1,10 @@
 "use client";
 
 import type {DOMRenderProps} from "../../utils/dom";
-import type {SearchFieldVariants} from "@heroui/styles";
+import type {SearchFieldVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 
-import {searchFieldVariants} from "@heroui/styles";
+import {searchFieldVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 import {Group as GroupPrimitive} from "react-aria-components/Group";
 import {Input as InputPrimitive} from "react-aria-components/Input";
@@ -55,7 +55,7 @@ const SearchFieldRoot = ({
   );
 };
 
-SearchFieldRoot.displayName = "HeroUI.SearchField";
+SearchFieldRoot.displayName = "Papple.SearchField";
 
 /* -------------------------------------------------------------------------------------------------
  * SearchField Group
@@ -76,7 +76,7 @@ const SearchFieldGroup = ({children, className, ...props}: SearchFieldGroupProps
   );
 };
 
-SearchFieldGroup.displayName = "HeroUI.SearchField.Group";
+SearchFieldGroup.displayName = "Papple.SearchField.Group";
 
 /* -------------------------------------------------------------------------------------------------
  * SearchField Input
@@ -95,7 +95,7 @@ const SearchFieldInput = ({className, ...props}: SearchFieldInputProps) => {
   );
 };
 
-SearchFieldInput.displayName = "HeroUI.SearchField.Input";
+SearchFieldInput.displayName = "Papple.SearchField.Input";
 
 /* -------------------------------------------------------------------------------------------------
  * SearchField Search Icon
@@ -138,7 +138,7 @@ const SearchFieldSearchIcon = <E extends keyof React.JSX.IntrinsicElements = "sv
   );
 };
 
-SearchFieldSearchIcon.displayName = "HeroUI.SearchField.SearchIcon";
+SearchFieldSearchIcon.displayName = "Papple.SearchField.SearchIcon";
 
 /* -------------------------------------------------------------------------------------------------
  * SearchField Clear Button
@@ -158,7 +158,7 @@ const SearchFieldClearButton = ({className, ...props}: SearchFieldClearButtonPro
   );
 };
 
-SearchFieldClearButton.displayName = "HeroUI.SearchField.ClearButton";
+SearchFieldClearButton.displayName = "Papple.SearchField.ClearButton";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

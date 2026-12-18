@@ -1,4 +1,4 @@
-import {act, advanceTimersByTime, render, screen} from "@heroui/testing/helpers";
+import {act, advanceTimersByTime, render, screen} from "@papple/testing/helpers";
 
 import {Avatar} from "@/components/avatar";
 

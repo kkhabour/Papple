@@ -1,6 +1,6 @@
 "use client";
 
-import {Switch} from "@heroui/react";
+import {Switch} from "@papple/react";
 
 export function RenderFunction() {
   return (

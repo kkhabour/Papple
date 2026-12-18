@@ -1,17 +1,17 @@
 ---
 title: Styling & Theming
-description: Complete guide to styling changes and theming system migration from HeroUI v2 to v3
+description: Complete guide to styling changes and theming system migration from Papple v2 to v3
 ---
 
 <Callout type="info">
-  This guide covers all styling-related changes between HeroUI v2 and v3, including utility classes, component styles, theme system architecture, and visual differences. For component-specific API changes, see individual component migration guides.
+  This guide covers all styling-related changes between Papple v2 and v3, including utility classes, component styles, theme system architecture, and visual differences. For component-specific API changes, see individual component migration guides.
 </Callout>
 
 **Note:** The `classNames` prop has been replaced with `className` prop in v3. All components now use the standard React `className` prop instead of the `classNames` object prop from v2.
 
 ## Overview
 
-HeroUI v3 introduces significant changes to the styling system:
+Papple v3 introduces significant changes to the styling system:
 
 - **CSS-First Architecture**: Replaces Tailwind plugin with pure CSS files
 - **Standard Tailwind Utilities**: Custom utilities replaced with standard Tailwind classes
@@ -51,7 +51,7 @@ HeroUI v3 introduces significant changes to the styling system:
 
 ### Text Utilities
 
-HeroUI v2 provided custom text size utilities that mapped to CSS variables. v3 uses standard Tailwind text size classes.
+Papple v2 provided custom text size utilities that mapped to CSS variables. v3 uses standard Tailwind text size classes.
 
 **v2 Text Utilities:**
 
@@ -182,7 +182,7 @@ v2 provided custom transition utilities with a default duration of 250ms and `ea
 
 **Scrollbar Utilities:**
 
-v2 provided `.scrollbar-hide` and `.scrollbar-default` utilities. v3 now exposes standards-only scrollbar utilities from `@heroui/styles`: `scrollbar`, `scrollbar-thin`, `scrollbar-default`, and `scrollbar-none`. Use `data-scrollbar="thin"`, `data-scrollbar="default"`, or `data-scrollbar="none"` on an ancestor for subtree-level control.
+v2 provided `.scrollbar-hide` and `.scrollbar-default` utilities. v3 now exposes standards-only scrollbar utilities from `@papple/styles`: `scrollbar`, `scrollbar-thin`, `scrollbar-default`, and `scrollbar-none`. Use `data-scrollbar="thin"`, `data-scrollbar="default"`, or `data-scrollbar="none"` on an ancestor for subtree-level control.
 
 **Animation Utilities:**
 
@@ -210,11 +210,11 @@ v2 used a Tailwind CSS plugin that:
 
 ```js
 // tailwind.config.js
-const {heroui} = require("@heroui/react");
+const {papple} = require("@papple/react");
 
 module.exports = {
   plugins: [
-    heroui({
+    papple({
       layout: {
         fontSize: {
           tiny: "0.75rem",
@@ -256,12 +256,12 @@ v3 uses a pure CSS approach:
 ```css
 /* globals.css */
 @import "tailwindcss";
-@import "@heroui/styles";
+@import "@papple/styles";
 ```
 
 **No Tailwind Config Required:**
 
-If you only use HeroUI, you can remove `tailwind.config.js` entirely. If you have custom Tailwind config, keep it but remove the HeroUI plugin.
+If you only use Papple, you can remove `tailwind.config.js` entirely. If you have custom Tailwind config, keep it but remove the Papple plugin.
 
 ### Architecture Comparison
 
@@ -278,17 +278,17 @@ If you only use HeroUI, you can remove `tailwind.config.js` entirely. If you hav
 
 ### Variable Naming Changes
 
-v2 used the pattern `--heroui-{property}-{scale}` while v3 uses `--{property}` or `--color-{property}`.
+v2 used the pattern `--papple-{property}-{scale}` while v3 uses `--{property}` or `--color-{property}`.
 
 **v2 CSS Variables:**
 
 ```css
---heroui-font-size-tiny: 0.75rem;
---heroui-font-size-small: 0.875rem;
---heroui-radius-small: 8px;
---heroui-radius-medium: 12px;
---heroui-border-width-medium: 2px;
---heroui-disabled-opacity: 0.5;
+--papple-font-size-tiny: 0.75rem;
+--papple-font-size-small: 0.875rem;
+--papple-radius-small: 8px;
+--papple-radius-medium: 12px;
+--papple-border-width-medium: 2px;
+--papple-disabled-opacity: 0.5;
 ```
 
 **v3 CSS Variables:**
@@ -319,9 +319,9 @@ v2 used the pattern `--heroui-{property}-{scale}` while v3 uses `--{property}` o
 **v2 Color Structure:**
 
 ```css
---heroui-primary: 210 100% 50%;
---heroui-primary-50: 210 100% 95%;
---heroui-primary-100: 210 100% 90%;
+--papple-primary: 210 100% 50%;
+--papple-primary-50: 210 100% 95%;
+--papple-primary-100: 210 100% 90%;
 /* ... more shades ... */
 ```
 
@@ -495,9 +495,9 @@ v2 provided `content1`, `content2`, `content3`, and `content4` colors for layere
 **v2 Layout Tokens:**
 
 ```css
---heroui-divider-weight: 1px;
---heroui-disabled-opacity: 0.5;
---heroui-hover-opacity: 0.8;
+--papple-divider-weight: 1px;
+--papple-disabled-opacity: 0.5;
+--papple-hover-opacity: 0.8;
 ```
 
 **v3 Layout Tokens:**
@@ -517,9 +517,9 @@ v2 provided `content1`, `content2`, `content3`, and `content4` colors for layere
 **v2 Shadows:**
 
 ```css
---heroui-box-shadow-small: 0px 0px 5px 0px rgb(0 0 0 / 0.02), ...;
---heroui-box-shadow-medium: 0px 0px 15px 0px rgb(0 0 0 / 0.03), ...;
---heroui-box-shadow-large: 0px 0px 30px 0px rgb(0 0 0 / 0.04), ...;
+--papple-box-shadow-small: 0px 0px 5px 0px rgb(0 0 0 / 0.02), ...;
+--papple-box-shadow-medium: 0px 0px 15px 0px rgb(0 0 0 / 0.03), ...;
+--papple-box-shadow-large: 0px 0px 30px 0px rgb(0 0 0 / 0.04), ...;
 ```
 
 **v3 Shadows:**
@@ -670,11 +670,11 @@ v3 uses more consistent gap spacing:
   <Tab value="v2">
     ```js
     // tailwind.config.js
-    const {heroui} = require("@heroui/react");
+    const {papple} = require("@papple/react");
 
     module.exports = {
       plugins: [
-        heroui({
+        papple({
           themes: {
             light: {
               colors: {
@@ -695,7 +695,7 @@ v3 uses more consistent gap spacing:
     ```css
     /* globals.css */
     @import "tailwindcss";
-    @import "@heroui/styles";
+    @import "@papple/styles";
 
     :root {
       --accent: oklch(0.6204 0.195 253.83);

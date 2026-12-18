@@ -80,7 +80,7 @@ export function getProComponentUrl(
 ) {
   const url = new URL(href, PRO_URL);
 
-  url.searchParams.set("utm_source", "heroui_docs");
+  url.searchParams.set("utm_source", "papple_docs");
   url.searchParams.set("utm_medium", medium);
   url.searchParams.set("utm_campaign", "pro_components");
 

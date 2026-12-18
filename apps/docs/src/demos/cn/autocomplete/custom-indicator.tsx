@@ -1,9 +1,9 @@
 "use client";
 
-import type {Key} from "@heroui/react";
+import type {Key} from "@papple/react";
 
-import {Autocomplete, EmptyState, Label, ListBox, SearchField, useFilter} from "@heroui/react";
 import {Icon} from "@iconify/react";
+import {Autocomplete, EmptyState, Label, ListBox, SearchField, useFilter} from "@papple/react";
 import {useState} from "react";
 
 export function CustomIndicator() {

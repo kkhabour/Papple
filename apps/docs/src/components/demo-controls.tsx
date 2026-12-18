@@ -6,7 +6,7 @@ import type {
   DemoControlValues,
   DemoControls,
 } from "@/lib/demo-controls";
-import type {Key} from "@heroui/react";
+import type {Key} from "@papple/react";
 import type {ReactNode} from "react";
 
 import {ArrowRotateLeft, Sliders} from "@gravity-ui/icons";
@@ -21,7 +21,7 @@ import {
   ToggleButton,
   ToggleButtonGroup,
   Tooltip,
-} from "@heroui/react";
+} from "@papple/react";
 import {Pre} from "fumadocs-ui/components/codeblock";
 import {useEffect, useId, useRef, useState} from "react";
 

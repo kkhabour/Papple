@@ -1,6 +1,6 @@
 "use client";
 
-import {Chip, Tooltip, toast} from "@heroui/react";
+import {Chip, Tooltip, toast} from "@papple/react";
 import {converter, parse} from "culori";
 import * as React from "react";
 

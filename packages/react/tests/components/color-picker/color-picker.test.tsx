@@ -1,6 +1,6 @@
 import type {Color} from "react-aria-components";
 
-import {cleanup, render, runAllTimers, screen, setupUser} from "@heroui/testing/helpers";
+import {cleanup, render, runAllTimers, screen, setupUser} from "@papple/testing/helpers";
 
 import {ColorArea} from "@/components/color-area";
 import {ColorPicker} from "@/components/color-picker";

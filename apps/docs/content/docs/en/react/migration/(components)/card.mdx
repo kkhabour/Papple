@@ -1,10 +1,10 @@
 ---
 title: Card
-description: Migration guide for Card from HeroUI v2 to v3
+description: Migration guide for Card from Papple v2 to v3
 ---
 
 <Callout type="info">
-  Refer to the [v3 Card documentation](/docs/react/components/card) for complete API reference, styling guide, and advanced examples. This guide only focuses on migrating from HeroUI v2.
+  Refer to the [v3 Card documentation](/docs/react/components/card) for complete API reference, styling guide, and advanced examples. This guide only focuses on migrating from Papple v2.
 </Callout>
 
 ## Structure Changes
@@ -12,7 +12,7 @@ description: Migration guide for Card from HeroUI v2 to v3
 In v2, Card used separate components: `CardHeader`, `CardBody`, and `CardFooter`:
 
 ```tsx
-import { Card, CardHeader, CardBody, CardFooter } from "@heroui/react";
+import { Card, CardHeader, CardBody, CardFooter } from "@papple/react";
 
 export default function App() {
   return (
@@ -28,7 +28,7 @@ export default function App() {
 In v3, Card uses a compound component pattern with explicit subcomponents:
 
 ```tsx
-import { Card } from "@heroui/react";
+import { Card } from "@papple/react";
 
 export default function App() {
   return (
@@ -201,7 +201,7 @@ export default function App() {
 <Tabs items={["v2", "v3"]}>
   <Tab value="v2">
     ```tsx
-    import { Card, CardFooter, Image, Button } from "@heroui/react";
+    import { Card, CardFooter, Image, Button } from "@papple/react";
 
     <Card isFooterBlurred className="border-none" radius="lg">
       <Image
@@ -222,7 +222,7 @@ export default function App() {
   </Tab>
   <Tab value="v3">
     ```tsx
-    import { Card, Button } from "@heroui/react";
+    import { Card, Button } from "@papple/react";
 
     <Card className="border-none rounded-lg relative overflow-hidden">
       <img

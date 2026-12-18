@@ -1,10 +1,10 @@
 "use client";
 
 import type {CheckboxVariants} from "../checkbox";
-import type {CheckboxGroupVariants} from "@heroui/styles";
+import type {CheckboxGroupVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 
-import {checkboxGroupVariants} from "@heroui/styles";
+import {checkboxGroupVariants} from "@papple/styles";
 import React, {createContext} from "react";
 import {CheckboxGroup as CheckboxGroupPrimitive} from "react-aria-components/CheckboxGroup";
 
@@ -38,7 +38,7 @@ const CheckboxGroup = ({children, className, variant, ...props}: CheckboxGroupPr
   );
 };
 
-CheckboxGroup.displayName = "HeroUI.CheckboxGroup";
+CheckboxGroup.displayName = "Papple.CheckboxGroup";
 
 export {CheckboxGroup, CheckboxGroupContext};
 export type {CheckboxGroupProps};

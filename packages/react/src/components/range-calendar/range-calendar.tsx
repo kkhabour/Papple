@@ -1,13 +1,13 @@
 "use client";
 
 import type {DOMRenderProps} from "../../utils/dom";
-import type {RangeCalendarVariants} from "@heroui/styles";
 import type {CalendarIdentifier} from "@internationalized/date";
+import type {RangeCalendarVariants} from "@papple/styles";
 import type {ComponentPropsWithRef, ReactNode} from "react";
 import type {DateValue} from "react-aria-components/Calendar";
 
-import {rangeCalendarVariants} from "@heroui/styles";
 import {CalendarDate, DateFormatter, createCalendar} from "@internationalized/date";
+import {rangeCalendarVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 import {Button as ButtonPrimitive} from "react-aria-components/Button";
 import {useLocale} from "react-aria-components/I18nProvider";
@@ -187,7 +187,7 @@ function RangeCalendarRoot<T extends DateValue = DateValue>({
   );
 }
 
-RangeCalendarRoot.displayName = "HeroUI.RangeCalendar";
+RangeCalendarRoot.displayName = "Papple.RangeCalendar";
 
 /* -------------------------------------------------------------------------------------------------
 | * RangeCalendar Header
@@ -218,7 +218,7 @@ const RangeCalendarHeader = <E extends keyof React.JSX.IntrinsicElements = "div"
   );
 };
 
-RangeCalendarHeader.displayName = "HeroUI.RangeCalendar.Header";
+RangeCalendarHeader.displayName = "Papple.RangeCalendar.Header";
 
 /* -------------------------------------------------------------------------------------------------
 | * RangeCalendar Heading
@@ -239,7 +239,7 @@ const RangeCalendarHeading = ({className, ...props}: RangeCalendarHeadingProps) 
   );
 };
 
-RangeCalendarHeading.displayName = "HeroUI.RangeCalendar.Heading";
+RangeCalendarHeading.displayName = "Papple.RangeCalendar.Heading";
 
 /* -------------------------------------------------------------------------------------------------
 | * RangeCalendar Nav Button
@@ -279,7 +279,7 @@ const RangeCalendarNavButton = ({
   );
 };
 
-RangeCalendarNavButton.displayName = "HeroUI.RangeCalendar.NavButton";
+RangeCalendarNavButton.displayName = "Papple.RangeCalendar.NavButton";
 
 /* -------------------------------------------------------------------------------------------------
 | * RangeCalendar Grid
@@ -316,7 +316,7 @@ const RangeCalendarGrid = ({
   );
 };
 
-RangeCalendarGrid.displayName = "HeroUI.RangeCalendar.Grid";
+RangeCalendarGrid.displayName = "Papple.RangeCalendar.Grid";
 
 /* -------------------------------------------------------------------------------------------------
 | * RangeCalendar Grid Header
@@ -354,7 +354,7 @@ const RangeCalendarGridHeader = ({children, className, ...props}: RangeCalendarG
   );
 };
 
-RangeCalendarGridHeader.displayName = "HeroUI.RangeCalendar.GridHeader";
+RangeCalendarGridHeader.displayName = "Papple.RangeCalendar.GridHeader";
 
 /* -------------------------------------------------------------------------------------------------
 | * RangeCalendar Grid Body
@@ -390,7 +390,7 @@ const RangeCalendarGridBody = ({children, className, ...props}: RangeCalendarGri
   );
 };
 
-RangeCalendarGridBody.displayName = "HeroUI.RangeCalendar.GridBody";
+RangeCalendarGridBody.displayName = "Papple.RangeCalendar.GridBody";
 
 /* -------------------------------------------------------------------------------------------------
 | * RangeCalendar Header Cell
@@ -411,7 +411,7 @@ const RangeCalendarHeaderCell = ({className, ...props}: RangeCalendarHeaderCellP
   );
 };
 
-RangeCalendarHeaderCell.displayName = "HeroUI.RangeCalendar.HeaderCell";
+RangeCalendarHeaderCell.displayName = "Papple.RangeCalendar.HeaderCell";
 
 /* -------------------------------------------------------------------------------------------------
 | * RangeCalendar Cell
@@ -451,7 +451,7 @@ const RangeCalendarCell = ({children, className, ...props}: RangeCalendarCellPro
   );
 };
 
-RangeCalendarCell.displayName = "HeroUI.RangeCalendar.Cell";
+RangeCalendarCell.displayName = "Papple.RangeCalendar.Cell";
 
 /* -------------------------------------------------------------------------------------------------
 | * RangeCalendar Cell Indicator
@@ -479,7 +479,7 @@ const RangeCalendarCellIndicator = <E extends keyof React.JSX.IntrinsicElements 
   );
 };
 
-RangeCalendarCellIndicator.displayName = "HeroUI.RangeCalendar.CellIndicator";
+RangeCalendarCellIndicator.displayName = "Papple.RangeCalendar.CellIndicator";
 
 /* -------------------------------------------------------------------------------------------------
 | * Exports

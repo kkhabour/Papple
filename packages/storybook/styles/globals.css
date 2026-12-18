@@ -1,4 +1,4 @@
-@import "@heroui/styles";
+@import "@papple/styles";
 
 @source "../../react/src/components/**/*.{ts,tsx,js,jsx}";
 

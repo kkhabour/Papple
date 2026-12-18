@@ -1,6 +1,6 @@
 "use client";
 
-import {Description, FieldError, Input, Label, TextArea, TextField} from "@heroui/react";
+import {Description, FieldError, Input, Label, TextArea, TextField} from "@papple/react";
 import React from "react";
 
 export function Validation() {

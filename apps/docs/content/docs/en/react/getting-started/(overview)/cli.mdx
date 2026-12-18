@@ -1,10 +1,10 @@
 ---
 title: CLI
-description: Use the CLI to manage HeroUI dependencies and initialize projects.
+description: Use the CLI to manage Papple dependencies and initialize projects.
 icon: terminal
 ---
 
-The CLI offers a comprehensive suite of commands to initialize, manage, and improve your HeroUI projects. Use it to `install`, `uninstall`, or `upgrade` HeroUI packages, read component docs in the terminal, check project health, download documentation and design guidance for AI coding agents, and more.
+The CLI offers a comprehensive suite of commands to initialize, manage, and improve your Papple projects. Use it to `install`, `uninstall`, or `upgrade` Papple packages, read component docs in the terminal, check project health, download documentation and design guidance for AI coding agents, and more.
 
 ## Installation
 
@@ -15,52 +15,52 @@ Requirements:
 
 ### Global Installation
 
-To install `heroui-cli` globally, execute one of the following commands in your terminal:
+To install `papple-cli` globally, execute one of the following commands in your terminal:
 
 
 ```npm
-npm install heroui-cli@latest -g
+npm install papple-cli@latest -g
 ```
 
 ### Without Installation
 
-Alternatively, you can use `heroui-cli` without a global installation by running one of the following:
+Alternatively, you can use `papple-cli` without a global installation by running one of the following:
 
 <Tabs items={["pnpm", "npm", "yarn", "bun"]}>
   <Tab value="pnpm">
     ```bash
-    pnpm dlx heroui-cli@latest
+    pnpm dlx papple-cli@latest
     ```
   </Tab>
   <Tab value="npm">
     ```bash
-    npx heroui-cli@latest
+    npx papple-cli@latest
     ```
   </Tab>
   <Tab value="yarn">
     ```bash
-    yarn dlx heroui-cli@latest
+    yarn dlx papple-cli@latest
     ```
   </Tab>
   <Tab value="bun">
     ```bash
-    bunx heroui-cli@latest
+    bunx papple-cli@latest
     ```
   </Tab>
 </Tabs>
 
 ## Quick Start
 
-Once `heroui-cli` is installed, run the following command to display available commands:
+Once `papple-cli` is installed, run the following command to display available commands:
 
 ```bash
-heroui
+papple
 ```
 
 This will produce the following help output:
 
 ```bash
-Usage: heroui [command]
+Usage: papple [command]
 
 Options:
   -v, --version                 Output the current version
@@ -71,16 +71,16 @@ Options:
 
 Commands:
   init [options] [projectName]  Initializes a new project
-  install [options]             Installs @heroui/react and @heroui/styles in your project
-  upgrade [options]             Upgrades @heroui/react and @heroui/styles to the latest versions
-  uninstall [options]           Uninstalls @heroui/react and @heroui/styles from the project
-  list [options]                Lists installed HeroUI packages (@heroui/react, @heroui/styles)
-  info [options] <component>    Shows the API Reference for a HeroUI React component
-  doc [options] <component>     Shows the documentation for a HeroUI React component
+  install [options]             Installs @papple/react and @papple/styles in your project
+  upgrade [options]             Upgrades @papple/react and @papple/styles to the latest versions
+  uninstall [options]           Uninstalls @papple/react and @papple/styles from the project
+  list [options]                Lists installed Papple packages (@papple/react, @papple/styles)
+  info [options] <component>    Shows the API Reference for a Papple React component
+  doc [options] <component>     Shows the documentation for a Papple React component
   env [options]                 Displays debugging information for the local environment
   doctor [options]              Checks for issues in the project
-  agents-md [options]           Download HeroUI documentation for AI coding agents
-  design-md [options]           Download HeroUI design guidance for AI coding agents
+  agents-md [options]           Download Papple documentation for AI coding agents
+  design-md [options]           Download Papple design guidance for AI coding agents
   help [command]                Display help for command
 ```
 
@@ -91,16 +91,16 @@ Commands:
 `init` and `agents-md` still need the answers a prompt would collect:
 
 ```bash
-heroui init my-heroui-app --template app --package pnpm --json
-heroui agents-md --react --output AGENTS.md --json
+papple init my-papple-app --template app --package pnpm --json
+papple agents-md --react --output AGENTS.md --json
 ```
 
-`agents-md --json` also needs `--react`, `--native`, or `--migration` when the project has both `@heroui/react` and `heroui-native`, or neither of them.
+`agents-md --json` also needs `--react`, `--native`, or `--migration` when the project has both `@papple/react` and `papple-native`, or neither of them.
 
 `design-md --json` needs `--react` or `--native` when platform detection is ambiguous. Existing destination files are replaced without confirmation:
 
 ```bash
-heroui design-md --react --json
+papple design-md --react --json
 ```
 
 ## Cache
@@ -109,18 +109,18 @@ Registry lookups are cached for 30 minutes in a per-user cache directory:
 
 | Platform | Location |
 | -------- | -------- |
-| macOS | `~/Library/Caches/heroui-cli` |
-| Linux | `$XDG_CACHE_HOME/heroui-cli` or `~/.cache/heroui-cli` |
-| Windows | `%LOCALAPPDATA%\heroui-cli\Cache` |
+| macOS | `~/Library/Caches/papple-cli` |
+| Linux | `$XDG_CACHE_HOME/papple-cli` or `~/.cache/papple-cli` |
+| Windows | `%LOCALAPPDATA%\papple-cli\Cache` |
 
-`XDG_CACHE_HOME` is checked on every platform, including macOS and Windows, before the default in the table. Set `HEROUI_CACHE_DIR` to store the cache somewhere else, or pass `--no-cache` to skip it. When no location is writable, the CLI keeps working without caching.
+`XDG_CACHE_HOME` is checked on every platform, including macOS and Windows, before the default in the table. Set `PAPPLE_CACHE_DIR` to store the cache somewhere else, or pass `--no-cache` to skip it. When no location is writable, the CLI keeps working without caching.
 
 ### init
 
-Initialize a new HeroUI project using the `init` command. This sets up your project with the necessary configurations.
+Initialize a new Papple project using the `init` command. This sets up your project with the necessary configurations.
 
 ```bash
-heroui init [options]
+papple init [options]
 ```
 
 **Options:**
@@ -131,18 +131,18 @@ heroui init [options]
 output:
 
 ```bash
-HeroUI CLI <version>
+Papple CLI <version>
 
 ┌  Create a new project
 │
 ◇  Select a template (Enter to select)
-│  ● App (A Next.js 16 with app directory template pre-configured with HeroUI (v3) and Tailwind CSS.)
-│  ○ Pages (A Next.js 16 with pages directory template pre-configured with HeroUI (v3) and Tailwind CSS.)
-│  ○ Vite (A Vite template pre-configured with HeroUI (v3) and Tailwind CSS.)
-│  ○ React Router (A React Router template pre-configured with HeroUI (v3) and Tailwind CSS.)
+│  ● App (A Next.js 16 with app directory template pre-configured with Papple (v3) and Tailwind CSS.)
+│  ○ Pages (A Next.js 16 with pages directory template pre-configured with Papple (v3) and Tailwind CSS.)
+│  ○ Vite (A Vite template pre-configured with Papple (v3) and Tailwind CSS.)
+│  ○ React Router (A React Router template pre-configured with Papple (v3) and Tailwind CSS.)
 │
 ◇  New project name (Enter to skip with default name)
-│  my-heroui-app
+│  my-papple-app
 │
 ◇  Select a package manager (Enter to select)
 │  ● npm
@@ -154,7 +154,7 @@ HeroUI CLI <version>
 │
 ◇  Next steps ───────╮
 │                    │
-│  cd my-heroui-app  │
+│  cd my-papple-app  │
 │  npm install       │
 │                    │
 ├────────────────────╯
@@ -168,22 +168,22 @@ Install the dependencies to start the local server:
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
   <Tab value="npm">
     ```bash
-    cd my-heroui-app && npm install
+    cd my-papple-app && npm install
     ```
   </Tab>
   <Tab value="pnpm">
     ```bash
-    cd my-heroui-app && pnpm install
+    cd my-papple-app && pnpm install
     ```
   </Tab>
   <Tab value="yarn">
     ```bash
-    cd my-heroui-app && yarn install
+    cd my-papple-app && yarn install
     ```
   </Tab>
   <Tab value="bun">
     ```bash
-    cd my-heroui-app && bun install
+    cd my-papple-app && bun install
     ```
   </Tab>
 </Tabs>
@@ -196,10 +196,10 @@ npm run dev
 
 ### Install
 
-Install `@heroui/react` and `@heroui/styles` in your project, along with peer dependencies that are missing or below the required range. If both packages are already installed, the command prints a confirmation and exits.
+Install `@papple/react` and `@papple/styles` in your project, along with peer dependencies that are missing or below the required range. If both packages are already installed, the command prints a confirmation and exits.
 
 ```bash
-heroui install [options]
+papple install [options]
 ```
 
 **Options:**
@@ -210,14 +210,14 @@ heroui install [options]
 **Output:**
 
 ```bash
-HeroUI CLI <version>
+Papple CLI <version>
 
 📦 Packages to be installed:
 ╭─────────────────────────────────────────────────────────────────────────────╮
 │   Package          │   Version        │   Status   │   Docs                 │
 │─────────────────────────────────────────────────────────────────────────────│
-│   @heroui/react    │   3.0.0          │   stable   │   https://heroui.com   │
-│   @heroui/styles   │   3.0.0          │   stable   │   https://heroui.com   │
+│   @papple/react    │   3.0.0          │   stable   │   https://heroui.com   │
+│   @papple/styles   │   3.0.0          │   stable   │   https://heroui.com   │
 ╰─────────────────────────────────────────────────────────────────────────────╯
 
 ╭─────────────── PeerDependencies ────────────────╮
@@ -229,16 +229,16 @@ HeroUI CLI <version>
 ❯   Yes
     No
 
-✓ @heroui/react and @heroui/styles installed successfully
+✓ @papple/react and @papple/styles installed successfully
 ```
 
 ### upgrade
 
 
-Upgrade `@heroui/react` and `@heroui/styles` to the latest versions. An installed peer dependency is included only when it is below the range those packages require. When nothing needs upgrading, the command prints `All packages are up to date` and does not prompt.
+Upgrade `@papple/react` and `@papple/styles` to the latest versions. An installed peer dependency is included only when it is below the range those packages require. When nothing needs upgrading, the command prints `All packages are up to date` and does not prompt.
 
 ```bash
-heroui upgrade [options]
+papple upgrade [options]
 ```
 
 **Options:**
@@ -248,11 +248,11 @@ heroui upgrade [options]
 **Output:**
 
 ```bash
-HeroUI CLI <version>
+Papple CLI <version>
 
 ╭──────────────────────────── Upgrade ────────────────────────────╮
-│  @heroui/react               ^3.0.0  ->  ^3.1.0                │
-│  @heroui/styles              ^3.0.0  ->  ^3.1.0                │
+│  @papple/react               ^3.0.0  ->  ^3.1.0                │
+│  @papple/styles              ^3.0.0  ->  ^3.1.0                │
 ╰─────────────────────────────────────────────────────────────────╯
 
 ? Would you like to proceed with the upgrade? › - Use arrow-keys. Return to submit.
@@ -264,10 +264,10 @@ HeroUI CLI <version>
 
 ### uninstall
 
-Uninstall `@heroui/react` and `@heroui/styles` from your project. Peer dependencies will not be uninstalled.
+Uninstall `@papple/react` and `@papple/styles` from your project. Peer dependencies will not be uninstalled.
 
 ```bash
-heroui uninstall [options]
+papple uninstall [options]
 ```
 
 **Options:**
@@ -277,28 +277,28 @@ heroui uninstall [options]
 **Output:**
 
 ```bash
-HeroUI CLI <version>
+Papple CLI <version>
 
 ❗️ Packages slated for uninstallation:
 ╭──────────────────────────────────────────────────────────────────────────────────────╮
 │   Package          │   Version   │   Status   │   Docs                               │
 │──────────────────────────────────────────────────────────────────────────────────────│
-│   @heroui/react    │   3.0.0     │   stable   │   https://heroui.com                 │
-│   @heroui/styles   │   3.0.0     │   stable   │   https://heroui.com                 │
+│   @papple/react    │   3.0.0     │   stable   │   https://heroui.com                 │
+│   @papple/styles   │   3.0.0     │   stable   │   https://heroui.com                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────╯
 ? Confirm uninstallation of these packages: › - Use arrow-keys. Return to submit.
 ❯   Yes
     No
 
-✓ Successfully uninstalled: @heroui/react, @heroui/styles
+✓ Successfully uninstalled: @papple/react, @papple/styles
 ```
 
 ### list
 
-List the installed HeroUI packages (`@heroui/react`, `@heroui/styles`).
+List the installed Papple packages (`@papple/react`, `@papple/styles`).
 
 ```bash
-heroui list [options]
+papple list [options]
 ```
 
 **Options:**
@@ -308,46 +308,46 @@ heroui list [options]
 **Output:**
 
 ```bash
-HeroUI CLI <version>
+Papple CLI <version>
 
-Installed HeroUI packages:
+Installed Papple packages:
 
 ╭──────────────────────────────────────────────────────────────────────────────────────╮
 │   Package          │   Version          │   Status   │   Docs                        │
 │──────────────────────────────────────────────────────────────────────────────────────│
-│   @heroui/react    │   3.0.0 🚀latest   │   stable   │   https://heroui.com          │
-│   @heroui/styles   │   3.0.0 🚀latest   │   stable   │   https://heroui.com          │
+│   @papple/react    │   3.0.0 🚀latest   │   stable   │   https://heroui.com          │
+│   @papple/styles   │   3.0.0 🚀latest   │   stable   │   https://heroui.com          │
 ╰──────────────────────────────────────────────────────────────────────────────────────╯
 ```
 
 ### info
 
-Show the **API Reference** section from the HeroUI React documentation for a component.
+Show the **API Reference** section from the Papple React documentation for a component.
 
 ```bash
-heroui info <component>
+papple info <component>
 ```
 
 **Example:**
 
 ```bash
-heroui info button
+papple info button
 ```
 
 `Button` and `button-group` are accepted. The CLI matches component names case-insensitively and suggests a close match when the name is not found.
 
 ### doc
 
-Show the full documentation page for a HeroUI React component.
+Show the full documentation page for a Papple React component.
 
 ```bash
-heroui doc <component>
+papple doc <component>
 ```
 
 **Example:**
 
 ```bash
-heroui doc button
+papple doc button
 ```
 
 `Button` and `button-group` are accepted. The command prints the component page as published in the docs.
@@ -355,14 +355,14 @@ heroui doc button
 ### doctor
 
 Check for issues in your project.
-- Check whether `@heroui/react` and `@heroui/styles` are installed
-- Check peer dependencies resolved from the installed HeroUI packages against their full version ranges; missing optional peers are skipped
+- Check whether `@papple/react` and `@papple/styles` are installed
+- Check peer dependencies resolved from the installed Papple packages against their full version ranges; missing optional peers are skipped
 - Check whether Node.js meets the CLI's minimum version requirement
 - Check whether Tailwind CSS is installed, with Tailwind CSS v4 installation guidance when missing
 
 
 ```bash
-heroui doctor [options]
+papple doctor [options]
 ```
 
 **Options:**
@@ -374,40 +374,40 @@ heroui doctor [options]
 If there is a problem in your project, the `doctor` command will display the problem information.
 
 ```bash
-HeroUI CLI <version>
+Papple CLI <version>
 
-HeroUI CLI: ✗ Your project has 1 issue that requires attention
+Papple CLI: ✗ Your project has 1 issue that requires attention
 
-❗️Issue 1: missingHeroUIPackages
+❗️Issue 1: missingPapplePackages
 
-The following HeroUI packages are not installed:
-- @heroui/styles
+The following Papple packages are not installed:
+- @papple/styles
 
-Run `heroui install` to install them.
+Run `papple install` to install them.
 ```
 
 Otherwise, the `doctor` command will display the following message.
 
 ```bash
-HeroUI CLI <version>
+Papple CLI <version>
 
 ✓ Your project has no detected issues.
 ```
 
-The command exits with status `1` when it reports an issue, including when the project has no HeroUI packages installed.
+The command exits with status `1` when it reports an issue, including when the project has no Papple packages installed.
 
 ### env
 
 Display debug information about the local environment.
 
 ```bash
-heroui env
+papple env
 ```
 
 **Output:**
 
 ```bash
-HeroUI CLI <version>
+Papple CLI <version>
 
 Environment Info:
   System:
@@ -422,18 +422,18 @@ Environment Info:
   Browsers:
     Safari: 26.3
   npmPackages:
-    @heroui/react: 3.2.6
-    @heroui/styles: 3.2.6
+    @papple/react: 3.2.6
+    @papple/styles: 3.2.6
     react-aria-components: 1.21.1
     tailwindcss: 4.1.11
 ```
 
 ### design-md
 
-Download the latest HeroUI React or Native design guidance for coding agents. The command saves the published Markdown unchanged, without requiring Git or installed HeroUI packages when a platform is explicitly selected.
+Download the latest Papple React or Native design guidance for coding agents. The command saves the published Markdown unchanged, without requiring Git or installed Papple packages when a platform is explicitly selected.
 
 ```bash
-heroui design-md [options]
+papple design-md [options]
 ```
 
 **Options:**
@@ -443,7 +443,7 @@ heroui design-md [options]
 - `--output <file>` Destination path, defaulting to `DESIGN.md` in the current directory. Relative and absolute paths are supported; missing parent directories are created
 - `--json` Print one JSON result without prompts or human-readable logs
 
-Without platform flags, the command uses the same package and workspace detection as `agents-md`. Only `@heroui/react` selects React, and only `heroui-native` selects Native. When both or neither are detected, it prompts interactively. JSON and non-interactive runs require an explicit platform in that case.
+Without platform flags, the command uses the same package and workspace detection as `agents-md`. Only `@papple/react` selects React, and only `papple-native` selects Native. When both or neither are detected, it prompts interactively. JSON and non-interactive runs require an explicit platform in that case.
 
 Each run replaces the entire destination file without confirmation, including in JSON and non-interactive mode. Local design customizations will be lost on a successful download. Cancelling platform selection or a failed download leaves the existing file unchanged.
 
@@ -452,25 +452,25 @@ Each run replaces the entire destination file without confirmation, including in
 Detect the platform and save `DESIGN.md`:
 
 ```bash
-heroui design-md
+papple design-md
 ```
 
 Explicitly download React guidance:
 
 ```bash
-heroui design-md --react
+papple design-md --react
 ```
 
 Save Native guidance to a custom path:
 
 ```bash
-heroui design-md --native --output docs/DESIGN.md
+papple design-md --native --output docs/DESIGN.md
 ```
 
 Refresh React guidance from a coding agent or script:
 
 ```bash
-heroui design-md --react --json
+papple design-md --react --json
 ```
 
 Downloads come directly from [React DESIGN.md](/react/DESIGN.md) or [Native DESIGN.md](/native/DESIGN.md), with a fresh request each time. These endpoints must be published before the command can download successfully.
@@ -487,19 +487,19 @@ For more details, see [DESIGN.md](/docs/react/getting-started/design-md).
 
 ### agents-md
 
-Download HeroUI documentation for AI coding agents (Claude, Cursor, etc.). The command clones the latest docs from the HeroUI repository and injects a compact index into `AGENTS.md` or `CLAUDE.md` so assistants can reference your project's HeroUI setup.
+Download Papple documentation for AI coding agents (Claude, Cursor, etc.). The command clones the latest docs from the Papple repository and injects a compact index into `AGENTS.md` or `CLAUDE.md` so assistants can reference your project's Papple setup.
 
-With no library flags, the command inspects the project: only `@heroui/react` selects React docs, and only `heroui-native` selects Native docs. It then asks for the output file unless you pass `--output`. When both packages are installed, or neither is, it asks which docs to download.
+With no library flags, the command inspects the project: only `@papple/react` selects React docs, and only `papple-native` selects Native docs. It then asks for the output file unless you pass `--output`. When both packages are installed, or neither is, it asks which docs to download.
 
 ```bash
-heroui agents-md [options]
+papple agents-md [options]
 ```
 
 **Options:**
 
 - `--react` [boolean] Include React docs only (one library at a time)
 - `--native` [boolean] Include Native docs only
-- `--migration` [boolean] Include HeroUI v2 to v3 migration docs only
+- `--migration` [boolean] Include Papple v2 to v3 migration docs only
 - `--output <files...>` [string] Target file path(s). Pass more than one path to update several files, for example `AGENTS.md CLAUDE.md`
 - `--ssh` [boolean] Use SSH instead of HTTPS for git clone
 
@@ -508,48 +508,48 @@ heroui agents-md [options]
 Run without flags to enter interactive mode:
 
 ```bash
-heroui agents-md
+papple agents-md
 ```
 
 Download React docs to a specific file:
 
 ```bash
-heroui agents-md --react --output AGENTS.md
+papple agents-md --react --output AGENTS.md
 ```
 
 Download Native or migration docs:
 
 ```bash
-heroui agents-md --native --output CLAUDE.md
-heroui agents-md --migration --output AGENTS.md
+papple agents-md --native --output CLAUDE.md
+papple agents-md --migration --output AGENTS.md
 ```
 
 Use SSH for cloning when HTTPS fails:
 
 ```bash
-heroui agents-md --react --ssh --output AGENTS.md
+papple agents-md --react --ssh --output AGENTS.md
 ```
 
 **How it works:**
 
 1. Clones documentation from the `v3` branch using git sparse-checkout
 2. Generates a compact index of doc and demo files
-3. Injects the index into your markdown file between markers (`<!-- HEROUI-REACT-AGENTS-MD-START -->` / `<!-- HEROUI-REACT-AGENTS-MD-END -->`, and similar for Native and Migration)
-4. Adds `.heroui-docs/` to `.gitignore`
+3. Injects the index into your markdown file between markers (`<!-- PAPPLE-REACT-AGENTS-MD-START -->` / `<!-- PAPPLE-REACT-AGENTS-MD-END -->`, and similar for Native and Migration)
+4. Adds `.papple-docs/` to `.gitignore`
 
 Only one of `--react`, `--native`, or `--migration` can be selected at a time.
 
 For more details, see [AGENTS.md](/docs/react/getting-started/agents-md).
 
 <Callout>
-  The `agents-md` and `design-md` commands collect anonymous usage data: the selected content (`react`, `native`, or `migration` where supported), output paths, how many files were written, duration, success or failure (including error messages on failure). Project contents are not collected. Set `HEROUI_ANALYTICS_DISABLED=1` to opt out.
+  The `agents-md` and `design-md` commands collect anonymous usage data: the selected content (`react`, `native`, or `migration` where supported), output paths, how many files were written, duration, success or failure (including error messages on failure). Project contents are not collected. Set `PAPPLE_ANALYTICS_DISABLED=1` to opt out.
 </Callout>
 
 ### Migrating from NextUI
 
-[`@heroui/codemod`](https://github.com/heroui-inc/heroui-cli/tree/main/packages/codemod) renames `@nextui-org/*` packages and APIs to `@heroui/*`. It does not upgrade a project to HeroUI v3. For v3 migration guides, run `heroui agents-md --migration`.
+[`@papple/codemod`](https://github.com/heroui-inc/heroui-cli/tree/main/packages/codemod) renames `@nextui-org/*` packages and APIs to `@papple/*`. It does not upgrade a project to Papple v3. For v3 migration guides, run `papple agents-md --migration`.
 
 ## Reporting issues
 
-If you found a bug, please report it in [heroui-cli Issues](https://github.com/heroui-inc/heroui-cli/issues).
+If you found a bug, please report it in [papple-cli Issues](https://github.com/heroui-inc/heroui-cli/issues).
 

@@ -1,10 +1,10 @@
 @layer theme, base, components, utilities;
 
-/* HeroUI v3 Styles - Layered Theme Architecture */
+/* Papple v3 Styles - Layered Theme Architecture */
 
 /* Base layer - Tailwind CSS v4 */
 @import "tailwindcss";
-/* Not used by HeroUI overlays anymore (see base/overlay-motion.css); kept for consumers that rely on its utilities. */
+/* Not used by Papple overlays anymore (see base/overlay-motion.css); kept for consumers that rely on its utilities. */
 @import "tw-animate-css";
 
 /* Base styles */

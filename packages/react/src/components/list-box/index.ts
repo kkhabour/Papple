@@ -32,6 +32,6 @@ export type {ListBoxRootProps, ListBoxRootProps as ListBoxProps} from "./list-bo
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {listboxVariants} from "@heroui/styles";
+export {listboxVariants} from "@papple/styles";
 
-export type {ListBoxVariants} from "@heroui/styles";
+export type {ListBoxVariants} from "@papple/styles";

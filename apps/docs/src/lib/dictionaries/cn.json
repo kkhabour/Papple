@@ -100,10 +100,10 @@
   "proBanner": {
     "close": "关闭",
     "default": {
-      "headerTitle": "HeroUI Pro 已上线",
+      "headerTitle": "Papple Pro 已上线",
       "headerDetail": "组件、模板与 AI 工具",
       "heroLabel": "现已推出",
-      "cardTitle": "使用 HeroUI Pro 更快构建",
+      "cardTitle": "使用 Papple Pro 更快构建",
       "cardDescription": "面向 React 与 React Native 的组件、模板与 AI 工具，为注重细节的团队而打造。",
       "cta": "探索 Pro"
     },
@@ -112,7 +112,7 @@
       "headerCountdown": "{percent}% 优惠倒计时",
       "headerCountdownCompact": "{percent}% 优惠倒计时",
       "cardCountdown": "倒计时",
-      "cardTitle": "HeroUI Pro 上线优惠进行中！",
+      "cardTitle": "Papple Pro 上线优惠进行中！",
       "cardDescription": "更多组件、图表、进阶 MCP 与 Skills，以及完整的主题构建器。限时折扣，立即获取你的授权。",
       "cta": "立即享受优惠"
     },
@@ -121,7 +121,7 @@
       "weekLabel": "黑五周",
       "headline": "立减 {percent}%",
       "endsIn": "倒计时",
-      "cardTitle": "使用 HeroUI Pro 更快构建",
+      "cardTitle": "使用 Papple Pro 更快构建",
       "cardDescription": "面向 React 与 React Native 的组件、模板与 AI 工具。结账时使用优惠码。",
       "code": "优惠码",
       "copy": "复制",
@@ -141,8 +141,8 @@
   },
   "themes": {
     "heading": "主题编辑器",
-    "metaTitle": "HeroUI 主题编辑器 – 自定义 React UI",
-    "metaDescription": "通过可视化控件自定义 HeroUI React 主题，调整颜色、字体与圆角，实时预览组件并复制可用于生产环境的 HeroUI CSS 变量。",
+    "metaTitle": "Papple 主题编辑器 – 自定义 React UI",
+    "metaDescription": "通过可视化控件自定义 Papple React 主题，调整颜色、字体与圆角，实时预览组件并复制可用于生产环境的 Papple CSS 变量。",
     "theme": "主题",
     "custom": "自定义",
     "designTheme": "设计主题",
@@ -153,7 +153,7 @@
   },
   "themeBuilder": {
     "onboarding": {
-      "title": "为你的品牌定制 HeroUI v3",
+      "title": "为你的品牌定制 Papple v3",
       "description": "使用令牌系统自定义颜色、圆角与字体，让每个组件保持一致并可直接投入生产。",
       "moreComing": "更多功能与主题即将推出。",
       "continue": "继续"
@@ -252,7 +252,7 @@
     },
     "allowNotifications": {
       "label": "允许通知",
-      "description": "接收来自 HeroUI 的推送通知"
+      "description": "接收来自 Papple 的推送通知"
     },
     "buttons": {
       "clickMe": "点击我"

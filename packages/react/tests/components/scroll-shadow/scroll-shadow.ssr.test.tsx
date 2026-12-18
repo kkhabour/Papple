@@ -1,4 +1,4 @@
-import {ssrSmoke} from "@heroui/testing/helpers";
+import {ssrSmoke} from "@papple/testing/helpers";
 
 import {ScrollShadow} from "@/components/scroll-shadow";
 

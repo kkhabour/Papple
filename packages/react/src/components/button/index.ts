@@ -31,6 +31,6 @@ export {BUTTON_GROUP_CHILD};
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {buttonVariants} from "@heroui/styles";
+export {buttonVariants} from "@papple/styles";
 
-export type {ButtonVariants} from "@heroui/styles";
+export type {ButtonVariants} from "@papple/styles";

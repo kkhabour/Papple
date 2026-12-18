@@ -3,7 +3,7 @@
 import type {NativeQRPreviewTarget} from "./qr-preview-popover/target";
 import type {DemoFrameSize} from "@/components/demo-frame";
 
-import {cn} from "@heroui/react";
+import {cn} from "@papple/react";
 import {useTheme} from "next-themes";
 
 import {VideoPlayer} from "../video-player";

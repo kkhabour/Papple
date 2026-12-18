@@ -1,12 +1,12 @@
-import {render, screen} from "@heroui/testing/helpers";
+import {render, screen} from "@papple/testing/helpers";
 
 import {Typography} from "@/components/typography";
 
 describe("Typography", () => {
   it("renders text content", () => {
-    render(<Typography>HeroUI Typography</Typography>);
+    render(<Typography>Papple Typography</Typography>);
 
-    expect(screen.getByText("HeroUI Typography")).toBeInTheDocument();
+    expect(screen.getByText("Papple Typography")).toBeInTheDocument();
   });
 
   it("exposes BEM block, data-slot, and data-type", () => {

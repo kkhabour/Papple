@@ -1,9 +1,9 @@
 ---
 title: AGENTS.md
-description: Download HeroUI v2 to v3 migration docs for AI coding agents
+description: Download Papple v2 to v3 migration docs for AI coding agents
 ---
 
-Download HeroUI v2 to v3 migration documentation directly into your project for AI assistants to reference.
+Download Papple v2 to v3 migration documentation directly into your project for AI assistants to reference.
 
 <Callout>
   **Note:** The `agents-md --migration` command downloads migration docs only. Use `--react` for component documentation. Only one library option is supported at a time.
@@ -12,21 +12,21 @@ Download HeroUI v2 to v3 migration documentation directly into your project for 
 ### Usage
 
 ```bash
-npx heroui-cli@latest agents-md --migration
+npx papple-cli@latest agents-md --migration
 ```
 
 Or specify output file:
 
 ```bash
-npx heroui-cli@latest agents-md --migration --output AGENTS.md
+npx papple-cli@latest agents-md --migration --output AGENTS.md
 ```
 
 ### What It Does
 
-- Downloads migration docs to `.heroui-docs/migration/`
+- Downloads migration docs to `.papple-docs/migration/`
 - Generates an index in `AGENTS.md` or `CLAUDE.md` with migration-specific content
 - Includes workflow guides (full and incremental), component migration guides, hooks, and styling
-- Adds `.heroui-docs/` to `.gitignore` automatically
+- Adds `.papple-docs/` to `.gitignore` automatically
 
 ### Options
 
@@ -36,11 +36,11 @@ npx heroui-cli@latest agents-md --migration --output AGENTS.md
 
 ### Requirements
 
-Migration docs are useful for any project migrating from HeroUI v2 to v3. The target project needs:
+Migration docs are useful for any project migrating from Papple v2 to v3. The target project needs:
 
 - Tailwind CSS >= v4
 - React >= 19.0.0 (for v3)
-- `@heroui/react` or `@heroui/styles` (after migration)
+- `@papple/react` or `@papple/styles` (after migration)
 
 ## Links
 

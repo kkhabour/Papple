@@ -24,6 +24,6 @@ export type {CloseButtonRootProps, CloseButtonRootProps as CloseButtonProps} fro
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {closeButtonVariants} from "@heroui/styles";
+export {closeButtonVariants} from "@papple/styles";
 
-export type {CloseButtonVariants} from "@heroui/styles";
+export type {CloseButtonVariants} from "@papple/styles";

@@ -1,4 +1,4 @@
-import {InputOTP, Label} from "@heroui/react";
+import {InputOTP, Label} from "@papple/react";
 
 export function FourDigits() {
   return (

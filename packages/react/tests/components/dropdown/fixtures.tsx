@@ -37,7 +37,7 @@ export const NarrowViewportDropdownFixture = () => (
   </Dropdown>
 );
 
-/** A HeroUI `Button` used directly as the trigger, so `button.css` styles it instead of `.dropdown__trigger`. */
+/** A Papple `Button` used directly as the trigger, so `button.css` styles it instead of `.dropdown__trigger`. */
 export const ButtonTriggerDropdownFixture = () => (
   <Dropdown>
     <Button aria-label="Menu">Actions</Button>

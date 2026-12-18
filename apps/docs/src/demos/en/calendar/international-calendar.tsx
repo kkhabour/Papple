@@ -1,7 +1,7 @@
 "use client";
 
-import {Calendar} from "@heroui/react";
 import {getLocalTimeZone, today} from "@internationalized/date";
+import {Calendar} from "@papple/react";
 import {I18nProvider} from "react-aria-components";
 
 export function InternationalCalendar() {

@@ -2,10 +2,10 @@
 
 import type {Booleanish} from "../../utils/assertion";
 import type {DOMRenderProps} from "../../utils/dom";
-import type {AccordionVariants} from "@heroui/styles";
+import type {AccordionVariants} from "@papple/styles";
 import type {ComponentPropsWithRef, ReactNode} from "react";
 
-import {accordionVariants} from "@heroui/styles";
+import {accordionVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 import {Button} from "react-aria-components/Button";
 import {
@@ -69,7 +69,7 @@ const AccordionRoot = ({
   );
 };
 
-AccordionRoot.displayName = "HeroUI.Accordion";
+AccordionRoot.displayName = "Papple.Accordion";
 
 /* -------------------------------------------------------------------------------------------------
  * AccordionItem
@@ -91,7 +91,7 @@ const AccordionItem = ({className, ...props}: AccordionItemProps) => {
   );
 };
 
-AccordionItem.displayName = "HeroUI.Accordion.Item";
+AccordionItem.displayName = "Papple.Accordion.Item";
 
 /* -------------------------------------------------------------------------------------------------
  * AccordionIndicator
@@ -138,7 +138,7 @@ const AccordionIndicator = <E extends keyof React.JSX.IntrinsicElements = "svg">
   );
 };
 
-AccordionIndicator.displayName = "HeroUI.Accordion.Indicator";
+AccordionIndicator.displayName = "Papple.Accordion.Indicator";
 
 /* -------------------------------------------------------------------------------------------------
  * AccordionHeading
@@ -159,7 +159,7 @@ const AccordionHeading = ({className, ...props}: AccordionHeadingProps) => {
   );
 };
 
-AccordionHeading.displayName = "HeroUI.Accordion.Heading";
+AccordionHeading.displayName = "Papple.Accordion.Heading";
 
 /* -------------------------------------------------------------------------------------------------
  * AccordionTrigger
@@ -183,7 +183,7 @@ const AccordionTrigger = ({className, ...props}: AccordionTriggerProps) => {
   );
 };
 
-AccordionTrigger.displayName = "HeroUI.Accordion.Trigger";
+AccordionTrigger.displayName = "Papple.Accordion.Trigger";
 
 /* -------------------------------------------------------------------------------------------------
  * AccordionBody
@@ -209,7 +209,7 @@ const AccordionBody = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-AccordionBody.displayName = "HeroUI.Accordion.Body";
+AccordionBody.displayName = "Papple.Accordion.Body";
 
 /* -------------------------------------------------------------------------------------------------
  * AccordionPanel
@@ -232,7 +232,7 @@ const AccordionPanel = ({children, className, ...props}: AccordionPanelProps) =>
   );
 };
 
-AccordionPanel.displayName = "HeroUI.Accordion.Panel";
+AccordionPanel.displayName = "Papple.Accordion.Panel";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

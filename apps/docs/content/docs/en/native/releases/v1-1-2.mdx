@@ -8,7 +8,7 @@ description:
   <span className="text-sm text-muted">December 7, 2026</span>
 </div>
 
-HeroUI Native v1.1.2 adds support for `tailwind-variants` v4 while keeping v3 working. It adds a translucent `--fill` token, so the Tabs track and the `secondary` field variants keep the same contrast on the page and inside cards, and it draws surface and field edges with a 1px ring shadow, now also in dark mode. Form fields no longer switch to `secondary` on their own inside a Surface or Card. This release also makes the package importable on react-native-web again and fixes Spinner gradients on web, popup content with `presentation="popover"` on web, and the first frame of Dialog and other overlays.
+Papple Native v1.1.2 adds support for `tailwind-variants` v4 while keeping v3 working. It adds a translucent `--fill` token, so the Tabs track and the `secondary` field variants keep the same contrast on the page and inside cards, and it draws surface and field edges with a 1px ring shadow, now also in dark mode. Form fields no longer switch to `secondary` on their own inside a Surface or Card. This release also makes the package importable on react-native-web again and fixes Spinner gradients on web, popup content with `presentation="popover"` on web, and the first frame of Dialog and other overlays.
 
 ## Installation
 
@@ -17,28 +17,28 @@ Update to the latest version:
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
 <Tab value="npm">
   ```bash
-  npm i heroui-native
+  npm i papple-native
   ```
 </Tab>
 <Tab value="pnpm">
   ``` bash
-  pnpm add heroui-native
+  pnpm add papple-native
   ```
 </Tab>
 <Tab value="yarn">
   ```bash
-  yarn add heroui-native
+  yarn add papple-native
   ```
 </Tab>
 <Tab value="bun">
   ```bash
-  bun add heroui-native
+  bun add papple-native
   ```
 </Tab>
 </Tabs>
 
 <Callout type="info">
-  **Using AI assistants?** Simply prompt "Hey Cursor, update HeroUI Native to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [HeroUI Native MCP Server](/docs/native/getting-started/mcp-server).
+  **Using AI assistants?** Simply prompt "Hey Cursor, update Papple Native to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [Papple Native MCP Server](/docs/native/getting-started/mcp-server).
 </Callout>
 
 ## Try It on Your Device
@@ -49,7 +49,7 @@ Update to the latest version:
 
 ### Form Fields No Longer Switch to `secondary` Inside Surfaces
 
-Input, InputOTP, Checkbox, Radio and RadioGroup used to switch to the `secondary` variant automatically when placed inside a Surface or Card. They now default to `primary` everywhere, matching HeroUI for web. TextField, TextArea and SearchField follow Input. The new translucent fill keeps the same step on any background, so the automatic switch no longer has a color job.
+Input, InputOTP, Checkbox, Radio and RadioGroup used to switch to the `secondary` variant automatically when placed inside a Surface or Card. They now default to `primary` everywhere, matching Papple for web. TextField, TextArea and SearchField follow Input. The new translucent fill keeps the same step on any background, so the automatic switch no longer has a color job.
 
 **Before:**
 
@@ -96,12 +96,12 @@ The built-in light and dark themes already define them. See [Theming](/docs/nati
 
 ### tailwind-variants v4 Support
 
-`heroui-native` now works with `tailwind-variants` v4. Before this release, `tv()` threw on v4 at startup because HeroUI wrote its class groups onto the global `defaultConfig`, which the v4 default entry rejects. Every recipe now receives HeroUI's extended `tailwind-merge` instance instead, so the global config is no longer touched. ([#557](https://github.com/heroui-inc/heroui-native/pull/557), [#569](https://github.com/heroui-inc/heroui-native/pull/569))
+`papple-native` now works with `tailwind-variants` v4. Before this release, `tv()` threw on v4 at startup because Papple wrote its class groups onto the global `defaultConfig`, which the v4 default entry rejects. Every recipe now receives Papple's extended `tailwind-merge` instance instead, so the global config is no longer touched. ([#557](https://github.com/heroui-inc/heroui-native/pull/557), [#569](https://github.com/heroui-inc/heroui-native/pull/569))
 
 - The peer range is `^3.2.2 || ^4.0.2`. Projects on v3 keep working without changes.
 - New projects should install v4. The [Quick Start](/docs/native/getting-started/quick-start) commands now use it.
-- Class output of `cn` and `tv`, including HeroUI's `opacity-disabled` and `border-field-width` groups, is the same on both majors.
-- HeroUI's class groups no longer leak into your own `tv` calls on v4.
+- Class output of `cn` and `tv`, including Papple's `opacity-disabled` and `border-field-width` groups, is the same on both majors.
+- Papple's class groups no longer leak into your own `tv` calls on v4.
 
 If you upgrade `tailwind-variants` itself, review its own v4 changes for the `tv` calls in your app. For example, passing `twMergeConfig` to `tv` from the default `tailwind-variants` entry now throws; import from `tailwind-variants/config` instead.
 
@@ -136,7 +136,7 @@ Themes that set their own `--surface-shadow` or `--field-shadow` keep their valu
 This release includes fixes for the following issues:
 
 - **[Issue #554](https://github.com/heroui-inc/heroui-native/issues/554)**: `tv()` threw on `tailwind-variants` v4 because `cn.ts` set `twMergeConfig` on the global `defaultConfig`. ([#557](https://github.com/heroui-inc/heroui-native/pull/557))
-- **[Issue #552](https://github.com/heroui-inc/heroui-native/issues/552)**: Importing `heroui-native` threw on react-native-web, and `expo export -p web` failed, because ScrollShadow read `Platform.constants` at module scope. The lookup is now guarded and web falls back to `experimental_backgroundImage`. ([#558](https://github.com/heroui-inc/heroui-native/pull/558))
+- **[Issue #552](https://github.com/heroui-inc/heroui-native/issues/552)**: Importing `papple-native` threw on react-native-web, and `expo export -p web` failed, because ScrollShadow read `Platform.constants` at module scope. The lookup is now guarded and web falls back to `experimental_backgroundImage`. ([#558](https://github.com/heroui-inc/heroui-native/pull/558))
 - **[Issue #540](https://github.com/heroui-inc/heroui-native/issues/540)**: On web, every Spinner rendered with the first spinner's gradient because the SVG gradient ids were fixed. Each Spinner now gets its own ids. ([#559](https://github.com/heroui-inc/heroui-native/pull/559))
 - **[Issue #553](https://github.com/heroui-inc/heroui-native/issues/553)**: Dialog content could render in the wrong place for one frame on iOS, because the overlay above native sheets had no size until the native view mounted. The overlay now starts at the window size. This also applies to Menu, Popover, Select and Toast. ([#560](https://github.com/heroui-inc/heroui-native/pull/560))
 - **[Issue #532](https://github.com/heroui-inc/heroui-native/issues/532)**: On react-native-web, Menu, Popover and Select content with `presentation="popover"` stayed invisible and the overlay swallowed every click, because moving the content was never reported. The content is now measured again after each position change. ([#561](https://github.com/heroui-inc/heroui-native/pull/561))

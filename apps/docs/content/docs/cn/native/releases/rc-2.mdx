@@ -18,28 +18,28 @@ RC 2 继续向生产就绪推进：新增 SearchField、ListGroup、Slider 三�
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
 <Tab value="npm">
   ```bash
-  npm i heroui-native
+  npm i papple-native
   ```
 </Tab>
 <Tab value="pnpm">
   ``` bash
-  pnpm add heroui-native
+  pnpm add papple-native
   ```
 </Tab>
 <Tab value="yarn">
   ```bash
-  yarn add heroui-native
+  yarn add papple-native
   ```
 </Tab>
 <Tab value="bun">
   ```bash
-  bun add heroui-native
+  bun add papple-native
   ```
 </Tab>
 </Tabs>
 
 <Callout type="info">
-  **使用 AI 助手？** 直接提示「Hey Cursor，把 HeroUI Native 升级到最新版本」，助手会自动比对版本并完成必要修改。了解更多请参见 [HeroUI Native MCP 服务器](/docs/native/getting-started/mcp-server)。
+  **使用 AI 助手？** 直接提示「Hey Cursor，把 Papple Native 升级到最新版本」，助手会自动比对版本并完成必要修改。了解更多请参见 [Papple Native MCP 服务器](/docs/native/getting-started/mcp-server)。
 </Callout>
 
 ## 抢先体验
@@ -108,7 +108,7 @@ Slider 支持单值与区间（双拇指）模式、横纵布局、通过 `Intl.
 **用法：**
 
 ```tsx
-import { Slider } from "heroui-native";
+import { Slider } from "papple-native";
 
 export function BasicSlider() {
   return (
@@ -167,7 +167,7 @@ ListGroup 在 Surface 容器内渲染分组列表项，适用于设置页、菜�
 **用法：**
 
 ```tsx
-import { ListGroup } from "heroui-native";
+import { ListGroup } from "papple-native";
 
 export function Example() {
   return (
@@ -218,7 +218,7 @@ SearchField 为搜索与筛选场景提供专用输入，采用与 TextField 相
 **用法：**
 
 ```tsx
-import { Label, SearchField } from "heroui-native";
+import { Label, SearchField } from "papple-native";
 
 export function Example() {
   return (
@@ -252,7 +252,7 @@ export function Example() {
 **用法：**
 
 ```tsx
-import { Select } from "heroui-native";
+import { Select } from "papple-native";
 
 export function MultiSelect() {
   return (
@@ -284,7 +284,7 @@ export function MultiSelect() {
 **用法：**
 
 ```tsx
-import { PressableFeedback } from "heroui-native";
+import { PressableFeedback } from "papple-native";
 
 <PressableFeedback.Scale>
   <ListGroup.Item onPress={handlePress}>
@@ -325,7 +325,7 @@ import { PressableFeedback } from "heroui-native";
 **新能力：**
 
 ```tsx
-import { Button } from "heroui-native";
+import { Button } from "papple-native";
 
 // 缩放 + 高亮（默认）
 <Button feedbackVariant="scale-highlight">Press me</Button>

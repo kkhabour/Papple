@@ -1,4 +1,4 @@
-import {User, fireEvent, render, screen, setupUser, waitFor} from "@heroui/testing/helpers";
+import {User, fireEvent, render, screen, setupUser, waitFor} from "@papple/testing/helpers";
 import {createRef} from "react";
 
 import {Button} from "@/components/button";

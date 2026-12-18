@@ -1,4 +1,4 @@
-import {Meter} from "@heroui/react";
+import {Meter} from "@papple/react";
 
 export function WithoutLabel() {
   return (

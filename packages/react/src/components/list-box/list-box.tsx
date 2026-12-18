@@ -1,9 +1,9 @@
 "use client";
 
-import type {ListBoxVariants} from "@heroui/styles";
+import type {ListBoxVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 
-import {listboxVariants} from "@heroui/styles";
+import {listboxVariants} from "@papple/styles";
 import React from "react";
 import {ListBox as ListBoxPrimitive} from "react-aria-components/ListBox";
 
@@ -29,7 +29,7 @@ function ListBoxRoot<T extends object>({className, variant, ...props}: ListBoxRo
   );
 }
 
-ListBoxRoot.displayName = "HeroUI.ListBox";
+ListBoxRoot.displayName = "Papple.ListBox";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

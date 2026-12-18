@@ -1,4 +1,4 @@
-import {fireEvent, render, screen, setupUser} from "@heroui/testing/helpers";
+import {fireEvent, render, screen, setupUser} from "@papple/testing/helpers";
 import {Provider} from "react-aria-components";
 import {ButtonContext} from "react-aria-components/Button";
 

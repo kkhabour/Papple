@@ -5,22 +5,22 @@ import {TrustPage} from "../components/trust-page";
 export const metadata: Metadata = {
   alternates: {canonical: "/contact"},
   description:
-    "Contact HeroUI for sales, partnerships, general questions, and privacy questions using verified public email addresses.",
-  title: {absolute: "Contact HeroUI"},
+    "Contact Papple for sales, partnerships, general questions, and privacy questions using verified public email addresses.",
+  title: {absolute: "Contact Papple"},
 };
 
 export default function ContactPage() {
   return (
     <TrustPage
-      description="Use these verified channels for questions about HeroUI, its open-source libraries, and its developer resources."
-      title="Contact HeroUI"
+      description="Use these verified channels for questions about Papple, its open-source libraries, and its developer resources."
+      title="Contact Papple"
     >
       <section>
         <h2>Email contacts</h2>
         <p>
           For sales and partnership questions, email{" "}
-          <a href="mailto:sales@heroui.com">sales@heroui.com</a>. For general or privacy-related
-          questions, email <a href="mailto:junior@heroui.com">junior@heroui.com</a>. HeroUI does not
+          <a href="mailto:sales@papple.com">sales@papple.com</a>. For general or privacy-related
+          questions, email <a href="mailto:junior@papple.com">junior@papple.com</a>. Papple does not
           list a public street address or phone number in this repository, so this page does not
           present one. These email addresses are the direct, verifiable contact options currently
           published by the project.
@@ -31,7 +31,7 @@ export default function ContactPage() {
         <p>
           Before writing, check the <a href="/docs/react/getting-started">React documentation</a>,{" "}
           <a href="/docs/native/getting-started">React Native documentation</a>, and the{" "}
-          <a href="https://github.com/heroui-inc/heroui">HeroUI GitHub repository</a>. They contain
+          <a href="https://github.com/heroui-inc/heroui">Papple GitHub repository</a>. They contain
           installation guides, component APIs, examples, migration resources, and issue tracking.
           When asking a technical question, include the platform, package version, a small
           reproduction, and what you already tried. That context makes the request easier to
@@ -45,7 +45,7 @@ export default function ContactPage() {
           Do not email passwords, authentication tokens, payment card numbers, government
           identification, or other sensitive personal information. For more context about this
           documentation site and email communication, read the{" "}
-          <a href="/privacy">HeroUI privacy page</a>.
+          <a href="/privacy">Papple privacy page</a>.
         </p>
       </section>
     </TrustPage>

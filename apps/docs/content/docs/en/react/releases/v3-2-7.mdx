@@ -9,7 +9,7 @@ github:
   <span className="text-sm text-muted">October 28, 2026</span>
 </div>
 
-React Aria upgrade: HeroUI bumps `react-aria-components` to `1.22.1` (`react-aria@3.53.1`). The new [Sheet](/docs/components/sheet) component provides a swipeable overlay with four placements, snap points, nested sheets, controlled state, bounded detached layouts, and coordinated dragging, scrolling, and handle-driven dismissal. [Slider](/docs/components/slider) adds composable step indicators and mark labels for horizontal, vertical, single-value, and range controls, while components reduce rendering overhead. Accessibility improvements add decorative [Separator](/docs/components/separator) support, preserve dialog naming in date-picker popovers, remove invalid landmark and group attributes, and improve Storybook example semantics. This release also keeps reopened overlays visible and fixes Slider RTL fills, Switch thumb jitter, Tabs indicator drift during hydration, cancelled [Drawer](/docs/components/drawer) drags, stale [ScrollShadow](/docs/components/scroll-shadow) edges, narrow-screen menus, autofilled fields, and Toast layouts.
+React Aria upgrade: Papple bumps `react-aria-components` to `1.22.1` (`react-aria@3.53.1`). The new [Sheet](/docs/components/sheet) component provides a swipeable overlay with four placements, snap points, nested sheets, controlled state, bounded detached layouts, and coordinated dragging, scrolling, and handle-driven dismissal. [Slider](/docs/components/slider) adds composable step indicators and mark labels for horizontal, vertical, single-value, and range controls, while components reduce rendering overhead. Accessibility improvements add decorative [Separator](/docs/components/separator) support, preserve dialog naming in date-picker popovers, remove invalid landmark and group attributes, and improve Storybook example semantics. This release also keeps reopened overlays visible and fixes Slider RTL fills, Switch thumb jitter, Tabs indicator drift during hydration, cancelled [Drawer](/docs/components/drawer) drags, stale [ScrollShadow](/docs/components/scroll-shadow) edges, narrow-screen menus, autofilled fields, and Toast layouts.
 
 ## Installation
 
@@ -18,22 +18,22 @@ Update to the latest version:
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
   <Tab value="npm">
     ```bash
-    npm i @heroui/styles@latest @heroui/react@latest
+    npm i @papple/styles@latest @papple/react@latest
     ```
   </Tab>
   <Tab value="pnpm">
     ```bash
-    pnpm add @heroui/styles@latest @heroui/react@latest
+    pnpm add @papple/styles@latest @papple/react@latest
     ```
   </Tab>
   <Tab value="yarn">
     ```bash
-    yarn add @heroui/styles@latest @heroui/react@latest
+    yarn add @papple/styles@latest @papple/react@latest
     ```
   </Tab>
   <Tab value="bun">
     ```bash
-    bun add @heroui/styles@latest @heroui/react@latest
+    bun add @papple/styles@latest @papple/react@latest
     ```
   </Tab>
 </Tabs>
@@ -43,7 +43,7 @@ Update to the latest version:
 </Callout>
 
 <Callout type="info">
-  **Using AI assistants?** Simply prompt "Hey Cursor, update HeroUI to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [HeroUI MCP Server](/docs/ui-for-agents/mcp-server).
+  **Using AI assistants?** Simply prompt "Hey Cursor, update Papple to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [Papple MCP Server](/docs/ui-for-agents/mcp-server).
 </Callout>
 
 ## Dependencies
@@ -88,7 +88,7 @@ Update to the latest version:
 
 - **Separator**: Add `isDecorative` for purely visual dividers. Decorative separators render with presentational semantics and are hidden from assistive technology while retaining their styles and custom render support ([#6959](https://github.com/heroui-inc/heroui/pull/6959)).
 - **Rendering performance**: Avoid render-prop class-name resolution when a static class name is sufficient, memoize variant output and merged class names, and pass children directly to React Aria primitives. This reduces avoidable work across buttons, forms, selection controls, overlays, date and color inputs, collections, navigation, and display components while preserving function-valued `className` and children APIs ([#6947](https://github.com/heroui-inc/heroui/pull/6947)).
-- **Display names**: Set `displayName` on component parts to `HeroUI.Component.SubPart` and correct seven mismatched names ([#6879](https://github.com/heroui-inc/heroui/pull/6879)).
+- **Display names**: Set `displayName` on component parts to `Papple.Component.SubPart` and correct seven mismatched names ([#6879](https://github.com/heroui-inc/heroui/pull/6879)).
 - **EmptyState**: Add the missing `"use client"` directive ([#6879](https://github.com/heroui-inc/heroui/pull/6879)).
 
 ## Accessibility

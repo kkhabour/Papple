@@ -1,6 +1,6 @@
 "use client";
 
-import {Typography} from "@heroui/react";
+import {Typography} from "@papple/react";
 
 export const RenderProps = () => {
   return (
@@ -9,7 +9,7 @@ export const RenderProps = () => {
         H1 视觉样式，h2 语义元素
       </Typography>
       <Typography render={({children, ...domProps}) => <span {...domProps}>{children}</span>}>
-        render prop 可更换底层元素，同时保留 HeroUI 的 props 与样式。
+        render prop 可更换底层元素，同时保留 Papple 的 props 与样式。
       </Typography>
     </div>
   );

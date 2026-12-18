@@ -16,7 +16,7 @@ links:
 ## 导入
 
 ```tsx
-import { Popover } from 'heroui-native';
+import { Popover } from 'papple-native';
 ```
 
 ## 结构
@@ -263,7 +263,7 @@ popoverRef.current?.close();
 
 ```tsx
 import { Ionicons } from '@expo/vector-icons';
-import { Button, Popover, useThemeColor } from 'heroui-native';
+import { Button, Popover, useThemeColor } from 'papple-native';
 import { Text, View } from 'react-native';
 
 export default function PopoverExample() {
@@ -464,7 +464,7 @@ Popover 打开时呈现弹层，关闭时收起弹层。以原生方式关闭弹
 在自定义或复合子组件中读取浮层上下文。
 
 ```tsx
-import { usePopover } from 'heroui-native';
+import { usePopover } from 'papple-native';
 
 const CustomContent = () => {
   const { isOpen, onOpenChange, triggerPosition } = usePopover();
@@ -493,7 +493,7 @@ const CustomContent = () => {
 在自定义或复合子组件中读取浮层动画共享值。
 
 ```tsx
-import { usePopoverAnimation } from 'heroui-native';
+import { usePopoverAnimation } from 'papple-native';
 
 const CustomContent = () => {
   const { progress, isDragging } = usePopoverAnimation();

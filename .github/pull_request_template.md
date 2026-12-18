@@ -24,7 +24,7 @@ Closes # <!-- Github issue # here -->
 
 ## 💣 Is this a breaking change (Yes/No):
 
-<!-- If Yes, please describe the impact and migration path for existing HeroUI users. -->
+<!-- If Yes, please describe the impact and migration path for existing Papple users. -->
 
 ## ✅ Testing
 

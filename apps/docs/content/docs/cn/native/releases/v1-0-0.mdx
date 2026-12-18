@@ -15,7 +15,7 @@ github:
   muted
 />
 
-HeroUI Native 正式发布 v1.0.0：这是首个稳定版本，标志着库已从 beta 与候选发布阶段毕业，成为可用于生产环境的 React Native 应用基础。伴随这一里程碑，本版本还包含全新的 LinkButton 组件、子菜单冲突处理、可选的 `@gorhom/bottom-sheet` 对等依赖，以及针对 `useThemeColor` 的更强类型安全。
+Papple Native 正式发布 v1.0.0：这是首个稳定版本，标志着库已从 beta 与候选发布阶段毕业，成为可用于生产环境的 React Native 应用基础。伴随这一里程碑，本版本还包含全新的 LinkButton 组件、子菜单冲突处理、可选的 `@gorhom/bottom-sheet` 对等依赖，以及针对 `useThemeColor` 的更强类型安全。
 
 ## 安装
 
@@ -24,28 +24,28 @@ HeroUI Native 正式发布 v1.0.0：这是首个稳定版本，标志着库已�
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
 <Tab value="npm">
   ```bash
-  npm i heroui-native
+  npm i papple-native
   ```
 </Tab>
 <Tab value="pnpm">
   ``` bash
-  pnpm add heroui-native
+  pnpm add papple-native
   ```
 </Tab>
 <Tab value="yarn">
   ```bash
-  yarn add heroui-native
+  yarn add papple-native
   ```
 </Tab>
 <Tab value="bun">
   ```bash
-  bun add heroui-native
+  bun add papple-native
   ```
 </Tab>
 </Tabs>
 
 <Callout type="info">
-  **使用 AI 助手？** 直接提示「Hey Cursor，把 HeroUI Native 升级到最新版本」，助手会自动比对版本并完成必要修改。了解更多请参见 [HeroUI Native MCP 服务器](/docs/native/getting-started/mcp-server)。
+  **使用 AI 助手？** 直接提示「Hey Cursor，把 Papple Native 升级到最新版本」，助手会自动比对版本并完成必要修改。了解更多请参见 [Papple Native MCP 服务器](/docs/native/getting-started/mcp-server)。
 </Callout>
 
 ## 抢先体验
@@ -102,7 +102,7 @@ HeroUI Native 正式发布 v1.0.0：这是首个稳定版本，标志着库已�
 **用法：**
 
 ```tsx
-import { LinkButton } from "heroui-native";
+import { LinkButton } from "papple-native";
 
 export function TermsLink() {
   return (
@@ -146,7 +146,7 @@ export function TermsLink() {
 **新行为：**
 
 ```tsx
-import { useThemeColor } from "heroui-native";
+import { useThemeColor } from "papple-native";
 
 // 正确：直接赋值
 const mutedColor = useThemeColor("muted");
@@ -166,7 +166,7 @@ const [color] = useThemeColor("muted"); // color: never
 **用法：**
 
 ```tsx
-import { useBottomSheetAwareHandlers, Input } from "heroui-native";
+import { useBottomSheetAwareHandlers, Input } from "papple-native";
 
 export function BottomSheetInput() {
   const { onFocus, onBlur } = useBottomSheetAwareHandlers();
@@ -190,7 +190,7 @@ export function BottomSheetInput() {
 <Input isBottomSheetAware placeholder="Type here..." />
 
 // 之后
-import { useBottomSheetAwareHandlers } from "heroui-native";
+import { useBottomSheetAwareHandlers } from "papple-native";
 
 const { onFocus, onBlur } = useBottomSheetAwareHandlers();
 <Input onFocus={onFocus} onBlur={onBlur} placeholder="Type here..." />

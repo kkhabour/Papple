@@ -1,26 +1,26 @@
 ---
 title: Agent Skills
-description: 让 AI 助手能够使用 HeroUI v3 组件来构建 UI
+description: 让 AI 助手能够使用 Papple v3 组件来构建 UI
 ---
 
-HeroUI Skills 为你的 AI 助手提供关于 HeroUI v3 组件、模式与最佳实践的全面知识。
+Papple Skills 为你的 AI 助手提供关于 Papple v3 组件、模式与最佳实践的全面知识。
 
 <DocsImage
   src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/agent-skills.jpg"
   darkSrc="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/agent-skills-dark.jpg"
-  alt="HeroUI v3 MCP 服务器"
+  alt="Papple v3 MCP 服务器"
 />
 
 ### 安装
 
 ```bash
-curl -fsSL https://heroui.com/install | bash -s heroui-react
+curl -fsSL https://heroui.com/install | bash -s papple-react
 ```
 
 或者使用 skills 包：
 
 ```bash
-npx skills add heroui-inc/heroui
+npx skills add papple-inc/papple
 ```
 
 <span className="text-sm text-muted">
@@ -29,21 +29,21 @@ npx skills add heroui-inc/heroui
 
 ### 安装范围
 
-默认情况下，安装脚本会把 skill 安装到用户主目录，因此在所有项目中都可用。如果只想安装到当前项目，请在项目根目录下运行安装脚本并加上 `HEROUI_SKILL_SCOPE=project`：当只有部分项目使用 HeroUI 时，这样可以避免让 skill 出现在每个项目的 agent 上下文中。
+默认情况下，安装脚本会把 skill 安装到用户主目录，因此在所有项目中都可用。如果只想安装到当前项目，请在项目根目录下运行安装脚本并加上 `PAPPLE_SKILL_SCOPE=project`：当只有部分项目使用 Papple 时，这样可以避免让 skill 出现在每个项目的 agent 上下文中。
 
 ```bash
-curl -fsSL https://heroui.com/install | HEROUI_SKILL_SCOPE=project bash -s heroui-react
+curl -fsSL https://heroui.com/install | PAPPLE_SKILL_SCOPE=project bash -s papple-react
 ```
 
 每个被检测到的工具都会使用它自己读取的项目目录：Claude Code 使用 `.claude/skills/`，Cursor 使用 `.cursor/skills/`，OpenCode 使用 `.opencode/skills/`，Codex 和 Antigravity 使用 `.agents/skills/`。
 
 ### 使用方法
 
-Skills 会被你的 AI 助手 **自动发现**，你也可以通过 `/heroui-react` 命令直接调用。
+Skills 会被你的 AI 助手 **自动发现**，你也可以通过 `/papple-react` 命令直接调用。
 
 只需让你的 AI 助手：
-- 使用 HeroUI v3 构建组件
-- 使用 HeroUI 组件创建页面
+- 使用 Papple v3 构建组件
+- 使用 Papple 组件创建页面
 - 自定义主题和样式
 - 查阅组件文档
 
@@ -53,19 +53,19 @@ Skills 会被你的 AI 助手 **自动发现**，你也可以通过 `/heroui-rea
 
 ### 与你的版本匹配的文档
 
-当你的项目安装了 `@heroui/react` 时，skill 会从 `node_modules/@heroui/react/docs/` 读取组件文档和指南，因此它们与你当前使用的版本一致。如果没有安装该包，或者需要的内容未随包附带，skill 会从 heroui.com 获取最新文档。
+当你的项目安装了 `@papple/react` 时，skill 会从 `node_modules/@papple/react/docs/` 读取组件文档和指南，因此它们与你当前使用的版本一致。如果没有安装该包，或者需要的内容未随包附带，skill 会从 papple.com 获取最新文档。
 
 ### 包含的内容
 
-- HeroUI v3 安装指南
-- 所有 HeroUI v3 组件，包含 props、示例与使用模式
+- Papple v3 安装指南
+- 所有 Papple v3 组件，包含 props、示例与使用模式
 - 主题与样式指南
 - 设计原则与组合模式
 
 ### 结构
 
 ```
-skills/heroui-react/
+skills/papple-react/
 ├── SKILL.md              # Main skill documentation
 ├── LICENSE.txt           # Apache License 2.0
 └── scripts/              # Utility scripts

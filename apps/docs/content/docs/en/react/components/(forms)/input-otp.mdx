@@ -15,7 +15,7 @@ links:
 ## Anatomy
 
 ```tsx
-import { InputOTP } from '@heroui/react';
+import { InputOTP } from '@papple/react';
 
 export default () => (
   <InputOTP maxLength={6}>
@@ -80,7 +80,7 @@ A complete two-factor authentication form with validation and submission.
 
 ### With Pattern
 
-Use the `pattern` prop to restrict input to specific characters. HeroUI exports common patterns like `REGEXP_ONLY_CHARS` and `REGEXP_ONLY_DIGITS`.
+Use the `pattern` prop to restrict input to specific characters. Papple exports common patterns like `REGEXP_ONLY_CHARS` and `REGEXP_ONLY_DIGITS`.
 
 <ComponentPreview name="input-otp-with-pattern" />
 
@@ -123,7 +123,7 @@ To customize the InputOTP component classes, you can use the `@layer components`
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
+Papple follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
 ### CSS Classes
 
@@ -222,10 +222,10 @@ InputOTP is built on top of the [input-otp](https://github.com/guilhermerodz/inp
 
 ### Exported Patterns
 
-HeroUI re-exports common regex patterns from input-otp for convenience:
+Papple re-exports common regex patterns from input-otp for convenience:
 
 ```tsx
-import { REGEXP_ONLY_DIGITS, REGEXP_ONLY_CHARS, REGEXP_ONLY_DIGITS_AND_CHARS } from '@heroui/react';
+import { REGEXP_ONLY_DIGITS, REGEXP_ONLY_CHARS, REGEXP_ONLY_DIGITS_AND_CHARS } from '@papple/react';
 
 // Use with pattern prop
 <InputOTP pattern={REGEXP_ONLY_DIGITS} maxLength={6}>

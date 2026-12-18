@@ -9,11 +9,11 @@ import {
   Link as LinkIcon,
   NodesRight,
 } from "@gravity-ui/icons";
-import {Button, Kbd, Separator, Tabs, Tooltip, toast} from "@heroui/react";
+import {Button, Kbd, Separator, Tabs, Tooltip, toast} from "@papple/react";
 import {useParams} from "next/navigation";
 
-import {HeroUIDocsAgentTrigger} from "@/components/ai/heroui-docs-agent-trigger";
-import {HeroUILogo} from "@/components/heroui-logo";
+import {PappleDocsAgentTrigger} from "@/components/ai/papple-docs-agent-trigger";
+import {PappleLogo} from "@/components/papple-logo";
 import {useCodePanel} from "@/hooks/use-code-panel";
 import {useDictionary} from "@/hooks/use-dictionary";
 import useKeyPress from "@/hooks/use-key-press";
@@ -55,9 +55,9 @@ export function BuilderHeader() {
     <div className="sticky top-0 z-50 mb-3 flex h-14 w-full items-center justify-center bg-background px-2 min-[1200px]:mb-4 min-[1200px]:px-0">
       <div className="flex h-14 w-full max-w-[1400px] items-center justify-between min-[1200px]:h-14">
         <div className="flex items-center gap-4">
-          {/* Home is the heroui.com website, another app, so this is a plain link. */}
+          {/* Home is the papple.com website, another app, so this is a plain link. */}
           <a href="/">
-            <HeroUILogo />
+            <PappleLogo />
           </a>
           <div className="flex items-center gap-3">
             <Tooltip closeDelay={0} delay={100}>
@@ -135,7 +135,7 @@ export function BuilderHeader() {
           <div className="flex h-auto items-center">
             <SwitchMode />
           </div>
-          {lang === "en" ? <HeroUIDocsAgentTrigger /> : null}
+          {lang === "en" ? <PappleDocsAgentTrigger /> : null}
           <Tooltip closeDelay={0} delay={100}>
             <Tooltip.Trigger>
               <Button isIconOnly size="md" variant="tertiary" onPress={handleShare}>

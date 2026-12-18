@@ -1,6 +1,6 @@
 "use client";
 
-import {Label, Tag, TagGroup} from "@heroui/react";
+import {Label, Tag, TagGroup} from "@papple/react";
 
 export function TagGroupVariants() {
   return (

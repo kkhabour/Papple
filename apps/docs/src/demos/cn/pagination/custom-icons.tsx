@@ -1,7 +1,7 @@
 "use client";
 
-import {Pagination} from "@heroui/react";
 import {Icon} from "@iconify/react";
+import {Pagination} from "@papple/react";
 import {useState} from "react";
 
 export function PaginationCustomIcons() {

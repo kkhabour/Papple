@@ -63,11 +63,11 @@ export function estimateMarkdownTokens(markdown: string): number {
 export function getHomepageMarkdown(origin: string): string {
   const baseUrl = origin.replace(/\/$/, "");
 
-  return `# HeroUI
+  return `# Papple
 
 Beautiful, accessible React UI components built on React Aria and Tailwind CSS v4. The modern alternative to MUI, Chakra UI, and shadcn/ui for building production-ready applications.
 
-HeroUI is the modern UI library for web and mobile, built to help teams move fast, stay consistent, and deliver delightful user experiences.
+Papple is the modern UI library for web and mobile, built to help teams move fast, stay consistent, and deliver delightful user experiences.
 
 ## Start here
 
@@ -82,10 +82,10 @@ HeroUI is the modern UI library for web and mobile, built to help teams move fas
 - [Full LLM documentation](${baseUrl}/llms-full.txt)
 - [React LLM documentation](${baseUrl}/react/llms-full.txt)
 - [Native LLM documentation](${baseUrl}/native/llms-full.txt)
-- [HeroUI React default theme DESIGN.md](${baseUrl}/react/DESIGN.md)
-- [HeroUI Native default theme DESIGN.md](${baseUrl}/native/DESIGN.md)
-- [HeroUI OpenAPI specification](${baseUrl}/openapi.json)
-- [HeroUI Docs Agent API](${baseUrl}/api/agent)
+- [Papple React default theme DESIGN.md](${baseUrl}/react/DESIGN.md)
+- [Papple Native default theme DESIGN.md](${baseUrl}/native/DESIGN.md)
+- [Papple OpenAPI specification](${baseUrl}/openapi.json)
+- [Papple Docs Agent API](${baseUrl}/api/agent)
 - [API catalog](${baseUrl}/.well-known/api-catalog)
 - [MCP discovery handshake](${baseUrl}/.well-known/mcp)
 - [MCP server card](${baseUrl}/.well-known/mcp/server-card.json)
@@ -93,17 +93,17 @@ HeroUI is the modern UI library for web and mobile, built to help teams move fas
 
 ## MCP and skills
 
-- [HeroUI React MCP server](${baseUrl}/docs/react/getting-started/mcp-server)
-- [HeroUI Native MCP server](${baseUrl}/docs/native/getting-started/mcp-server)
-- [HeroUI React Agent Skills](${baseUrl}/docs/react/getting-started/agent-skills)
-- [HeroUI Native Agent Skills](${baseUrl}/docs/native/getting-started/agent-skills)
-- [HeroUI CLI](${baseUrl}/docs/react/getting-started/cli)
+- [Papple React MCP server](${baseUrl}/docs/react/getting-started/mcp-server)
+- [Papple Native MCP server](${baseUrl}/docs/native/getting-started/mcp-server)
+- [Papple React Agent Skills](${baseUrl}/docs/react/getting-started/agent-skills)
+- [Papple Native Agent Skills](${baseUrl}/docs/native/getting-started/agent-skills)
+- [Papple CLI](${baseUrl}/docs/react/getting-started/cli)
 
-## About HeroUI
+## About Papple
 
-- [About HeroUI](${baseUrl}/about)
-- [Contact HeroUI](${baseUrl}/contact)
-- [HeroUI privacy information](${baseUrl}/privacy)
+- [About Papple](${baseUrl}/about)
+- [Contact Papple](${baseUrl}/contact)
+- [Papple privacy information](${baseUrl}/privacy)
 `;
 }
 

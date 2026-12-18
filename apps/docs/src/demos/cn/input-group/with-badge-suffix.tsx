@@ -1,6 +1,6 @@
 "use client";
 
-import {Chip, InputGroup, TextField} from "@heroui/react";
+import {Chip, InputGroup, TextField} from "@papple/react";
 
 export function WithBadgeSuffix() {
   return (

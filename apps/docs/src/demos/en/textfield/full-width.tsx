@@ -1,4 +1,4 @@
-import {FieldError, Input, Label, TextField} from "@heroui/react";
+import {FieldError, Input, Label, TextField} from "@papple/react";
 
 export function FullWidth() {
   return (

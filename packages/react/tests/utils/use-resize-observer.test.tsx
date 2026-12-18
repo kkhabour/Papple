@@ -1,4 +1,4 @@
-import {act, render} from "@heroui/testing/helpers";
+import {act, render} from "@papple/testing/helpers";
 import {useRef} from "react";
 
 import {useResizeObserver} from "@/utils/use-resize-observer";

@@ -1,7 +1,7 @@
 "use client";
 
-import {Calendar, DateField, DatePicker, Description, Label} from "@heroui/react";
 import {Icon} from "@iconify/react";
+import {Calendar, DateField, DatePicker, Description, Label} from "@papple/react";
 
 export function WithCustomIndicator() {
   return (

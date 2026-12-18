@@ -1,9 +1,9 @@
 "use client";
 
-import type {TimeValue} from "@heroui/react";
+import type {TimeValue} from "@papple/react";
 
-import {Button, Description, Label, TimeField} from "@heroui/react";
 import {Time, getLocalTimeZone, now} from "@internationalized/date";
+import {Button, Description, Label, TimeField} from "@papple/react";
 import {useState} from "react";
 
 export function Controlled() {

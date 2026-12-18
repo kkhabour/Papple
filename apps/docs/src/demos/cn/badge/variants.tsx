@@ -1,4 +1,4 @@
-import {Avatar, Badge, Separator} from "@heroui/react";
+import {Avatar, Badge, Separator} from "@papple/react";
 import React from "react";
 
 const AVATAR_URL = "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg";

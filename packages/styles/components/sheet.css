@@ -2,7 +2,7 @@
  * Gesture, snap, and exit are owned by the primitive. Do not set transform
  * or position on the panel; that fights the scrollport. */
 
-@keyframes heroui-sheet-backdrop {
+@keyframes papple-sheet-backdrop {
   from {
     opacity: 0;
   }
@@ -12,7 +12,7 @@
   }
 }
 
-@keyframes heroui-sheet-scale-back {
+@keyframes papple-sheet-scale-back {
   to {
     transform: translateZ(-120px);
   }

@@ -1,10 +1,10 @@
 ---
 title: DateInput
-description: DateInput 从 HeroUI v2 到 v3 的迁移指南。
+description: DateInput 从 Papple v2 到 v3 的迁移指南。
 ---
 
 <Callout type="info">
-  完整的 API 参考、样式指南与高级示例请参阅 [v3 DateField 文档](/docs/react/components/date-field)。本指南只关注从 HeroUI v2 的迁移。
+  完整的 API 参考、样式指南与高级示例请参阅 [v3 DateField 文档](/docs/react/components/date-field)。本指南只关注从 Papple v2 的迁移。
 </Callout>
 
 ## 结构变化
@@ -12,7 +12,7 @@ description: DateInput 从 HeroUI v2 到 v3 的迁移指南。
 在 v2 中，`DateInput` 是单个通过 props 配置的组件：
 
 ```tsx
-import { DateInput } from "@heroui/react";
+import { DateInput } from "@papple/react";
 
 export default function App() {
   return <DateInput label="Date" name="date" />;
@@ -22,7 +22,7 @@ export default function App() {
 在 v3 中，`DateField` 需要配合 `DateInputGroup` 使用复合组件，并通过 render prop 渲染各段位（segment）：
 
 ```tsx
-import { DateField, DateInputGroup, Label } from "@heroui/react";
+import { DateField, DateInputGroup, Label } from "@papple/react";
 
 export default function App() {
   return (
@@ -123,7 +123,7 @@ export default function App() {
   </Tab>
   <Tab value="v3">
     ```tsx
-    import { Description, FieldError, Label } from "@heroui/react";
+    import { Description, FieldError, Label } from "@papple/react";
 
     <DateField className="w-[256px]" name="birthdate">
       <Label>Birth date</Label>

@@ -1,6 +1,6 @@
-import type {SpinnerProps} from "@heroui/react";
+import type {SpinnerProps} from "@papple/react";
 
-import {Spinner} from "@heroui/react";
+import {Spinner} from "@papple/react";
 
 export function SpinnerBasic(props: SpinnerProps) {
   return (

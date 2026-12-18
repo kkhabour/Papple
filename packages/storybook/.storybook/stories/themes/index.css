@@ -1,5 +1,5 @@
 /* Example themes for the "Theming" stories. Each one is a self-contained folder,
-   exactly as an app would write it after `@import "@heroui/styles"`. */
+   exactly as an app would write it after `@import "@papple/styles"`. */
 
 @import "./arcade/index.css";
 @import "./ledger/index.css";

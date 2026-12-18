@@ -1,6 +1,6 @@
 "use client";
 
-import {Calendar} from "@heroui/react";
+import {Calendar} from "@papple/react";
 
 export function MultipleMonths() {
   return (

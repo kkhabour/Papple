@@ -1,8 +1,8 @@
 "use client";
 
-import type {ColorSliderProps} from "@heroui/react";
+import type {ColorSliderProps} from "@papple/react";
 
-import {ColorSlider, Label} from "@heroui/react";
+import {ColorSlider, Label} from "@papple/react";
 
 export function Basic(props: ColorSliderProps) {
   return (

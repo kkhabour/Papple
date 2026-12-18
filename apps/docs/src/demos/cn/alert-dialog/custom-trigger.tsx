@@ -1,7 +1,7 @@
 "use client";
 
 import {TrashBin} from "@gravity-ui/icons";
-import {AlertDialog, Button} from "@heroui/react";
+import {AlertDialog, Button} from "@papple/react";
 
 export function CustomTrigger() {
   return (

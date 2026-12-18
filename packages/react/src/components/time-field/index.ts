@@ -45,6 +45,6 @@ export type {TimeFieldRootProps, TimeFieldRootProps as TimeFieldProps} from "./t
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {timeFieldVariants} from "@heroui/styles";
+export {timeFieldVariants} from "@papple/styles";
 
-export type {TimeFieldVariants} from "@heroui/styles";
+export type {TimeFieldVariants} from "@papple/styles";

@@ -1,10 +1,10 @@
 "use client";
 
 import type {DOMRenderProps} from "../../utils/dom";
-import type {TooltipVariants} from "@heroui/styles";
+import type {TooltipVariants} from "@papple/styles";
 import type {ComponentPropsWithRef, ReactNode} from "react";
 
-import {tooltipVariants} from "@heroui/styles";
+import {tooltipVariants} from "@papple/styles";
 import React, {createContext, use, useRef} from "react";
 import {mergeProps} from "react-aria/mergeProps";
 import {useFocusable} from "react-aria/useFocusable";
@@ -39,7 +39,7 @@ type TooltipAnimationScopeProps = {
 };
 
 // React Aria sets `shouldSkipAnimation` while its global warmup timer is active, which makes
-// `Tooltip` drop `data-entering` / `data-exiting` when one tooltip replaces another. HeroUI drives
+// `Tooltip` drop `data-entering` / `data-exiting` when one tooltip replaces another. Papple drives
 // both phases from CSS keyframes, so the flag is cleared for descendants to keep the fade on swap.
 const TooltipAnimationScope = ({children, shouldSkipAnimation}: TooltipAnimationScopeProps) => {
   const state = use(TooltipTriggerStateContext);
@@ -98,7 +98,7 @@ const TooltipRoot = ({
   );
 };
 
-TooltipRoot.displayName = "HeroUI.Tooltip";
+TooltipRoot.displayName = "Papple.Tooltip";
 
 /* -------------------------------------------------------------------------------------------------
  * Tooltip Content
@@ -123,7 +123,7 @@ const TooltipContent = ({
   const {slots} = use(TooltipContext);
   const offset = offsetProp ? offsetProp : showArrow ? 7 : 3;
   const state = use(TooltipTriggerStateContext);
-  // HeroUI clears React Aria's warmup skip unless the caller opts in, so the hold
+  // Papple clears React Aria's warmup skip unless the caller opts in, so the hold
   // follows that flag and does not force a close animation the caller turned off.
   const {isExiting, ref: overlayRef} = useOverlayExitHold(
     resolveOverlayOpen(isOpen, defaultOpen, state),
@@ -145,7 +145,7 @@ const TooltipContent = ({
   );
 };
 
-TooltipContent.displayName = "HeroUI.Tooltip.Content";
+TooltipContent.displayName = "Papple.Tooltip.Content";
 
 /* -------------------------------------------------------------------------------------------------
  * Tooltip Arrow
@@ -187,7 +187,7 @@ const TooltipArrow = ({children, className, ...props}: TooltipArrowProps) => {
   );
 };
 
-TooltipArrow.displayName = "HeroUI.Tooltip.Arrow";
+TooltipArrow.displayName = "Papple.Tooltip.Arrow";
 
 /* -------------------------------------------------------------------------------------------------
  * Tooltip Trigger
@@ -229,7 +229,7 @@ const TooltipTrigger = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-TooltipTrigger.displayName = "HeroUI.Tooltip.Trigger";
+TooltipTrigger.displayName = "Papple.Tooltip.Trigger";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

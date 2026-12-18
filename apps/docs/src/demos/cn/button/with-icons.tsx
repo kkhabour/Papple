@@ -1,5 +1,5 @@
 import {Envelope, Globe, Plus, TrashBin} from "@gravity-ui/icons";
-import {Button} from "@heroui/react";
+import {Button} from "@papple/react";
 
 export function WithIcons() {
   return (

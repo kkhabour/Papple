@@ -2,7 +2,7 @@
 
 import type {ComponentPropsWithRef} from "react";
 
-import {menuSectionVariants} from "@heroui/styles";
+import {menuSectionVariants} from "@papple/styles";
 import React from "react";
 import {MenuSection as MenuSectionPrimitive} from "react-aria-components/Menu";
 
@@ -26,7 +26,7 @@ const MenuSectionRoot = ({children, className, ...props}: MenuSectionRootProps) 
   );
 };
 
-MenuSectionRoot.displayName = "HeroUI.MenuSection";
+MenuSectionRoot.displayName = "Papple.MenuSection";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

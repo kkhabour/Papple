@@ -15,7 +15,7 @@ links:
 ## 组件结构
 
 ```tsx
-import {TimeField, Label, Description, FieldError} from '@heroui/react';
+import {TimeField, Label, Description, FieldError} from '@papple/react';
 
 export default () => (
   <TimeField>
@@ -132,7 +132,7 @@ TimeField 支持通过 `minValue`、`maxValue` 及自定义校验逻辑进行验
 
 ## 样式参考
 
-HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
+Papple 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
 
 ### CSS 类
 
@@ -221,19 +221,19 @@ TimeField 继承 React Aria [TimeField](https://react-aria.adobe.com/TimeField) 
 
 TimeField 与以下独立组件配合使用，请分别导入并直接使用：
 
-- **Label** – 来自 `@heroui/react` 的字段标签
+- **Label** – 来自 `@papple/react` 的字段标签
 - **TimeField.Group** – 时间输入分组（详见下文）
-- **TimeField.Input** – 来自 `@heroui/react` 的分段位编辑输入
+- **TimeField.Input** – 来自 `@papple/react` 的分段位编辑输入
 - **TimeField.Segment** – 单个时间段位（时、分、秒等）
 - **TimeField.Prefix** / **TimeField.Suffix** – 输入组的前缀与后缀插槽
-- **Description** – 来自 `@heroui/react` 的辅助说明
-- **FieldError** – 来自 `@heroui/react` 的校验错误信息
+- **Description** – 来自 `@papple/react` 的辅助说明
+- **FieldError** – 来自 `@papple/react` 的校验错误信息
 
 这些组件各自有独立的 props API。在 TimeField 中直接组合使用：
 
 ```tsx
 import {parseTime} from '@internationalized/date';
-import {TimeField, Label, Description, FieldError} from '@heroui/react';
+import {TimeField, Label, Description, FieldError} from '@papple/react';
 
 <TimeField
   isRequired

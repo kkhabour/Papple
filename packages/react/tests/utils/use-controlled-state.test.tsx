@@ -1,4 +1,4 @@
-import {render, screen, setupUser} from "@heroui/testing/helpers";
+import {render, screen, setupUser} from "@papple/testing/helpers";
 
 import {useControlledState} from "@/utils/use-controlled-state";
 

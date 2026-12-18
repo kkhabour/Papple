@@ -1,6 +1,6 @@
 "use client";
 
-import {Button, Popover} from "@heroui/react";
+import {Button, Popover} from "@papple/react";
 
 export function RenderFunction() {
   return (

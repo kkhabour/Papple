@@ -1,6 +1,6 @@
 "use client";
 
-import {ComboBox, Input, Label, ListBox} from "@heroui/react";
+import {ComboBox, Input, Label, ListBox} from "@papple/react";
 import {useState} from "react";
 
 export function ControlledInputValue() {

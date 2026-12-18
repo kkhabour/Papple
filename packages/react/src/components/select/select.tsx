@@ -3,11 +3,11 @@
 import type {Booleanish} from "../../utils/assertion";
 import type {DOMRenderProps} from "../../utils/dom";
 import type {SurfaceVariants} from "../surface";
-import type {SelectVariants} from "@heroui/styles";
+import type {SelectVariants} from "@papple/styles";
 import type {ComponentPropsWithRef, ReactNode} from "react";
 import type {KeyboardEvent as AriaKeyboardEvent} from "react-aria-components";
 
-import {selectVariants} from "@heroui/styles";
+import {selectVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 import {Button as ButtonPrimitive} from "react-aria-components/Button";
 import {Popover as PopoverPrimitive} from "react-aria-components/Popover";
@@ -115,7 +115,7 @@ const SelectRoot = <T extends object = object, M extends "single" | "multiple" =
   );
 };
 
-SelectRoot.displayName = "HeroUI.Select";
+SelectRoot.displayName = "Papple.Select";
 
 /* -------------------------------------------------------------------------------------------------
  * Select Trigger
@@ -163,7 +163,7 @@ const SelectTrigger = ({children, className, onKeyDown, ...props}: SelectTrigger
   );
 };
 
-SelectTrigger.displayName = "HeroUI.Select.Trigger";
+SelectTrigger.displayName = "Papple.Select.Trigger";
 
 /* -------------------------------------------------------------------------------------------------
  * Select Value
@@ -184,7 +184,7 @@ const SelectValue = ({children, className, ...props}: SelectValueProps) => {
   );
 };
 
-SelectValue.displayName = "HeroUI.Select.Value";
+SelectValue.displayName = "Papple.Select.Value";
 
 /* -------------------------------------------------------------------------------------------------
  * Select Indicator
@@ -232,7 +232,7 @@ const SelectIndicator = <E extends keyof React.JSX.IntrinsicElements = "svg">({
   );
 };
 
-SelectIndicator.displayName = "HeroUI.Select.Indicator";
+SelectIndicator.displayName = "Papple.Select.Indicator";
 
 /* -------------------------------------------------------------------------------------------------
  * Select Clear Button
@@ -300,7 +300,7 @@ const SelectClearButton = <E extends keyof React.JSX.IntrinsicElements = "span">
   );
 };
 
-SelectClearButton.displayName = "HeroUI.Select.ClearButton";
+SelectClearButton.displayName = "Papple.Select.ClearButton";
 
 /* -------------------------------------------------------------------------------------------------
  * Select Popover
@@ -347,7 +347,7 @@ const SelectPopover = ({
   );
 };
 
-SelectPopover.displayName = "HeroUI.Select.Popover";
+SelectPopover.displayName = "Papple.Select.Popover";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

@@ -1,6 +1,6 @@
 import type {ScrollShadowVisibility} from "@/components/scroll-shadow";
 
-import {act, fireEvent, render, screen, setupUser, waitFor} from "@heroui/testing/helpers";
+import {act, fireEvent, render, screen, setupUser, waitFor} from "@papple/testing/helpers";
 import {useState} from "react";
 
 import {ScrollShadow} from "@/components/scroll-shadow";

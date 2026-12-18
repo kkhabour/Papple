@@ -51,6 +51,6 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {dateRangePickerVariants} from "@heroui/styles";
+export {dateRangePickerVariants} from "@papple/styles";
 
-export type {DateRangePickerVariants} from "@heroui/styles";
+export type {DateRangePickerVariants} from "@papple/styles";

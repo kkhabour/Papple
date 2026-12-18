@@ -1,6 +1,6 @@
 import type {ReactNode} from "react";
 
-import {render} from "@heroui/testing/browser";
+import {render} from "@papple/testing/browser";
 
 import {Checkbox} from "@/components/checkbox";
 import {InputGroup} from "@/components/input-group";

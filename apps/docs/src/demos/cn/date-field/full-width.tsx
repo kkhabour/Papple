@@ -1,7 +1,7 @@
 "use client";
 
 import {Calendar, ChevronDown} from "@gravity-ui/icons";
-import {DateField, Label} from "@heroui/react";
+import {DateField, Label} from "@papple/react";
 
 export function FullWidth() {
   return (

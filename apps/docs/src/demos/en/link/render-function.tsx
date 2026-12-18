@@ -1,6 +1,6 @@
 "use client";
 
-import {Link} from "@heroui/react";
+import {Link} from "@papple/react";
 
 export function RenderFunction() {
   return (

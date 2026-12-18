@@ -15,7 +15,7 @@ links:
 ## Anatomy
 
 ```tsx
-import {ColorField, Label, ColorSwatch, Description, FieldError, parseColor} from '@heroui/react';
+import {ColorField, Label, ColorSwatch, Description, FieldError, parseColor} from '@papple/react';
 
 export default () => (
   <ColorField>
@@ -132,7 +132,7 @@ ColorField has minimal default styling. Override the `.color-field` class to cus
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
+Papple follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
 ### CSS Classes
 
@@ -218,18 +218,18 @@ ColorField inherits all props from React Aria's [ColorField](https://react-aria.
 
 ColorField works with these separate components that should be imported and used directly:
 
-- **Label** - Field label component from `@heroui/react`
+- **Label** - Field label component from `@papple/react`
 - **ColorField.Group** - Color input group component (documented below)
 - **ColorField.Input** - Input element within ColorField.Group
 - **ColorField.Prefix** / **ColorField.Suffix** - Prefix and suffix slots for the input group
-- **ColorSwatch** - Color preview component from `@heroui/react`
-- **Description** - Helper text component from `@heroui/react`
-- **FieldError** - Validation error message from `@heroui/react`
+- **ColorSwatch** - Color preview component from `@papple/react`
+- **Description** - Helper text component from `@papple/react`
+- **FieldError** - Validation error message from `@papple/react`
 
 Each of these components has its own props API. Use them directly within ColorField for composition:
 
 ```tsx
-import {ColorField, Label, ColorSwatch, Description, FieldError, parseColor} from '@heroui/react';
+import {ColorField, Label, ColorSwatch, Description, FieldError, parseColor} from '@papple/react';
 
 <ColorField
   isRequired
@@ -254,7 +254,7 @@ import {ColorField, Label, ColorSwatch, Description, FieldError, parseColor} fro
 ColorField uses `Color` objects from React Aria Components:
 
 ```tsx
-import {parseColor} from '@heroui/react';
+import {parseColor} from '@papple/react';
 
 // Parse from hex string
 const color = parseColor('#3B82F6');

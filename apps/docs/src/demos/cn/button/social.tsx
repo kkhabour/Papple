@@ -1,5 +1,5 @@
-import {Button} from "@heroui/react";
 import {Icon} from "@iconify/react";
+import {Button} from "@papple/react";
 
 export function Social() {
   return (

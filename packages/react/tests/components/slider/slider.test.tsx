@@ -1,6 +1,6 @@
 import type {ComponentProps} from "react";
 
-import {act, render, screen, setupUser} from "@heroui/testing/helpers";
+import {act, render, screen, setupUser} from "@papple/testing/helpers";
 import {createRef} from "react";
 
 import {Label} from "@/components/label";

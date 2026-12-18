@@ -16,7 +16,7 @@ links:
 ## Anatomy
 
 ```tsx
-import {Button, Sheet} from "@heroui/react";
+import {Button, Sheet} from "@papple/react";
 
 export default () => (
   <Sheet>
@@ -174,7 +174,7 @@ Use `@layer components` to customize the Sheet BEM classes.
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to keep component styles reusable and easy to customize.
+Papple follows the [BEM](https://bem.info/en/methodology/) methodology to keep component styles reusable and easy to customize.
 
 ### CSS Classes
 
@@ -275,7 +275,7 @@ Other props inherit from React Aria SheetOverlay, excluding root-owned state, po
 | `children` | `ReactNode \| ((values: SheetRenderProps) => ReactNode)` | - | Content or a function receiving React Aria sheet state. |
 | `className` | `string` | - | CSS classes. |
 
-Other props inherit from React Aria Sheet. HeroUI manages stacking animation and overscroll padding; `stackAnimation` and `overscrollPadding` cannot be overridden through this component.
+Other props inherit from React Aria Sheet. Papple manages stacking animation and overscroll padding; `stackAnimation` and `overscrollPadding` cannot be overridden through this component.
 
 ### Sheet.Dialog
 

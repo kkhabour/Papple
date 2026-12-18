@@ -2,7 +2,7 @@
 
 import type {ComponentPropsWithRef} from "react";
 
-import {listboxSectionVariants} from "@heroui/styles";
+import {listboxSectionVariants} from "@papple/styles";
 import React from "react";
 import {ListBoxSection as ListBoxSectionPrimitive} from "react-aria-components/ListBox";
 
@@ -26,7 +26,7 @@ const ListBoxSectionRoot = ({children, className, ...props}: ListBoxSectionRootP
   );
 };
 
-ListBoxSectionRoot.displayName = "HeroUI.ListBoxSection";
+ListBoxSectionRoot.displayName = "Papple.ListBoxSection";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

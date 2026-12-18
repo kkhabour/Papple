@@ -1,9 +1,9 @@
 "use client";
 
-import type {ColorSwatchVariants} from "@heroui/styles";
+import type {ColorSwatchVariants} from "@papple/styles";
 import type {CSSProperties, ComponentPropsWithRef} from "react";
 
-import {colorSwatchVariants} from "@heroui/styles";
+import {colorSwatchVariants} from "@papple/styles";
 import {useMemo} from "react";
 import {ColorSwatch as ColorSwatchPrimitive} from "react-aria-components/ColorSwatch";
 
@@ -36,7 +36,7 @@ const ColorSwatchRoot = ({className, shape, size, style, ...props}: ColorSwatchR
   );
 };
 
-ColorSwatchRoot.displayName = "HeroUI.ColorSwatch";
+ColorSwatchRoot.displayName = "Papple.ColorSwatch";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

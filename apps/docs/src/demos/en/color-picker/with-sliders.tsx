@@ -1,8 +1,8 @@
 "use client";
 
-import type {ColorChannel, ColorSpace} from "@heroui/react";
+import type {ColorChannel, ColorSpace} from "@papple/react";
 
-import {ColorPicker, ColorSlider, ColorSwatch, Label, ListBox, Select} from "@heroui/react";
+import {ColorPicker, ColorSlider, ColorSwatch, Label, ListBox, Select} from "@papple/react";
 import {useState} from "react";
 
 export function WithSliders() {

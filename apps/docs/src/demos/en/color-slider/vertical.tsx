@@ -1,4 +1,4 @@
-import {ColorSlider} from "@heroui/react";
+import {ColorSlider} from "@papple/react";
 
 export function Vertical() {
   return (

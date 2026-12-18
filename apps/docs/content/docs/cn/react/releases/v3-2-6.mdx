@@ -1,6 +1,6 @@
 ---
 title: v3.2.6
-description: 补丁版本：新增 AvatarGroup 组件，恢复 ListBox、Dropdown、Select 与浮层触发器上仅键盘触发的焦点环，修正 @heroui/react 的依赖声明（@internationalized/date 改为对等依赖），避免 ColorSlider 在生产构建中反复告警，恢复 Tag 的默认内边距，调整 Breadcrumbs 间距，并对组件树中的 context 值做 memoize，同时将 React Aria 升级到 1.21.1。
+description: 补丁版本：新增 AvatarGroup 组件，恢复 ListBox、Dropdown、Select 与浮层触发器上仅键盘触发的焦点环，修正 @papple/react 的依赖声明（@internationalized/date 改为对等依赖），避免 ColorSlider 在生产构建中反复告警，恢复 Tag 的默认内边距，调整 Breadcrumbs 间距，并对组件树中的 context 值做 memoize，同时将 React Aria 升级到 1.21.1。
 github:
   pull: 6850
 ---
@@ -18,22 +18,22 @@ github:
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
   <Tab value="npm">
     ```bash
-    npm i @heroui/styles@latest @heroui/react@latest
+    npm i @papple/styles@latest @papple/react@latest
     ```
   </Tab>
   <Tab value="pnpm">
     ```bash
-    pnpm add @heroui/styles@latest @heroui/react@latest
+    pnpm add @papple/styles@latest @papple/react@latest
     ```
   </Tab>
   <Tab value="yarn">
     ```bash
-    yarn add @heroui/styles@latest @heroui/react@latest
+    yarn add @papple/styles@latest @papple/react@latest
     ```
   </Tab>
   <Tab value="bun">
     ```bash
-    bun add @heroui/styles@latest @heroui/react@latest
+    bun add @papple/styles@latest @papple/react@latest
     ```
   </Tab>
 </Tabs>
@@ -43,7 +43,7 @@ github:
 </Callout>
 
 <Callout type="info">
-  **正在使用 AI 助手？** 对它说「Hey Cursor，把 HeroUI 升级到最新版本」。它会自动对比版本并应用必要变更。了解更多请参阅 [HeroUI MCP 服务器](/docs/ui-for-agents/mcp-server)。
+  **正在使用 AI 助手？** 对它说「Hey Cursor，把 Papple 升级到最新版本」。它会自动对比版本并应用必要变更。了解更多请参阅 [Papple MCP 服务器](/docs/ui-for-agents/mcp-server)。
 </Callout>
 
 ## 新功能
@@ -60,7 +60,7 @@ github:
 - **ColorSlider**：将 `channel` 与 `colorSpace` 的校验告警按 `NODE_ENV` 进行门控。`getValidColorSpace` 在渲染函数体中执行，配置有误的滑块会在生产构建中每次渲染都打印日志 ([#6847](https://github.com/heroui-inc/heroui/pull/6847))。
 - **Tag**：把 `md` 的内边距与字号移入基础 `.tag` 块，使裸 `class="tag"` 标记带有内边距而不会塌缩，与库中其余组件的默认尺寸规范一致。`.tag--md` 现在是空的修饰符 ([#6847](https://github.com/heroui-inc/heroui/pull/6847))。
 - **Breadcrumbs**：改用 `gap` 代替每项的水平内边距来控制间距，使换行堆叠的 [Breadcrumbs](/docs/components/breadcrumbs) 落在间距网格上，与周围内容对齐 ([#6854](https://github.com/heroui-inc/heroui/pull/6854))。
-- **包导出**：在生成的每个导出条件中将 `types` 放在首位并补上 `default` 回退，使 `@heroui/react` 在 `moduleResolution: node16` 与 `nextnode` 下解析正确 ([#6847](https://github.com/heroui-inc/heroui/pull/6847))。
+- **包导出**：在生成的每个导出条件中将 `types` 放在首位并补上 `default` 回退，使 `@papple/react` 在 `moduleResolution: node16` 与 `nextnode` 下解析正确 ([#6847](https://github.com/heroui-inc/heroui/pull/6847))。
 - **Calendar**：年份选择器的标签会随 locale、时区与 `format` 变化同步更新，并且只在输入变化时重建年份网格，而不是每次渲染都重建 ([#6851](https://github.com/heroui-inc/heroui/pull/6851))。
 
 ## 性能
@@ -77,11 +77,11 @@ github:
 ## 依赖
 
 - **React Aria**：升级到 `react-aria-components@1.21.1` 与 `react-aria@3.52.1` ([#6848](https://github.com/heroui-inc/heroui/pull/6848))。
-- **运行时依赖**：升级随 `@heroui/react` 一同发布的依赖，支撑 [Avatar](/docs/components/avatar) 与 [AvatarGroup](/docs/components/avatar-group) 的 `@radix-ui/react-avatar` 升级到 `1.2.6`，支撑 [InputOTP](/docs/components/input-otp) 的 `input-otp` 升级到 `1.5.0` ([#6866](https://github.com/heroui-inc/heroui/pull/6866))。
+- **运行时依赖**：升级随 `@papple/react` 一同发布的依赖，支撑 [Avatar](/docs/components/avatar) 与 [AvatarGroup](/docs/components/avatar-group) 的 `@radix-ui/react-avatar` 升级到 `1.2.6`，支撑 [InputOTP](/docs/components/input-otp) 的 `input-otp` 升级到 `1.5.0` ([#6866](https://github.com/heroui-inc/heroui/pull/6866))。
 - **依赖声明**：将 `@internationalized/date` 提升为 `peerDependencies`；移除未使用的 `tailwind-merge` 依赖（它已经通过 `tailwind-variants` 传递引入，直接锁定反而导致重复副本）；移除库中没有任何引用、却强制每个消费者安装的 `@react-aria/i18n` ([#6847](https://github.com/heroui-inc/heroui/pull/6847))。
 - **安全**：将构建工具链中传递引入的 `js-yaml` 与 `svgo` 锁定到已修复的版本 ([#6844](https://github.com/heroui-inc/heroui/pull/6844))。
 
-## @heroui/styles
+## @papple/styles
 
 - **CSS 子路径导出**：在提交的 `package.json` 中补齐 `./components/*.css`、`./utilities`、`./variants`、`./themes/default` 与 `./base`，使发布产物与 monorepo 内的消费方保持一致 ([#6846](https://github.com/heroui-inc/heroui/pull/6846))。
 - **按需引入**：修正 README 中的按需引入示例。组件 CSS 会 `@apply` 共享的 utilities 与自定义 variants，因此示例必须包含 utilities 与 variants 的前置引入才能编译通过 ([#6846](https://github.com/heroui-inc/heroui/pull/6846))。

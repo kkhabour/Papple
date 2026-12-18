@@ -1,4 +1,4 @@
-import {Description, Label, Radio, RadioGroup} from "@heroui/react";
+import {Description, Label, Radio, RadioGroup} from "@papple/react";
 
 const options = [
   {description: "$12 billed every month", label: "Monthly", value: "monthly"},

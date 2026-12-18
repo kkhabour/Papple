@@ -4,7 +4,7 @@ import type {DemoFrameSize} from "./demo-frame";
 import type {FC} from "react";
 
 import {ArrowRotateLeft, VolumeFill, VolumeSlashFill} from "@gravity-ui/icons";
-import {Button, Spinner, Tooltip, cn} from "@heroui/react";
+import {Button, Spinner, Tooltip, cn} from "@papple/react";
 import {useCallback, useEffect, useRef, useState} from "react";
 import {useIntersectionObserver} from "usehooks-ts";
 

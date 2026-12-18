@@ -10,7 +10,7 @@ github:
   <span className="text-sm text-muted">2026 年 7 月 21 日</span>
 </div>
 
-HeroUI Native v1.0.6 通过将每个组件从内联 Tailwind 类名字符串迁移到 `src/styles/components` 下专用的 BEM 命名 CSS 文件来集中管理样式，同时让 `tv()` 插槽仅作为对这些类的轻量引用，从而更易于覆盖与维护。本版本还修复了一个 `PortalHost` 协调（reconciliation）缺陷：在不同屏幕间，Sheet、Dialog 与 Popover 可能会相互继承彼此的状态（产生「幽灵」状态的已打开 Sheet）现在通过按唯一名称为每个 Portal 子树设置 key 来解决该问题。
+Papple Native v1.0.6 通过将每个组件从内联 Tailwind 类名字符串迁移到 `src/styles/components` 下专用的 BEM 命名 CSS 文件来集中管理样式，同时让 `tv()` 插槽仅作为对这些类的轻量引用，从而更易于覆盖与维护。本版本还修复了一个 `PortalHost` 协调（reconciliation）缺陷：在不同屏幕间，Sheet、Dialog 与 Popover 可能会相互继承彼此的状态（产生「幽灵」状态的已打开 Sheet）现在通过按唯一名称为每个 Portal 子树设置 key 来解决该问题。
 
 ## 安装
 
@@ -19,28 +19,28 @@ HeroUI Native v1.0.6 通过将每个组件从内联 Tailwind 类名字符串迁�
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
 <Tab value="npm">
   ```bash
-  npm i heroui-native
+  npm i papple-native
   ```
 </Tab>
 <Tab value="pnpm">
   ``` bash
-  pnpm add heroui-native
+  pnpm add papple-native
   ```
 </Tab>
 <Tab value="yarn">
   ```bash
-  yarn add heroui-native
+  yarn add papple-native
   ```
 </Tab>
 <Tab value="bun">
   ```bash
-  bun add heroui-native
+  bun add papple-native
   ```
 </Tab>
 </Tabs>
 
 <Callout type="info">
-  **使用 AI 助手？** 直接提示「Hey Cursor，把 HeroUI Native 升级到最新版本」，助手会自动比对版本并完成必要修改。了解更多请参见 [HeroUI Native MCP 服务器](/docs/native/getting-started/mcp-server)。
+  **使用 AI 助手？** 直接提示「Hey Cursor，把 Papple Native 升级到最新版本」，助手会自动比对版本并完成必要修改。了解更多请参见 [Papple Native MCP 服务器](/docs/native/getting-started/mcp-server)。
 </Callout>
 
 ## 真机体验

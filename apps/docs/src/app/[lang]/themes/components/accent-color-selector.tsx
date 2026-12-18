@@ -2,7 +2,7 @@
 
 import type {Color} from "@/components/color-picker";
 
-import {Button, cn} from "@heroui/react";
+import {Button, cn} from "@papple/react";
 import {formatHsl} from "culori";
 import {useMemo} from "react";
 

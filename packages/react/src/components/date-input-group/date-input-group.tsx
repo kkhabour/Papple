@@ -1,7 +1,7 @@
 "use client";
 
 import type {DOMRenderProps} from "../../utils/dom";
-import type {DateInputGroupVariants} from "@heroui/styles";
+import type {DateInputGroupVariants} from "@papple/styles";
 import type {ComponentPropsWithRef, ReactNode} from "react";
 import type {
   DateInputProps as DateInputPrimitiveProps,
@@ -10,7 +10,7 @@ import type {
   DateSegmentProps as TimeSegmentPrimitiveProps,
 } from "react-aria-components/DateField";
 
-import {dateInputGroupVariants} from "@heroui/styles";
+import {dateInputGroupVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 import {
   DateInput as DateInputPrimitive,
@@ -62,7 +62,7 @@ const DateInputGroupRoot = ({
   );
 };
 
-DateInputGroupRoot.displayName = "HeroUI.DateInputGroup";
+DateInputGroupRoot.displayName = "Papple.DateInputGroup";
 
 /* -------------------------------------------------------------------------------------------------
  * DateInputGroup Prefix
@@ -93,7 +93,7 @@ const DateInputGroupPrefix = <E extends keyof React.JSX.IntrinsicElements = "div
   );
 };
 
-DateInputGroupPrefix.displayName = "HeroUI.DateInputGroup.Prefix";
+DateInputGroupPrefix.displayName = "Papple.DateInputGroup.Prefix";
 
 /* -------------------------------------------------------------------------------------------------
  * DateInputGroup Input
@@ -118,7 +118,7 @@ const DateInputGroupInput = ({className, ...props}: DateInputGroupInputProps) =>
   );
 };
 
-DateInputGroupInput.displayName = "HeroUI.DateInputGroup.Input";
+DateInputGroupInput.displayName = "Papple.DateInputGroup.Input";
 
 /* -------------------------------------------------------------------------------------------------
  * DateInputGroup Segment
@@ -147,7 +147,7 @@ const DateInputGroupSegment = ({className, segment, ...props}: DateInputGroupSeg
   );
 };
 
-DateInputGroupSegment.displayName = "HeroUI.DateInputGroup.Segment";
+DateInputGroupSegment.displayName = "Papple.DateInputGroup.Segment";
 
 /* -------------------------------------------------------------------------------------------------
  * DateInputGroup InputContainer
@@ -178,7 +178,7 @@ const DateInputGroupInputContainer = <E extends keyof React.JSX.IntrinsicElement
   );
 };
 
-DateInputGroupInputContainer.displayName = "HeroUI.DateInputGroup.InputContainer";
+DateInputGroupInputContainer.displayName = "Papple.DateInputGroup.InputContainer";
 
 /* -------------------------------------------------------------------------------------------------
  * DateInputGroup Suffix
@@ -209,7 +209,7 @@ const DateInputGroupSuffix = <E extends keyof React.JSX.IntrinsicElements = "div
   );
 };
 
-DateInputGroupSuffix.displayName = "HeroUI.DateInputGroup.Suffix";
+DateInputGroupSuffix.displayName = "Papple.DateInputGroup.Suffix";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

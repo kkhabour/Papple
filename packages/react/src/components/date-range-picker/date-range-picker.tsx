@@ -2,11 +2,11 @@
 
 import type {DOMRenderProps} from "../../utils/dom";
 import type {SurfaceVariants} from "../surface";
-import type {DateRangePickerVariants} from "@heroui/styles";
+import type {DateRangePickerVariants} from "@papple/styles";
 import type {ComponentPropsWithRef, ReactNode} from "react";
 import type {DateValue} from "react-aria-components/Calendar";
 
-import {dateRangePickerVariants} from "@heroui/styles";
+import {dateRangePickerVariants} from "@papple/styles";
 import React, {createContext, use, useEffect, useRef} from "react";
 import {mergeRefs} from "react-aria/mergeRefs";
 import {Button as ButtonPrimitive} from "react-aria-components/Button";
@@ -100,7 +100,7 @@ const DateRangePickerRoot = <T extends DateValue>({
   );
 };
 
-DateRangePickerRoot.displayName = "HeroUI.DateRangePicker";
+DateRangePickerRoot.displayName = "Papple.DateRangePicker";
 
 /* -------------------------------------------------------------------------------------------------
  * DateRangePicker Trigger
@@ -138,7 +138,7 @@ const DateRangePickerTrigger = ({
   );
 };
 
-DateRangePickerTrigger.displayName = "HeroUI.DateRangePicker.Trigger";
+DateRangePickerTrigger.displayName = "Papple.DateRangePicker.Trigger";
 
 /* -------------------------------------------------------------------------------------------------
  * DateRangePicker Trigger Indicator
@@ -170,7 +170,7 @@ const DateRangePickerTriggerIndicator = <E extends keyof React.JSX.IntrinsicElem
   );
 };
 
-DateRangePickerTriggerIndicator.displayName = "HeroUI.DateRangePicker.TriggerIndicator";
+DateRangePickerTriggerIndicator.displayName = "Papple.DateRangePicker.TriggerIndicator";
 
 /* -------------------------------------------------------------------------------------------------
  * DateRangePicker Range Separator
@@ -202,7 +202,7 @@ const DateRangePickerRangeSeparator = <E extends keyof React.JSX.IntrinsicElemen
   );
 };
 
-DateRangePickerRangeSeparator.displayName = "HeroUI.DateRangePicker.RangeSeparator";
+DateRangePickerRangeSeparator.displayName = "Papple.DateRangePicker.RangeSeparator";
 
 /* -------------------------------------------------------------------------------------------------
  * DateRangePicker Popover
@@ -268,7 +268,7 @@ const DateRangePickerPopover = ({
   );
 };
 
-DateRangePickerPopover.displayName = "HeroUI.DateRangePicker.Popover";
+DateRangePickerPopover.displayName = "Papple.DateRangePicker.Popover";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

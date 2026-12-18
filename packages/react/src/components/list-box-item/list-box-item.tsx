@@ -1,11 +1,11 @@
 "use client";
 
 import type {DOMRenderProps} from "../../utils/dom";
-import type {ListBoxItemVariants} from "@heroui/styles";
+import type {ListBoxItemVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 import type {ListBoxItemRenderProps} from "react-aria-components/ListBox";
 
-import {listboxItemVariants} from "@heroui/styles";
+import {listboxItemVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 import {ListBoxItem as ListBoxItemPrimitive} from "react-aria-components/ListBox";
 
@@ -48,7 +48,7 @@ const ListBoxItemRoot = ({children, className, variant, ...props}: ListBoxItemRo
   );
 };
 
-ListBoxItemRoot.displayName = "HeroUI.ListBoxItem";
+ListBoxItemRoot.displayName = "Papple.ListBoxItem";
 
 /* -------------------------------------------------------------------------------------------------
  * ListBox Item Indicator
@@ -105,7 +105,7 @@ const ListBoxItemIndicator = <E extends keyof React.JSX.IntrinsicElements = "spa
   );
 };
 
-ListBoxItemIndicator.displayName = "HeroUI.ListBoxItem.Indicator";
+ListBoxItemIndicator.displayName = "Papple.ListBoxItem.Indicator";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

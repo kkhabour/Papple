@@ -1,7 +1,7 @@
 import type {TabsProps} from "@/components/tabs";
 import type {Root} from "react-dom/client";
 
-import {render} from "@heroui/testing/browser";
+import {render} from "@papple/testing/browser";
 import {StrictMode, startTransition, useEffect} from "react";
 import {hydrateRoot} from "react-dom/client";
 import {renderToString} from "react-dom/server";

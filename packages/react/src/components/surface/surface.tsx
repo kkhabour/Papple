@@ -1,10 +1,10 @@
 "use client";
 
 import type {DOMRenderProps} from "../../utils/dom";
-import type {SurfaceVariants} from "@heroui/styles";
+import type {SurfaceVariants} from "@papple/styles";
 import type {ReactNode} from "react";
 
-import {surfaceVariants} from "@heroui/styles";
+import {surfaceVariants} from "@papple/styles";
 import React, {createContext, useMemo} from "react";
 
 import {dom} from "../../utils/dom";
@@ -51,7 +51,7 @@ const SurfaceRoot = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-SurfaceRoot.displayName = "HeroUI.Surface";
+SurfaceRoot.displayName = "Papple.Surface";
 
 /* ------------------------------------------------------------------------------------------------
  * Exports

@@ -88,7 +88,7 @@ function createTheme(name: string, type: "light" | "dark", c: Palette): ThemeReg
   };
 }
 
-export const docsDarkTheme = createTheme("heroui-docs-dark", "dark", {
+export const docsDarkTheme = createTheme("papple-docs-dark", "dark", {
   base: "#A1A1AA",
   bg: "#0E0E10",
   comment: "#5C5C66",
@@ -98,7 +98,7 @@ export const docsDarkTheme = createTheme("heroui-docs-dark", "dark", {
   tag: "#FAFAFA",
 });
 
-export const docsLightTheme = createTheme("heroui-docs-light", "light", {
+export const docsLightTheme = createTheme("papple-docs-light", "light", {
   base: "#52525B",
   bg: "#FBFBFB",
   comment: "#A1A1AA",

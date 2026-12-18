@@ -66,6 +66,6 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {sliderVariants} from "@heroui/styles";
+export {sliderVariants} from "@papple/styles";
 
-export type {SliderVariants} from "@heroui/styles";
+export type {SliderVariants} from "@papple/styles";

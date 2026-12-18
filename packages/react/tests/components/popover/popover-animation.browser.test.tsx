@@ -1,4 +1,4 @@
-import {render} from "@heroui/testing/browser";
+import {render} from "@papple/testing/browser";
 import {createRef} from "react";
 import {PopoverContext} from "react-aria-components/Popover";
 import {page} from "vitest/browser";

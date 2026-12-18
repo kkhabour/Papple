@@ -1,7 +1,7 @@
 "use client";
 
-import {Calendar} from "@heroui/react";
 import {getLocalTimeZone, isToday} from "@internationalized/date";
+import {Calendar} from "@papple/react";
 
 const datesWithEvents = [3, 7, 12, 15, 21, 28];
 

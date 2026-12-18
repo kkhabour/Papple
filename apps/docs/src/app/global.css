@@ -5,7 +5,7 @@
 @import "tailwindcss";
 @import "fumadocs-ui/css/black.css";
 @import "fumadocs-ui/css/preset.css";
-@import "@heroui/styles";
+@import "@papple/styles";
 @import "../styles/theme-presets.css";
 
 @keyframes float-stars {
@@ -64,7 +64,7 @@
   --font-mono:
     var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Docs shell tokens. Mapped onto HeroUI theme variables so light mode and the
+  /* Docs shell tokens. Mapped onto Papple theme variables so light mode and the
      design themes (data-design-theme) keep working. */
   --docs-sidebar-width: 264px;
   --docs-main-width: 892px;
@@ -136,10 +136,10 @@
 }
 
 /* ============================================================================
-   HEROUI COMPONENT OVERRIDES
+   PAPPLE COMPONENT OVERRIDES
    ============================================================================ */
 
-/* HeroUI Component Style Overrides */
+/* Papple Component Style Overrides */
 /* @utility button {
   @apply rounded-sm;
 } */
@@ -218,7 +218,7 @@
 }
 
 /* Pills in the docs top bar, mobile bar and drawer. Unlayered so they win over
-   HeroUI button variant backgrounds. */
+   Papple button variant backgrounds. */
 .docs-pill {
   border: none;
   border-radius: 9999px;
@@ -316,7 +316,7 @@
 
 /* Search results scroll shadow. fumadocs owns the scrolling `#fd-search-list` and its arrow-key
    navigation only scrolls that listbox, so it can't be wrapped in <ScrollShadow>. This applies
-   ScrollShadow's scroll-driven fade to it instead, reusing its keyframes from @heroui/styles.
+   ScrollShadow's scroll-driven fade to it instead, reusing its keyframes from @papple/styles.
    Engines without scroll timelines keep the plain list. */
 @supports (animation-timeline: scroll(self)) {
   .docs-search-list #fd-search-list {

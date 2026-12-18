@@ -76,11 +76,11 @@ jobs:
 
       - name: Install Playwright Chromium
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: pnpm --filter @heroui/testing exec playwright install --with-deps chromium
+        run: pnpm --filter @papple/testing exec playwright install --with-deps chromium
 
       - name: Install Playwright system dependencies
         if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: pnpm --filter @heroui/testing exec playwright install-deps chromium
+        run: pnpm --filter @papple/testing exec playwright install-deps chromium
 
       - name: Browser tests
         run: pnpm test:browser
@@ -98,7 +98,7 @@ jobs:
 
   continuous-release:
     name: Continuous Release
-    if: github.repository == 'heroui-inc/heroui'
+    if: github.repository == 'papple-inc/papple'
     needs: [build]
     runs-on: ubuntu-latest
     timeout-minutes: 15

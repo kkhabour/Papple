@@ -1,6 +1,6 @@
-import type {CheckboxProps} from "@heroui/react";
+import type {CheckboxProps} from "@papple/react";
 
-import {Checkbox} from "@heroui/react";
+import {Checkbox} from "@papple/react";
 
 export function Basic(props: CheckboxProps) {
   return (

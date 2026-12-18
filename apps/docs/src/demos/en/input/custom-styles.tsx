@@ -1,4 +1,4 @@
-import {Input} from "@heroui/react";
+import {Input} from "@papple/react";
 
 export function CustomStyles() {
   return (

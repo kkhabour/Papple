@@ -1,5 +1,5 @@
 import {Comment, Envelope} from "@gravity-ui/icons";
-import {Tabs} from "@heroui/react";
+import {Tabs} from "@papple/react";
 import React from "react";
 
 export function TabsDemo2() {

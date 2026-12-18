@@ -1,6 +1,6 @@
 "use client";
 
-import {Avatar, Button, Card, CloseButton, Separator} from "@heroui/react";
+import {Avatar, Button, Card, CloseButton, Separator} from "@papple/react";
 
 import {Iconify} from "@/components/iconify";
 import {useDictionary} from "@/hooks/use-dictionary";

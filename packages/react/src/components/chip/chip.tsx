@@ -1,10 +1,10 @@
 "use client";
 
 import type {DOMRenderProps} from "../../utils/dom";
-import type {ChipVariants} from "@heroui/styles";
+import type {ChipVariants} from "@papple/styles";
 import type {ReactNode} from "react";
 
-import {chipVariants} from "@heroui/styles";
+import {chipVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 
 import {composeSlotClassName} from "../../utils/compose";
@@ -68,7 +68,7 @@ const ChipRoot = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-ChipRoot.displayName = "HeroUI.Chip";
+ChipRoot.displayName = "Papple.Chip";
 
 /* -------------------------------------------------------------------------------------------------
  * Chip Label
@@ -98,7 +98,7 @@ const ChipLabel = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-ChipLabel.displayName = "HeroUI.Chip.Label";
+ChipLabel.displayName = "Papple.Chip.Label";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

@@ -8,7 +8,7 @@ import {
   runAllTimers,
   screen,
   setupUser,
-} from "@heroui/testing/helpers";
+} from "@papple/testing/helpers";
 
 import {Checkbox} from "@/components/checkbox";
 import {Input} from "@/components/input";

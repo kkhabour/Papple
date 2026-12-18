@@ -33,7 +33,7 @@ const MDX_FILE_PATTERN = /\.mdx$/i;
 const UNRESOLVED_TEMPLATE_PATTERN = /(?:\{[^/{}]+\}|%7B[^/]+%7D)/i;
 const PERMANENT_LOCALIZED_PREFIXES = ["/docs", "/themes"];
 const TRUST_PATHS = new Set(["/about", "/contact", "/privacy"]);
-const GONE_BUILD_PATHS = new Set(["/en/node_modules/heroui-native/lib", "/en/src/uniwind.d.ts"]);
+const GONE_BUILD_PATHS = new Set(["/en/node_modules/papple-native/lib", "/en/src/uniwind.d.ts"]);
 
 // Routes that live outside `app/[lang]` and must never receive a locale prefix.
 const LOCALE_REDIRECT_EXCLUDED_PREFIXES = [
@@ -132,7 +132,7 @@ export function proxy(request: NextRequest) {
 
     const requestHeaders = new Headers(request.headers);
 
-    requestHeaders.set("x-heroui-markdown-path", pathname);
+    requestHeaders.set("x-papple-markdown-path", pathname);
 
     return addHomepageDiscoveryHeaders(
       NextResponse.rewrite(url, {

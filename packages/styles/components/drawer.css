@@ -155,19 +155,19 @@
  * transform can compound with it.
  */
 .drawer__content--bottom[data-entering="true"] {
-  animation: heroui-drawer-enter-bottom var(--drawer-enter-duration) var(--drawer-enter-ease);
+  animation: papple-drawer-enter-bottom var(--drawer-enter-duration) var(--drawer-enter-ease);
 }
 
 .drawer__content--top[data-entering="true"] {
-  animation: heroui-drawer-enter-top var(--drawer-enter-duration) var(--drawer-enter-ease);
+  animation: papple-drawer-enter-top var(--drawer-enter-duration) var(--drawer-enter-ease);
 }
 
 .drawer__content--left[data-entering="true"] {
-  animation: heroui-drawer-enter-left var(--drawer-enter-duration) var(--drawer-enter-ease);
+  animation: papple-drawer-enter-left var(--drawer-enter-duration) var(--drawer-enter-ease);
 }
 
 .drawer__content--right[data-entering="true"] {
-  animation: heroui-drawer-enter-right var(--drawer-enter-duration) var(--drawer-enter-ease);
+  animation: papple-drawer-enter-right var(--drawer-enter-duration) var(--drawer-enter-ease);
 }
 
 .drawer__content[data-entering="true"] {
@@ -176,25 +176,25 @@
   }
 }
 
-@keyframes heroui-drawer-enter-bottom {
+@keyframes papple-drawer-enter-bottom {
   from {
     translate: 0 100%;
   }
 }
 
-@keyframes heroui-drawer-enter-top {
+@keyframes papple-drawer-enter-top {
   from {
     translate: 0 -100%;
   }
 }
 
-@keyframes heroui-drawer-enter-left {
+@keyframes papple-drawer-enter-left {
   from {
     translate: -100% 0;
   }
 }
 
-@keyframes heroui-drawer-enter-right {
+@keyframes papple-drawer-enter-right {
   from {
     translate: 100% 0;
   }

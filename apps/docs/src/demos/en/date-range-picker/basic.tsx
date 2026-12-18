@@ -1,8 +1,8 @@
 "use client";
 
-import type {DateRangePickerProps, DateValue} from "@heroui/react";
+import type {DateRangePickerProps, DateValue} from "@papple/react";
 
-import {DateField, DateRangePicker, Label, RangeCalendar} from "@heroui/react";
+import {DateField, DateRangePicker, Label, RangeCalendar} from "@papple/react";
 
 export function Basic(props: DateRangePickerProps<DateValue>) {
   return (

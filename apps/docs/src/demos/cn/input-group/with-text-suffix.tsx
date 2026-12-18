@@ -1,10 +1,10 @@
 "use client";
 
-import {InputGroup, Label, TextField} from "@heroui/react";
+import {InputGroup, Label, TextField} from "@papple/react";
 
 export function WithTextSuffix() {
   return (
-    <TextField className="w-full max-w-[280px]" defaultValue="heroui" name="website">
+    <TextField className="w-full max-w-[280px]" defaultValue="papple" name="website">
       <Label>网站</Label>
       <InputGroup>
         <InputGroup.Input className="w-full max-w-[280px]" />

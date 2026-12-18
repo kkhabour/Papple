@@ -1,6 +1,6 @@
 "use client";
 
-import {ScrollShadow} from "@heroui/react";
+import {ScrollShadow} from "@papple/react";
 import {useState} from "react";
 
 import {useDictionary} from "@/hooks/use-dictionary";

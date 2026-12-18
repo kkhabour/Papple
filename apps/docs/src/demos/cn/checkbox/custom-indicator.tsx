@@ -1,6 +1,6 @@
 "use client";
 
-import {Checkbox} from "@heroui/react";
+import {Checkbox} from "@papple/react";
 
 export function CustomIndicator() {
   return (

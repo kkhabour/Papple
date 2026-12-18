@@ -1,6 +1,6 @@
 "use client";
 
-import {Avatar, Card} from "@heroui/react";
+import {Avatar, Card} from "@papple/react";
 import {tv} from "tailwind-variants";
 
 import {useDictionary} from "@/hooks/use-dictionary";

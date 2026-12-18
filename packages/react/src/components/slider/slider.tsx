@@ -1,11 +1,11 @@
 "use client";
 
 import type {DOMRenderProps} from "../../utils/dom";
-import type {SliderVariants} from "@heroui/styles";
+import type {SliderVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 import type {SliderRenderProps} from "react-aria-components/Slider";
 
-import {sliderVariants} from "@heroui/styles";
+import {sliderVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 import {useLocale} from "react-aria-components/I18nProvider";
 import {
@@ -58,7 +58,7 @@ const SliderRoot = ({
   );
 };
 
-SliderRoot.displayName = "HeroUI.Slider";
+SliderRoot.displayName = "Papple.Slider";
 
 /* -------------------------------------------------------------------------------------------------
  * Slider Output
@@ -81,7 +81,7 @@ const SliderOutput = ({children, className, ...props}: SliderOutputProps) => {
   );
 };
 
-SliderOutput.displayName = "HeroUI.Slider.Output";
+SliderOutput.displayName = "Papple.Slider.Output";
 
 /* -------------------------------------------------------------------------------------------------
  * Slider Track
@@ -123,7 +123,7 @@ const SliderTrack = ({children, className, ...props}: SliderTrackProps) => {
   );
 };
 
-SliderTrack.displayName = "HeroUI.Slider.Track";
+SliderTrack.displayName = "Papple.Slider.Track";
 
 /* -------------------------------------------------------------------------------------------------
  * Slider Fill
@@ -173,7 +173,7 @@ const SliderFill = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-SliderFill.displayName = "HeroUI.Slider.Fill";
+SliderFill.displayName = "Papple.Slider.Fill";
 
 /* -------------------------------------------------------------------------------------------------
  * Slider Thumb
@@ -194,7 +194,7 @@ const SliderThumb = ({children, className, ...props}: SliderThumbProps) => {
   );
 };
 
-SliderThumb.displayName = "HeroUI.Slider.Thumb";
+SliderThumb.displayName = "Papple.Slider.Thumb";
 
 /* -------------------------------------------------------------------------------------------------
  * Slider Indicators
@@ -300,7 +300,7 @@ const SliderSteps = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-SliderSteps.displayName = "HeroUI.Slider.Steps";
+SliderSteps.displayName = "Papple.Slider.Steps";
 
 /* -------------------------------------------------------------------------------------------------
  * Slider Marks
@@ -332,7 +332,7 @@ const SliderMarks = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-SliderMarks.displayName = "HeroUI.Slider.Marks";
+SliderMarks.displayName = "Papple.Slider.Marks";
 
 /* -------------------------------------------------------------------------------------------------
  * Slider Mark
@@ -381,7 +381,7 @@ const SliderMark = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-SliderMark.displayName = "HeroUI.Slider.Mark";
+SliderMark.displayName = "Papple.Slider.Mark";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

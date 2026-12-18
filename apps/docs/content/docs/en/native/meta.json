@@ -1,5 +1,5 @@
 {
   "title": "Documentation",
-  "description": "HeroUI Native Documentation",
+  "description": "Papple Native Documentation",
   "pages": ["getting-started", "components", "releases"]
 }

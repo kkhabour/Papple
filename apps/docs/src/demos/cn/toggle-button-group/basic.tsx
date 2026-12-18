@@ -1,7 +1,7 @@
-import type {ToggleButtonGroupProps} from "@heroui/react";
+import type {ToggleButtonGroupProps} from "@papple/react";
 
 import {Bold, Italic, Strikethrough, Underline} from "@gravity-ui/icons";
-import {ToggleButton, ToggleButtonGroup} from "@heroui/react";
+import {ToggleButton, ToggleButtonGroup} from "@papple/react";
 
 export function Basic(props: ToggleButtonGroupProps) {
   return (

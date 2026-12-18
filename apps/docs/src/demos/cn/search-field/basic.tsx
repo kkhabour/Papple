@@ -1,6 +1,6 @@
-import type {SearchFieldProps} from "@heroui/react";
+import type {SearchFieldProps} from "@papple/react";
 
-import {Label, SearchField} from "@heroui/react";
+import {Label, SearchField} from "@papple/react";
 
 export function Basic(props: SearchFieldProps) {
   return (

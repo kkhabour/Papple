@@ -1,4 +1,4 @@
-import {Spinner} from "@heroui/react";
+import {Spinner} from "@papple/react";
 
 export function SpinnerSpeed() {
   return (

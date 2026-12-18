@@ -1,8 +1,9 @@
 "use client";
 
-import type {TimeValue} from "@heroui/react";
 import type {DateValue} from "@internationalized/date";
+import type {TimeValue} from "@papple/react";
 
+import {getLocalTimeZone, parseDate, parseZonedDateTime} from "@internationalized/date";
 import {
   Calendar,
   DateField,
@@ -12,8 +13,7 @@ import {
   Select,
   Switch,
   TimeField,
-} from "@heroui/react";
-import {getLocalTimeZone, parseDate, parseZonedDateTime} from "@internationalized/date";
+} from "@papple/react";
 import {useMemo, useState} from "react";
 
 type Granularity = "day" | "hour" | "minute" | "second";

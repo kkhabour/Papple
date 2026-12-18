@@ -1,9 +1,9 @@
 "use client";
 
-import type {ToggleButtonVariants} from "@heroui/styles";
+import type {ToggleButtonVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 
-import {toggleButtonVariants} from "@heroui/styles";
+import {toggleButtonVariants} from "@papple/styles";
 import {use, useMemo} from "react";
 import {ToggleButton as ToggleButtonPrimitive} from "react-aria-components/ToggleButton";
 
@@ -55,7 +55,7 @@ const ToggleButtonRoot = ({
   );
 };
 
-ToggleButtonRoot.displayName = "HeroUI.ToggleButton";
+ToggleButtonRoot.displayName = "Papple.ToggleButton";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

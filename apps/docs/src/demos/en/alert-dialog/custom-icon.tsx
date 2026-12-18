@@ -1,7 +1,7 @@
 "use client";
 
 import {LockOpen} from "@gravity-ui/icons";
-import {AlertDialog, Button} from "@heroui/react";
+import {AlertDialog, Button} from "@papple/react";
 
 export function CustomIcon() {
   return (

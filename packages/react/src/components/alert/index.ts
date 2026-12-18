@@ -39,6 +39,6 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {alertVariants} from "@heroui/styles";
+export {alertVariants} from "@papple/styles";
 
-export type {AlertVariants} from "@heroui/styles";
+export type {AlertVariants} from "@papple/styles";

@@ -1,5 +1,5 @@
 {
-  "name": "@heroui/testing",
+  "name": "@papple/testing",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -35,7 +35,7 @@
     "vitest": "^5.0.5"
   },
   "devDependencies": {
-    "@heroui/standard": "workspace:*",
+    "@papple/standard": "workspace:*",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "react": "19.3.1",

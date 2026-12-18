@@ -1,4 +1,4 @@
-import {Kbd} from "@heroui/react";
+import {Kbd} from "@papple/react";
 
 export function SpecialKeys() {
   return (

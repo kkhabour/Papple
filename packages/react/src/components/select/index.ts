@@ -49,6 +49,6 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {selectVariants} from "@heroui/styles";
+export {selectVariants} from "@papple/styles";
 
-export type {SelectVariants} from "@heroui/styles";
+export type {SelectVariants} from "@papple/styles";

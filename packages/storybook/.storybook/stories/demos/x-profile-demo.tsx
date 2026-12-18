@@ -1,4 +1,4 @@
-import {Avatar, Card} from "@heroui/react";
+import {Avatar, Card} from "@papple/react";
 import React from "react";
 
 import {VerifiedBadgeIcon} from "./components/icons";
@@ -10,14 +10,14 @@ export function XProfileDemo() {
         <div className="flex items-center gap-3">
           <Avatar size="sm">
             <Avatar.Image
-              alt="HeroUI"
+              alt="Papple"
               src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/heroui_isotipo.png"
             />
             <Avatar.Fallback>H</Avatar.Fallback>
           </Avatar>
           <div className="flex h-full flex-col items-start justify-center">
             <div className="flex items-center gap-0.5">
-              <span className="text-sm leading-4 font-semibold">HeroUI</span>
+              <span className="text-sm leading-4 font-semibold">Papple</span>
               <VerifiedBadgeIcon height={18} width={18} />
             </div>
             <span className="text-sm tracking-tight text-muted">@hero_ui</span>

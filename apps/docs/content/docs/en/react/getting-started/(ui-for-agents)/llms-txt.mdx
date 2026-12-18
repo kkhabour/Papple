@@ -1,15 +1,15 @@
 ---
 title: LLMs.txt
-description: Enable AI assistants like Claude, Cursor, and Windsurf to understand HeroUI v3
+description: Enable AI assistants like Claude, Cursor, and Windsurf to understand Papple v3
 ---
 
-We provide [LLMs.txt](https://llmstxt.org/) files to make HeroUI v3 documentation accessible to AI coding assistants.
+We provide [LLMs.txt](https://llmstxt.org/) files to make Papple v3 documentation accessible to AI coding assistants.
 
 ## Available Files
 
 **Core documentation:**
 - [/react/llms.txt](/react/llms.txt): Quick reference index for React documentation
-- [/react/llms-full.txt](/react/llms-full.txt): Complete HeroUI React documentation
+- [/react/llms-full.txt](/react/llms-full.txt): Complete Papple React documentation
 
 **For limited context windows:**
 - [/react/llms-components.txt](/react/llms-components.txt): Component documentation only
@@ -23,18 +23,18 @@ We provide [LLMs.txt](https://llmstxt.org/) files to make HeroUI v3 documentatio
 
 ## Inside the Package
 
-`@heroui/react` also ships its docs as Markdown, so a coding agent reads the docs for the version installed in your project, with no network access.
+`@papple/react` also ships its docs as Markdown, so a coding agent reads the docs for the version installed in your project, with no network access.
 
 ```
-node_modules/@heroui/react/docs/llms.txt
-node_modules/@heroui/react/docs/components/button.md
-node_modules/@heroui/react/docs/guides/theming.md
+node_modules/@papple/react/docs/llms.txt
+node_modules/@papple/react/docs/components/button.md
+node_modules/@papple/react/docs/guides/theming.md
 ```
 
 `llms.txt` is the index: it routes a task ("build a theme", "set up a project") to the page to read, and lists every component and guide. Point your agent at it from `AGENTS.md` or `CLAUDE.md`:
 
 ```md
-Before using a HeroUI component, read `node_modules/@heroui/react/docs/llms.txt`
+Before using a Papple component, read `node_modules/@papple/react/docs/llms.txt`
 and the page it links for that component.
 ```
 
@@ -44,7 +44,7 @@ The hosted files above always describe the latest release. Prefer the package co
 
 **Claude Code:** Tell Claude to reference the documentation:
 ```
-Use HeroUI React documentation from https://heroui.com/react/llms.txt
+Use Papple React documentation from https://heroui.com/react/llms.txt
 ```
 Or add to your project's `.claude` file for automatic loading.
 

@@ -1,10 +1,10 @@
 ---
 title: TimeInput
-description: TimeInput → TimeField 从 HeroUI v2 到 v3 的迁移指南。
+description: TimeInput → TimeField 从 Papple v2 到 v3 的迁移指南。
 ---
 
 <Callout type="info">
-  完整的 API 参考、样式指南与高级示例请参阅 [v3 TimeField 文档](/docs/react/components/time-field)。本指南只关注从 HeroUI v2 的迁移。
+  完整的 API 参考、样式指南与高级示例请参阅 [v3 TimeField 文档](/docs/react/components/time-field)。本指南只关注从 Papple v2 的迁移。
 </Callout>
 
 ## 结构变化
@@ -12,7 +12,7 @@ description: TimeInput → TimeField 从 HeroUI v2 到 v3 的迁移指南。
 在 v2 中，TimeInput 是单个组件，通过 prop 配置：
 
 ```tsx
-import { TimeInput } from "@heroui/react";
+import { TimeInput } from "@papple/react";
 
 export default function App() {
   return <TimeInput label="Time" name="time" />;
@@ -22,7 +22,7 @@ export default function App() {
 在 v3 中，TimeField 改为复合组件，需要配合 DateInputGroup 与分段（segment）的 render prop：
 
 ```tsx
-import { TimeField, DateInputGroup, Label } from "@heroui/react";
+import { TimeField, DateInputGroup, Label } from "@papple/react";
 
 export default function App() {
   return (
@@ -101,7 +101,7 @@ export default function App() {
   </Tab>
   <Tab value="v3">
     ```tsx
-    import { Description, FieldError, Label } from "@heroui/react";
+    import { Description, FieldError, Label } from "@papple/react";
 
     <TimeField className="w-[256px]" name="startTime">
       <Label>Start time</Label>

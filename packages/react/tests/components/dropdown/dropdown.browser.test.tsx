@@ -1,4 +1,4 @@
-import {render} from "@heroui/testing/browser";
+import {render} from "@papple/testing/browser";
 import {page, userEvent} from "vitest/browser";
 
 import {
@@ -129,7 +129,7 @@ describe("Dropdown (browser)", () => {
       .getAnimations()
       .find((item): item is CSSAnimation => item instanceof CSSAnimation);
 
-    expect(animation?.animationName).toMatch(/^heroui-overlay-enter-90/);
+    expect(animation?.animationName).toMatch(/^papple-overlay-enter-90/);
 
     const animatedProperties = new Set(
       (animation?.effect as KeyframeEffect)
@@ -173,7 +173,7 @@ describe("Dropdown (browser)", () => {
       .getAnimations()
       .find((item): item is CSSAnimation => item instanceof CSSAnimation);
 
-    expect(animation?.animationName).toBe("heroui-overlay-exit");
+    expect(animation?.animationName).toBe("papple-overlay-exit");
     // `forwards` / `both` make WebKit skip the close animation.
     expect(getComputedStyle(popover).animationFillMode).toBe("none");
 

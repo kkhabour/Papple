@@ -1,5 +1,6 @@
 "use client";
 
+import {Icon} from "@iconify/react";
 import {
   Button,
   EmptyState,
@@ -9,8 +10,7 @@ import {
   SearchField,
   Sheet,
   Virtualizer,
-} from "@heroui/react";
-import {Icon} from "@iconify/react";
+} from "@papple/react";
 import {useMemo, useState} from "react";
 
 const PROFESSIONS = [

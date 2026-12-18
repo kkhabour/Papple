@@ -1,5 +1,5 @@
 import {CircleDollar} from "@gravity-ui/icons";
-import {Card, Link} from "@heroui/react";
+import {Card, Link} from "@papple/react";
 
 export function Default() {
   return (

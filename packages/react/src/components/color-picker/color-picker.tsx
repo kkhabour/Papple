@@ -1,11 +1,11 @@
 "use client";
 
 import type {SurfaceVariants} from "../surface";
-import type {ColorPickerVariants} from "@heroui/styles";
+import type {ColorPickerVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 import type {ColorPickerProps as ColorPickerPrimitiveProps} from "react-aria-components/ColorPicker";
 
-import {colorPickerVariants} from "@heroui/styles";
+import {colorPickerVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 import {Button as ButtonPrimitive} from "react-aria-components/Button";
 import {ColorPicker as ColorPickerPrimitive} from "react-aria-components/ColorPicker";
@@ -55,7 +55,7 @@ const ColorPickerRoot = ({children, className, ...props}: ColorPickerRootProps) 
   );
 };
 
-ColorPickerRoot.displayName = "HeroUI.ColorPicker";
+ColorPickerRoot.displayName = "Papple.ColorPicker";
 
 /* -------------------------------------------------------------------------------------------------
  * ColorPicker Trigger
@@ -76,7 +76,7 @@ const ColorPickerTrigger = ({children, className, ...props}: ColorPickerTriggerP
   );
 };
 
-ColorPickerTrigger.displayName = "HeroUI.ColorPicker.Trigger";
+ColorPickerTrigger.displayName = "Papple.ColorPicker.Trigger";
 
 /* -------------------------------------------------------------------------------------------------
  * ColorPicker Popover
@@ -123,7 +123,7 @@ const ColorPickerPopover = ({
   );
 };
 
-ColorPickerPopover.displayName = "HeroUI.ColorPicker.Popover";
+ColorPickerPopover.displayName = "Papple.ColorPicker.Popover";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

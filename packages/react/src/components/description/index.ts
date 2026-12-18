@@ -24,6 +24,6 @@ export type {DescriptionRootProps, DescriptionRootProps as DescriptionProps} fro
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {descriptionVariants} from "@heroui/styles";
+export {descriptionVariants} from "@papple/styles";
 
-export type {DescriptionVariants} from "@heroui/styles";
+export type {DescriptionVariants} from "@papple/styles";

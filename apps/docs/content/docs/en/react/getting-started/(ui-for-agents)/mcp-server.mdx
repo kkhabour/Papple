@@ -1,21 +1,21 @@
 ---
 title: MCP Server
-description: Access HeroUI v3 documentation directly in your AI assistant
+description: Access Papple v3 documentation directly in your AI assistant
 ---
 
-The HeroUI MCP Server gives AI assistants direct access to HeroUI v3 component documentation, making it easier to build with HeroUI in AI-powered development environments.
+The Papple MCP Server gives AI assistants direct access to Papple v3 component documentation, making it easier to build with Papple in AI-powered development environments.
 
 <DocsImage
   src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/hero-react-mcp-light-new-2.jpg"
   darkSrc="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/hero-react-mcp-dark-new.jpg"
-  alt="HeroUI v3 MCP Server"
+  alt="Papple v3 MCP Server"
 />
 
 
-The MCP server currently supports **@heroui/react v3** only and [stdio transport](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#stdio). Published at `@heroui/react-mcp` on npm. View the source code on [GitHub](https://github.com/heroui-inc/heroui-mcp).
+The MCP server currently supports **@papple/react v3** only and [stdio transport](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#stdio). Published at `@papple/react-mcp` on npm. View the source code on [GitHub](https://github.com/heroui-inc/heroui-mcp).
 
 <Callout>
-  As we add more components to HeroUI v3, they'll be available in the MCP server too.
+  As we add more components to Papple v3, they'll be available in the MCP server too.
 </Callout>
 
 ## Quick Setup
@@ -39,9 +39,9 @@ Or manually add to **Cursor Settings** → **Tools** → **MCP Servers**:
 ```json title=".cursor/mcp.json"
 {
   "mcpServers": {
-    "heroui-react": {
+    "papple-react": {
       "command": "npx",
-      "args": ["-y", "@heroui/react-mcp@latest"]
+      "args": ["-y", "@papple/react-mcp@latest"]
     }
   }
 }
@@ -54,7 +54,7 @@ Alternatively, add the following to your `~/.cursor/mcp.json` file. To learn mor
 Run this command in your terminal:
 
 ```bash
-claude mcp add heroui-react -- npx -y @heroui/react-mcp@latest
+claude mcp add papple-react -- npx -y @papple/react-mcp@latest
 ```
 
 Or manually add to your project's `.mcp.json` file:
@@ -62,28 +62,28 @@ Or manually add to your project's `.mcp.json` file:
 ```json title=".mcp.json"
 {
   "mcpServers": {
-    "heroui-react": {
+    "papple-react": {
       "command": "npx",
-      "args": ["-y", "@heroui/react-mcp@latest"]
+      "args": ["-y", "@papple/react-mcp@latest"]
     }
   }
 }
 ```
 
-After adding the configuration, restart Claude Code and run `/mcp` to see the HeroUI MCP server in the list. If you see **Connected**, you're ready to use it.
+After adding the configuration, restart Claude Code and run `/mcp` to see the Papple MCP server in the list. If you see **Connected**, you're ready to use it.
 
 See the [Claude Code MCP documentation](https://docs.claude.com/en/docs/claude-code/mcp) for more details.
 
 ### Windsurf
 
-Add the HeroUI server to your project's `.windsurf/mcp.json` configuration file:
+Add the Papple server to your project's `.windsurf/mcp.json` configuration file:
 
 ```json title=".windsurf/mcp.json"
 {
   "mcpServers": {
-    "heroui-react": {
+    "papple-react": {
       "command": "npx",
-      "args": ["-y", "@heroui/react-mcp@latest"]
+      "args": ["-y", "@papple/react-mcp@latest"]
     }
   }
 }
@@ -95,52 +95,52 @@ See the [Windsurf MCP documentation](https://docs.windsurf.com/windsurf/cascade/
 
 ### Zed
 
-Add the HeroUI server to your `settings.json` configuration file. Open settings via Command Palette (`zed: open settings`) or use `Cmd-,` (Mac) / `Ctrl-,` (Linux):
+Add the Papple server to your `settings.json` configuration file. Open settings via Command Palette (`zed: open settings`) or use `Cmd-,` (Mac) / `Ctrl-,` (Linux):
 
 ```json title="settings.json"
 {
   "context_servers": {
-    "heroui-react": {
+    "papple-react": {
       "command": "npx",
-      "args": ["-y", "@heroui/react-mcp@latest"],
+      "args": ["-y", "@papple/react-mcp@latest"],
       "env": {}
     }
   }
 }
 ```
 
-After adding the configuration, restart Zed and open the Agent Panel settings view. Check that the indicator dot next to the heroui server is green with "Server is active" tooltip.
+After adding the configuration, restart Zed and open the Agent Panel settings view. Check that the indicator dot next to the papple server is green with "Server is active" tooltip.
 
 See the [Zed MCP documentation](https://zed.dev/docs/ai/mcp) for more details.
 
 ### VS Code
 
-To configure MCP in VS Code with GitHub Copilot, add the HeroUI server to your project's `.vscode/mcp.json` configuration file:
+To configure MCP in VS Code with GitHub Copilot, add the Papple server to your project's `.vscode/mcp.json` configuration file:
 
 ```json title=".vscode/mcp.json"
 {
   "servers": {
-    "heroui-react": {
+    "papple-react": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@heroui/react-mcp@latest"]
+      "args": ["-y", "@papple/react-mcp@latest"]
     }
   }
 }
 ```
 
-After adding the configuration, open `.vscode/mcp.json` and click **Start** next to the heroui-react server.
+After adding the configuration, open `.vscode/mcp.json` and click **Start** next to the papple-react server.
 
 See the [VS Code MCP documentation](https://code.visualstudio.com/docs/copilot/customization/mcp-servers) for more details.
 
 ### Codex
 
-Add the HeroUI server to your `~/.codex/config.toml` (or a project-scoped `.codex/config.toml`):
+Add the Papple server to your `~/.codex/config.toml` (or a project-scoped `.codex/config.toml`):
 
 ```toml title="config.toml"
-[mcp_servers.heroui-react]
+[mcp_servers.papple-react]
 command = "npx"
-args = ["-y", "@heroui/react-mcp@latest"]
+args = ["-y", "@papple/react-mcp@latest"]
 ```
 
 After adding the configuration, restart Codex and run `/mcp` in the TUI to verify the server is active.
@@ -149,15 +149,15 @@ See the [Codex MCP documentation](https://developers.openai.com/codex/mcp) for m
 
 ### OpenCode
 
-Add the HeroUI server to your project's `opencode.json` configuration file:
+Add the Papple server to your project's `opencode.json` configuration file:
 
 ```json title="opencode.json"
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "heroui-react": {
+    "papple-react": {
       "type": "local",
-      "command": ["npx", "-y", "@heroui/react-mcp@latest"]
+      "command": ["npx", "-y", "@papple/react-mcp@latest"]
     }
   }
 }
@@ -171,8 +171,8 @@ See the [OpenCode MCP documentation](https://open-code.ai/docs/en/mcp-servers) f
 
 Once configured, ask your AI assistant questions like:
 
-- "Help me install HeroUI v3 in my Next.js/Vite/Astro app"
-- "Show me all HeroUI components"
+- "Help me install Papple v3 in my Next.js/Vite/Astro app"
+- "Show me all Papple components"
 - "What props does the Button component have?"
 - "Give me an example of using the Card component"
 - "Get the source code for the Button component"
@@ -181,10 +181,10 @@ Once configured, ask your AI assistant questions like:
 
 ### Automatic Updates
 
-The MCP server can help you upgrade to the latest HeroUI version:
+The MCP server can help you upgrade to the latest Papple version:
 
 ```bash
-"Hey Cursor, update HeroUI to the latest version"
+"Hey Cursor, update Papple to the latest version"
 ```
 
 Your AI assistant will automatically:
@@ -200,12 +200,12 @@ The MCP server provides these tools to AI assistants:
 
 | Tool | Description |
 |------|-------------|
-| `list_components` | List all available HeroUI v3 components |
+| `list_components` | List all available Papple v3 components |
 | `get_component_docs` | Get complete component documentation including anatomy, props, examples, and usage patterns for one or more components |
 | `get_component_source_code` | Access the React/TypeScript source code (.tsx files) for components |
 | `get_component_source_styles` | View the CSS styles (.css files) for components |
 | `get_theme_variables` | Access theme variables for colors, typography, spacing with light/dark mode support |
-| `get_docs` | Browse the full HeroUI v3 documentation including guides and principles (use path `/docs/react/getting-started/quick-start` for installation instructions) |
+| `get_docs` | Browse the full Papple v3 documentation including guides and principles (use path `/docs/react/getting-started/quick-start` for installation instructions) |
 
 
 ## Troubleshooting

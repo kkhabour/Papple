@@ -1,10 +1,10 @@
 "use client";
 
 import type {DOMRenderProps} from "../../utils/dom";
-import type {BadgeVariants} from "@heroui/styles";
+import type {BadgeVariants} from "@papple/styles";
 import type {ReactNode} from "react";
 
-import {badgeVariants} from "@heroui/styles";
+import {badgeVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 import {cx} from "tailwind-variants";
 
@@ -46,7 +46,7 @@ const BadgeAnchor = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-BadgeAnchor.displayName = "HeroUI.Badge.Anchor";
+BadgeAnchor.displayName = "Papple.Badge.Anchor";
 
 /* -------------------------------------------------------------------------------------------------
  * Badge Root
@@ -103,7 +103,7 @@ const BadgeRoot = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-BadgeRoot.displayName = "HeroUI.Badge";
+BadgeRoot.displayName = "Papple.Badge";
 
 /* -------------------------------------------------------------------------------------------------
  * Badge Label
@@ -133,7 +133,7 @@ const BadgeLabel = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-BadgeLabel.displayName = "HeroUI.Badge.Label";
+BadgeLabel.displayName = "Papple.Badge.Label";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

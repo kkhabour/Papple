@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
   if (!url) {
     return agentErrorResponse({
       code: "MISSING_PAGE_URL",
-      hint: "Add a HeroUI docs path, for example ?url=/docs/react/components/button.",
+      hint: "Add a Papple docs path, for example ?url=/docs/react/components/button.",
       message: "The url query parameter is required.",
       status: 400,
     });
@@ -33,8 +33,8 @@ export async function GET(request: NextRequest) {
   if (!page) {
     return agentErrorResponse({
       code: "PAGE_NOT_FOUND",
-      hint: "Use /api/agent/search to find a canonical HeroUI documentation URL.",
-      message: `No HeroUI documentation page was found for ${url}.`,
+      hint: "Use /api/agent/search to find a canonical Papple documentation URL.",
+      message: `No Papple documentation page was found for ${url}.`,
       status: 404,
     });
   }

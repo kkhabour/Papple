@@ -1,4 +1,4 @@
-import baseConfig from "@heroui/standard/eslint/base.mjs";
+import baseConfig from "@papple/standard/eslint/base.mjs";
 import {defineConfig} from "eslint/config";
 
 const config = defineConfig([

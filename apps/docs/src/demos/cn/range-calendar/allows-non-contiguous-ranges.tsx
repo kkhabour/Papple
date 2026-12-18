@@ -2,8 +2,8 @@
 
 import type {DateValue} from "@internationalized/date";
 
-import {Description, RangeCalendar} from "@heroui/react";
 import {getLocalTimeZone, today} from "@internationalized/date";
+import {Description, RangeCalendar} from "@papple/react";
 
 export function AllowsNonContiguousRanges() {
   const now = today(getLocalTimeZone());

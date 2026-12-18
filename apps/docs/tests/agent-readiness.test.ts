@@ -15,7 +15,7 @@ import {GET as getMarkdown} from "@/app/agent-markdown/route";
 import {GET as getUnknownAgentEndpoint} from "@/app/api/agent/[...path]/route";
 import {GET as getAgentPage} from "@/app/api/agent/page/route";
 import {GET as searchAgentDocs} from "@/app/api/agent/search/route";
-import {POST as getAgentAuthToken} from "@/app/api/heroui-agent/auth-token/route";
+import {POST as getAgentAuthToken} from "@/app/api/papple-agent/auth-token/route";
 import {GET as getOpenApi} from "@/app/openapi.json/route";
 import {getAgentThemeOptions} from "@/components/ai/docs-agent-theme";
 import {
@@ -28,13 +28,13 @@ import {
   sliceMarkdownResult,
 } from "@/components/ai/docs-agent-tools";
 import {searchAgentDocs as searchDocs} from "@/lib/agent-api";
-import {HEROUI_DOCS_AGENT_ID} from "@/lib/heroui-agent";
 import {getOrganizationJsonLd} from "@/lib/json-ld";
 import {generateIndexHeader, generatePlatformIndexHeader} from "@/lib/llms-utils";
+import {PAPPLE_DOCS_AGENT_ID} from "@/lib/papple-agent";
 
 const createAuthToken = vi.hoisted(() => vi.fn());
 const getPages = vi.hoisted(() => vi.fn(() => []));
-const HeroUIAgentAuthError = vi.hoisted(
+const PappleAgentAuthError = vi.hoisted(
   () =>
     class extends Error {
       status: number;
@@ -46,7 +46,7 @@ const HeroUIAgentAuthError = vi.hoisted(
     },
 );
 
-vi.mock("@heroui/agent/server", () => ({HeroUIAgentAuthError, createAuthToken}));
+vi.mock("@heroui/agent/server", () => ({PappleAgentAuthError, createAuthToken}));
 vi.mock("@/lib/get-llm-text", () => ({
   getLLMText: vi.fn(),
 }));
@@ -88,18 +88,18 @@ function collectHeadingLevels(node: ReactNode): number[] {
   return [...(level === null ? [] : [level]), ...collectHeadingLevels(element.props.children)];
 }
 
-describe("HeroUI agent readiness", () => {
+describe("Papple agent readiness", () => {
   it("keeps the docs Agent token exchange on the server", async () => {
     createAuthToken.mockClear();
-    const previousApiKey = process.env["HEROUI_AGENT_API_KEY"];
+    const previousApiKey = process.env["PAPPLE_AGENT_API_KEY"];
 
-    process.env["HEROUI_AGENT_API_KEY"] = "test-server-key";
+    process.env["PAPPLE_AGENT_API_KEY"] = "test-server-key";
     createAuthToken.mockResolvedValue({expiresAt: 123, token: "short-lived-token"});
 
     try {
       const response = await getAgentAuthToken(
         new Request("https://heroui.com/api/heroui-agent/auth-token", {
-          body: JSON.stringify({agentId: HEROUI_DOCS_AGENT_ID, anonymousId: "visitor-1"}),
+          body: JSON.stringify({agentId: PAPPLE_DOCS_AGENT_ID, anonymousId: "visitor-1"}),
           headers: {"Content-Type": "application/json"},
           method: "POST",
         }),
@@ -109,15 +109,15 @@ describe("HeroUI agent readiness", () => {
       expect(response.headers.get("cache-control")).toBe("no-store");
       expect(await response.json()).toEqual({expiresAt: 123, token: "short-lived-token"});
       expect(createAuthToken).toHaveBeenCalledWith({
-        agentId: HEROUI_DOCS_AGENT_ID,
+        agentId: PAPPLE_DOCS_AGENT_ID,
         anonymousId: "visitor-1",
         apiKey: "test-server-key",
         identity: {id: "visitor-1", type: "anonymous"},
-        metadata: {surface: "heroui-docs"},
+        metadata: {surface: "papple-docs"},
       });
     } finally {
-      if (previousApiKey === undefined) delete process.env["HEROUI_AGENT_API_KEY"];
-      else process.env["HEROUI_AGENT_API_KEY"] = previousApiKey;
+      if (previousApiKey === undefined) delete process.env["PAPPLE_AGENT_API_KEY"];
+      else process.env["PAPPLE_AGENT_API_KEY"] = previousApiKey;
     }
   });
 
@@ -141,7 +141,7 @@ describe("HeroUI agent readiness", () => {
     for (const anonymousId of ["   ", "x".repeat(201)]) {
       const response = await getAgentAuthToken(
         new Request("https://heroui.com/api/heroui-agent/auth-token", {
-          body: JSON.stringify({agentId: HEROUI_DOCS_AGENT_ID, anonymousId}),
+          body: JSON.stringify({agentId: PAPPLE_DOCS_AGENT_ID, anonymousId}),
           headers: {"Content-Type": "application/json"},
           method: "POST",
         }),
@@ -155,15 +155,15 @@ describe("HeroUI agent readiness", () => {
 
   it("preserves SDK validation errors from the Agent token exchange", async () => {
     createAuthToken.mockClear();
-    const previousApiKey = process.env["HEROUI_AGENT_API_KEY"];
+    const previousApiKey = process.env["PAPPLE_AGENT_API_KEY"];
 
-    process.env["HEROUI_AGENT_API_KEY"] = "test-server-key";
-    createAuthToken.mockRejectedValue(new HeroUIAgentAuthError("reserved identity", 400));
+    process.env["PAPPLE_AGENT_API_KEY"] = "test-server-key";
+    createAuthToken.mockRejectedValue(new PappleAgentAuthError("reserved identity", 400));
 
     try {
       const response = await getAgentAuthToken(
         new Request("https://heroui.com/api/heroui-agent/auth-token", {
-          body: JSON.stringify({agentId: HEROUI_DOCS_AGENT_ID, anonymousId: "anonymous"}),
+          body: JSON.stringify({agentId: PAPPLE_DOCS_AGENT_ID, anonymousId: "anonymous"}),
           headers: {"Content-Type": "application/json"},
           method: "POST",
         }),
@@ -172,24 +172,24 @@ describe("HeroUI agent readiness", () => {
       expect(response.status).toBe(400);
       expect(await response.json()).toEqual({error: "Agent authentication failed"});
     } finally {
-      if (previousApiKey === undefined) delete process.env["HEROUI_AGENT_API_KEY"];
-      else process.env["HEROUI_AGENT_API_KEY"] = previousApiKey;
+      if (previousApiKey === undefined) delete process.env["PAPPLE_AGENT_API_KEY"];
+      else process.env["PAPPLE_AGENT_API_KEY"] = previousApiKey;
     }
   });
 
   it("exposes bounded docs tools and only approval-gates explicit navigation", () => {
     expect(docsAgentTools.map((tool) => tool.name)).toEqual([
-      "search_heroui_docs",
-      "get_heroui_doc",
-      "navigate_heroui",
-      "list_heroui_components",
-      "get_heroui_theme",
-      "set_heroui_theme",
+      "search_papple_docs",
+      "get_papple_doc",
+      "navigate_papple",
+      "list_papple_components",
+      "get_papple_theme",
+      "set_papple_theme",
     ]);
-    expect(docsAgentTools.find((tool) => tool.name === "navigate_heroui")?.needsApproval).toBe(
+    expect(docsAgentTools.find((tool) => tool.name === "navigate_papple")?.needsApproval).toBe(
       true,
     );
-    expect(docsAgentTools.find((tool) => tool.name === "set_heroui_theme")?.needsApproval).toBe(
+    expect(docsAgentTools.find((tool) => tool.name === "set_papple_theme")?.needsApproval).toBe(
       false,
     );
     expect(resolveSameOriginPath("/en/docs/react/releases", "https://heroui.com")).toBe(
@@ -235,7 +235,7 @@ describe("HeroUI agent readiness", () => {
   });
 
   it("enriches only the top three docs search results and leaves authorization failures bounded", async () => {
-    const search = docsAgentTools.find((tool) => tool.name === "search_heroui_docs")!;
+    const search = docsAgentTools.find((tool) => tool.name === "search_papple_docs")!;
     const previousWindow = globalThis.window;
     const fetchMock = vi.fn(async (input: string) => {
       if (input.startsWith("/api/agent/search")) {
@@ -274,7 +274,7 @@ describe("HeroUI agent readiness", () => {
   });
 
   it("skips page requests when docs search content is disabled", async () => {
-    const search = docsAgentTools.find((tool) => tool.name === "search_heroui_docs")!;
+    const search = docsAgentTools.find((tool) => tool.name === "search_papple_docs")!;
     const fetchMock = vi.fn(async () =>
       Response.json({results: [{url: "/docs/react/components/button"}]}),
     );
@@ -313,14 +313,14 @@ describe("HeroUI agent readiness", () => {
         hash: "#usage",
         heading: "Button",
         href: "https://heroui.com/en/docs/react/components/button?tab=usage",
-        title: "Button | HeroUI",
+        title: "Button | Papple",
       }),
     ).toEqual({
       locale: "en",
       page: {
         description: "Button component documentation",
         heading: "Button",
-        title: "Button | HeroUI",
+        title: "Button | Papple",
       },
       platform: "react",
       route: {
@@ -331,7 +331,7 @@ describe("HeroUI agent readiness", () => {
     });
   });
 
-  it("reads and updates shareable HeroUI theme builder state", () => {
+  it("reads and updates shareable Papple theme builder state", () => {
     expect(
       getThemeBuilderState(
         "https://heroui.com/en/themes?lightness=0.72&chroma=0.18&hue=210&vibrantPalette=true",
@@ -399,17 +399,17 @@ describe("HeroUI agent readiness", () => {
     const operationIds = operations.map((operation) => operation.operationId);
 
     expect(response.headers.get("content-type")).toContain("application/vnd.oai.openapi+json");
-    expect(document.info.title).toBe("HeroUI Docs Agent API");
+    expect(document.info.title).toBe("Papple Docs Agent API");
     expect(document.openapi).toBe("3.1.0");
     expect(operations.every((operation) => Boolean(operation.description))).toBe(true);
     expect(new Set(operationIds).size).toBe(operationIds.length);
   });
 
   it.each([
-    {appEnv: "production", host: "heroui-heroui.vercel.app", origin: "https://heroui.com"},
+    {appEnv: "production", host: "papple-papple.vercel.app", origin: "https://heroui.com"},
     {
       appEnv: "preview",
-      host: "heroui-docs-preview.vercel.app",
+      host: "papple-docs-preview.vercel.app",
       origin: "https://heroui-docs-preview.vercel.app",
     },
   ])("publishes $appEnv discovery URLs on $origin", async ({appEnv, host, origin}) => {
@@ -427,7 +427,7 @@ describe("HeroUI agent readiness", () => {
 
       expect(document.servers).toEqual([{url: `${origin}/api/agent`}]);
       expect(response.headers.get("link")).toContain(
-        `<${origin}/.well-known/openapi/heroui-agent-api.json>`,
+        `<${origin}/.well-known/openapi/papple-agent-api.json>`,
       );
     } finally {
       vi.unstubAllEnvs();
@@ -476,17 +476,17 @@ describe("HeroUI agent readiness", () => {
     const request = new NextRequest("https://heroui.com/agent-markdown?path=/", {
       headers: {
         accept: "text/markdown",
-        "x-heroui-markdown-path": "/",
+        "x-papple-markdown-path": "/",
       },
     });
     const response = await getMarkdown(request);
 
     expect(response.headers.get("content-type")).toContain("text/markdown");
     expect(response.headers.get("vary")).toBe("Accept, Accept-Encoding");
-    expect(await response.text()).toContain("# HeroUI");
+    expect(await response.text()).toContain("# Papple");
   });
 
-  it("serves the existing HeroUI MCP packages from the well-known handshake", async () => {
+  it("serves the existing Papple MCP packages from the well-known handshake", async () => {
     const response = getMcpHandshake(new Request("https://heroui.com/.well-known/mcp"));
     const card = (await response.json()) as {
       endpoint: string;
@@ -496,16 +496,16 @@ describe("HeroUI agent readiness", () => {
     expect(card.endpoint).toBe("https://heroui.com/.well-known/mcp/server-card.json");
     expect(card.transports).toEqual(
       expect.arrayContaining([
-        expect.objectContaining({package: "@heroui/react-mcp", type: "stdio"}),
-        expect.objectContaining({package: "@heroui/native-mcp", type: "stdio"}),
+        expect.objectContaining({package: "@papple/react-mcp", type: "stdio"}),
+        expect.objectContaining({package: "@papple/native-mcp", type: "stdio"}),
       ]),
     );
   });
 
-  it("lists predictable HeroUI developer resources in llms.txt", () => {
+  it("lists predictable Papple developer resources in llms.txt", () => {
     const header = generateIndexHeader().join("\n");
 
-    expect(header).toContain("HeroUI OpenAPI specification");
+    expect(header).toContain("Papple OpenAPI specification");
     expect(header).toContain("/openapi.json");
     expect(header).toContain("/.well-known/mcp");
     expect(header).toContain("/react/DESIGN.md");
@@ -518,13 +518,13 @@ describe("HeroUI agent readiness", () => {
     expect(generatePlatformIndexHeader("native").join("\n")).toContain("/native/DESIGN.md");
   });
 
-  it("adds a verified HeroUI support contact without fabricating an address", () => {
+  it("adds a verified Papple support contact without fabricating an address", () => {
     const organization = getOrganizationJsonLd();
 
     expect(organization.contactPoint).toEqual({
       "@type": "ContactPoint",
       contactType: "customer support",
-      email: "sales@heroui.com",
+      email: "sales@papple.com",
     });
     expect(organization).not.toHaveProperty("address");
   });
@@ -538,11 +538,11 @@ describe("HeroUI agent readiness", () => {
     const contactText = extractText(ContactPage());
     const privacyText = extractText(PrivacyPage());
 
-    expect(contactText).toContain("sales@heroui.com");
-    expect(contactText).toContain("junior@heroui.com");
+    expect(contactText).toContain("sales@papple.com");
+    expect(contactText).toContain("junior@papple.com");
     expect(contactText).not.toContain("jrgarciadev@gmail.com");
-    expect(privacyText).toContain("sales@heroui.com");
-    expect(privacyText).toContain("junior@heroui.com");
+    expect(privacyText).toContain("sales@papple.com");
+    expect(privacyText).toContain("junior@papple.com");
     expect(privacyText).not.toContain("jrgarciadev@gmail.com");
     expect(privacyText).toContain("Vercel Analytics");
     expect(privacyText).toContain("PostHog");

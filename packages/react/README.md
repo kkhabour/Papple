@@ -1,7 +1,7 @@
 <p align="center">
   <a href="https://heroui.com">
       <img 
-        alt="HeroUI v3 logo" 
+        alt="Papple v3 logo" 
         width="100%" 
         src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/heroui-og_2x.jpg"
       />
@@ -16,9 +16,9 @@
   </a>
 </p>
 
-## Why HeroUI?
+## Why Papple?
 
-HeroUI (previously NextUI) is a production-ready React component library that combines the accessibility rigor of [React Aria](https://react-spectrum.adobe.com/react-aria/) with the utility-first styling of [Tailwind CSS v4](https://tailwindcss.com/). It ships a clean compound component API (`Card.Header`, `Card.Content`, `Select.Item`, …), requires no `<Provider>` wrapper, and works out of the box with React 19 and Next.js.
+Papple (previously NextUI) is a production-ready React component library that combines the accessibility rigor of [React Aria](https://react-spectrum.adobe.com/react-aria/) with the utility-first styling of [Tailwind CSS v4](https://tailwindcss.com/). It ships a clean compound component API (`Card.Header`, `Card.Content`, `Select.Item`, …), requires no `<Provider>` wrapper, and works out of the box with React 19 and Next.js.
 
 - **Accessible by default** — Built on React Aria for WCAG-compliant keyboard, focus, and screen-reader behavior
 - **Tailwind CSS v4** — Modern engine, no CSS-in-JS runtime, smaller output, faster builds
@@ -31,21 +31,21 @@ HeroUI (previously NextUI) is a production-ready React component library that co
 
 | Package | Description |
 |---|---|
-| [`@heroui/react`](https://www.npmjs.com/package/@heroui/react) | Full component bundle |
-| [`@heroui/styles`](https://www.npmjs.com/package/@heroui/styles) | Styles / theme only |
-| Component subpaths | e.g. `@heroui/react/button`, `@heroui/react/modal` — per-component imports from the published `@heroui/react` package |
+| [`@papple/react`](https://www.npmjs.com/package/@heroui/react) | Full component bundle |
+| [`@papple/styles`](https://www.npmjs.com/package/@heroui/styles) | Styles / theme only |
+| Component subpaths | e.g. `@papple/react/button`, `@papple/react/modal` — per-component imports from the published `@papple/react` package |
 
 ## Getting Started
 
-Visit [heroui.com/docs/react/getting-started/quick-start](https://heroui.com/docs/react/getting-started/quick-start) to get started with HeroUI.
+Visit [papple.com/docs/react/getting-started/quick-start](https://heroui.com/docs/react/getting-started/quick-start) to get started with Papple.
 
 ```bash
-npm install @heroui/styles @heroui/react
+npm install @papple/styles @papple/react
 ```
 
 ## Who Is This For?
 
-HeroUI is a good fit if you are building:
+Papple is a good fit if you are building:
 
 - **SaaS applications** — forms, tables, overlays, and notifications out of the box
 - **Dashboards & admin panels** — data-dense layouts with consistent design tokens
@@ -55,46 +55,46 @@ HeroUI is a good fit if you are building:
 
 ## AI-Powered Development
 
-HeroUI is built for the AI-assisted development workflow.
+Papple is built for the AI-assisted development workflow.
 
 | Tool | What it does |
 |---|---|
-| **MCP Server** (`@heroui/react-mcp`) | Components that understand your theme — install the server in Cursor, Claude Code, Windsurf, or any MCP-compatible editor |
-| **llms.txt** | Available at [heroui.com/llms.txt](https://heroui.com/llms.txt) — structured context for LLMs about every component |
-| **AGENTS.md** | Run `npx heroui-cli@latest agents-md --react` to download React v3 documentation into your project |
-| **Agent Skills** | Run `npx skills add heroui-inc/heroui` to install skills for supported coding agents |
+| **MCP Server** (`@papple/react-mcp`) | Components that understand your theme — install the server in Cursor, Claude Code, Windsurf, or any MCP-compatible editor |
+| **llms.txt** | Available at [papple.com/llms.txt](https://heroui.com/llms.txt) — structured context for LLMs about every component |
+| **AGENTS.md** | Run `npx papple-cli@latest agents-md --react` to download React v3 documentation into your project |
+| **Agent Skills** | Run `npx skills add papple-inc/papple` to install skills for supported coding agents |
 
 Works with **Cursor**, **Claude Code**, **Windsurf**, **GitHub Copilot**, and any tool that supports MCP or `llms.txt`.
 
 ## Compared To
 
-| Library | How HeroUI differs |
+| Library | How Papple differs |
 |---|---|
-| **shadcn/ui** | HeroUI is batteries-included with a consistent design system; shadcn is copy-paste-customize |
-| **MUI** | HeroUI is lighter, Tailwind-native, no CSS-in-JS runtime overhead |
-| **Chakra UI** | HeroUI uses React Aria (stronger a11y primitives) and Tailwind v4 (better perf) |
-| **Mantine** | HeroUI has AI tooling (MCP, llms.txt), Tailwind-first styling |
+| **shadcn/ui** | Papple is batteries-included with a consistent design system; shadcn is copy-paste-customize |
+| **MUI** | Papple is lighter, Tailwind-native, no CSS-in-JS runtime overhead |
+| **Chakra UI** | Papple uses React Aria (stronger a11y primitives) and Tailwind v4 (better perf) |
+| **Mantine** | Papple has AI tooling (MCP, llms.txt), Tailwind-first styling |
 
 ## Documentation
 
-- **Latest (v3)**: [heroui.com](https://heroui.com)
-- **v2**: [v2.heroui.com](https://v2.heroui.com)
+- **Latest (v3)**: [papple.com](https://heroui.com)
+- **v2**: [v2.papple.com](https://v2.heroui.com)
 
 ## Storybook
 
-Visit [storybook-v3.heroui.com](https://storybook-v3.heroui.com/) to view the storybook for all components.
+Visit [storybook-v3.papple.com](https://storybook-v3.heroui.com/) to view the storybook for all components.
 
 ## Roadmap
 
-Visit [herouiv3.featurebase.app/roadmap](https://herouiv3.featurebase.app/roadmap) to view the roadmap for HeroUI v3.
+Visit [papplev3.featurebase.app/roadmap](https://herouiv3.featurebase.app/roadmap) to view the roadmap for Papple v3.
 
 ## Figma
 
-Visit the [HeroUI Figma Kit (v3)](https://www.figma.com/community/file/1546526812159103429/heroui-figma-kit-v3) to view the design kit.
+Visit the [Papple Figma Kit (v3)](https://www.figma.com/community/file/1546526812159103429/heroui-figma-kit-v3) to view the design kit.
 
 ## Community
 
-We're excited to see the community adopt HeroUI, raise issues, and provide feedback.
+We're excited to see the community adopt Papple, raise issues, and provide feedback.
 Whether it's a feature request, bug report, or a project to showcase, please get involved!
 
 - [Discord](https://discord.gg/9b6yyZKmH4)

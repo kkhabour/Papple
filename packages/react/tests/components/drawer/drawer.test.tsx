@@ -1,6 +1,6 @@
 import type {CSSProperties} from "react";
 
-import {User, cleanup, render, runAllTimers, screen, setupUser} from "@heroui/testing/helpers";
+import {User, cleanup, render, runAllTimers, screen, setupUser} from "@papple/testing/helpers";
 
 import {Button} from "@/components/button";
 import {Drawer} from "@/components/drawer";

@@ -2,10 +2,10 @@
 
 import type {KbdKey} from "./kbd.constants";
 import type {DOMRenderProps} from "../../utils/dom";
-import type {KbdVariants} from "@heroui/styles";
+import type {KbdVariants} from "@papple/styles";
 import type {ReactNode} from "react";
 
-import {kbdVariants} from "@heroui/styles";
+import {kbdVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 
 import {composeSlotClassName} from "../../utils/compose";
@@ -53,7 +53,7 @@ const KbdRoot = <E extends keyof React.JSX.IntrinsicElements = "kbd">({
   );
 };
 
-KbdRoot.displayName = "HeroUI.Kbd";
+KbdRoot.displayName = "Papple.Kbd";
 
 /* -------------------------------------------------------------------------------------------------
  * Kbd Abbr
@@ -85,7 +85,7 @@ const KbdAbbr = <E extends keyof React.JSX.IntrinsicElements = "abbr">({
   );
 };
 
-KbdAbbr.displayName = "HeroUI.Kbd.Abbr";
+KbdAbbr.displayName = "Papple.Kbd.Abbr";
 
 /* -------------------------------------------------------------------------------------------------
  * Kbd Content
@@ -111,7 +111,7 @@ const KbdContent = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-KbdContent.displayName = "HeroUI.Kbd.Content";
+KbdContent.displayName = "Papple.Kbd.Content";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

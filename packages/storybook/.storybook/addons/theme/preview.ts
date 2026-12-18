@@ -5,7 +5,7 @@ export {THEME_GLOBAL_TYPE_ID};
 export const themeGlobalType = {
   [THEME_GLOBAL_TYPE_ID]: {
     name: "Theme",
-    description: "HeroUI theme for components",
+    description: "Papple theme for components",
     defaultValue: DEFAULT_THEME,
     toolbar: {
       icon: "paintbrush",

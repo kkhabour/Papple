@@ -1,6 +1,6 @@
 "use client";
 
-import {Button, ComboBox, FieldError, Form, Input, Label, ListBox} from "@heroui/react";
+import {Button, ComboBox, FieldError, Form, Input, Label, ListBox} from "@papple/react";
 
 export function Required() {
   const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {

@@ -43,6 +43,6 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {colorFieldVariants} from "@heroui/styles";
+export {colorFieldVariants} from "@papple/styles";
 
-export type {ColorFieldVariants} from "@heroui/styles";
+export type {ColorFieldVariants} from "@papple/styles";

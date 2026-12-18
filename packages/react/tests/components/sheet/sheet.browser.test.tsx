@@ -1,5 +1,5 @@
-import {render} from "@heroui/testing/browser";
-import {isDocumentScrollLocked} from "@heroui/testing/helpers";
+import {render} from "@papple/testing/browser";
+import {isDocumentScrollLocked} from "@papple/testing/helpers";
 import {useEffect, useState} from "react";
 import {cdp, page, userEvent} from "vitest/browser";
 

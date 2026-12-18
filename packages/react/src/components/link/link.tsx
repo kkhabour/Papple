@@ -1,10 +1,10 @@
 "use client";
 
 import type {DOMRenderProps} from "../../utils/dom";
-import type {LinkVariants} from "@heroui/styles";
+import type {LinkVariants} from "@papple/styles";
 import type {ComponentPropsWithRef, ReactNode} from "react";
 
-import {linkVariants} from "@heroui/styles";
+import {linkVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 import {Link as LinkPrimitive} from "react-aria-components/Link";
 
@@ -44,7 +44,7 @@ const LinkRoot = ({children, className, ...props}: LinkRootProps) => {
   );
 };
 
-LinkRoot.displayName = "HeroUI.Link";
+LinkRoot.displayName = "Papple.Link";
 
 /* ------------------------------------------------------------------------------------------------
  * Link Icon
@@ -75,7 +75,7 @@ const LinkIcon = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-LinkIcon.displayName = "HeroUI.Link.Icon";
+LinkIcon.displayName = "Papple.Link.Icon";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

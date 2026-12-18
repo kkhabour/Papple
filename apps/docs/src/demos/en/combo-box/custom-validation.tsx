@@ -1,6 +1,6 @@
 "use client";
 
-import {Button, ComboBox, FieldError, Form, Input, Label, ListBox} from "@heroui/react";
+import {Button, ComboBox, FieldError, Form, Input, Label, ListBox} from "@papple/react";
 
 const animals = [
   {id: "aardvark", name: "Aardvark"},

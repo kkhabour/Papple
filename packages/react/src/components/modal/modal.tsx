@@ -3,12 +3,12 @@
 import type {UseOverlayStateProps, UseOverlayStateReturn} from "../../hooks/use-overlay-state";
 import type {DOMRenderProps} from "../../utils/dom";
 import type {SurfaceVariants} from "../surface";
-import type {ModalVariants} from "@heroui/styles";
+import type {ModalVariants} from "@papple/styles";
 import type {ComponentPropsWithRef, ReactNode} from "react";
 import type {Button as ButtonPrimitive} from "react-aria-components/Button";
 import type {DialogProps as DialogPrimitiveProps} from "react-aria-components/Dialog";
 
-import {modalVariants} from "@heroui/styles";
+import {modalVariants} from "@papple/styles";
 import {createContext, use, useMemo} from "react";
 import {mergeProps} from "react-aria/mergeProps";
 import {
@@ -70,7 +70,7 @@ const ModalRoot = ({children, state, ...props}: ModalRootProps) => {
   );
 };
 
-ModalRoot.displayName = "HeroUI.Modal";
+ModalRoot.displayName = "Papple.Modal";
 
 /* -------------------------------------------------------------------------------------------------
  * Modal Trigger
@@ -103,7 +103,7 @@ const ModalTrigger = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-ModalTrigger.displayName = "HeroUI.Modal.Trigger";
+ModalTrigger.displayName = "Papple.Modal.Trigger";
 
 /* -------------------------------------------------------------------------------------------------
  * Modal Backdrop
@@ -169,7 +169,7 @@ const ModalBackdrop = ({
   );
 };
 
-ModalBackdrop.displayName = "HeroUI.Modal.Backdrop";
+ModalBackdrop.displayName = "Papple.Modal.Backdrop";
 
 /* -------------------------------------------------------------------------------------------------
  * Modal Container
@@ -216,7 +216,7 @@ const ModalContainer = ({
   );
 };
 
-ModalContainer.displayName = "HeroUI.Modal.Container";
+ModalContainer.displayName = "Papple.Modal.Container";
 
 /* -------------------------------------------------------------------------------------------------
  * Modal Dialog
@@ -240,7 +240,7 @@ const ModalDialog = ({children, className, ...props}: ModalDialogProps) => {
   );
 };
 
-ModalDialog.displayName = "HeroUI.Modal.Dialog";
+ModalDialog.displayName = "Papple.Modal.Dialog";
 
 /* -------------------------------------------------------------------------------------------------
  * Modal Header
@@ -270,7 +270,7 @@ const ModalHeader = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-ModalHeader.displayName = "HeroUI.Modal.Header";
+ModalHeader.displayName = "Papple.Modal.Header";
 
 /* -------------------------------------------------------------------------------------------------
  * Modal Body
@@ -300,7 +300,7 @@ const ModalBody = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-ModalBody.displayName = "HeroUI.Modal.Body";
+ModalBody.displayName = "Papple.Modal.Body";
 
 /* -------------------------------------------------------------------------------------------------
  * Modal Footer
@@ -330,7 +330,7 @@ const ModalFooter = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-ModalFooter.displayName = "HeroUI.Modal.Footer";
+ModalFooter.displayName = "Papple.Modal.Footer";
 
 /* -------------------------------------------------------------------------------------------------
  * Modal Heading
@@ -352,7 +352,7 @@ const ModalHeading = ({children, className, ...props}: ModalHeadingProps) => {
   );
 };
 
-ModalHeading.displayName = "HeroUI.Modal.Heading";
+ModalHeading.displayName = "Papple.Modal.Heading";
 
 /* -------------------------------------------------------------------------------------------------
  * AlertDialog Icon
@@ -382,7 +382,7 @@ const ModalIcon = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-ModalIcon.displayName = "HeroUI.Modal.Icon";
+ModalIcon.displayName = "Papple.Modal.Icon";
 
 /* -------------------------------------------------------------------------------------------------
  * Modal Close Trigger
@@ -405,7 +405,7 @@ const ModalCloseTrigger = ({className, ...rest}: ModalCloseTriggerProps) => {
   );
 };
 
-ModalCloseTrigger.displayName = "HeroUI.Modal.CloseTrigger";
+ModalCloseTrigger.displayName = "Papple.Modal.CloseTrigger";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

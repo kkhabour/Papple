@@ -36,6 +36,6 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {fieldsetVariants} from "@heroui/styles";
+export {fieldsetVariants} from "@papple/styles";
 
-export type {FieldsetVariants} from "@heroui/styles";
+export type {FieldsetVariants} from "@papple/styles";

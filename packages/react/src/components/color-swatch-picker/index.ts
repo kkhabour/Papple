@@ -46,6 +46,6 @@ export type {
 /* -------------------------------------------------------------------------------------------------
 | * Variants
 | * -----------------------------------------------------------------------------------------------*/
-export {colorSwatchPickerVariants} from "@heroui/styles";
+export {colorSwatchPickerVariants} from "@papple/styles";
 
-export type {ColorSwatchPickerVariants} from "@heroui/styles";
+export type {ColorSwatchPickerVariants} from "@papple/styles";

@@ -1,10 +1,10 @@
 "use client";
 
 import type {SurfaceVariants} from "../surface";
-import type {DropdownVariants} from "@heroui/styles";
+import type {DropdownVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 
-import {dropdownVariants} from "@heroui/styles";
+import {dropdownVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 import {Button} from "react-aria-components/Button";
 import {
@@ -56,7 +56,7 @@ const DropdownRoot = ({children, ...props}: DropdownRootProps) => {
   );
 };
 
-DropdownRoot.displayName = "HeroUI.Dropdown";
+DropdownRoot.displayName = "Papple.Dropdown";
 
 /* -------------------------------------------------------------------------------------------------
  * Dropdown Trigger (Button wrapper)
@@ -77,7 +77,7 @@ const DropdownTrigger = ({children, className, ...props}: DropdownTriggerProps) 
   );
 };
 
-DropdownTrigger.displayName = "HeroUI.Dropdown.Trigger";
+DropdownTrigger.displayName = "Papple.Dropdown.Trigger";
 
 /* -------------------------------------------------------------------------------------------------
  * Dropdown Popover (Popover wrapper)
@@ -137,7 +137,7 @@ const DropdownPopover = ({
   );
 };
 
-DropdownPopover.displayName = "HeroUI.Dropdown.Popover";
+DropdownPopover.displayName = "Papple.Dropdown.Popover";
 
 /* -------------------------------------------------------------------------------------------------
  * Dropdown Menu (Menu wrapper)
@@ -160,7 +160,7 @@ function DropdownMenu<T extends object>({className, ...props}: DropdownMenuProps
   );
 }
 
-DropdownMenu.displayName = "HeroUI.Dropdown.Menu";
+DropdownMenu.displayName = "Papple.Dropdown.Menu";
 
 /* -------------------------------------------------------------------------------------------------
  * Dropdown Item (MenuItem wrapper)
@@ -171,7 +171,7 @@ const DropdownItem = (props: DropdownItemProps) => {
   return <MenuItemRoot {...props} />;
 };
 
-DropdownItem.displayName = "HeroUI.Dropdown.Item";
+DropdownItem.displayName = "Papple.Dropdown.Item";
 
 /* -------------------------------------------------------------------------------------------------
  * Dropdown Submenu Indicator (MenuItemSubmenuIndicator wrapper)
@@ -184,7 +184,7 @@ const DropdownSubmenuIndicator = (props: DropdownSubmenuIndicatorProps) => {
   return <MenuItemSubmenuIndicator {...props} />;
 };
 
-DropdownSubmenuIndicator.displayName = "HeroUI.Dropdown.SubmenuIndicator";
+DropdownSubmenuIndicator.displayName = "Papple.Dropdown.SubmenuIndicator";
 
 /* -------------------------------------------------------------------------------------------------
  * Dropdown Submenu Trigger
@@ -201,7 +201,7 @@ const DropdownSubmenuTrigger = ({children, ...props}: DropdownSubmenuTriggerProp
   );
 };
 
-DropdownSubmenuTrigger.displayName = "HeroUI.Dropdown.SubmenuTrigger";
+DropdownSubmenuTrigger.displayName = "Papple.Dropdown.SubmenuTrigger";
 
 /* -------------------------------------------------------------------------------------------------
  * Dropdown Item Indicator (MenuItemIndicator wrapper)
@@ -212,7 +212,7 @@ const DropdownItemIndicator = (props: DropdownItemIndicatorProps) => {
   return <MenuItemIndicator {...props} />;
 };
 
-DropdownItemIndicator.displayName = "HeroUI.Dropdown.ItemIndicator";
+DropdownItemIndicator.displayName = "Papple.Dropdown.ItemIndicator";
 
 /* -------------------------------------------------------------------------------------------------
  * Dropdown Section (MenuSection wrapper)
@@ -223,7 +223,7 @@ const DropdownSection = (props: DropdownSectionProps) => {
   return <MenuSectionRoot {...props} />;
 };
 
-DropdownSection.displayName = "HeroUI.Dropdown.Section";
+DropdownSection.displayName = "Papple.Dropdown.Section";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

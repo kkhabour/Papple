@@ -1,10 +1,10 @@
 "use client";
 
 import type {DOMRenderProps} from "../../utils/dom";
-import type {PaginationVariants} from "@heroui/styles";
+import type {PaginationVariants} from "@papple/styles";
 import type {ComponentPropsWithRef, ReactNode} from "react";
 
-import {paginationVariants} from "@heroui/styles";
+import {paginationVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 import {Button as ButtonPrimitive} from "react-aria-components/Button";
 
@@ -58,7 +58,7 @@ const PaginationRoot = <E extends keyof React.JSX.IntrinsicElements = "nav">({
   );
 };
 
-PaginationRoot.displayName = "HeroUI.Pagination";
+PaginationRoot.displayName = "Papple.Pagination";
 
 /* -------------------------------------------------------------------------------------------------
  * Pagination Summary
@@ -93,7 +93,7 @@ const PaginationSummary = <E extends keyof React.JSX.IntrinsicElements = "div">(
   );
 };
 
-PaginationSummary.displayName = "HeroUI.Pagination.Summary";
+PaginationSummary.displayName = "Papple.Pagination.Summary";
 
 /* -------------------------------------------------------------------------------------------------
  * Pagination Content
@@ -124,7 +124,7 @@ const PaginationContent = <E extends keyof React.JSX.IntrinsicElements = "ul">({
   );
 };
 
-PaginationContent.displayName = "HeroUI.Pagination.Content";
+PaginationContent.displayName = "Papple.Pagination.Content";
 
 /* -------------------------------------------------------------------------------------------------
  * Pagination Item
@@ -154,7 +154,7 @@ const PaginationItem = <E extends keyof React.JSX.IntrinsicElements = "li">({
   );
 };
 
-PaginationItem.displayName = "HeroUI.Pagination.Item";
+PaginationItem.displayName = "Papple.Pagination.Item";
 
 /* -------------------------------------------------------------------------------------------------
  * Pagination Link
@@ -181,7 +181,7 @@ const PaginationLink = ({children, className, isActive, ...props}: PaginationLin
   );
 };
 
-PaginationLink.displayName = "HeroUI.Pagination.Link";
+PaginationLink.displayName = "Papple.Pagination.Link";
 
 /* -------------------------------------------------------------------------------------------------
  * Pagination Previous
@@ -206,7 +206,7 @@ const PaginationPrevious = ({children, className, ...props}: PaginationPreviousP
   );
 };
 
-PaginationPrevious.displayName = "HeroUI.Pagination.Previous";
+PaginationPrevious.displayName = "Papple.Pagination.Previous";
 
 /* -------------------------------------------------------------------------------------------------
  * Pagination Previous Icon
@@ -236,7 +236,7 @@ const PaginationPreviousIcon = <E extends keyof React.JSX.IntrinsicElements = "s
   );
 };
 
-PaginationPreviousIcon.displayName = "HeroUI.Pagination.PreviousIcon";
+PaginationPreviousIcon.displayName = "Papple.Pagination.PreviousIcon";
 
 /* -------------------------------------------------------------------------------------------------
  * Pagination Next
@@ -261,7 +261,7 @@ const PaginationNext = ({children, className, ...props}: PaginationNextProps) =>
   );
 };
 
-PaginationNext.displayName = "HeroUI.Pagination.Next";
+PaginationNext.displayName = "Papple.Pagination.Next";
 
 /* -------------------------------------------------------------------------------------------------
  * Pagination Next Icon
@@ -291,7 +291,7 @@ const PaginationNextIcon = <E extends keyof React.JSX.IntrinsicElements = "span"
   );
 };
 
-PaginationNextIcon.displayName = "HeroUI.Pagination.NextIcon";
+PaginationNextIcon.displayName = "Papple.Pagination.NextIcon";
 
 /* -------------------------------------------------------------------------------------------------
  * Pagination Ellipsis
@@ -321,7 +321,7 @@ const PaginationEllipsis = <E extends keyof React.JSX.IntrinsicElements = "span"
   );
 };
 
-PaginationEllipsis.displayName = "HeroUI.Pagination.Ellipsis";
+PaginationEllipsis.displayName = "Papple.Pagination.Ellipsis";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

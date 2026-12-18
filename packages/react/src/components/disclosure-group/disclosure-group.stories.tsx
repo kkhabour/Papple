@@ -1,5 +1,5 @@
 import type {DisclosureGroupProps} from "./index";
-import type {ButtonProps} from "@heroui/react";
+import type {ButtonProps} from "@papple/react";
 import type {Meta} from "@storybook/react";
 import type {SVGProps} from "react";
 
@@ -45,7 +45,7 @@ const Template = (props: DisclosureGroupProps) => {
     <div className="w-full max-w-md">
       <div className="flex flex-col gap-4 rounded-3xl bg-surface p-4 shadow-surface">
         <DisclosureGroup {...props} expandedKeys={expandedKeys} onExpandedChange={setExpandedKeys}>
-          <Disclosure aria-label="Preview HeroUI Native" id="preview">
+          <Disclosure aria-label="Preview Papple Native" id="preview">
             <Disclosure.Heading>
               <Button
                 slot="trigger"
@@ -56,7 +56,7 @@ const Template = (props: DisclosureGroupProps) => {
               >
                 <div className="flex w-full items-center justify-start gap-2">
                   <Icon icon="gravity-ui:qr-code" />
-                  Preview HeroUI Native
+                  Preview Papple Native
                 </div>
                 <Disclosure.Indicator className="text-muted" />
               </Button>
@@ -64,7 +64,7 @@ const Template = (props: DisclosureGroupProps) => {
             <Disclosure.Content>
               <Disclosure.Body className="mx-2 flex flex-col items-center gap-2 p-4 text-center">
                 <p className="text-sm text-muted">
-                  Scan this QR code with your camera app to preview the HeroUI native components.
+                  Scan this QR code with your camera app to preview the Papple native components.
                 </p>
                 <img
                   alt="Expo Go QR Code"
@@ -81,7 +81,7 @@ const Template = (props: DisclosureGroupProps) => {
           </Disclosure>
           <Separator className="my-2" />
           <Disclosure id="download">
-            <Disclosure.Heading aria-label="Download HeroUI Native">
+            <Disclosure.Heading aria-label="Download Papple Native">
               <Button
                 slot="trigger"
                 variant={expandedKeys.has("download") ? "secondary" : "tertiary"}
@@ -91,7 +91,7 @@ const Template = (props: DisclosureGroupProps) => {
               >
                 <div className="flex w-full items-center justify-start gap-2">
                   <Icon icon="tabler:brand-apple-filled" />
-                  Download HeroUI Native
+                  Download Papple Native
                 </div>
                 <Disclosure.Indicator className="text-muted" />
               </Button>
@@ -99,7 +99,7 @@ const Template = (props: DisclosureGroupProps) => {
             <Disclosure.Content>
               <Disclosure.Body className="mx-2 flex flex-col items-center gap-2 p-4 text-center">
                 <p className="text-sm text-muted">
-                  Scan this QR code with your camera app to preview the HeroUI native components.
+                  Scan this QR code with your camera app to preview the Papple native components.
                 </p>
                 <img
                   alt="Expo Go QR Code"
@@ -134,7 +134,7 @@ const ControlledTemplate = (props: DisclosureGroupProps) => {
     <div className="w-full max-w-md">
       <div className="flex flex-col gap-4 rounded-3xl bg-surface p-4 shadow-surface">
         <div className="mb-2 flex items-center justify-between">
-          <h3 className="text-lg font-semibold">HeroUI Native</h3>
+          <h3 className="text-lg font-semibold">Papple Native</h3>
           <div className="flex gap-2">
             <Button
               aria-label="Previous disclosure"
@@ -157,7 +157,7 @@ const ControlledTemplate = (props: DisclosureGroupProps) => {
           </div>
         </div>
         <DisclosureGroup {...props} expandedKeys={expandedKeys} onExpandedChange={setExpandedKeys}>
-          <Disclosure aria-label="Preview HeroUI Native" id="preview">
+          <Disclosure aria-label="Preview Papple Native" id="preview">
             <Disclosure.Heading>
               <Button
                 slot="trigger"
@@ -168,7 +168,7 @@ const ControlledTemplate = (props: DisclosureGroupProps) => {
               >
                 <div className="flex w-full items-center justify-start gap-2">
                   <Icon icon="gravity-ui:qr-code" />
-                  Preview HeroUI Native
+                  Preview Papple Native
                 </div>
                 <Disclosure.Indicator className="text-muted" />
               </Button>
@@ -176,7 +176,7 @@ const ControlledTemplate = (props: DisclosureGroupProps) => {
             <Disclosure.Content>
               <Disclosure.Body className="mx-2 flex flex-col items-center gap-2 p-4 text-center">
                 <p className="text-sm text-muted">
-                  Scan this QR code with your camera app to preview the HeroUI native components.
+                  Scan this QR code with your camera app to preview the Papple native components.
                 </p>
                 <img
                   alt="Expo Go QR Code"
@@ -193,7 +193,7 @@ const ControlledTemplate = (props: DisclosureGroupProps) => {
           </Disclosure>
           <Separator className="my-2" />
           <Disclosure id="download">
-            <Disclosure.Heading aria-label="Download HeroUI Native">
+            <Disclosure.Heading aria-label="Download Papple Native">
               <Button
                 slot="trigger"
                 variant={expandedKeys.has("download") ? "secondary" : "tertiary"}
@@ -203,7 +203,7 @@ const ControlledTemplate = (props: DisclosureGroupProps) => {
               >
                 <div className="flex w-full items-center justify-start gap-2">
                   <Icon icon="tabler:brand-apple-filled" />
-                  Download HeroUI Native
+                  Download Papple Native
                 </div>
                 <Disclosure.Indicator className="text-muted" />
               </Button>
@@ -211,7 +211,7 @@ const ControlledTemplate = (props: DisclosureGroupProps) => {
             <Disclosure.Content>
               <Disclosure.Body className="mx-2 flex flex-col items-center gap-2 p-4 text-center">
                 <p className="text-sm text-muted">
-                  Scan this QR code with your camera app to preview the HeroUI native components.
+                  Scan this QR code with your camera app to preview the Papple native components.
                 </p>
                 <img
                   alt="Expo Go QR Code"

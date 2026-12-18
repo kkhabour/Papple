@@ -3,7 +3,7 @@
 import type {TagVariants} from "../tag";
 import type {ComponentPropsWithRef} from "react";
 
-import {tagGroupVariants} from "@heroui/styles";
+import {tagGroupVariants} from "@papple/styles";
 import React, {createContext, use, useMemo} from "react";
 import {
   TagGroup as TagGroupPrimitive,
@@ -47,7 +47,7 @@ const TagGroupRoot = ({children, className, size, variant, ...restProps}: TagGro
   );
 };
 
-TagGroupRoot.displayName = "HeroUI.TagGroup";
+TagGroupRoot.displayName = "Papple.TagGroup";
 
 /* -------------------------------------------------------------------------------------------------
  * TagGroup List
@@ -72,7 +72,7 @@ const TagGroupList = <T extends object>({
   );
 };
 
-TagGroupList.displayName = "HeroUI.TagGroup.List";
+TagGroupList.displayName = "Papple.TagGroup.List";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

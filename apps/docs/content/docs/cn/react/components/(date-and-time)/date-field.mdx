@@ -15,7 +15,7 @@ links:
 ## 组件结构
 
 ```tsx
-import {DateField, Label, Description, FieldError} from '@heroui/react';
+import {DateField, Label, Description, FieldError} from '@papple/react';
 
 export default () => (
   <DateField>
@@ -145,7 +145,7 @@ DateField 默认样式较轻量。覆盖 `.date-field` 类可自定义容器样�
 
 ## 样式参考
 
-HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
+Papple 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
 
 ### CSS 类
 
@@ -237,20 +237,20 @@ DateField 继承 React Aria [DateField](https://react-aria.adobe.com/DateField.m
 
 DateField 与以下独立组件配合使用，请分别导入并直接使用：
 
-- **Label** – 来自 `@heroui/react` 的字段标签
+- **Label** – 来自 `@papple/react` 的字段标签
 - **DateField.Group** – 日期输入分组（详见下文）
-- **DateField.Input** – 来自 `@heroui/react` 的分段位编辑输入
+- **DateField.Input** – 来自 `@papple/react` 的分段位编辑输入
 - **DateField.InputContainer** – 可横向滚动的容器，用于组合多个输入（例如开始/结束范围）
 - **DateField.Segment** – 单个日期段位（年、月、日等）
 - **DateField.Prefix** / **DateField.Suffix** – 输入组的前缀与后缀插槽
-- **Description** – 来自 `@heroui/react` 的辅助说明
-- **FieldError** – 来自 `@heroui/react` 的校验错误信息
+- **Description** – 来自 `@papple/react` 的辅助说明
+- **FieldError** – 来自 `@papple/react` 的校验错误信息
 
 这些组件各自有独立的 props API。在 DateField 中直接组合使用：
 
 ```tsx
 import {parseDate} from '@internationalized/date';
-import {DateField, Label, Description, FieldError} from '@heroui/react';
+import {DateField, Label, Description, FieldError} from '@papple/react';
 
 <DateField
   isRequired

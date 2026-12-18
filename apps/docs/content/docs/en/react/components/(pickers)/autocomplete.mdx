@@ -15,7 +15,7 @@ links:
 ## Anatomy
 
 ```tsx
-import {Autocomplete, Label, Description, SearchField, ListBox} from "@heroui/react";
+import {Autocomplete, Label, Description, SearchField, ListBox} from "@papple/react";
 
 export default () => (
   <Autocomplete>
@@ -214,7 +214,7 @@ To customize the Autocomplete component classes, you can use the `@layer compone
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
+Papple follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
 ### CSS Classes
 
@@ -330,7 +330,7 @@ The component supports both CSS pseudo-classes and data attributes for flexibili
 The `useFilter` hook from React Aria provides filtering functions for autocomplete functionality.
 
 ```tsx
-import {useFilter} from "@heroui/react";
+import {useFilter} from "@papple/react";
 
 const {contains} = useFilter({sensitivity: "base"});
 

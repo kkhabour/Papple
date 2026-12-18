@@ -1,7 +1,7 @@
 ---
-name: HeroUI Native Default Theme
-library: heroui-native
-styles: heroui-native/styles
+name: Papple Native Default Theme
+library: papple-native
+styles: papple-native/styles
 platforms:
   - ios
   - android
@@ -11,33 +11,33 @@ modes:
 source: "https://github.com/heroui-inc/heroui-native/blob/main/src/styles/variables.css"
 ---
 
-# HeroUI Native Default Theme
+# Papple Native Default Theme
 
-Use this file as the visual implementation contract when building a mobile product with HeroUI Native. It describes the default theme for designers and coding agents. The installed HeroUI Native styles remain the source of truth.
+Use this file as the visual implementation contract when building a mobile product with Papple Native. It describes the default theme for designers and coding agents. The installed Papple Native styles remain the source of truth.
 
 ## Setup
 
-HeroUI Native uses Tailwind CSS v4 through Uniwind. Import the library styles in the app's CSS entry:
+Papple Native uses Tailwind CSS v4 through Uniwind. Import the library styles in the app's CSS entry:
 
 ```css
 @import "tailwindcss";
 @import "uniwind";
-@import "heroui-native/styles";
+@import "papple-native/styles";
 ```
 
 Wrap the app so gesture-driven components, portals, safe areas, animation settings, and toasts work correctly:
 
 ```tsx
-import {HeroUINativeProvider} from "heroui-native";
+import {PappleNativeProvider} from "papple-native";
 import {View} from "react-native";
 import {GestureHandlerRootView} from "react-native-gesture-handler";
 
 export default function App() {
   return (
     <GestureHandlerRootView style={{flex: 1}}>
-      <HeroUINativeProvider>
+      <PappleNativeProvider>
         <View className="flex-1 bg-background">{/* App content */}</View>
-      </HeroUINativeProvider>
+      </PappleNativeProvider>
     </GestureHandlerRootView>
   );
 }
@@ -50,13 +50,13 @@ Uniwind selects light or dark mode from the system preference and supports manua
 - Build calm, focused mobile interfaces with a clear content hierarchy.
 - Prefer spacing, typography, and surface levels over decoration.
 - Use one strong accent for primary actions and reserve status colors for meaning.
-- Compose interfaces from HeroUI Native components before creating custom primitives.
+- Compose interfaces from Papple Native components before creating custom primitives.
 - Design for touch, safe areas, the on-screen keyboard, and platform accessibility.
 - Let semantic tokens adapt the same component code between light and dark modes.
 
 ## Colors
 
-Use semantic HeroUI Native tokens and Uniwind utilities in product code. Raw values are included for design handoff and visual QA only. Do not branch component code by color mode.
+Use semantic Papple Native tokens and Uniwind utilities in product code. Raw values are included for design handoff and visual QA only. Do not branch component code by color mode.
 
 | Role | Uniwind utilities | CSS variables | Light | Dark | Purpose |
 | --- | --- | --- | --- | --- | --- |
@@ -80,7 +80,7 @@ Hover, focus, soft, inverse, and secondary or tertiary border colors are derived
 
 ## Typography
 
-HeroUI Native text is rendered through React Native text primitives and respects the provider's font-scaling configuration.
+Papple Native text is rendered through React Native text primitives and respects the provider's font-scaling configuration.
 
 - React Native text styles do not inherit from `View` or `Pressable`. Apply typography and text-color utilities directly to text-based parts such as `Button.Label`, `Card.Title`, and `Card.Description`.
 - Style a component's root for layout, background, border, and spacing; style its text slot separately for color, font family, weight, size, line height, and alignment.
@@ -91,7 +91,7 @@ HeroUI Native text is rendered through React Native text primitives and respects
 
 ## Layout
 
-HeroUI Native uses Tailwind spacing utilities through Uniwind rather than a HeroUI-specific spacing token.
+Papple Native uses Tailwind spacing utilities through Uniwind rather than a Papple-specific spacing token.
 
 - Design the unprefixed layout for narrow phone screens. Add Uniwind breakpoint variants only when adapting for tablets, foldables, landscape layouts, or other wide windows; phone-only screens may not need breakpoints.
 - Respect safe-area insets for screen edges, floating controls, sheets, and toasts.
@@ -123,17 +123,17 @@ Use the scale consistently. Inner media and nested surfaces should have a visibl
 - Use `shadow-overlay` for floating layers such as dialogs, menus, popovers, and sheets.
 - Use `shadow-field` when the field component applies it.
 - Dark mode intentionally removes surface and field shadows and gives overlays a subtle inset edge.
-- Do not stack custom shadows on HeroUI Native components that already provide elevation.
+- Do not stack custom shadows on Papple Native components that already provide elevation.
 
 ## Components
 
 - **Buttons:** Use semantic variants. `primary` is the main action, `secondary` is an alternative, `tertiary` is dismissive or low emphasis, `outline` is a bordered low-emphasis action, `ghost` is an unbordered low-emphasis action, `danger` is destructive, and `danger-soft` is a quieter destructive action. Put label styling on `Button.Label`, prefer one primary action per context, and reach for an existing variant instead of restyling a button.
 - **Cards and surfaces:** Use `Card`, `Surface`, and semantic surface utilities. Create hierarchy with surface levels and spacing before adding borders.
-- **Forms:** Use HeroUI Native field components so input, label, placeholder, validation, disabled, and keyboard behavior stay consistent.
+- **Forms:** Use Papple Native field components so input, label, placeholder, validation, disabled, and keyboard behavior stay consistent.
 - **Status:** Use success, warning, and danger only for their semantic meanings. Pair color with text or an accessibility label.
 - **Overlays:** Use the compound `Dialog`, `Popover`, `Menu`, `Select`, and `BottomSheet` APIs. Keep overlay content inside its portal and preserve the overlay, content, trigger, and close parts.
-- **Compound components:** Compose dot-notation parts such as `Accordion.Item`, `Tabs.Trigger`, and `Button.Label`. Use `asChild` when a HeroUI part must delegate to another pressable without an extra wrapper.
-- **Custom components:** Reuse exported `classNames` functions when custom primitives should visually match HeroUI Native.
+- **Compound components:** Compose dot-notation parts such as `Accordion.Item`, `Tabs.Trigger`, and `Button.Label`. Use `asChild` when a Papple part must delegate to another pressable without an extra wrapper.
+- **Custom components:** Reuse exported `classNames` functions when custom primitives should visually match Papple Native.
 
 ## Interaction and Accessibility
 
@@ -147,7 +147,7 @@ Use the scale consistently. Inner media and nested surfaces should have a visibl
 
 ## Motion
 
-HeroUI Native motion is implemented with React Native Reanimated and React Native Gesture Handler.
+Papple Native motion is implemented with React Native Reanimated and React Native Gesture Handler.
 
 - Customize built-in motion through a component's `animation` prop instead of overriding animated styles.
 - Animated styles and the React Native `style` prop take precedence over `className`.
@@ -157,7 +157,7 @@ HeroUI Native motion is implemented with React Native Reanimated and React Nativ
 
 ## Do
 
-- Use HeroUI Native components and documented variants before writing custom primitives.
+- Use Papple Native components and documented variants before writing custom primitives.
 - Use semantic tokens as implementation handles and raw values only for reference or migration.
 - Use the same token in light and dark modes and let Uniwind resolve the current value.
 - Design from a mobile-first baseline and verify both iOS and Android behavior.
@@ -167,7 +167,7 @@ HeroUI Native motion is implemented with React Native Reanimated and React Nativ
 
 ## Don't
 
-- Don't hardcode colors, shadows, or radii when a HeroUI Native token or Uniwind utility exists.
+- Don't hardcode colors, shadows, or radii when a Papple Native token or Uniwind utility exists.
 - Don't use raw neutral palette classes such as `gray-*` where a semantic surface or content token applies.
 - Don't place text styles only on a compound component's non-text root.
 - Don't replace `onPress`, gesture handling, portals, or accessibility behavior with web-oriented patterns.
@@ -186,4 +186,4 @@ HeroUI Native motion is implemented with React Native Reanimated and React Nativ
 - Theming: https://heroui.com/docs/native/getting-started/theming
 - Design principles: https://heroui.com/docs/native/getting-started/design-principles
 
-When this file and the installed package disagree, follow the installed HeroUI Native version and its styles.
+When this file and the installed package disagree, follow the installed Papple Native version and its styles.

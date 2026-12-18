@@ -7,10 +7,10 @@ export function getOrganizationJsonLd() {
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
-      email: "sales@heroui.com",
+      email: "sales@papple.com",
     },
     logo: "https://heroui.com/icons/favicon.svg",
-    name: "HeroUI",
+    name: "Papple",
     sameAs: [siteConfig.links.github, siteConfig.links.twitter, siteConfig.links.discord],
     url: "https://heroui.com",
   };
@@ -21,10 +21,10 @@ export function getWebSiteJsonLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     description: siteConfig.description,
-    name: "HeroUI",
+    name: "Papple",
     publisher: {
       "@type": "Organization",
-      name: "HeroUI",
+      name: "Papple",
     },
     url: "https://heroui.com",
   };
@@ -37,7 +37,7 @@ export function getSoftwareApplicationJsonLd() {
     applicationCategory: "DeveloperApplication",
     description: siteConfig.description,
     downloadUrl: "https://www.npmjs.com/package/@heroui/react",
-    name: "HeroUI",
+    name: "Papple",
     offers: {
       "@type": "Offer",
       price: "0",
@@ -82,7 +82,7 @@ export function getTechArticleJsonLd(params: {
         }
       : {
           "@type": "Organization",
-          name: "HeroUI",
+          name: "Papple",
         },
     description: params.description,
     headline: params.title,
@@ -96,7 +96,7 @@ export function getTechArticleJsonLd(params: {
         "@type": "ImageObject",
         url: "https://heroui.com/icons/favicon.svg",
       },
-      name: "HeroUI",
+      name: "Papple",
     },
     url: params.url,
     ...(params.datePublished && {datePublished: params.datePublished}),

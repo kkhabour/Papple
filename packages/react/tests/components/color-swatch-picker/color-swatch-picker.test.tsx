@@ -1,6 +1,6 @@
 import type {Color} from "react-aria-components";
 
-import {render, screen, setupUser} from "@heroui/testing/helpers";
+import {render, screen, setupUser} from "@papple/testing/helpers";
 
 import {ColorSwatchPicker} from "@/components/color-swatch-picker";
 

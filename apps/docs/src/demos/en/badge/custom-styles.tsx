@@ -1,4 +1,4 @@
-import {Avatar, Badge} from "@heroui/react";
+import {Avatar, Badge} from "@papple/react";
 
 export function CustomStyles() {
   return (

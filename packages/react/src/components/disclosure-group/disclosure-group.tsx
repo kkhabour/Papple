@@ -1,9 +1,9 @@
 "use client";
 
-import type {DisclosureGroupVariants} from "@heroui/styles";
+import type {DisclosureGroupVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 
-import {disclosureGroupVariants} from "@heroui/styles";
+import {disclosureGroupVariants} from "@papple/styles";
 import React, {createContext} from "react";
 import {DisclosureGroup as DisclosureGroupPrimitive} from "react-aria-components/DisclosureGroup";
 
@@ -42,7 +42,7 @@ const DisclosureGroupRoot = ({children, className, ...props}: DisclosureGroupRoo
   );
 };
 
-DisclosureGroupRoot.displayName = "HeroUI.DisclosureGroup";
+DisclosureGroupRoot.displayName = "Papple.DisclosureGroup";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

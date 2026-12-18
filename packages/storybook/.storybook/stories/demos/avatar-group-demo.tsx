@@ -1,4 +1,4 @@
-import {Avatar, AvatarGroup} from "@heroui/react";
+import {Avatar, AvatarGroup} from "@papple/react";
 import React from "react";
 
 const avatars = [

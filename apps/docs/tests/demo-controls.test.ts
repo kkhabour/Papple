@@ -25,9 +25,9 @@ const controls = {
 
 const source = `"use client";
 
-import type {ButtonProps} from "@heroui/react";
+import type {ButtonProps} from "@papple/react";
 
-import {Button} from "@heroui/react";
+import {Button} from "@papple/react";
 
 export function Basic(props: ButtonProps) {
   return <Button {...props} onPress={() => console.log("pressed")}>Click me</Button>;
@@ -39,7 +39,7 @@ describe("demo controls", () => {
     expect(renderDemoSource(source, controls, getInitialControlValues(controls))).toBe(
       `"use client";
 
-import {Button} from "@heroui/react";
+import {Button} from "@papple/react";
 
 export function Basic() {
   return <Button onPress={() => console.log("pressed")}>Click me</Button>;
@@ -80,7 +80,7 @@ export function Basic() {
 
   it("keeps imports that are still used", () => {
     const code = renderDemoSource(
-      `import {Input, type InputProps} from "@heroui/react";
+      `import {Input, type InputProps} from "@papple/react";
 
 export function Basic(props: InputProps) {
   const extra: InputProps = {};
@@ -91,7 +91,7 @@ export function Basic(props: InputProps) {
       {isInvalid: true},
     );
 
-    expect(code).toContain(`import {Input, type InputProps} from "@heroui/react";`);
+    expect(code).toContain(`import {Input, type InputProps} from "@papple/react";`);
     expect(code).toContain(`export function Basic() {`);
     expect(code).toContain(`<Input isInvalid {...extra} />`);
   });

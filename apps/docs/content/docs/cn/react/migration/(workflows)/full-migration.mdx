@@ -1,11 +1,11 @@
 ---
 title: 完全迁移
-description: 使用完整迁移方法将 HeroUI v2 迁移到 v3 的分步指南
+description: 使用完整迁移方法将 Papple v2 迁移到 v3 的分步指南
 ---
 
 ## 概述
 
-完全迁移是一种从 HeroUI v2 迁移到 v3 的结构化方法。此方法首先迁移所有组件代码，然后切换依赖关系，确保干净的过渡。
+完全迁移是一种从 Papple v2 迁移到 v3 的结构化方法。此方法首先迁移所有组件代码，然后切换依赖关系，确保干净的过渡。
 
 **重要：** 完全迁移意味着项目在迁移过程中将被破坏（v2 和 v3 不能共存）。在功能分支中工作以维护工作主分支。
 
@@ -62,35 +62,35 @@ v3 需要 React 19+。更新你的 React 版本：
   </Tab>
 </Tabs>
 
-**注意**：这些依赖项更新可以在切换 HeroUI 之前完成（不会破坏项目）。但是，HeroUI 包切换只能在所有组件代码迁移之后进行。
+**注意**：这些依赖项更新可以在切换 Papple 之前完成（不会破坏项目）。但是，Papple 包切换只能在所有组件代码迁移之后进行。
 
-#### 更新 HeroUI 包
+#### 更新 Papple 包
 
 **重要**：在迁移所有组件代码后执行此操作。删除 v2 软件包并安装 v3：
 
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
   <Tab value="npm">
     ```bash
-    npm uninstall @heroui/react @heroui/theme
-    npm install @heroui/styles @heroui/react
+    npm uninstall @papple/react @papple/theme
+    npm install @papple/styles @papple/react
     ```
   </Tab>
   <Tab value="pnpm">
     ```bash
-    pnpm remove @heroui/react @heroui/theme
-    pnpm add @heroui/styles @heroui/react
+    pnpm remove @papple/react @papple/theme
+    pnpm add @papple/styles @papple/react
     ```
   </Tab>
   <Tab value="yarn">
     ```bash
-    yarn remove @heroui/react @heroui/theme
-    yarn add @heroui/styles @heroui/react
+    yarn remove @papple/react @papple/theme
+    yarn add @papple/styles @papple/react
     ```
   </Tab>
   <Tab value="bun">
     ```bash
-    bun remove @heroui/react @heroui/theme
-    bun add @heroui/styles @heroui/react
+    bun remove @papple/react @papple/theme
+    bun add @papple/styles @papple/react
     ```
   </Tab>
 </Tabs>
@@ -161,21 +161,21 @@ v3 不再需要 Framer Motion：
 
 ```js
 // tailwind.config.js
-const {heroui} = require("@heroui/react");
+const {papple} = require("@papple/react");
 
 module.exports = {
   content: [
     "./src/**/*.{js,ts,jsx,tsx}",
-    "./node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}",
+    "./node_modules/@papple/theme/dist/**/*.{js,ts,jsx,tsx}",
   ],
-  plugins: [heroui()],
+  plugins: [papple()],
   // ... other config
 };
 ```
 
 **v3 配置：**
 
-删除`heroui()`来自 Tailwind 配置的插件。如果您仅将 Tailwind 用于 HeroUI 并且没有其他自定义，则可以删除`tailwind.config.js`完全。否则，保留该文件但删除 HeroUI 插件配置。
+删除`papple()`来自 Tailwind 配置的插件。如果您仅将 Tailwind 用于 Papple 并且没有其他自定义，则可以删除`tailwind.config.js`完全。否则，保留该文件但删除 Papple 插件配置。
 
 #### 更新 CSS 导入
 
@@ -193,11 +193,11 @@ module.exports = {
 ```css
 /* globals.css or main.css */
 @import "tailwindcss";
-@import "@heroui/styles"; /* [!code highlight]*/
+@import "@papple/styles"; /* [!code highlight]*/
 ```
 
 <Callout type="warning">
-  **重要提示：** 导入顺序很重要：先导入 `tailwindcss`，再导入 `@heroui/styles`。
+  **重要提示：** 导入顺序很重要：先导入 `tailwindcss`，再导入 `@papple/styles`。
 </Callout>
 
 #### 删除主题插件文件
@@ -210,9 +210,9 @@ rm hero.ts
 
 </section>
 
-<section id="step-3-remove-herouiprovider">
+<section id="step-3-remove-pappleprovider">
 
-### 第3步：删除HeroUIProvider
+### 第3步：删除PappleProvider
 
 v3 不需要 Provider 组件。从应用程序根目录中删除它。
 
@@ -220,13 +220,13 @@ v3 不需要 Provider 组件。从应用程序根目录中删除它。
 
 ```tsx
 // app.tsx or App.tsx
-import {HeroUIProvider} from "@heroui/react";
+import {PappleProvider} from "@papple/react";
 
 function App() {
   return (
-    <HeroUIProvider>
+    <PappleProvider>
       <YourApplication />
-    </HeroUIProvider>
+    </PappleProvider>
   );
 }
 ```
@@ -264,7 +264,7 @@ v3 删除了 Framer Motion 依赖性并以不同方式处理动画：
 
 ### 第 4 步：更换拆下的挂钩
 
-HeroUI v2 提供了组件挂钩（例如`useSwitch`, `useInput`, `useCheckbox`等）和实用程序挂钩，例如`useDisclosure`。 HeroUI v3 删除了大多数组件挂钩，转而使用复合组件，并替换了`useDisclosure`和`useOverlayState`.
+Papple v2 提供了组件挂钩（例如`useSwitch`, `useInput`, `useCheckbox`等）和实用程序挂钩，例如`useDisclosure`。 Papple v3 删除了大多数组件挂钩，转而使用复合组件，并替换了`useDisclosure`和`useOverlayState`.
 
 查看综合[Hooks 迁移指南](/docs/react/migration/hooks)为了：
 - 组件挂钩移除并迁移到复合组件
@@ -283,18 +283,18 @@ HeroUI v2 提供了组件挂钩（例如`useSwitch`, `useInput`, `useCheckbox`�
 
 ```tsx
 // Individual packages (if used)
-import {Button} from "@heroui/button";
-import {Card} from "@heroui/card";
+import {Button} from "@papple/button";
+import {Card} from "@papple/card";
 
 // Or from main package
-import {Button, Card} from "@heroui/react";
+import {Button, Card} from "@papple/react";
 ```
 
 **v3 导入：**
 
 ```tsx
 // All components from single package
-import {Button, Card} from "@heroui/react";
+import {Button, Card} from "@papple/react";
 ```
 
 #### TypeScript 注意事项
@@ -303,10 +303,10 @@ import {Button, Card} from "@heroui/react";
 
 ```tsx
 // Import types alongside components
-import {Button, type ButtonProps} from "@heroui/react";
+import {Button, type ButtonProps} from "@papple/react";
 
 // Compound component types are properly exported
-import {Checkbox, type CheckboxProps} from "@heroui/react";
+import {Checkbox, type CheckboxProps} from "@papple/react";
 
 // Type names may have changed - check component documentation
 type MyButtonProps = ButtonProps & {
@@ -347,11 +347,11 @@ type MyButtonProps = ButtonProps & {
 
 ```js
 // tailwind.config.js
-const {heroui} = require("@heroui/react");
+const {papple} = require("@papple/react");
 
 module.exports = {
   plugins: [
-    heroui({
+    papple({
       themes: {
         light: {
           colors: {
@@ -373,7 +373,7 @@ v3 使用 CSS 变量。在 CSS 中覆盖它们：
 ```css
 /* globals.css */
 @import "tailwindcss";
-@import "@heroui/styles";
+@import "@papple/styles";
 
 :root {
   --color-primary: /* your color */;
@@ -455,19 +455,19 @@ v3 使用 CSS 变量。在 CSS 中覆盖它们：
 
 ### 依赖关系
 - 将 React 更新至 v19+
-- 将 HeroUI 包更新到 v3（组件迁移后）
+- 将 Papple 包更新到 v3（组件迁移后）
 - 删除Framer Motion
 - 将 Tailwind CSS 更新至 v4
 
 ### 配置
-- 消除`heroui()`Tailwind 配置中的插件
+- 消除`papple()`Tailwind 配置中的插件
 - 更新 CSS 导入
 - 消除`hero.ts`文件（如果存在）
 
 ### 应用程序代码-组件迁移
-- 消除`HeroUIProvider`包装纸
+- 消除`PappleProvider`包装纸
 - 处理提供者道具迁移（路由器、区域设置、动画）
-- 将所有组件导入更新为`@heroui/react`
+- 将所有组件导入更新为`@papple/react`
 - 迁移重命名组件（Divider → Separator、Autocomplete → Combobox、NumberInput → NumberField）
 - 更新复合组件模式（复选框、单选、开关、卡片、模态等）
 - 更新组组件（ButtonGroup、CheckboxGroup、RadioGroup）

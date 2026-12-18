@@ -1,4 +1,4 @@
-import {render} from "@heroui/testing/browser";
+import {render} from "@papple/testing/browser";
 import {page, userEvent} from "vitest/browser";
 
 import {Button} from "@/components/button";
@@ -87,7 +87,7 @@ describe("Tooltip (browser)", () => {
     const tooltip = document.querySelector<HTMLElement>(".tooltip")!;
     const {animation, properties} = animatedProperties(tooltip);
 
-    expect(animation?.animationName).toMatch(/^heroui-overlay-enter-90/);
+    expect(animation?.animationName).toMatch(/^papple-overlay-enter-90/);
     expect(properties).toEqual(["opacity", "transform"]);
   });
 
@@ -115,7 +115,7 @@ describe("Tooltip (browser)", () => {
 
     const {animation, properties} = animatedProperties(tooltip);
 
-    expect(animation?.animationName).toBe("heroui-overlay-exit");
+    expect(animation?.animationName).toBe("papple-overlay-exit");
     expect(getComputedStyle(tooltip).animationFillMode).toBe("none");
     expect(properties).toEqual(["opacity", "transform"]);
   });

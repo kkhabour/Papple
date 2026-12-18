@@ -1,4 +1,4 @@
-# @heroui/styles
+# @papple/styles
 
 ## 3.0.1
 

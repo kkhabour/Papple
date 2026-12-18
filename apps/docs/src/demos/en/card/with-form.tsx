@@ -1,6 +1,6 @@
 "use client";
 
-import {Button, Card, Form, Input, Label, Link, TextField} from "@heroui/react";
+import {Button, Card, Form, Input, Label, Link, TextField} from "@papple/react";
 
 export function WithForm() {
   const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {

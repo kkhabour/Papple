@@ -1,10 +1,10 @@
 "use client";
 
-import type {ButtonProps} from "@heroui/react";
+import type {ButtonProps} from "@papple/react";
 import type {ComponentProps} from "react";
 
 import {useTranslations} from "@fuma-translate/react";
-import {Button, Kbd, Tooltip} from "@heroui/react";
+import {Button, Kbd, Tooltip} from "@papple/react";
 import {useSearchContext} from "fumadocs-ui/contexts/search";
 
 import {Search} from "@/components/fumadocs/ui/icons";

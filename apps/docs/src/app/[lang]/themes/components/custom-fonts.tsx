@@ -1,7 +1,7 @@
 "use client";
 
 import {ArrowLeft, Globe} from "@gravity-ui/icons";
-import {Button, Description, FieldError, InputGroup, Label, Link, TextField} from "@heroui/react";
+import {Button, Description, FieldError, InputGroup, Label, Link, TextField} from "@papple/react";
 import {useMemo, useState} from "react";
 
 import {useDictionary} from "@/hooks/use-dictionary";

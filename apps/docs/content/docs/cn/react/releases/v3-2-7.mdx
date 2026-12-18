@@ -9,7 +9,7 @@ github:
   <span className="text-sm text-muted">2026 年 10 月 28 日</span>
 </div>
 
-React Aria 升级：HeroUI 将 `react-aria-components` 升级至 `1.22.1`（`react-aria@3.53.1`）。全新 [Sheet](/docs/components/sheet) 组件提供可滑动浮层，支持四种放置方向、吸附点、嵌套 Sheet、受控状态、限定在视口内的分离式布局，以及协调拖动、滚动与 handle 关闭。[Slider](/docs/components/slider) 新增适用于水平、垂直、单值与范围控件的可组合步进指示点和刻度标签，同时降低组件渲染开销。无障碍改进新增装饰性 [Separator](/docs/components/separator) 支持，在日期选择器浮层中保留对话框名称，移除无效的地标与分组属性，并改进 Storybook 示例语义。本版本还让重新打开的浮层保持可见，并修复 Slider RTL 填充、Switch 滑块抖动、Tabs 水合时的指示器偏移、取消的 [Drawer](/docs/components/drawer) 拖动、残留的 [ScrollShadow](/docs/components/scroll-shadow) 边缘阴影、窄屏菜单、自动填充字段与 Toast 布局。
+React Aria 升级：Papple 将 `react-aria-components` 升级至 `1.22.1`（`react-aria@3.53.1`）。全新 [Sheet](/docs/components/sheet) 组件提供可滑动浮层，支持四种放置方向、吸附点、嵌套 Sheet、受控状态、限定在视口内的分离式布局，以及协调拖动、滚动与 handle 关闭。[Slider](/docs/components/slider) 新增适用于水平、垂直、单值与范围控件的可组合步进指示点和刻度标签，同时降低组件渲染开销。无障碍改进新增装饰性 [Separator](/docs/components/separator) 支持，在日期选择器浮层中保留对话框名称，移除无效的地标与分组属性，并改进 Storybook 示例语义。本版本还让重新打开的浮层保持可见，并修复 Slider RTL 填充、Switch 滑块抖动、Tabs 水合时的指示器偏移、取消的 [Drawer](/docs/components/drawer) 拖动、残留的 [ScrollShadow](/docs/components/scroll-shadow) 边缘阴影、窄屏菜单、自动填充字段与 Toast 布局。
 
 ## 安装
 
@@ -18,22 +18,22 @@ React Aria 升级：HeroUI 将 `react-aria-components` 升级至 `1.22.1`（`rea
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
   <Tab value="npm">
     ```bash
-    npm i @heroui/styles@latest @heroui/react@latest
+    npm i @papple/styles@latest @papple/react@latest
     ```
   </Tab>
   <Tab value="pnpm">
     ```bash
-    pnpm add @heroui/styles@latest @heroui/react@latest
+    pnpm add @papple/styles@latest @papple/react@latest
     ```
   </Tab>
   <Tab value="yarn">
     ```bash
-    yarn add @heroui/styles@latest @heroui/react@latest
+    yarn add @papple/styles@latest @papple/react@latest
     ```
   </Tab>
   <Tab value="bun">
     ```bash
-    bun add @heroui/styles@latest @heroui/react@latest
+    bun add @papple/styles@latest @papple/react@latest
     ```
   </Tab>
 </Tabs>
@@ -43,7 +43,7 @@ React Aria 升级：HeroUI 将 `react-aria-components` 升级至 `1.22.1`（`rea
 </Callout>
 
 <Callout type="info">
-  **正在使用 AI 助手？** 对它说「Hey Cursor，把 HeroUI 升级到最新版本」。它会自动对比版本并应用必要变更。了解更多请参阅 [HeroUI MCP 服务器](/docs/ui-for-agents/mcp-server)。
+  **正在使用 AI 助手？** 对它说「Hey Cursor，把 Papple 升级到最新版本」。它会自动对比版本并应用必要变更。了解更多请参阅 [Papple MCP 服务器](/docs/ui-for-agents/mcp-server)。
 </Callout>
 
 ## 依赖
@@ -88,7 +88,7 @@ React Aria 升级：HeroUI 将 `react-aria-components` 升级至 `1.22.1`（`rea
 
 - **Separator**：新增 `isDecorative`，用于纯视觉分隔线。装饰性分隔线使用呈现性语义并对辅助技术隐藏，同时保留视觉样式与自定义渲染支持 ([#6959](https://github.com/heroui-inc/heroui/pull/6959))。
 - **渲染性能**：静态类名不再经过 render prop 解析，并缓存变体输出与合并后的类名，同时将 children 直接传给 React Aria 原语。这在保留函数形式 `className` 与 children API 的同时，减少了按钮、表单、选择控件、浮层、日期与颜色输入、集合、导航和展示组件中的额外工作 ([#6947](https://github.com/heroui-inc/heroui/pull/6947))。
-- **displayName**：将组件各部分的 `displayName` 设为 `HeroUI.Component.SubPart`，并修正 7 个不一致的名称 ([#6879](https://github.com/heroui-inc/heroui/pull/6879))。
+- **displayName**：将组件各部分的 `displayName` 设为 `Papple.Component.SubPart`，并修正 7 个不一致的名称 ([#6879](https://github.com/heroui-inc/heroui/pull/6879))。
 - **EmptyState**：补上缺失的 `"use client"` 指令 ([#6879](https://github.com/heroui-inc/heroui/pull/6879))。
 
 ## 无障碍

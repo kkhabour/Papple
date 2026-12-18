@@ -1,6 +1,6 @@
 "use client";
 
-import {AlertDialog, Button} from "@heroui/react";
+import {AlertDialog, Button} from "@papple/react";
 
 export function Placements() {
   const placements = ["auto", "top", "center", "bottom"] as const;

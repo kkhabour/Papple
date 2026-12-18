@@ -2,7 +2,7 @@
 
 import type {ComponentPropsWithRef} from "react";
 
-import {headerVariants} from "@heroui/styles";
+import {headerVariants} from "@papple/styles";
 import {useMemo} from "react";
 import {Header as HeaderPrimitive} from "react-aria-components/Header";
 
@@ -21,7 +21,7 @@ const HeaderRoot = ({children, className, ...rest}: HeaderRootProps) => {
   );
 };
 
-HeaderRoot.displayName = "HeroUI.Header";
+HeaderRoot.displayName = "Papple.Header";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

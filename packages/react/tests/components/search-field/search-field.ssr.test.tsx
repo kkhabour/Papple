@@ -1,4 +1,4 @@
-import {ssrSmoke} from "@heroui/testing/helpers";
+import {ssrSmoke} from "@papple/testing/helpers";
 
 import {Label} from "@/components/label";
 import {SearchField} from "@/components/search-field";

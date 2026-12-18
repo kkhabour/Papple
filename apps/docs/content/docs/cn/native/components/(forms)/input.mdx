@@ -16,7 +16,7 @@ links:
 ## 导入
 
 ```tsx
-import { Input } from 'heroui-native';
+import { Input } from 'papple-native';
 ```
 
 ## 用法
@@ -26,7 +26,7 @@ import { Input } from 'heroui-native';
 `Input` 可单独使用，也可放在 `TextField` 内。
 
 ```tsx
-import { Input } from 'heroui-native';
+import { Input } from 'papple-native';
 
 <Input placeholder="请输入邮箱" />;
 ```
@@ -36,7 +36,7 @@ import { Input } from 'heroui-native';
 与 `TextField` 搭配形成完整表单结构。
 
 ```tsx
-import { Input, Label, TextField } from 'heroui-native';
+import { Input, Label, TextField } from 'papple-native';
 
 <TextField>
   <Label>邮箱</Label>
@@ -49,7 +49,7 @@ import { Input, Label, TextField } from 'heroui-native';
 非法时展示错误样式。
 
 ```tsx
-import { FieldError, Input, Label, TextField } from 'heroui-native';
+import { FieldError, Input, Label, TextField } from 'papple-native';
 
 <TextField isRequired isInvalid={true}>
   <Label>邮箱</Label>
@@ -63,7 +63,7 @@ import { FieldError, Input, Label, TextField } from 'heroui-native';
 在输入上覆盖上下文中的非法状态。
 
 ```tsx
-import { FieldError, Input, Label, TextField } from 'heroui-native';
+import { FieldError, Input, Label, TextField } from 'papple-native';
 
 <TextField isInvalid={true}>
   <Label isInvalid={false}>邮箱</Label>
@@ -77,7 +77,7 @@ import { FieldError, Input, Label, TextField } from 'heroui-native';
 禁用输入，阻止交互。
 
 ```tsx
-import { Input, Label, TextField } from 'heroui-native';
+import { Input, Label, TextField } from 'papple-native';
 
 <TextField isDisabled>
   <Label>禁用字段</Label>
@@ -90,7 +90,7 @@ import { Input, Label, TextField } from 'heroui-native';
 按场景使用不同视觉变体。`secondary` 变体使用半透明的 `--fill` 令牌，因此在页面与 Card 内都能保持相同的对比度。输入框在 Surface 内不会再自动切换变体；需要时请设置 `variant="secondary"`。
 
 ```tsx
-import { Input, Label, TextField } from 'heroui-native';
+import { Input, Label, TextField } from 'papple-native';
 
 <TextField>
   <Label>主要变体</Label>
@@ -108,7 +108,7 @@ import { Input, Label, TextField } from 'heroui-native';
 通过 `className` 自定义外观。
 
 ```tsx
-import { Input, Label, TextField } from 'heroui-native';
+import { Input, Label, TextField } from 'papple-native';
 
 <TextField>
   <Label>自定义样式</Label>
@@ -127,7 +127,7 @@ import { Input, Label, TextField } from 'heroui-native';
 
 ```tsx
 import { Ionicons } from '@expo/vector-icons';
-import { Description, Input, Label, TextField } from 'heroui-native';
+import { Description, Input, Label, TextField } from 'papple-native';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { withUniwind } from 'uniwind';

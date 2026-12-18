@@ -1,4 +1,4 @@
-import {Label, TextArea} from "@heroui/react";
+import {Label, TextArea} from "@papple/react";
 
 export function Rows() {
   return (

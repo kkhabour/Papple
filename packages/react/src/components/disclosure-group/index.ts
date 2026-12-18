@@ -27,9 +27,9 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {disclosureGroupVariants} from "@heroui/styles";
+export {disclosureGroupVariants} from "@papple/styles";
 
-export type {DisclosureGroupVariants} from "@heroui/styles";
+export type {DisclosureGroupVariants} from "@papple/styles";
 
 /* -------------------------------------------------------------------------------------------------
  * Hooks

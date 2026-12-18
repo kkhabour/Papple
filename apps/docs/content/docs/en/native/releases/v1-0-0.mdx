@@ -15,7 +15,7 @@ github:
   muted
 />
 
-HeroUI Native reaches v1.0.0: the first stable release, marking the library's graduation from beta and release candidate stages into a production-ready foundation for React Native apps. Alongside this milestone, the release includes the new LinkButton component, sub-menu conflict resolution, an optional `@gorhom/bottom-sheet` peer dependency, and improved type safety for `useThemeColor`.
+Papple Native reaches v1.0.0: the first stable release, marking the library's graduation from beta and release candidate stages into a production-ready foundation for React Native apps. Alongside this milestone, the release includes the new LinkButton component, sub-menu conflict resolution, an optional `@gorhom/bottom-sheet` peer dependency, and improved type safety for `useThemeColor`.
 
 ## Installation
 
@@ -24,28 +24,28 @@ Update to the latest version:
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
 <Tab value="npm">
   ```bash
-  npm i heroui-native
+  npm i papple-native
   ```
 </Tab>
 <Tab value="pnpm">
   ``` bash
-  pnpm add heroui-native
+  pnpm add papple-native
   ```
 </Tab>
 <Tab value="yarn">
   ```bash
-  yarn add heroui-native
+  yarn add papple-native
   ```
 </Tab>
 <Tab value="bun">
   ```bash
-  bun add heroui-native
+  bun add papple-native
   ```
 </Tab>
 </Tabs>
 
 <Callout type="info">
-  **Using AI assistants?** Simply prompt "Hey Cursor, update HeroUI Native to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [HeroUI Native MCP Server](/docs/native/getting-started/mcp-server).
+  **Using AI assistants?** Simply prompt "Hey Cursor, update Papple Native to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [Papple Native MCP Server](/docs/native/getting-started/mcp-server).
 </Callout>
 
 ## Try It on Your Device
@@ -76,7 +76,7 @@ The new [LinkButton](/docs/native/components/button) compound component renders 
 **Usage:**
 
 ```tsx
-import { LinkButton } from "heroui-native";
+import { LinkButton } from "papple-native";
 
 export function TermsLink() {
   return (
@@ -120,7 +120,7 @@ The `useThemeColor` hook now returns a `ThemeColorValue` branded type for single
 **New behavior:**
 
 ```tsx
-import { useThemeColor } from "heroui-native";
+import { useThemeColor } from "papple-native";
 
 // Correct: direct assignment
 const mutedColor = useThemeColor("muted");
@@ -140,7 +140,7 @@ The `useBottomSheetAwareHandlers` hook is now exported as a public API, giving c
 **Usage:**
 
 ```tsx
-import { useBottomSheetAwareHandlers, Input } from "heroui-native";
+import { useBottomSheetAwareHandlers, Input } from "papple-native";
 
 export function BottomSheetInput() {
   const { onFocus, onBlur } = useBottomSheetAwareHandlers();
@@ -164,7 +164,7 @@ The `isBottomSheetAware` prop has been removed from `Input` and `InputOTP`. Prev
 <Input isBottomSheetAware placeholder="Type here..." />
 
 // After
-import { useBottomSheetAwareHandlers } from "heroui-native";
+import { useBottomSheetAwareHandlers } from "papple-native";
 
 const { onFocus, onBlur } = useBottomSheetAwareHandlers();
 <Input onFocus={onFocus} onBlur={onBlur} placeholder="Type here..." />

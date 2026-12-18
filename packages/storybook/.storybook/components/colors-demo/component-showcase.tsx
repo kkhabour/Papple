@@ -1,4 +1,5 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
+import {Icon} from "@iconify/react";
 import {
   Alert,
   AlertDialog,
@@ -25,11 +26,10 @@ import {
   Surface,
   Switch,
   Tabs,
-} from "@heroui/react";
-import {Icon} from "@iconify/react";
+} from "@papple/react";
 import React from "react";
 
-import {HeroUILogo} from "../heroui-logo";
+import {PappleLogo} from "../papple-logo";
 
 export function ComponentShowcase({theme}: {theme: "light" | "dark"}) {
   return (
@@ -39,7 +39,7 @@ export function ComponentShowcase({theme}: {theme: "light" | "dark"}) {
         aria-label={`${theme} preview navigation`}
         className="flex flex-wrap items-end gap-4 border-b border-border px-4 pt-4 pb-3 text-sm font-medium @min-[448px]/preview:px-6"
       >
-        <HeroUILogo size={24} />
+        <PappleLogo size={24} />
         <a className="text-foreground hover:text-accent" href="#">
           Pricing
         </a>
@@ -59,7 +59,7 @@ export function ComponentShowcase({theme}: {theme: "light" | "dark"}) {
           <br />
         </h1>
         <p className="rounded-xl text-sm text-muted">
-          HeroUI is the modern UI library for web and mobile.
+          Papple is the modern UI library for web and mobile.
         </p>
         {/* Buttons */}
         <div className="flex flex-wrap gap-2">
@@ -602,7 +602,7 @@ export function ComponentShowcase({theme}: {theme: "light" | "dark"}) {
                       <Modal.Icon className="bg-accent-soft text-accent-soft-foreground">
                         <Icon className="size-5" icon="gravity-ui:rocket" />
                       </Modal.Icon>
-                      <Modal.Heading>Welcome to HeroUI</Modal.Heading>
+                      <Modal.Heading>Welcome to Papple</Modal.Heading>
                     </Modal.Header>
                     <Modal.Body>
                       <p className="text-sm text-muted">

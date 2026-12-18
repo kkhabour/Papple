@@ -15,7 +15,7 @@ import {
 } from "@/components/rac";
 
 describe("RAC re-exports", () => {
-  it("exposes Pressable, Focusable, and overlay/disclosure state contexts from HeroUI's react-aria-components instance", () => {
+  it("exposes Pressable, Focusable, and overlay/disclosure state contexts from Papple's react-aria-components instance", () => {
     expect(Pressable).toBe(RacPressable);
     expect(Focusable).toBe(RacFocusable);
     expect(OverlayTriggerStateContext).toBe(RacOverlayTriggerStateContext);

@@ -1,7 +1,7 @@
 "use client";
 
 import {HardDrive, Persons} from "@gravity-ui/icons";
-import {Button, toast} from "@heroui/react";
+import {Button, toast} from "@papple/react";
 
 export function Variants() {
   return (
@@ -17,7 +17,7 @@ export function Variants() {
                 onPress: () => toast.close(id),
                 variant: "tertiary",
               },
-              description: "Bob sent you an invitation to join HeroUI team",
+              description: "Bob sent you an invitation to join Papple team",
               indicator: <Persons />,
               variant: "default",
             });
@@ -48,7 +48,7 @@ export function Variants() {
                 className: "bg-success text-success-foreground",
                 onPress: () => toast.close(id),
               },
-              description: "You can continue using HeroUI Chat",
+              description: "You can continue using Papple Chat",
             });
           }}
         >

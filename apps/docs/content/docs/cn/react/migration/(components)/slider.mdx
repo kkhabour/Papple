@@ -1,10 +1,10 @@
 ---
 title: Slider
-description: Slider 从 HeroUI v2 到 v3 的迁移指南。
+description: Slider 从 Papple v2 到 v3 的迁移指南。
 ---
 
 <Callout type="info">
-  完整的 API 参考、样式指南与高级示例请参阅 [v3 Slider 文档](/docs/react/components/slider)。本指南只关注从 HeroUI v2 的迁移。
+  完整的 API 参考、样式指南与高级示例请参阅 [v3 Slider 文档](/docs/react/components/slider)。本指南只关注从 Papple v2 的迁移。
 </Callout>
 
 ## 结构变化
@@ -12,7 +12,7 @@ description: Slider 从 HeroUI v2 到 v3 的迁移指南。
 在 v2 中，Slider 是结构简单、通过 prop 配置的组件：
 
 ```tsx
-import { Slider } from "@heroui/react";
+import { Slider } from "@papple/react";
 
 export default function App() {
   return (
@@ -29,7 +29,7 @@ export default function App() {
 在 v3 中，Slider 改为复合组件：
 
 ```tsx
-import { Slider, Label } from "@heroui/react";
+import { Slider, Label } from "@papple/react";
 
 export default function App() {
   return (

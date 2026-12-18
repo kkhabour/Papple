@@ -1,6 +1,6 @@
 "use client";
 
-import {AlertDialog, Button} from "@heroui/react";
+import {AlertDialog, Button} from "@papple/react";
 
 export function BackdropVariants() {
   const variants = ["opaque", "blur", "transparent"] as const;

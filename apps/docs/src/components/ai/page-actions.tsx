@@ -1,6 +1,6 @@
 "use client";
 
-import type {Key} from "@heroui/react";
+import type {Key} from "@papple/react";
 
 import {
   ArrowUpRightFromSquare,
@@ -10,7 +10,7 @@ import {
   LogoMarkdown,
   Sparkles,
 } from "@gravity-ui/icons";
-import {Button, Description, Dropdown, Label} from "@heroui/react";
+import {Button, Description, Dropdown, Label} from "@papple/react";
 import {useCopyButton} from "fumadocs-ui/utils/use-copy-button";
 import {useMemo, useState} from "react";
 
@@ -145,14 +145,14 @@ export function PageActions({markdownUrl, prompt}: PageActionsProps) {
       },
       {
         description: actions.items.cursor.description,
-        href: "cursor://anysphere.cursor-deeplink/mcp/install?name=heroui-react&config=eyJjb21tYW5kIjoibnB4IC15IEBoZXJvdWkvcmVhY3QtbWNwQGxhdGVzdCJ9",
+        href: "cursor://anysphere.cursor-deeplink/mcp/install?name=papple-react&config=eyJjb21tYW5kIjoibnB4IC15IEBoZXJvdWkvcmVhY3QtbWNwQGxhdGVzdCJ9",
         icon: <CursorIcon size={16} />,
         key: "cursor",
         title: actions.items.cursor.title,
       },
       {
         description: actions.items.vscode.description,
-        href: "vscode:mcp/install?%7B%22name%22%3A%22heroui-react%22%2C%22type%22%3A%22stdio%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40heroui%2Freact-mcp%40latest%22%5D%7D",
+        href: "vscode:mcp/install?%7B%22name%22%3A%22papple-react%22%2C%22type%22%3A%22stdio%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40papple%2Freact-mcp%40latest%22%5D%7D",
         icon: <VSCodeIcon size={16} />,
         key: "vscode",
         title: actions.items.vscode.title,

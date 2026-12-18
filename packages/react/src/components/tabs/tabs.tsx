@@ -1,10 +1,10 @@
 "use client";
 
 import type {DOMRenderProps} from "../../utils/dom";
-import type {TabsVariants} from "@heroui/styles";
+import type {TabsVariants} from "@papple/styles";
 import type {ComponentPropsWithRef, ReactNode} from "react";
 
-import {tabsVariants} from "@heroui/styles";
+import {tabsVariants} from "@papple/styles";
 import React, {createContext, use, useCallback, useRef} from "react";
 import {SelectionIndicator as SelectionIndicatorPrimitive} from "react-aria-components/SelectionIndicator";
 import {
@@ -88,7 +88,7 @@ const TabsRoot = ({
   );
 };
 
-TabsRoot.displayName = "HeroUI.Tabs";
+TabsRoot.displayName = "Papple.Tabs";
 
 /* -------------------------------------------------------------------------------------------------
  * Tabs List Container
@@ -116,7 +116,7 @@ const TabListContainer = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-TabListContainer.displayName = "HeroUI.Tabs.ListContainer";
+TabListContainer.displayName = "Papple.Tabs.ListContainer";
 
 /* -------------------------------------------------------------------------------------------------
  * Tabs List
@@ -245,7 +245,7 @@ const TabList = ({children, className, ...props}: TabListProps) => {
   );
 };
 
-TabList.displayName = "HeroUI.Tabs.List";
+TabList.displayName = "Papple.Tabs.List";
 
 /* -------------------------------------------------------------------------------------------------
  * Tab
@@ -268,7 +268,7 @@ const Tab = ({children, className, ...props}: TabProps) => {
   );
 };
 
-Tab.displayName = "HeroUI.Tabs.Tab";
+Tab.displayName = "Papple.Tabs.Tab";
 
 /* -------------------------------------------------------------------------------------------------
  * Tab Indicator
@@ -290,7 +290,7 @@ const TabIndicator = ({className, ...props}: TabIndicatorProps) => {
   );
 };
 
-TabIndicator.displayName = "HeroUI.Tabs.Indicator";
+TabIndicator.displayName = "Papple.Tabs.Indicator";
 
 /* -------------------------------------------------------------------------------------------------
  * Tab Panel
@@ -314,7 +314,7 @@ const TabPanel = ({children, className, ...props}: TabPanelProps) => {
   );
 };
 
-TabPanel.displayName = "HeroUI.Tabs.Panel";
+TabPanel.displayName = "Papple.Tabs.Panel";
 
 /* -------------------------------------------------------------------------------------------------
  * Tab Separator
@@ -341,7 +341,7 @@ const TabSeparator = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-TabSeparator.displayName = "HeroUI.Tabs.Separator";
+TabSeparator.displayName = "Papple.Tabs.Separator";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

@@ -49,6 +49,6 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {popoverVariants} from "@heroui/styles";
+export {popoverVariants} from "@papple/styles";
 
-export type {PopoverVariants} from "@heroui/styles";
+export type {PopoverVariants} from "@papple/styles";

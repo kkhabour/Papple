@@ -1,12 +1,12 @@
 "use client";
 
-import {Link} from "@heroui/react";
 import {ReactQRCode} from "@lglab/react-qr-code";
+import {Link} from "@papple/react";
 
 import {NATIVE_APP} from "@/config/native-app";
 import {useIsMobileDevice} from "@/hooks/use-is-mobile-device";
 
-import {HeroUIPlainLogo} from "../heroui-plain-logo";
+import {PapplePlainLogo} from "../papple-plain-logo";
 
 /**
  * In-app route segment that hosts component screens. This matches the
@@ -17,8 +17,8 @@ import {HeroUIPlainLogo} from "../heroui-plain-logo";
  * coming via Universal Links / App Links). For our custom-scheme URLs it
  * returns the path unchanged and Expo Router routes it natively, which means
  * the URL must already encode the in-app route — i.e.
- * `herouinative://components/{slug}` becomes `/components/{slug}` and
- * `herouinative://` opens the initial route.
+ * `papplenative://components/{slug}` becomes `/components/{slug}` and
+ * `papplenative://` opens the initial route.
  */
 const IN_APP_COMPONENT_PATH = "components";
 
@@ -28,9 +28,9 @@ const IN_APP_COMPONENT_PATH = "components";
  *
  * Examples:
  *  - `https://heroui.com/docs/native-showcase/components/button` ->
- *    `herouinative://components/button`
+ *    `papplenative://components/button`
  *  - `https://heroui.com/docs/native-showcase/components/`       ->
- *    `herouinative://`  (open at the app's initial route)
+ *    `papplenative://`  (open at the app's initial route)
  *  - `""` (origin not yet resolved on the client) -> `""`
  */
 function toCustomSchemeUrl(universalLinkUrl: string): string {
@@ -81,7 +81,7 @@ export const DeepLinkQRCode = ({size = 160, url}: DeepLinkQRCodeProps) => {
     // trigger iOS's app handoff — Safari treats it as an in-page navigation.
     // So on mobile we fire the custom URL scheme directly, encoded in the
     // shape Expo Router's deep-link handler expects:
-    // `herouinative://components/{slug}` (or `herouinative://` for home).
+    // `papplenative://components/{slug}` (or `papplenative://` for home).
     // The native app's `+native-intent.ts` deliberately only rewrites
     // `https:` URLs and returns custom-scheme paths unchanged, so the URL
     // itself must already be in the in-app route format.
@@ -93,7 +93,7 @@ export const DeepLinkQRCode = ({size = 160, url}: DeepLinkQRCodeProps) => {
         href={mobileUrl || "#"}
       >
         <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-foreground text-background">
-          <HeroUIPlainLogo size={18} />
+          <PapplePlainLogo size={18} />
         </div>
         <div className="flex flex-1 flex-col items-center justify-center">
           <span className="truncate text-sm font-semibold text-foreground">{NATIVE_APP.NAME}</span>

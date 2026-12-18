@@ -1,6 +1,6 @@
-import type {MeterProps} from "@heroui/react";
+import type {MeterProps} from "@papple/react";
 
-import {Label, Meter} from "@heroui/react";
+import {Label, Meter} from "@papple/react";
 
 export function Basic(props: MeterProps) {
   return (

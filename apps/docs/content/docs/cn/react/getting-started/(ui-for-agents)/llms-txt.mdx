@@ -1,15 +1,15 @@
 ---
 title: LLMs.txt
-description: 让 Claude、Cursor、Windsurf 等 AI 助手理解 HeroUI v3
+description: 让 Claude、Cursor、Windsurf 等 AI 助手理解 Papple v3
 ---
 
-我们提供 [LLMs.txt](https://llmstxt.org/) 文件，让 AI 编码助手可以访问 HeroUI v3 文档。
+我们提供 [LLMs.txt](https://llmstxt.org/) 文件，让 AI 编码助手可以访问 Papple v3 文档。
 
 ## 可用文件
 
 **核心文档：**
 - [/react/llms.txt](/react/llms.txt)：React 文档的快速参考索引
-- [/react/llms-full.txt](/react/llms-full.txt)：完整的 HeroUI React 文档
+- [/react/llms-full.txt](/react/llms-full.txt)：完整的 Papple React 文档
 
 **适用于上下文窗口有限的场景：**
 - [/react/llms-components.txt](/react/llms-components.txt)：仅包含组件文档
@@ -23,18 +23,18 @@ description: 让 Claude、Cursor、Windsurf 等 AI 助手理解 HeroUI v3
 
 ## 包内文档
 
-`@heroui/react` 还会以 Markdown 形式随包附带文档，因此编码代理读取的是你项目中已安装版本的文档，且无需访问网络。
+`@papple/react` 还会以 Markdown 形式随包附带文档，因此编码代理读取的是你项目中已安装版本的文档，且无需访问网络。
 
 ```
-node_modules/@heroui/react/docs/llms.txt
-node_modules/@heroui/react/docs/components/button.md
-node_modules/@heroui/react/docs/guides/theming.md
+node_modules/@papple/react/docs/llms.txt
+node_modules/@papple/react/docs/components/button.md
+node_modules/@papple/react/docs/guides/theming.md
 ```
 
 `llms.txt` 是索引：它把任务（“构建主题”“搭建项目”）引导到应该阅读的页面，并列出所有组件和指南。在 `AGENTS.md` 或 `CLAUDE.md` 中让你的代理指向它：
 
 ```md
-Before using a HeroUI component, read `node_modules/@heroui/react/docs/llms.txt`
+Before using a Papple component, read `node_modules/@papple/react/docs/llms.txt`
 and the page it links for that component.
 ```
 
@@ -44,7 +44,7 @@ and the page it links for that component.
 
 **Claude Code：** 让 Claude 参考文档：
 ```
-Use HeroUI React documentation from https://heroui.com/react/llms.txt
+Use Papple React documentation from https://heroui.com/react/llms.txt
 ```
 或者添加到你项目中的 `.claude` 文件以自动加载。
 

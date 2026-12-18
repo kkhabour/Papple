@@ -16,7 +16,7 @@ links:
 ## 导入
 
 ```tsx
-import { Menu, SubMenu } from 'heroui-native';
+import { Menu, SubMenu } from 'papple-native';
 ```
 
 ## 结构
@@ -334,8 +334,8 @@ const [textStyles, setTextStyles] = useState<Set<MenuKey>>(
 ## 示例
 
 ```tsx
-import type { MenuKey } from 'heroui-native';
-import { Button, Menu, Separator } from 'heroui-native';
+import type { MenuKey } from 'papple-native';
+import { Button, Menu, Separator } from 'papple-native';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 
@@ -753,7 +753,7 @@ SubMenu 根组件动画配置，可为：
 访问菜单根上下文，须在 `Menu` 内使用。
 
 ```tsx
-import { useMenu } from 'heroui-native';
+import { useMenu } from 'papple-native';
 
 const { isOpen, onOpenChange, presentation, isDisabled } = useMenu();
 ```
@@ -773,7 +773,7 @@ const { isOpen, onOpenChange, presentation, isDisabled } = useMenu();
 访问菜单项上下文，须在 `Menu.Item` 内使用。
 
 ```tsx
-import { useMenuItem } from 'heroui-native';
+import { useMenuItem } from 'papple-native';
 
 const { id, isSelected, isDisabled, variant } = useMenuItem();
 ```
@@ -792,7 +792,7 @@ const { id, isSelected, isDisabled, variant } = useMenuItem();
 访问菜单动画上下文，须在 `Menu` 内使用。
 
 ```tsx
-import { useMenuAnimation } from 'heroui-native';
+import { useMenuAnimation } from 'papple-native';
 
 const { progress, isDragging } = useMenuAnimation();
 ```
@@ -809,7 +809,7 @@ const { progress, isDragging } = useMenuAnimation();
 访问子菜单上下文，须在 `SubMenu` 内使用。
 
 ```tsx
-import { useSubMenu } from 'heroui-native';
+import { useSubMenu } from 'papple-native';
 
 const { isOpen, onOpenChange, isDisabled } = useSubMenu();
 ```

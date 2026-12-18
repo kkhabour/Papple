@@ -1,6 +1,6 @@
 "use client";
 
-import {Button, Disclosure, DisclosureGroup, Separator} from "@heroui/react";
+import {Button, Disclosure, DisclosureGroup, Separator} from "@papple/react";
 
 export function CustomStyles() {
   return (
@@ -26,7 +26,7 @@ export function CustomStyles() {
         </Disclosure.Heading>
         <Disclosure.Content>
           <Disclosure.Body className="text-sm text-muted">
-            请通过 help@heroui.com 联系我们。通常会在一个工作日内回复。
+            请通过 help@papple.com 联系我们。通常会在一个工作日内回复。
           </Disclosure.Body>
         </Disclosure.Content>
       </Disclosure>

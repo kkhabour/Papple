@@ -1,8 +1,8 @@
 "use client";
 
 import type {DOMRenderProps} from "../../utils/dom";
-import type {CalendarVariants} from "@heroui/styles";
 import type {CalendarIdentifier} from "@internationalized/date";
+import type {CalendarVariants} from "@papple/styles";
 import type {ComponentPropsWithRef, ReactNode} from "react";
 import type {
   CalendarSelectionMode,
@@ -10,8 +10,8 @@ import type {
   CalendarProps as RACCalendarProps,
 } from "react-aria-components/Calendar";
 
-import {calendarVariants} from "@heroui/styles";
 import {CalendarDate, DateFormatter, createCalendar} from "@internationalized/date";
+import {calendarVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 import {Button as ButtonPrimitive} from "react-aria-components/Button";
 import {
@@ -190,7 +190,7 @@ function CalendarRoot<T extends DateValue = DateValue, M extends CalendarSelecti
   );
 }
 
-CalendarRoot.displayName = "HeroUI.Calendar";
+CalendarRoot.displayName = "Papple.Calendar";
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Header
@@ -220,7 +220,7 @@ const CalendarHeader = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-CalendarHeader.displayName = "HeroUI.Calendar.Header";
+CalendarHeader.displayName = "Papple.Calendar.Header";
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Heading
@@ -239,7 +239,7 @@ const CalendarHeading = ({className, ...props}: CalendarHeadingProps) => {
   );
 };
 
-CalendarHeading.displayName = "HeroUI.Calendar.Heading";
+CalendarHeading.displayName = "Papple.Calendar.Heading";
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Nav Button
@@ -274,7 +274,7 @@ const CalendarNavButton = ({children, className, slot, ...props}: CalendarNavBut
   );
 };
 
-CalendarNavButton.displayName = "HeroUI.Calendar.NavButton";
+CalendarNavButton.displayName = "Papple.Calendar.NavButton";
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Grid
@@ -311,7 +311,7 @@ const CalendarGrid = ({
   );
 };
 
-CalendarGrid.displayName = "HeroUI.Calendar.Grid";
+CalendarGrid.displayName = "Papple.Calendar.Grid";
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Grid Header
@@ -349,7 +349,7 @@ const CalendarGridHeader = ({children, className, ...props}: CalendarGridHeaderP
   );
 };
 
-CalendarGridHeader.displayName = "HeroUI.Calendar.GridHeader";
+CalendarGridHeader.displayName = "Papple.Calendar.GridHeader";
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Grid Body
@@ -383,7 +383,7 @@ const CalendarGridBody = ({children, className, ...props}: CalendarGridBodyProps
   );
 };
 
-CalendarGridBody.displayName = "HeroUI.Calendar.GridBody";
+CalendarGridBody.displayName = "Papple.Calendar.GridBody";
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Header Cell
@@ -404,7 +404,7 @@ const CalendarHeaderCell = ({className, ...props}: CalendarHeaderCellProps) => {
   );
 };
 
-CalendarHeaderCell.displayName = "HeroUI.Calendar.HeaderCell";
+CalendarHeaderCell.displayName = "Papple.Calendar.HeaderCell";
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Cell
@@ -429,7 +429,7 @@ const CalendarCell = ({children, className, ...props}: CalendarCellProps) => {
   );
 };
 
-CalendarCell.displayName = "HeroUI.Calendar.Cell";
+CalendarCell.displayName = "Papple.Calendar.Cell";
 
 /* -------------------------------------------------------------------------------------------------
 | * Calendar Cell Indicator
@@ -458,7 +458,7 @@ const CalendarCellIndicator = <E extends keyof React.JSX.IntrinsicElements = "sp
   );
 };
 
-CalendarCellIndicator.displayName = "HeroUI.Calendar.CellIndicator";
+CalendarCellIndicator.displayName = "Papple.Calendar.CellIndicator";
 
 /* -------------------------------------------------------------------------------------------------
 | * Exports

@@ -1,5 +1,5 @@
 import {Heart} from "@gravity-ui/icons";
-import {ToggleButton} from "@heroui/react";
+import {ToggleButton} from "@papple/react";
 
 export function Sizes() {
   return (

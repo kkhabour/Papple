@@ -1,8 +1,8 @@
 "use client";
 
-import type {ColorSpace, Key} from "@heroui/react";
+import type {ColorSpace, Key} from "@papple/react";
 
-import {ColorArea, Label, ListBox, Select, parseColor} from "@heroui/react";
+import {ColorArea, Label, ListBox, Select, parseColor} from "@papple/react";
 import {useState} from "react";
 
 type ColorChannel = "hue" | "saturation" | "brightness" | "lightness" | "red" | "green" | "blue";

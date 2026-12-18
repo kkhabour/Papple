@@ -7,14 +7,14 @@ Portals let you render its children into a different part of your app. This is p
 
 ## Default Setup
 
-By default, the `PortalHost` is included in the `HeroUINativeProvider`, so there is no need to add it manually. The provider automatically sets up the portal system for all components that use portals.
+By default, the `PortalHost` is included in the `PappleNativeProvider`, so there is no need to add it manually. The provider automatically sets up the portal system for all components that use portals.
 
 ## Advanced Use Cases
 
-For advanced use cases, you can import `Portal` and `PortalHost` directly from `heroui-native` to create custom portal implementations:
+For advanced use cases, you can import `Portal` and `PortalHost` directly from `papple-native` to create custom portal implementations:
 
 ```tsx
-import { Portal, PortalHost } from "heroui-native";
+import { Portal, PortalHost } from "papple-native";
 import { View, Text } from "react-native";
 
 function AppLayout() {

@@ -3,7 +3,7 @@
 import type {DOMRenderProps} from "../../utils/dom";
 import type {ReactNode} from "react";
 
-import {emptyStateVariants} from "@heroui/styles";
+import {emptyStateVariants} from "@papple/styles";
 import React, {useMemo} from "react";
 
 import {dom} from "../../utils/dom";
@@ -32,7 +32,7 @@ const EmptyStateRoot = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-EmptyStateRoot.displayName = "HeroUI.EmptyState";
+EmptyStateRoot.displayName = "Papple.EmptyState";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

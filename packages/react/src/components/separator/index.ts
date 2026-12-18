@@ -24,6 +24,6 @@ export type {SeparatorRootProps, SeparatorRootProps as SeparatorProps} from "./s
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {separatorVariants} from "@heroui/styles";
+export {separatorVariants} from "@papple/styles";
 
-export type {SeparatorVariants} from "@heroui/styles";
+export type {SeparatorVariants} from "@papple/styles";

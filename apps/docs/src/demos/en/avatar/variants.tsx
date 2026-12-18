@@ -1,5 +1,5 @@
 import {Person} from "@gravity-ui/icons";
-import {Avatar, Separator} from "@heroui/react";
+import {Avatar, Separator} from "@papple/react";
 
 export function Variants() {
   const colors = ["accent", "default", "success", "warning", "danger"] as const;

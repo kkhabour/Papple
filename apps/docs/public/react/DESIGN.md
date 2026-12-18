@@ -1,24 +1,24 @@
 ---
-name: HeroUI Default Theme
-library: "@heroui/react"
-styles: "@heroui/styles"
+name: Papple Default Theme
+library: "@papple/react"
+styles: "@papple/styles"
 modes:
   - light
   - dark
 source: "https://github.com/heroui-inc/heroui/blob/v3/packages/styles/themes/default/variables.css"
 ---
 
-# HeroUI Default Theme
+# Papple Default Theme
 
-Use this file as the visual implementation contract when building a product with HeroUI v3. It describes the default HeroUI theme for designers and coding agents. The theme CSS remains the source of truth.
+Use this file as the visual implementation contract when building a product with Papple v3. It describes the default Papple theme for designers and coding agents. The theme CSS remains the source of truth.
 
 ## Setup
 
-Install `@heroui/react` and import HeroUI after Tailwind CSS:
+Install `@papple/react` and import Papple after Tailwind CSS:
 
 ```css
 @import "tailwindcss";
-@import "@heroui/styles";
+@import "@papple/styles";
 ```
 
 Apply the semantic canvas colors at the application root:
@@ -34,13 +34,13 @@ Use `class="light"` or `data-theme="light"` for light mode and `class="dark"` or
 - Build calm, modern interfaces with a clear content hierarchy.
 - Prefer whitespace, typography, and surface levels over decoration.
 - Use one strong accent for primary actions and reserve status colors for meaning.
-- Compose interfaces from HeroUI components before creating custom primitives.
+- Compose interfaces from Papple components before creating custom primitives.
 - Keep interactions accessible, keyboard friendly, and visibly focused.
 - Let semantic tokens adapt the interface between light and dark modes.
 
 ## Colors
 
-Use semantic HeroUI tokens and Tailwind utilities in product code. Raw values are included for design handoff and visual QA only. Do not branch component code by color mode.
+Use semantic Papple tokens and Tailwind utilities in product code. Raw values are included for design handoff and visual QA only. Do not branch component code by color mode.
 
 | Role | Tailwind utilities | CSS variables | Light | Dark | Purpose |
 | --- | --- | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ Hover, focus, soft, inverse, and secondary or tertiary border colors are derived
 
 ## Typography
 
-HeroUI inherits the application's font family and uses Tailwind's type scale. Preserve the component defaults unless the product has its own type system.
+Papple inherits the application's font family and uses Tailwind's type scale. Preserve the component defaults unless the product has its own type system.
 
 - Use concise, descriptive headings in sentence case.
 - Use `text-foreground` for primary content and `text-muted` for supporting content.
@@ -105,20 +105,20 @@ Use the scale consistently. Inner media and nested surfaces should have a visibl
 - Use `shadow-overlay` for floating layers such as dialogs, menus, and popovers.
 - Use `shadow-field` for form controls when the component applies it.
 - Dark mode intentionally removes surface and field shadows and gives overlays a subtle inset edge.
-- Do not stack custom shadows on HeroUI components that already provide elevation.
+- Do not stack custom shadows on Papple components that already provide elevation.
 
 ## Components
 
 - **Buttons:** Use semantic variants. `primary` is the main action, `secondary` is an alternative, `tertiary` is dismissive or low emphasis, `outline` is a bordered low-emphasis action, `ghost` is an unbordered low-emphasis action, `danger` is destructive, and `danger-soft` is a quieter destructive action. Prefer one primary action per context and reach for an existing variant instead of restyling a button.
 - **Cards and surfaces:** Use `Card`, `Surface`, and semantic surface utilities. Create hierarchy with surface levels and spacing before adding borders.
-- **Forms:** Use HeroUI field components so background, foreground, placeholder, border, focus, radius, validation, and disabled states stay consistent.
+- **Forms:** Use Papple field components so background, foreground, placeholder, border, focus, radius, validation, and disabled states stay consistent.
 - **Status:** Use success, warning, and danger only for their semantic meanings. Pair color with text or an accessible label.
-- **Overlays:** Use HeroUI `Modal`, `Popover`, `Dropdown`, and `Tooltip` components so focus management, dismissal, and keyboard behavior remain accessible.
+- **Overlays:** Use Papple `Modal`, `Popover`, `Dropdown`, and `Tooltip` components so focus management, dismissal, and keyboard behavior remain accessible.
 - **Compound components:** Compose exported parts instead of replacing component behavior with custom divs. Preserve labels, roles, and keyboard interactions.
 
 ## Interaction
 
-- Use HeroUI and React Aria states, including `data-hovered`, `data-pressed`, `data-focus-visible`, `data-disabled`, and `data-invalid`.
+- Use Papple and React Aria states, including `data-hovered`, `data-pressed`, `data-focus-visible`, `data-disabled`, and `data-invalid`.
 - Every interactive element needs a visible focus indicator. The default focus color is the accent, with a 2px ring offset.
 - The default disabled opacity is `0.5`; disabled controls use a not-allowed cursor.
 - Use motion to clarify state changes, not as decoration. Respect reduced-motion preferences.
@@ -126,7 +126,7 @@ Use the scale consistently. Inner media and nested surfaces should have a visibl
 
 ## Do
 
-- Use HeroUI components and their documented variants before writing custom primitives.
+- Use Papple components and their documented variants before writing custom primitives.
 - Use semantic tokens as implementation handles and raw values only for reference or migration.
 - Use the same token in light and dark modes and let CSS resolve the current value.
 - Establish hierarchy with content order, spacing, type, and surface level.
@@ -136,13 +136,13 @@ Use the scale consistently. Inner media and nested surfaces should have a visibl
 
 ## Don't
 
-- Don't hardcode colors, shadows, radii, or spacing when a HeroUI token or Tailwind utility exists.
+- Don't hardcode colors, shadows, radii, or spacing when a Papple token or Tailwind utility exists.
 - Don't use raw neutral palette classes such as `gray-*` where a semantic surface or content token applies.
 - Don't use color alone to communicate state or hierarchy.
 - Don't mix unrelated radius, padding, or elevation systems in one view.
 - Don't make static content look interactive with hover or pressed effects.
 - Don't overuse cards, borders, badges, icons, accent color, or nested heavy surfaces.
-- Don't bypass HeroUI interaction behavior with inaccessible custom markup.
+- Don't bypass Papple interaction behavior with inaccessible custom markup.
 
 ## Source of Truth
 
@@ -153,4 +153,4 @@ Use the scale consistently. Inner media and nested surfaces should have a visibl
 - Theming: https://heroui.com/docs/react/getting-started/theming
 - Design principles: https://heroui.com/docs/react/getting-started/design-principles
 
-When this file and the current package disagree, follow the installed HeroUI version and its theme CSS.
+When this file and the current package disagree, follow the installed Papple version and its theme CSS.

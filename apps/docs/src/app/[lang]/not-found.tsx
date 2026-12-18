@@ -48,7 +48,7 @@ export default async function NotFound() {
         </div>
         <h2 className="text-4xl font-bold">{notFound.title}</h2>
         <p className="mt-2 max-w-sm text-balance text-muted">{notFound.description}</p>
-        {/* The home page is the heroui.com website, another app, so this is a plain link. */}
+        {/* The home page is the papple.com website, another app, so this is a plain link. */}
         <a className="button button--tertiary mt-4" href="/">
           {notFound.returnHome}
         </a>

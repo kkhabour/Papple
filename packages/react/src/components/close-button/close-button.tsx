@@ -1,9 +1,9 @@
 "use client";
 
-import type {CloseButtonVariants} from "@heroui/styles";
+import type {CloseButtonVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 
-import {closeButtonVariants} from "@heroui/styles";
+import {closeButtonVariants} from "@papple/styles";
 import {useMemo} from "react";
 import {ButtonContext, Button as ButtonPrimitive} from "react-aria-components/Button";
 import {useSlottedContext} from "react-aria-components/slots";
@@ -52,7 +52,7 @@ const CloseButtonRoot = ({
   );
 };
 
-CloseButtonRoot.displayName = "HeroUI.CloseButton";
+CloseButtonRoot.displayName = "Papple.CloseButton";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

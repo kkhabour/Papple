@@ -71,6 +71,6 @@ export type {
 /* -------------------------------------------------------------------------------------------------
  * Variants
  * -----------------------------------------------------------------------------------------------*/
-export {dropdownVariants} from "@heroui/styles";
+export {dropdownVariants} from "@papple/styles";
 
-export type {DropdownVariants} from "@heroui/styles";
+export type {DropdownVariants} from "@papple/styles";

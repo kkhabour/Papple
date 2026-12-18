@@ -1,10 +1,10 @@
 "use client";
 
 import type {DOMRenderProps} from "../../utils/dom";
-import type {TableVariants} from "@heroui/styles";
+import type {TableVariants} from "@papple/styles";
 import type {ComponentPropsWithRef, ReactNode} from "react";
 
-import {tableVariants} from "@heroui/styles";
+import {tableVariants} from "@papple/styles";
 import React, {createContext, use} from "react";
 import {
   Cell as CellPrimitive,
@@ -61,7 +61,7 @@ const TableRoot = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-TableRoot.displayName = "HeroUI.Table";
+TableRoot.displayName = "Papple.Table";
 
 /* -------------------------------------------------------------------------------------------------
  * Table Scroll Container
@@ -89,7 +89,7 @@ const TableScrollContainer = <E extends keyof React.JSX.IntrinsicElements = "div
   );
 };
 
-TableScrollContainer.displayName = "HeroUI.Table.ScrollContainer";
+TableScrollContainer.displayName = "Papple.Table.ScrollContainer";
 
 /* -------------------------------------------------------------------------------------------------
  * Table Content
@@ -118,7 +118,7 @@ function TableContent({
   );
 }
 
-(TableContent as React.FC).displayName = "HeroUI.Table.Content";
+(TableContent as React.FC).displayName = "Papple.Table.Content";
 
 /* -------------------------------------------------------------------------------------------------
  * Table Header
@@ -139,7 +139,7 @@ function TableHeader<T extends object>({className, ...props}: TableHeaderProps<T
   );
 }
 
-(TableHeader as React.FC).displayName = "HeroUI.Table.Header";
+(TableHeader as React.FC).displayName = "Papple.Table.Header";
 
 /* -------------------------------------------------------------------------------------------------
  * Table Column
@@ -159,7 +159,7 @@ const TableColumn = ({className, ref, ...props}: TableColumnProps) => {
   );
 };
 
-TableColumn.displayName = "HeroUI.Table.Column";
+TableColumn.displayName = "Papple.Table.Column";
 
 /* -------------------------------------------------------------------------------------------------
  * Table Body
@@ -180,7 +180,7 @@ function TableBody<T extends object>({className, ...props}: TableBodyProps<T>) {
   );
 }
 
-(TableBody as React.FC).displayName = "HeroUI.Table.Body";
+(TableBody as React.FC).displayName = "Papple.Table.Body";
 
 /* -------------------------------------------------------------------------------------------------
  * Table Row
@@ -199,7 +199,7 @@ function TableRow<T extends object>({className, ...props}: TableRowProps<T>) {
   );
 }
 
-(TableRow as React.FC).displayName = "HeroUI.Table.Row";
+(TableRow as React.FC).displayName = "Papple.Table.Row";
 
 /* -------------------------------------------------------------------------------------------------
  * Table Cell
@@ -219,7 +219,7 @@ const TableCell = ({className, ref, ...props}: TableCellProps) => {
   );
 };
 
-TableCell.displayName = "HeroUI.Table.Cell";
+TableCell.displayName = "Papple.Table.Cell";
 
 /* -------------------------------------------------------------------------------------------------
  * Table Footer
@@ -246,7 +246,7 @@ const TableFooter = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
-TableFooter.displayName = "HeroUI.Table.Footer";
+TableFooter.displayName = "Papple.Table.Footer";
 
 /* -------------------------------------------------------------------------------------------------
  * Table Resizable Container
@@ -266,7 +266,7 @@ const TableResizableContainer = ({className, ref, ...props}: TableResizableConta
   );
 };
 
-TableResizableContainer.displayName = "HeroUI.Table.ResizableContainer";
+TableResizableContainer.displayName = "Papple.Table.ResizableContainer";
 
 /* -------------------------------------------------------------------------------------------------
  * Table Column Resizer
@@ -286,7 +286,7 @@ const TableColumnResizer = ({className, ref, ...props}: TableColumnResizerProps)
   );
 };
 
-TableColumnResizer.displayName = "HeroUI.Table.ColumnResizer";
+TableColumnResizer.displayName = "Papple.Table.ColumnResizer";
 
 /* -------------------------------------------------------------------------------------------------
  * Table Load More Item
@@ -306,7 +306,7 @@ const TableLoadMoreItem = ({className, ref, ...props}: TableLoadMoreItemProps) =
   );
 };
 
-TableLoadMoreItem.displayName = "HeroUI.Table.LoadMore";
+TableLoadMoreItem.displayName = "Papple.Table.LoadMore";
 
 /* -------------------------------------------------------------------------------------------------
  * Table Load More Content
@@ -334,7 +334,7 @@ const TableLoadMoreContent = <E extends keyof React.JSX.IntrinsicElements = "div
   );
 };
 
-TableLoadMoreContent.displayName = "HeroUI.Table.LoadMoreContent";
+TableLoadMoreContent.displayName = "Papple.Table.LoadMoreContent";
 
 /* -------------------------------------------------------------------------------------------------
  * Table Sortable Column Header
@@ -420,7 +420,7 @@ const TableSortableColumnHeader = ({
   );
 };
 
-TableSortableColumnHeader.displayName = "HeroUI.Table.SortableColumnHeader";
+TableSortableColumnHeader.displayName = "Papple.Table.SortableColumnHeader";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

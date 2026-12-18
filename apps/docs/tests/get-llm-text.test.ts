@@ -16,7 +16,7 @@ describe("remarkMdxIcons", () => {
       "| Code | <StatusCross>Removed</StatusCross> |",
       "| Offline | <StatusCheck /> |",
       "",
-      '- **<InlineIcon icon="globe" /> HeroUI v3** (web)',
+      '- **<InlineIcon icon="globe" /> Papple v3** (web)',
     ].join("\n");
     const file = await remark().use(remarkMdx).use(remarkMdxIcons).use(remarkGfm).process(content);
 
@@ -27,7 +27,7 @@ describe("remarkMdxIcons", () => {
         "| Code    | ❌ Removed |",
         "| Offline | ✅         |",
         "",
-        "* **HeroUI v3** (web)",
+        "* **Papple v3** (web)",
         "",
       ].join("\n"),
     );
@@ -55,11 +55,11 @@ describe("replaceMdxIcons", () => {
 
   it("drops decorative inline icons", () => {
     const content =
-      '- **<InlineIcon icon="globe" /> HeroUI v3** (web)\n' +
+      '- **<InlineIcon icon="globe" /> Papple v3** (web)\n' +
       '**[<InlineIcon icon="smartphone" className="text-current" /> Open Demo App](https://example.com)**';
 
     expect(replaceMdxIcons(content)).toBe(
-      "- **HeroUI v3** (web)\n**[Open Demo App](https://example.com)**",
+      "- **Papple v3** (web)\n**[Open Demo App](https://example.com)**",
     );
   });
 

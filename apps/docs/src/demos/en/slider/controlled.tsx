@@ -1,6 +1,6 @@
 "use client";
 
-import {Label, Slider} from "@heroui/react";
+import {Label, Slider} from "@papple/react";
 import {useState} from "react";
 
 export function Controlled() {

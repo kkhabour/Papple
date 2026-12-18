@@ -1,4 +1,4 @@
-import {Checkbox, CheckboxGroup, Description, Label, Surface} from "@heroui/react";
+import {Checkbox, CheckboxGroup, Description, Label, Surface} from "@papple/react";
 
 export function OnSurface() {
   return (

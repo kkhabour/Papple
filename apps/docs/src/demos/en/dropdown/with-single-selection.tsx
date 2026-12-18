@@ -1,8 +1,8 @@
 "use client";
 
-import type {Selection} from "@heroui/react";
+import type {Selection} from "@papple/react";
 
-import {Button, Dropdown, Header, Label} from "@heroui/react";
+import {Button, Dropdown, Header, Label} from "@papple/react";
 import {useState} from "react";
 
 export function WithSingleSelection() {

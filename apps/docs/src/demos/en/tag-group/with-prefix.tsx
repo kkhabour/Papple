@@ -1,7 +1,7 @@
 "use client";
 
 import {PlanetEarth, Rocket, ShoppingBag, SquareArticle} from "@gravity-ui/icons";
-import {Avatar, Description, Label, Tag, TagGroup} from "@heroui/react";
+import {Avatar, Description, Label, Tag, TagGroup} from "@papple/react";
 
 export function TagGroupWithPrefix() {
   return (

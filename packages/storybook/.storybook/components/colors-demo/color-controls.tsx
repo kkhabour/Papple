@@ -1,4 +1,4 @@
-import {Label} from "@heroui/react";
+import {Label} from "@papple/react";
 import React, {useCallback, useRef} from "react";
 import {tv} from "tailwind-variants";
 

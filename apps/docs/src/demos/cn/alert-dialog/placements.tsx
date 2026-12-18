@@ -1,6 +1,6 @@
 "use client";
 
-import {AlertDialog, Button} from "@heroui/react";
+import {AlertDialog, Button} from "@papple/react";
 
 const PLACEMENT_LABELS = {
   auto: "自动",

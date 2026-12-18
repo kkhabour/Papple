@@ -1,10 +1,10 @@
 "use client";
 
 import type {DOMRenderProps} from "../../utils/dom";
-import type {SpinnerVariants} from "@heroui/styles";
+import type {SpinnerVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 
-import {spinnerVariants} from "@heroui/styles";
+import {spinnerVariants} from "@papple/styles";
 import React, {useId, useMemo} from "react";
 
 import {dom} from "../../utils/dom";
@@ -102,7 +102,7 @@ const SpinnerRoot = <E extends keyof React.JSX.IntrinsicElements = "span">({
   );
 };
 
-SpinnerRoot.displayName = "HeroUI.Spinner";
+SpinnerRoot.displayName = "Papple.Spinner";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

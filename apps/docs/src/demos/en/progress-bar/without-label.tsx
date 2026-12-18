@@ -1,4 +1,4 @@
-import {ProgressBar} from "@heroui/react";
+import {ProgressBar} from "@papple/react";
 
 export function WithoutLabel() {
   return (

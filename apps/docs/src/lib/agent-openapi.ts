@@ -37,10 +37,10 @@ const errorResponse = {
 export function agentApiDocument(origin: string): OpenAPIDocument {
   return {
     ...baseDocument(
-      "HeroUI Docs Agent API",
+      "Papple Docs Agent API",
       AGENT_API_VERSION,
       getAgentServiceBaseUrl(origin),
-      "Public, read-only endpoints for searching HeroUI documentation and retrieving markdown page content. No authentication or OAuth scopes are required.",
+      "Public, read-only endpoints for searching Papple documentation and retrieving markdown page content. No authentication or OAuth scopes are required.",
     ),
     components: {
       schemas: {
@@ -69,7 +69,7 @@ export function agentApiDocument(origin: string): OpenAPIDocument {
         HealthResponse: {
           additionalProperties: false,
           properties: {
-            service: {const: "heroui-docs-agent-api", type: "string"},
+            service: {const: "papple-docs-agent-api", type: "string"},
             status: {const: "ok", type: "string"},
             version: {type: "string"},
           },
@@ -108,7 +108,7 @@ export function agentApiDocument(origin: string): OpenAPIDocument {
       "/health": {
         get: {
           description:
-            "Returns the current status and version of the public HeroUI Docs Agent API.",
+            "Returns the current status and version of the public Papple Docs Agent API.",
           operationId: "getAgentApiHealth",
           responses: {
             "200": {
@@ -120,17 +120,17 @@ export function agentApiDocument(origin: string): OpenAPIDocument {
               description: "The agent API is available.",
             },
           },
-          summary: "Check HeroUI agent API health",
+          summary: "Check Papple agent API health",
         },
       },
       "/page": {
         get: {
           description:
-            "Retrieves one public HeroUI documentation page, including its metadata and markdown body.",
-          operationId: "getHeroUIDocPageMarkdown",
+            "Retrieves one public Papple documentation page, including its metadata and markdown body.",
+          operationId: "getPappleDocPageMarkdown",
           parameters: [
             {
-              description: "HeroUI docs page URL, for example /docs/react/components/button.",
+              description: "Papple docs page URL, for example /docs/react/components/button.",
               in: "query",
               name: "url",
               required: true,
@@ -155,24 +155,24 @@ export function agentApiDocument(origin: string): OpenAPIDocument {
             "400": errorResponse,
             "404": errorResponse,
           },
-          summary: "Retrieve HeroUI documentation as markdown",
+          summary: "Retrieve Papple documentation as markdown",
         },
       },
       "/search": {
         get: {
           description:
-            "Searches public HeroUI documentation titles, descriptions, URLs, and slugs, optionally restricted to React or React Native.",
-          operationId: "searchHeroUIDocs",
+            "Searches public Papple documentation titles, descriptions, URLs, and slugs, optionally restricted to React or React Native.",
+          operationId: "searchPappleDocs",
           parameters: [
             {
-              description: "Case-insensitive text to find in HeroUI documentation.",
+              description: "Case-insensitive text to find in Papple documentation.",
               in: "query",
               name: "q",
               required: true,
               schema: {minLength: 1, type: "string"},
             },
             {
-              description: "Limit results to one HeroUI platform or search all documentation.",
+              description: "Limit results to one Papple platform or search all documentation.",
               in: "query",
               name: "platform",
               schema: {default: "all", enum: ["all", "react", "native"], type: "string"},
@@ -197,11 +197,11 @@ export function agentApiDocument(origin: string): OpenAPIDocument {
                   schema: {$ref: "#/components/schemas/SearchResponse"},
                 },
               },
-              description: "Matching HeroUI documentation pages.",
+              description: "Matching Papple documentation pages.",
             },
             "400": errorResponse,
           },
-          summary: "Search HeroUI documentation",
+          summary: "Search Papple documentation",
         },
       },
     },
@@ -211,12 +211,12 @@ export function agentApiDocument(origin: string): OpenAPIDocument {
 function mcpApiDocument(kind: "react" | "native"): OpenAPIDocument {
   const isReact = kind === "react";
   const serverUrl = isReact ? REACT_MCP_API_URL : NATIVE_MCP_API_URL;
-  const title = isReact ? "HeroUI React MCP Data API" : "HeroUI Native MCP Data API";
+  const title = isReact ? "Papple React MCP Data API" : "Papple Native MCP Data API";
   const componentSourcePaths = isReact
     ? {
         "/v1/components/source": {
           post: {
-            description: "Returns TypeScript source for requested HeroUI React components.",
+            description: "Returns TypeScript source for requested Papple React components.",
             operationId: "getComponentSource",
             requestBody: {
               content: {
@@ -236,7 +236,7 @@ function mcpApiDocument(kind: "react" | "native"): OpenAPIDocument {
         },
         "/v1/components/styles": {
           post: {
-            description: "Returns CSS source for requested HeroUI React components.",
+            description: "Returns CSS source for requested Papple React components.",
             operationId: "getComponentStyles",
             requestBody: {
               content: {
@@ -262,12 +262,12 @@ function mcpApiDocument(kind: "react" | "native"): OpenAPIDocument {
       title,
       "1.1.0",
       serverUrl,
-      `Public, read-only data API used by the ${isReact ? "@heroui/react-mcp" : "@heroui/native-mcp"} package and HeroUI agent skills.`,
+      `Public, read-only data API used by the ${isReact ? "@papple/react-mcp" : "@papple/native-mcp"} package and Papple agent skills.`,
     ),
     paths: {
       "/health": {
         get: {
-          description: "Returns the current availability of the HeroUI MCP data API.",
+          description: "Returns the current availability of the Papple MCP data API.",
           operationId: "getHealth",
           responses: {"200": {description: "Health status."}},
           summary: "Check API health",
@@ -275,7 +275,7 @@ function mcpApiDocument(kind: "react" | "native"): OpenAPIDocument {
       },
       "/v1/components": {
         get: {
-          description: "Lists the component names available for this HeroUI platform.",
+          description: "Lists the component names available for this Papple platform.",
           operationId: "listComponents",
           responses: {"200": {description: "Available components."}},
           summary: "List available components",
@@ -283,7 +283,7 @@ function mcpApiDocument(kind: "react" | "native"): OpenAPIDocument {
       },
       "/v1/components/docs": {
         post: {
-          description: "Returns documentation for requested HeroUI components.",
+          description: "Returns documentation for requested Papple components.",
           operationId: "getComponentDocs",
           requestBody: {
             content: {
@@ -304,7 +304,7 @@ function mcpApiDocument(kind: "react" | "native"): OpenAPIDocument {
       ...componentSourcePaths,
       "/v1/docs/{path}": {
         get: {
-          description: "Returns a HeroUI documentation resource by its canonical path.",
+          description: "Returns a Papple documentation resource by its canonical path.",
           operationId: "getDocs",
           parameters: [
             {
@@ -321,7 +321,7 @@ function mcpApiDocument(kind: "react" | "native"): OpenAPIDocument {
       },
       "/v1/themes/variables": {
         get: {
-          description: "Returns the design tokens for a named HeroUI theme.",
+          description: "Returns the design tokens for a named Papple theme.",
           operationId: "getThemeVariables",
           parameters: [
             {
@@ -340,7 +340,7 @@ function mcpApiDocument(kind: "react" | "native"): OpenAPIDocument {
 }
 
 export const OPENAPI_BUILDERS: Record<string, (origin: string) => OpenAPIDocument> = {
-  "heroui-agent-api.json": agentApiDocument,
-  "heroui-native-mcp-api.json": () => mcpApiDocument("native"),
-  "heroui-react-mcp-api.json": () => mcpApiDocument("react"),
+  "papple-agent-api.json": agentApiDocument,
+  "papple-native-mcp-api.json": () => mcpApiDocument("native"),
+  "papple-react-mcp-api.json": () => mcpApiDocument("react"),
 };

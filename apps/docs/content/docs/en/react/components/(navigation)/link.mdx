@@ -18,7 +18,7 @@ links:
 ## Anatomy
 
 ```tsx
-import { Link } from '@heroui/react';
+import { Link } from '@papple/react';
 
 export default () => (
   <Link href="#">
@@ -110,7 +110,7 @@ To customize the Link component classes, you can use the `@layer components` dir
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
+Papple follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
 ### CSS Classes
 
@@ -158,8 +158,8 @@ The component supports both CSS pseudo-classes and data attributes for flexibili
 Use variant functions to style framework-specific links like Next.js:
 
 ```tsx
-import { Link } from '@heroui/react';
-import { linkVariants } from '@heroui/styles';
+import { Link } from '@papple/react';
+import { linkVariants } from '@papple/styles';
 import NextLink from 'next/link';
 
 export default function Demo() {
@@ -176,7 +176,7 @@ export default function Demo() {
 
 ### Direct Class Application
 
-Since HeroUI uses [BEM](https://bem.info/en/methodology/) classes, you can apply Link styles directly to any link element:
+Since Papple uses [BEM](https://bem.info/en/methodology/) classes, you can apply Link styles directly to any link element:
 
 ```tsx
 import NextLink from 'next/link';

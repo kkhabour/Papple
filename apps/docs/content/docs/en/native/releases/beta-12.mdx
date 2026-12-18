@@ -18,28 +18,28 @@ Update to the latest version:
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
 <Tab value="npm">
   ```bash
-  npm i heroui-native@beta
+  npm i papple-native@beta
   ```
 </Tab>
 <Tab value="pnpm">
   ``` bash
-  pnpm add heroui-native@beta
+  pnpm add papple-native@beta
   ```
 </Tab>
 <Tab value="yarn">
   ```bash
-  yarn add heroui-native@beta
+  yarn add papple-native@beta
   ```
 </Tab>
 <Tab value="bun">
   ```bash
-  bun add heroui-native@beta
+  bun add papple-native@beta
   ```
 </Tab>
 </Tabs>
 
 <Callout type="info">
-  **Using AI assistants?** Simply prompt "Hey Cursor, update HeroUI Native to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [HeroUI Native MCP Server](/docs/native/getting-started/mcp-server).
+  **Using AI assistants?** Simply prompt "Hey Cursor, update Papple Native to the latest version" and your AI assistant will automatically compare versions and apply the necessary changes. Learn more about the [Papple Native MCP Server](/docs/native/getting-started/mcp-server).
 </Callout>
 
 ## Try It on Your Device
@@ -81,7 +81,7 @@ The InputOTP component provides a complete solution for one-time password input 
 **Usage:**
 
 ```tsx
-import { InputOTP, Label, Description } from "heroui-native";
+import { InputOTP, Label, Description } from "papple-native";
 
 export function Example() {
   return (
@@ -133,7 +133,7 @@ The Label component provides accessible labeling for form fields with built-in s
 **Usage:**
 
 ```tsx
-import { Label, TextField } from "heroui-native";
+import { Label, TextField } from "papple-native";
 
 export function Example() {
   return (
@@ -170,7 +170,7 @@ The Description component provides accessible helper text and descriptions for f
 **Usage:**
 
 ```tsx
-import { Description, TextField } from "heroui-native";
+import { Description, TextField } from "papple-native";
 
 export function Example() {
   return (
@@ -254,24 +254,24 @@ These props were removed to streamline the TextField.Input API and reduce comple
 
 ## API Enhancements
 
-### HeroUINativeProvider devInfo Configuration
+### PappleNativeProvider devInfo Configuration
 
-The `HeroUINativeProvider` component now supports `devInfo` configuration options for enhanced development experience.
+The `PappleNativeProvider` component now supports `devInfo` configuration options for enhanced development experience.
 
 **New Capability:**
 
 ```tsx
-import { HeroUINativeProvider } from "heroui-native";
+import { PappleNativeProvider } from "papple-native";
 
 export function App() {
   return (
-    <HeroUINativeProvider
+    <PappleNativeProvider
       devInfo={{
         // Configuration options for development
       }}
     >
       {/* Your app content */}
-    </HeroUINativeProvider>
+    </PappleNativeProvider>
   );
 }
 ```
@@ -287,7 +287,7 @@ The [Checkbox](/docs/native/components/checkbox), [Radio](/docs/native/component
 **New Capability:**
 
 ```tsx
-import { Checkbox, Radio, TextField, InputOTP } from "heroui-native";
+import { Checkbox, Radio, TextField, InputOTP } from "papple-native";
 
 // Apply variant styles directly via style prop
 <Checkbox variant="bordered" style={{ variant: "flat" }}>

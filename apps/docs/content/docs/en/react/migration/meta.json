@@ -1,6 +1,6 @@
 {
   "title": "Migration",
-  "description": "Complete guide to migrate your HeroUI v2 application to v3",
+  "description": "Complete guide to migrate your Papple v2 application to v3",
   "root": true,
   "icon": "code-pull-request-arrow-right",
   "pages": [

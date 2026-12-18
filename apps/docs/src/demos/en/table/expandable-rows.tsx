@@ -1,9 +1,9 @@
 "use client";
 
-import type {Selection} from "@heroui/react";
+import type {Selection} from "@papple/react";
 
-import {Button, Table, cn} from "@heroui/react";
 import {Icon} from "@iconify/react";
+import {Button, Table, cn} from "@papple/react";
 import {useState} from "react";
 
 export function ExpandableRows() {

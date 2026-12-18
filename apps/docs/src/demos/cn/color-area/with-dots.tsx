@@ -1,4 +1,4 @@
-import {ColorArea} from "@heroui/react";
+import {ColorArea} from "@papple/react";
 
 export function ColorAreaWithDots() {
   return (

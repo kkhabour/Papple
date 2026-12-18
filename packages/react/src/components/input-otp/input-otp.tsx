@@ -1,10 +1,10 @@
 "use client";
 
-import type {InputOTPVariants} from "@heroui/styles";
+import type {InputOTPVariants} from "@papple/styles";
 import type {ComponentPropsWithRef} from "react";
 import type {ValidationResult} from "react-aria-components/CheckboxGroup";
 
-import {inputOTPVariants} from "@heroui/styles";
+import {inputOTPVariants} from "@papple/styles";
 import {OTPInput, OTPInputContext} from "input-otp";
 import React, {createContext, use} from "react";
 import {FieldErrorContext} from "react-aria-components/FieldError";
@@ -87,7 +87,7 @@ const InputOTPRoot = ({
   );
 };
 
-InputOTPRoot.displayName = "HeroUI.InputOTP";
+InputOTPRoot.displayName = "Papple.InputOTP";
 
 /* -------------------------------------------------------------------------------------------------
  * Input OTP Group
@@ -107,7 +107,7 @@ const InputOTPGroup = ({className, ...props}: InputOTPGroupProps) => {
   );
 };
 
-InputOTPGroup.displayName = "HeroUI.InputOTP.Group";
+InputOTPGroup.displayName = "Papple.InputOTP.Group";
 
 /* -------------------------------------------------------------------------------------------------
  * Input OTP Slot
@@ -144,7 +144,7 @@ const InputOTPSlot = ({className, index, ...props}: InputOTPSlotProps) => {
   );
 };
 
-InputOTPSlot.displayName = "HeroUI.InputOTP.Slot";
+InputOTPSlot.displayName = "Papple.InputOTP.Slot";
 
 /* -------------------------------------------------------------------------------------------------
  * Input OTP Separator
@@ -165,7 +165,7 @@ const InputOTPSeparator = ({className, ...props}: InputOTPSeparatorProps) => {
   );
 };
 
-InputOTPSeparator.displayName = "HeroUI.InputOTP.Separator";
+InputOTPSeparator.displayName = "Papple.InputOTP.Separator";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

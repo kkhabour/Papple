@@ -1,6 +1,6 @@
 import type {ReactNode} from "react";
 
-import {Avatar, AvatarGroup} from "@heroui/react";
+import {Avatar, AvatarGroup} from "@papple/react";
 
 const STRIPE_STYLES = `
 @keyframes ag-stripes {

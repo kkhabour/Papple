@@ -238,7 +238,7 @@ async function fetchJson(path: string, signal?: AbortSignal): Promise<unknown> {
     const message =
       typeof data === "object" && data !== null && "error" in data && typeof data.error === "string"
         ? data.error
-        : "HeroUI docs request failed";
+        : "Papple docs request failed";
 
     throw new Error(message);
   }
@@ -465,8 +465,8 @@ export function getDocsPageContext(): DocsPageContext {
 export const docsToolDefinitions: DocsToolDefinition[] = [
   {
     description:
-      "Search the official HeroUI React and Native documentation by keyword. Returns page matches and concise relevant excerpts from up to three pages. Use get_heroui_doc when the exact page is already known or more detail is needed.",
-    displayName: "Search HeroUI docs",
+      "Search the official Papple React and Native documentation by keyword. Returns page matches and concise relevant excerpts from up to three pages. Use get_papple_doc when the exact page is already known or more detail is needed.",
+    displayName: "Search Papple docs",
     async execute(input, _context, execution) {
       const query = getString(input, "query").trim();
       const platform = getPlatform(input);
@@ -483,7 +483,7 @@ export const docsToolDefinitions: DocsToolDefinition[] = [
       return includeContent ? enrichSearchResults(response, query, execution?.signal) : response;
     },
     icon: "search",
-    name: "search_heroui_docs",
+    name: "search_papple_docs",
     parameters: {
       additionalProperties: false,
       properties: {
@@ -501,8 +501,8 @@ export const docsToolDefinitions: DocsToolDefinition[] = [
   },
   {
     description:
-      "Retrieve one official HeroUI documentation page as markdown from a same-origin /docs/ path.",
-    displayName: "Read HeroUI doc",
+      "Retrieve one official Papple documentation page as markdown from a same-origin /docs/ path.",
+    displayName: "Read Papple doc",
     async execute(input, _context, execution) {
       const url = resolveSameOriginPath(getString(input, "url"), window.location.origin);
       const pathname = url ? new URL(url, window.location.origin).pathname : null;
@@ -514,7 +514,7 @@ export const docsToolDefinitions: DocsToolDefinition[] = [
       );
 
       if (!unlocalizedUrl?.startsWith("/docs/")) {
-        throw new Error("url must be a same-origin HeroUI docs path");
+        throw new Error("url must be a same-origin Papple docs path");
       }
 
       const result = await fetchJson(
@@ -525,7 +525,7 @@ export const docsToolDefinitions: DocsToolDefinition[] = [
       return sliceMarkdownResult(result, start, maxCharacters);
     },
     icon: "view",
-    name: "get_heroui_doc",
+    name: "get_papple_doc",
     parameters: {
       additionalProperties: false,
       properties: {
@@ -538,7 +538,7 @@ export const docsToolDefinitions: DocsToolDefinition[] = [
         start: {default: 0, minimum: 0, type: "integer"},
         url: {
           description:
-            "A HeroUI docs path, for example /en/docs/react/components/button or /docs/react/components/button.",
+            "A Papple docs path, for example /en/docs/react/components/button or /docs/react/components/button.",
           type: "string",
         },
       },
@@ -548,12 +548,12 @@ export const docsToolDefinitions: DocsToolDefinition[] = [
   },
   {
     description:
-      "Navigate the current browser tab to a same-origin HeroUI page. Use only when the user asks to open or go to a page.",
-    displayName: "Open HeroUI page",
+      "Navigate the current browser tab to a same-origin Papple page. Use only when the user asks to open or go to a page.",
+    displayName: "Open Papple page",
     execute(input, context) {
       const url = resolveSameOriginPath(getString(input, "url"), window.location.origin);
 
-      if (!url) throw new Error("url must be a same-origin HeroUI page");
+      if (!url) throw new Error("url must be a same-origin Papple page");
 
       if (context) context.navigate(url);
       else window.location.assign(url);
@@ -561,13 +561,13 @@ export const docsToolDefinitions: DocsToolDefinition[] = [
       return {navigating: true, url};
     },
     icon: "navigate",
-    name: "navigate_heroui",
+    name: "navigate_papple",
     needsApproval: true,
     parameters: {
       additionalProperties: false,
       properties: {
         url: {
-          description: "A same-origin HeroUI path, for example /en/docs/react/getting-started.",
+          description: "A same-origin Papple path, for example /en/docs/react/getting-started.",
           type: "string",
         },
       },
@@ -577,8 +577,8 @@ export const docsToolDefinitions: DocsToolDefinition[] = [
   },
   {
     description:
-      "Discover official HeroUI component documentation pages when the exact component is unknown. Returns at most 20 entries.",
-    displayName: "List HeroUI components",
+      "Discover official Papple component documentation pages when the exact component is unknown. Returns at most 20 entries.",
+    displayName: "List Papple components",
     execute(input, _context, execution) {
       const platform = getPlatform(input, "react") === "native" ? "native" : "react";
       const limit = Math.min(Math.max(getInteger(input, "limit", 20), 1), 20);
@@ -589,7 +589,7 @@ export const docsToolDefinitions: DocsToolDefinition[] = [
       );
     },
     icon: "view",
-    name: "list_heroui_components",
+    name: "list_papple_components",
     parameters: {
       additionalProperties: false,
       properties: {
@@ -601,8 +601,8 @@ export const docsToolDefinitions: DocsToolDefinition[] = [
   },
   {
     description:
-      "Read the current HeroUI docs theme preset, theme-builder values, vibrant-palette setting, and light, dark, or system color scheme. Use this before changing a theme when the user asks to inspect or edit it.",
-    displayName: "Read HeroUI theme",
+      "Read the current Papple docs theme preset, theme-builder values, vibrant-palette setting, and light, dark, or system color scheme. Use this before changing a theme when the user asks to inspect or edit it.",
+    displayName: "Read Papple theme",
     execute(_input, context) {
       const state = getThemeBuilderState(window.location.href, context?.theme.getMode());
 
@@ -619,7 +619,7 @@ export const docsToolDefinitions: DocsToolDefinition[] = [
         },
       };
     },
-    name: "get_heroui_theme",
+    name: "get_papple_theme",
     parameters: {
       additionalProperties: false,
       properties: {},
@@ -628,8 +628,8 @@ export const docsToolDefinitions: DocsToolDefinition[] = [
   },
   {
     description:
-      "Change the current browser's HeroUI docs appearance when the user asks to switch or change the theme. For named themes, pass only preset to apply it immediately on the current page (default, sky, lavender, mint, netflix, uber, spotify, coinbase, airbnb, discord, or rabbit). For example, 'change the docs theme to Uber' must call this tool with preset='uber'. Never include custom theme values with a named preset. Custom accent, neutral tint, font, or radius values open the English theme builder and preserve unspecified settings.",
-    displayName: "Update HeroUI theme",
+      "Change the current browser's Papple docs appearance when the user asks to switch or change the theme. For named themes, pass only preset to apply it immediately on the current page (default, sky, lavender, mint, netflix, uber, spotify, coinbase, airbnb, discord, or rabbit). For example, 'change the docs theme to Uber' must call this tool with preset='uber'. Never include custom theme values with a named preset. Custom accent, neutral tint, font, or radius values open the English theme builder and preserve unspecified settings.",
+    displayName: "Update Papple theme",
     execute(input, context) {
       const colorScheme = getOptionalEnum(input, "colorScheme", themeModes);
       const preset = getOptionalEnum(input, "preset", themeIds);
@@ -670,7 +670,7 @@ export const docsToolDefinitions: DocsToolDefinition[] = [
           typeof vibrantPalette === "boolean" ? vibrantPalette : context.theme.getVibrantPalette(),
       };
     },
-    name: "set_heroui_theme",
+    name: "set_papple_theme",
     needsApproval: false,
     parameters: {
       additionalProperties: false,

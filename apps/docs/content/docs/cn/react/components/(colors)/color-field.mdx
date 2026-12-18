@@ -15,7 +15,7 @@ links:
 ## 组件结构
 
 ```tsx
-import {ColorField, Label, ColorSwatch, Description, FieldError, parseColor} from '@heroui/react';
+import {ColorField, Label, ColorSwatch, Description, FieldError, parseColor} from '@papple/react';
 
 export default () => (
   <ColorField>
@@ -132,7 +132,7 @@ ColorField 默认样式较少。覆盖 `.color-field` 类以自定义容器样�
 
 ## 样式参考
 
-HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
+Papple 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
 
 ### CSS 类
 
@@ -218,18 +218,18 @@ ColorField 继承 React Aria [ColorField](https://react-aria.adobe.com/ColorFiel
 
 ColorField 与以下需单独导入并直接使用的组件配合：
 
-- **Label** - 来自 `@heroui/react` 的字段标签组件
+- **Label** - 来自 `@papple/react` 的字段标签组件
 - **ColorField.Group** - 颜色输入组组件（见下方文档）
 - **ColorField.Input** - ColorField.Group 内的 input 元素
 - **ColorField.Prefix** / **ColorField.Suffix** - 输入组的前缀与后缀 slot
-- **ColorSwatch** - 来自 `@heroui/react` 的颜色预览组件
-- **Description** - 来自 `@heroui/react` 的帮助文本组件
-- **FieldError** - 来自 `@heroui/react` 的验证错误消息
+- **ColorSwatch** - 来自 `@papple/react` 的颜色预览组件
+- **Description** - 来自 `@papple/react` 的帮助文本组件
+- **FieldError** - 来自 `@papple/react` 的验证错误消息
 
 每个组件有各自的 props API。在 ColorField 内直接使用它们进行组合：
 
 ```tsx
-import {ColorField, Label, ColorSwatch, Description, FieldError, parseColor} from '@heroui/react';
+import {ColorField, Label, ColorSwatch, Description, FieldError, parseColor} from '@papple/react';
 
 <ColorField
   isRequired
@@ -254,7 +254,7 @@ import {ColorField, Label, ColorSwatch, Description, FieldError, parseColor} fro
 ColorField 使用 React Aria Components 的 `Color` 对象：
 
 ```tsx
-import {parseColor} from '@heroui/react';
+import {parseColor} from '@papple/react';
 
 // Parse from hex string
 const color = parseColor('#3B82F6');

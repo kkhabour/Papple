@@ -1,9 +1,9 @@
 "use client";
 
-import type {ScrollShadowVariants} from "@heroui/styles";
+import type {ScrollShadowVariants} from "@papple/styles";
 import type {RefObject} from "react";
 
-import {scrollShadowVariants} from "@heroui/styles";
+import {scrollShadowVariants} from "@papple/styles";
 import {useMemo, useRef} from "react";
 import {mergeRefs} from "react-aria/mergeRefs";
 
@@ -132,4 +132,4 @@ export const ScrollShadowRoot = ({
   );
 };
 
-ScrollShadowRoot.displayName = "HeroUI.ScrollShadow";
+ScrollShadowRoot.displayName = "Papple.ScrollShadow";

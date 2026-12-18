@@ -1,4 +1,4 @@
-import {Description, Label, SearchField} from "@heroui/react";
+import {Description, Label, SearchField} from "@papple/react";
 
 export function Required() {
   return (

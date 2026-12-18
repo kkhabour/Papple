@@ -18,28 +18,28 @@ Beta 13 引入多行输入组件 TextArea、Button outline 变体，并为所有
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
 <Tab value="npm">
   ```bash
-  npm i heroui-native@beta
+  npm i papple-native@beta
   ```
 </Tab>
 <Tab value="pnpm">
   ``` bash
-  pnpm add heroui-native@beta
+  pnpm add papple-native@beta
   ```
 </Tab>
 <Tab value="yarn">
   ```bash
-  yarn add heroui-native@beta
+  yarn add papple-native@beta
   ```
 </Tab>
 <Tab value="bun">
   ```bash
-  bun add heroui-native@beta
+  bun add papple-native@beta
   ```
 </Tab>
 </Tabs>
 
 <Callout type="info">
-  **使用 AI 助手？** 直接提示「Hey Cursor，把 HeroUI Native 升级到最新版本」，助手会自动比对版本并完成必要修改。了解更多请参见 [HeroUI Native MCP 服务器](/docs/native/getting-started/mcp-server)。
+  **使用 AI 助手？** 直接提示「Hey Cursor，把 Papple Native 升级到最新版本」，助手会自动比对版本并完成必要修改。了解更多请参见 [Papple Native MCP 服务器](/docs/native/getting-started/mcp-server)。
 </Callout>
 
 ## 抢先体验
@@ -106,7 +106,7 @@ TextArea 面向评论、消息、描述与较长表单字段等多行场景；�
 **用法：**
 
 ```tsx
-import { Description, Label, TextArea, TextField } from "heroui-native";
+import { Description, Label, TextArea, TextField } from "papple-native";
 
 export function Example() {
   return (
@@ -147,7 +147,7 @@ Input 现可作为独立组件使用，提供带边框与背景的单行输入�
 **用法：**
 
 ```tsx
-import { Description, Input, Label, TextField } from "heroui-native";
+import { Description, Input, Label, TextField } from "papple-native";
 
 export function Example() {
   return (
@@ -187,7 +187,7 @@ CloseButton 为关闭 Dialog、Modal、Popover 等遮罩提供统一实现：跨
 **用法：**
 
 ```tsx
-import { CloseButton } from "heroui-native";
+import { CloseButton } from "papple-native";
 
 // 独立使用
 <CloseButton onPress={handleClose} />
@@ -218,7 +218,7 @@ Tabs 新增 `Separator` 子组件，在触发器之间提供随当前选项卡�
 **用法：**
 
 ```tsx
-import { Tabs } from "heroui-native";
+import { Tabs } from "papple-native";
 
 <Tabs value={activeTab} onValueChange={setActiveTab}>
   <Tabs.List>
@@ -254,7 +254,7 @@ import { Tabs } from "heroui-native";
 **用法：**
 
 ```tsx
-import { Button } from "heroui-native";
+import { Button } from "papple-native";
 
 <Button variant="outline">Outline Button</Button>
 ```
@@ -336,26 +336,26 @@ Popover、Select、Dialog、BottomSheet 的动画系统已重构：统一进出�
 
 ```tsx
 // 细粒度导入：仅需少量组件时推荐
-import { HeroUINativeProvider } from "heroui-native/provider";
-import { Button } from "heroui-native/button";
-import { Card } from "heroui-native/card";
+import { PappleNativeProvider } from "papple-native/provider";
+import { Button } from "papple-native/button";
+import { Card } from "papple-native/card";
 
 // 总入口导入：会拉取整库，适合大量使用组件时
-import { Button, Card } from "heroui-native";
+import { Button, Card } from "papple-native";
 ```
 
-细粒度导入适合只用少数组件的场景；从 `heroui-native` 总入口导入会包含完整库，适合全站大量使用。
+细粒度导入适合只用少数组件的场景；从 `papple-native` 总入口导入会包含完整库，适合全站大量使用。
 
 **可用细粒度路径：**
 
-- `heroui-native/provider`: Provider
-- `heroui-native/[component-name]`：各组件
-- `heroui-native/portal`：Portal 工具
-- `heroui-native/utils`：工具函数
-- `heroui-native/hooks`：自定义 Hooks
+- `papple-native/provider`: Provider
+- `papple-native/[component-name]`：各组件
+- `papple-native/portal`：Portal 工具
+- `papple-native/utils`：工具函数
+- `papple-native/hooks`：自定义 Hooks
 
 <Callout type="warning">
-  **重要**：为控制包体，请在整个项目中**一致地**使用细粒度导入。只要存在一处从 `heroui-native` 总入口的导入，摇树优化策略即可能失效。
+  **重要**：为控制包体，请在整个项目中**一致地**使用细粒度导入。只要存在一处从 `papple-native` 总入口的导入，摇树优化策略即可能失效。
 </Callout>
 
 **相关 PR：** [#233](https://github.com/heroui-inc/heroui-native/pull/233)
@@ -367,7 +367,7 @@ import { Button, Card } from "heroui-native";
 **新能力：**
 
 ```tsx
-import { buttonClassNames } from "heroui-native";
+import { buttonClassNames } from "papple-native";
 
 const customStyles = {
   base: buttonClassNames.base,
@@ -462,11 +462,11 @@ Tabs 的 `variant` 由 `pill` / `line` 改为 `primary` / `secondary`，与其�
 
 ```tsx
 // 之前
-import { Divider } from "heroui-native";
+import { Divider } from "papple-native";
 <Divider />
 
 // 之后
-import { Separator } from "heroui-native";
+import { Separator } from "papple-native";
 <Separator />
 ```
 
@@ -506,14 +506,14 @@ import { Separator } from "heroui-native";
 
 ```tsx
 // 之前
-import { FormField, ErrorView, TextField } from "heroui-native";
+import { FormField, ErrorView, TextField } from "papple-native";
 <FormField>
   <TextField.Input />
   <ErrorView>Error message</ErrorView>
 </FormField>
 
 // 之后
-import { ControlField, FieldError, Input, TextField } from "heroui-native";
+import { ControlField, FieldError, Input, TextField } from "papple-native";
 <ControlField>
   <Input />
   <FieldError>Error message</FieldError>
@@ -526,13 +526,13 @@ import { ControlField, FieldError, Input, TextField } from "heroui-native";
 
 ```tsx
 // 之前
-import { TextField } from "heroui-native";
+import { TextField } from "papple-native";
 <TextField>
   <TextField.Input placeholder="Enter text..." />
 </TextField>
 
 // 之后
-import { Input, TextField } from "heroui-native";
+import { Input, TextField } from "papple-native";
 <TextField>
   <Input placeholder="Enter text..." />
 </TextField>
@@ -543,7 +543,7 @@ import { Input, TextField } from "heroui-native";
 `RadioGroup`、`TextField`、`ControlField` 现直接使用 `Label`、`Description`、`FieldError`：
 
 ```tsx
-import { ControlField, Description, FieldError, Input, Label, RadioGroup, TextField } from "heroui-native";
+import { ControlField, Description, FieldError, Input, Label, RadioGroup, TextField } from "papple-native";
 
 <TextField>
   <Label>Email</Label>
@@ -579,7 +579,7 @@ import { ControlField, Description, FieldError, Input, Label, RadioGroup, TextFi
 
 ```tsx
 // 之前
-import { Button, Dialog } from "heroui-native";
+import { Button, Dialog } from "papple-native";
 <Dialog>
   <Dialog.Close asChild>
     <Button>Cancel</Button>
@@ -587,7 +587,7 @@ import { Button, Dialog } from "heroui-native";
 </Dialog>
 
 // 之后：用受控 open + 自定义按钮处理关闭
-import { Button, Dialog } from "heroui-native";
+import { Button, Dialog } from "papple-native";
 const [isOpen, setIsOpen] = useState(false);
 <Dialog open={isOpen} onOpenChange={setIsOpen}>
   <Button onPress={() => setIsOpen(false)}>Cancel</Button>
@@ -637,7 +637,7 @@ const [isOpen, setIsOpen] = useState(false);
 
 - **[Issue #219](https://github.com/heroui-inc/heroui-native/issues/219)**：修复 Button `childrenToString()` 在多子节点时返回 `"[object Object]"`；现正确处理 React 元素与复杂子树，避免错误字符串化。
 
-- **[Issue #232](https://github.com/heroui-inc/heroui-native/issues/232)**：修复 HeroUINativeProvider 与新版 Uniwind Pro 不兼容；现可正常配合最新 Uniwind。
+- **[Issue #232](https://github.com/heroui-inc/heroui-native/issues/232)**：修复 PappleNativeProvider 与新版 Uniwind Pro 不兼容；现可正常配合最新 Uniwind。
 
 - **[Issue #259](https://github.com/heroui-inc/heroui-native/issues/259)**：修复 Bottom Sheet 在快速打开并随即进行手势操作后偶发无法再次打开等问题；进出场动画逻辑重构后已缓解。
 

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
-  "extends": "@heroui/standard/tsconfig/next.json",
+  "extends": "@papple/standard/tsconfig/next.json",
   "compilerOptions": {
     "jsx": "preserve",
     "paths": {

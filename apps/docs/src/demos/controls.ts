@@ -30,7 +30,7 @@ import type {
   TimeValue,
   ToggleButtonGroupProps,
   ToggleButtonProps,
-} from "@heroui/react";
+} from "@papple/react";
 
 import {defineControls} from "@/lib/demo-controls";
 

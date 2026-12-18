@@ -23,7 +23,7 @@ import {
   ToggleButton,
   ToggleButtonGroup,
   Tooltip,
-} from "@heroui/react";
+} from "@papple/react";
 import React, {useEffect, useState} from "react";
 
 const meta: Meta = {
@@ -38,7 +38,7 @@ export default meta;
 type Mode = "light" | "dark";
 
 const THEMES = [
-  {id: "default", name: "Default", note: "@heroui/styles as shipped"},
+  {id: "default", name: "Default", note: "@papple/styles as shipped"},
   {id: "arcade", name: "Arcade", note: "Ink outlines and key-cap shadows · 5 component files"},
   {id: "ledger", name: "Ledger", note: "Square, hairline, flat · almost only tokens"},
 ] as const;
@@ -399,7 +399,7 @@ export const NamedThemes = () => {
           <h1 className="text-xl font-semibold">One component tree, three themes</h1>
           <p className="text-sm text-muted">
             No props change below. A theme is a CSS folder (variables + a few BEM overrides) that an
-            agent can write with the heroui-theming skill.
+            agent can write with the papple-theming skill.
           </p>
         </header>
         <Toolbar mode={mode} theme={theme} onModeChange={setMode} onThemeChange={setTheme} />
@@ -498,7 +498,7 @@ export const Tokens = () => {
 };
 
 /**
- * No `@heroui/react` below this line: native elements and BEM class names only.
+ * No `@papple/react` below this line: native elements and BEM class names only.
  * The CSS is separate from the implementation, so it works on any framework.
  */
 export const WithoutReactComponents = () => {
@@ -514,7 +514,7 @@ export const WithoutReactComponents = () => {
         <header className="flex flex-col gap-1">
           <h1 className="text-xl font-semibold">Plain HTML, same themes</h1>
           <p className="text-sm text-muted">
-            Everything in the box below is a native element with HeroUI class names. Vue, Svelte,
+            Everything in the box below is a native element with Papple class names. Vue, Svelte,
             Rails, or a static page get the same look and the same themes.
           </p>
         </header>

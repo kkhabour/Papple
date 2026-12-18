@@ -1,6 +1,6 @@
 "use client";
 
-import {Button, Description, FieldError, Form, Label, NumberField, Spinner} from "@heroui/react";
+import {Button, Description, FieldError, Form, Label, NumberField, Spinner} from "@papple/react";
 import React from "react";
 
 export function FormExample() {

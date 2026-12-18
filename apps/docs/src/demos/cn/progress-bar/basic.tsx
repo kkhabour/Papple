@@ -1,6 +1,6 @@
-import type {ProgressBarProps} from "@heroui/react";
+import type {ProgressBarProps} from "@papple/react";
 
-import {Label, ProgressBar} from "@heroui/react";
+import {Label, ProgressBar} from "@papple/react";
 
 export function Basic(props: ProgressBarProps) {
   return (

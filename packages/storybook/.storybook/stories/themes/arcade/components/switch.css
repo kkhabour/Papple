@@ -11,7 +11,7 @@
     background-color: var(--snow);
     box-shadow: 0 0 0 var(--arcade-outline) var(--border);
 
-    /* @heroui/styles restyles the thumb when selected, with a more specific selector.
+    /* @papple/styles restyles the thumb when selected, with a more specific selector.
        Repeat that selector (both the ARIA and the data attribute) to win. */
     .switch[aria-checked="true"] &,
     .switch[data-selected="true"] & {

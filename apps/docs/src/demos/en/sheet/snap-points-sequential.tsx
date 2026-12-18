@@ -1,6 +1,6 @@
 "use client";
 
-import {Button, Sheet} from "@heroui/react";
+import {Button, Sheet} from "@papple/react";
 
 const snapPointValues = ["148px", "355px"];
 

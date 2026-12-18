@@ -54,7 +54,7 @@ To customize the Surface component classes, you can use the `@layer components` 
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
+Papple follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
 ### CSS Classes
 
@@ -86,7 +86,7 @@ Child components can access the Surface context to get the current variant:
 
 ```tsx
 import { useContext } from 'react';
-import { SurfaceContext } from '@heroui/react';
+import { SurfaceContext } from '@papple/react';
 
 function MyComponent() {
   const { variant } = useContext(SurfaceContext);

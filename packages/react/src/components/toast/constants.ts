@@ -17,7 +17,7 @@ export const DEFAULT_TOAST_WIDTH = 460;
 export const DEFAULT_TOAST_TIMEOUT = 4000;
 
 // How long a closing toast stays mounted for its exit animation, in milliseconds.
-// Must be at least the longest exit transition in @heroui/styles, which is the
+// Must be at least the longest exit transition in @papple/styles, which is the
 // frontmost toast's --toast-exit-duration (250ms); the rest is headroom.
 export const DEFAULT_EXIT_DURATION = 300;
 
